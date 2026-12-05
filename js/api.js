@@ -3,7 +3,7 @@
 const API = (() => {
   const MB = "https://musicbrainz.org/ws/2";
   const CAA = "https://coverartarchive.org";
-  const GAP_MS = 1100;
+  const GAP_MS = 1000;
 
   const memCache = new Map();
   let queue = Promise.resolve();
@@ -30,23 +30,43 @@ const API = (() => {
     const stored = sessionStorage.getItem("mb:" + key);
     if (stored) {
       const data = JSON.parse(stored);
-      memCache.set(key, data);
+      memCache.set(key, Promise.resolve(data));
       return data;
     }
 
-    let res;
-    for (let attempt = 0; attempt < 2; attempt++) {
-      await waitTurn();
-      res = await fetch(key, { headers: { Accept: "application/json" } });
-      if (res.status !== 503) break; // 503 = rate limited; wait and retry once
-      await sleep(2000);
-    }
-    if (!res.ok) throw new Error(`MusicBrainz returned ${res.status}`);
+    // Share one in-flight request between callers asking for the same URL.
+    const promise = fetchWithRetry(key).then(data => {
+      try { sessionStorage.setItem("mb:" + key, JSON.stringify(data)); } catch { /* storage full */ }
+      return data;
+    });
+    memCache.set(key, promise);
+    promise.catch(() => memCache.delete(key));
+    return promise;
+  }
 
-    const data = await res.json();
-    memCache.set(key, data);
-    try { sessionStorage.setItem("mb:" + key, JSON.stringify(data)); } catch { /* storage full */ }
-    return data;
+  // MusicBrainz answers "slow down" with 503, often without CORS headers, which
+  // the browser reports as a network error. Retry those with growing waits.
+  async function fetchWithRetry(url, tries = 4) {
+    let lastError;
+    for (let attempt = 0; attempt < tries; attempt++) {
+      if (attempt) await sleep(1500 * attempt);
+      await waitTurn();
+      try {
+        const res = await fetch(url, { headers: { Accept: "application/json" } });
+        if (res.ok) return await res.json();
+        lastError = new Error(`MusicBrainz returned ${res.status}`);
+        if (res.status !== 429 && res.status < 500) break; // e.g. 404: retrying won't help
+      } catch {
+        lastError = new Error("MusicBrainz is busy or unreachable");
+      }
+    }
+    throw lastError;
+  }
+
+  // Artists seen in search results, so opening one doesn't need another request.
+  const knownArtists = new Map();
+  function rememberArtist(artist) {
+    if (artist?.id) knownArtists.set(artist.id, artist);
   }
 
   // Escape Lucene special characters so user input can't break the query.
@@ -54,7 +74,9 @@ const API = (() => {
 
   async function searchArtists(q) {
     const data = await get("/artist", { query: escape(q), limit: 20 });
-    return data.artists || [];
+    const artists = data.artists || [];
+    artists.forEach(rememberArtist);
+    return artists;
   }
 
   async function searchAlbums(q) {
@@ -65,8 +87,11 @@ const API = (() => {
     return data["release-groups"] || [];
   }
 
-  function getArtist(id) {
-    return get(`/artist/${id}`);
+  async function getArtist(id) {
+    if (knownArtists.has(id)) return knownArtists.get(id);
+    const artist = await get(`/artist/${id}`);
+    rememberArtist(artist);
+    return artist;
   }
 
   // All albums and EPs credited to an artist (paged, capped at 500).
