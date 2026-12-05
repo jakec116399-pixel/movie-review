@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reel Talk — Movie Reviews</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">🎬 Reel Talk</h1>
+      <p class="tagline">Honest reviews, no spoilers (mostly).</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <input type="search" id="search" placeholder="Search by title or director…" aria-label="Search movies">
+      <select id="genre" aria-label="Filter by genre">
+        <option value="">All genres</option>
+      </select>
+      <select id="sort" aria-label="Sort reviews">
+        <option value="rating-desc">Highest rated</option>
+        <option value="rating-asc">Lowest rated</option>
+        <option value="year-desc">Newest</option>
+        <option value="year-asc">Oldest</option>
+        <option value="title">Title A–Z</option>
+      </select>
+      <button id="add-btn" class="btn">+ Write a review</button>
+    </section>
+
+    <section id="reviews" class="grid" aria-live="polite"></section>
+    <p id="empty" class="empty" hidden>No reviews match your search.</p>
+  </main>
+
+  <dialog id="review-dialog">
+    <form id="review-form" method="dialog">
+      <h2>Write a review</h2>
+      <label>Title <input name="title" required></label>
+      <label>Year <input name="year" type="number" min="1888" max="2100" required></label>
+      <label>Director <input name="director" required></label>
+      <label>Genre <input name="genre" required placeholder="e.g. Drama"></label>
+      <label>Rating
+        <select name="rating" required>
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★☆ (4)</option>
+          <option value="3">★★★☆☆ (3)</option>
+          <option value="2">★★☆☆☆ (2)</option>
+          <option value="1">★☆☆☆☆ (1)</option>
+        </select>
+      </label>
+      <label>Review <textarea name="body" rows="5" required></textarea></label>
+      <div class="form-actions">
+        <button type="button" class="btn secondary" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn">Publish</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">© Reel Talk. Reviews you add are saved in your browser.</div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
