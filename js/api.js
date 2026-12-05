@@ -3,22 +3,55 @@
 const API = (() => {
   const MB = "https://musicbrainz.org/ws/2";
   const CAA = "https://coverartarchive.org";
-  const GAP_MS = 1000;
+  // MusicBrainz allows ~1 request/second per IP on average and answers 503 to
+  // everything once you go over, so stay well under it.
+  const GAP_MS = 1500;
+  const CACHE_PREFIX = "mb2:";
+  const CACHE_DAYS = 7;
+  const LAST_KEY = "mb:lastRequest";
 
   const memCache = new Map();
   let queue = Promise.resolve();
-  let lastRequest = 0;
+  // Remembered across page refreshes, so reloading doesn't cause a burst.
+  let lastRequest = Number(localStorage.getItem(LAST_KEY)) || 0;
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   function waitTurn() {
     const turn = queue.then(async () => {
       const wait = lastRequest + GAP_MS - Date.now();
-      if (wait > 0) await sleep(wait);
+      if (wait > 0) await sleep(Math.min(wait, 60000));
       lastRequest = Date.now();
+      try { localStorage.setItem(LAST_KEY, String(lastRequest)); } catch { /* ignore */ }
     });
     queue = turn.catch(() => {});
     return turn;
+  }
+
+  // After a 503, hold back every queued request, not just the one that failed.
+  function coolDown(ms) {
+    lastRequest = Math.max(lastRequest, Date.now() + ms - GAP_MS);
+  }
+
+  // Results are kept in localStorage for a week, so pages you've seen before
+  // load instantly and don't use up the rate limit.
+  function readCache(key) {
+    try {
+      const item = JSON.parse(localStorage.getItem(CACHE_PREFIX + key));
+      if (item && Date.now() - item.t < CACHE_DAYS * 864e5) return item.d;
+    } catch { /* ignore bad entries */ }
+    return null;
+  }
+
+  function writeCache(key, data) {
+    const value = JSON.stringify({ t: Date.now(), d: data });
+    try {
+      localStorage.setItem(CACHE_PREFIX + key, value);
+    } catch {
+      // Storage full: drop cached MusicBrainz data (never your log) and try once more.
+      for (const k of Object.keys(localStorage)) if (k.startsWith(CACHE_PREFIX)) localStorage.removeItem(k);
+      try { localStorage.setItem(CACHE_PREFIX + key, value); } catch { /* give up */ }
+    }
   }
 
   async function get(path, params = {}) {
@@ -27,16 +60,15 @@ const API = (() => {
     const key = url.toString();
 
     if (memCache.has(key)) return memCache.get(key);
-    const stored = sessionStorage.getItem("mb:" + key);
-    if (stored) {
-      const data = JSON.parse(stored);
-      memCache.set(key, Promise.resolve(data));
-      return data;
+    const cached = readCache(key);
+    if (cached) {
+      memCache.set(key, Promise.resolve(cached));
+      return cached;
     }
 
     // Share one in-flight request between callers asking for the same URL.
     const promise = fetchWithRetry(key).then(data => {
-      try { sessionStorage.setItem("mb:" + key, JSON.stringify(data)); } catch { /* storage full */ }
+      writeCache(key, data);
       return data;
     });
     memCache.set(key, promise);
@@ -44,29 +76,31 @@ const API = (() => {
     return promise;
   }
 
-  // MusicBrainz answers "slow down" with 503, often without CORS headers, which
-  // the browser reports as a network error. Retry those with growing waits.
-  async function fetchWithRetry(url, tries = 4) {
+  // 503 means "slow down" (or MusicBrainz is overloaded). It sometimes arrives
+  // without CORS headers, which the browser reports as a network error.
+  async function fetchWithRetry(url, tries = 3) {
     let lastError;
     for (let attempt = 0; attempt < tries; attempt++) {
-      if (attempt) await sleep(1500 * attempt);
       await waitTurn();
       try {
         const res = await fetch(url, { headers: { Accept: "application/json" } });
         if (res.ok) return await res.json();
         lastError = new Error(`MusicBrainz returned ${res.status}`);
         if (res.status !== 429 && res.status < 500) break; // e.g. 404: retrying won't help
+        const retryAfter = Number(res.headers.get("Retry-After"));
+        coolDown(retryAfter > 0 ? retryAfter * 1000 : 4000 * (attempt + 1));
       } catch {
         lastError = new Error("MusicBrainz is busy or unreachable");
+        coolDown(4000 * (attempt + 1));
       }
     }
     throw lastError;
   }
 
-  // Artists seen in search results, so opening one doesn't need another request.
-  const knownArtists = new Map();
+  // Artists seen in search results are saved, so opening one (now or after a
+  // refresh) doesn't need another request.
   function rememberArtist(artist) {
-    if (artist?.id) knownArtists.set(artist.id, artist);
+    if (artist?.id) writeCache("artist:" + artist.id, artist);
   }
 
   // Escape Lucene special characters so user input can't break the query.
@@ -88,7 +122,8 @@ const API = (() => {
   }
 
   async function getArtist(id) {
-    if (knownArtists.has(id)) return knownArtists.get(id);
+    const known = readCache("artist:" + id);
+    if (known) return known;
     const artist = await get(`/artist/${id}`);
     rememberArtist(artist);
     return artist;

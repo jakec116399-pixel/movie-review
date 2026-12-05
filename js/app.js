@@ -93,7 +93,7 @@ function showLoading(text = "Loading…") {
 function showError(err) {
   app.replaceChildren(h("div", { class: "status error" },
     h("p", null, "Couldn't load that from MusicBrainz. ", h("span", { class: "muted" }, `(${err.message})`)),
-    h("p", { class: "muted" }, "MusicBrainz limits how fast it can be asked for data. Wait a few seconds and try again."),
+    h("p", { class: "muted" }, "MusicBrainz limits how often it can be asked for data and is refusing requests right now. Wait a minute, then try again. Pages you have already opened will still load."),
     h("button", { class: "btn", onclick: () => render() }, "Try again"),
   ));
 }
