@@ -1,168 +1,425 @@
-const STORAGE_KEY = "reel-talk-user-reviews";
+// ---------- Helpers ----------
 
-// Sample reviews shipped with the site (original placeholder content).
-const SEED_REVIEWS = [
-  {
-    id: "seed-1", title: "Arrival", year: 2016, director: "Denis Villeneuve", genre: "Sci-Fi", rating: 5,
-    body: "A quiet, cerebral first-contact story that cares more about language and grief than lasers. Amy Adams anchors it beautifully."
-  },
-  {
-    id: "seed-2", title: "Parasite", year: 2019, director: "Bong Joon-ho", genre: "Thriller", rating: 5,
-    body: "Shifts genres with total control — comedy, heist, horror — while saying something sharp about class. Go in knowing as little as possible."
-  },
-  {
-    id: "seed-3", title: "Paddington 2", year: 2017, director: "Paul King", genre: "Family", rating: 5,
-    body: "Relentlessly kind and genuinely funny. The production design is a storybook come to life."
-  },
-  {
-    id: "seed-4", title: "Tenet", year: 2020, director: "Christopher Nolan", genre: "Action", rating: 3,
-    body: "Spectacular set pieces and a great score, but the dialogue mix and exposition-heavy plotting keep you at arm's length."
-  },
-  {
-    id: "seed-5", title: "Spirited Away", year: 2001, director: "Hayao Miyazaki", genre: "Animation", rating: 5,
-    body: "Endlessly inventive and strange, with a heroine who grows through courage and work rather than magic powers."
-  },
-  {
-    id: "seed-6", title: "Mad Max: Fury Road", year: 2015, director: "George Miller", genre: "Action", rating: 4,
-    body: "Two hours of practical-effects mayhem with surprisingly clear storytelling. Exhausting in the best way."
+// Build DOM elements without innerHTML (all text is escaped automatically).
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
   }
-];
-
-const els = {
-  grid: document.getElementById("reviews"),
-  empty: document.getElementById("empty"),
-  search: document.getElementById("search"),
-  genre: document.getElementById("genre"),
-  sort: document.getElementById("sort"),
-  addBtn: document.getElementById("add-btn"),
-  dialog: document.getElementById("review-dialog"),
-  form: document.getElementById("review-form"),
-  cancelBtn: document.getElementById("cancel-btn"),
-};
-
-function loadUserReviews() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  } catch {
-    return [];
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    el.append(kid instanceof Node ? kid : String(kid));
   }
+  return el;
 }
 
-function saveUserReviews(reviews) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+const app = document.getElementById("app");
+const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
+const yearOf = date => (date || "").slice(0, 4) || null;
+
+function formatDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso + "T00:00:00");
+  return isNaN(d) ? iso : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 }
 
-let userReviews = loadUserReviews();
-
-function allReviews() {
-  return [...userReviews, ...SEED_REVIEWS];
+function average(nums) {
+  return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null;
 }
 
-function stars(n) {
-  return "★".repeat(n) + "☆".repeat(5 - n);
+function initials(text) {
+  return (text || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
 }
 
-function populateGenres() {
-  const current = els.genre.value;
-  const genres = [...new Set(allReviews().map(r => r.genre))].sort();
-  els.genre.innerHTML = '<option value="">All genres</option>';
-  for (const g of genres) {
-    const opt = document.createElement("option");
-    opt.value = g;
-    opt.textContent = g;
-    els.genre.appendChild(opt);
-  }
-  if (genres.includes(current)) els.genre.value = current;
-}
-
-function sortReviews(list, mode) {
-  const sorted = [...list];
-  switch (mode) {
-    case "rating-asc": return sorted.sort((a, b) => a.rating - b.rating);
-    case "year-desc": return sorted.sort((a, b) => b.year - a.year);
-    case "year-asc": return sorted.sort((a, b) => a.year - b.year);
-    case "title": return sorted.sort((a, b) => a.title.localeCompare(b.title));
-    default: return sorted.sort((a, b) => b.rating - a.rating);
-  }
-}
-
-function render() {
-  const q = els.search.value.trim().toLowerCase();
-  const genre = els.genre.value;
-
-  const filtered = allReviews().filter(r =>
-    (!genre || r.genre === genre) &&
-    (!q || r.title.toLowerCase().includes(q) || r.director.toLowerCase().includes(q))
-  );
-
-  els.grid.replaceChildren(...sortReviews(filtered, els.sort.value).map(renderCard));
-  els.empty.hidden = filtered.length > 0;
-}
-
-function renderCard(r) {
-  const card = document.createElement("article");
-  card.className = "card";
-
-  const h = document.createElement("h2");
-  h.textContent = r.title;
-
-  const meta = document.createElement("div");
-  meta.className = "meta";
-  meta.textContent = `${r.year} · ${r.director}`;
-
-  const s = document.createElement("div");
-  s.className = "stars";
-  s.textContent = stars(r.rating);
-  s.setAttribute("aria-label", `${r.rating} out of 5 stars`);
-
-  const g = document.createElement("span");
-  g.className = "genre";
-  g.textContent = r.genre;
-
-  const body = document.createElement("p");
-  body.textContent = r.body;
-
-  card.append(h, meta, s, g, body);
-
-  if (!r.id.startsWith("seed-")) {
-    const del = document.createElement("button");
-    del.className = "delete";
-    del.textContent = "Delete";
-    del.addEventListener("click", () => {
-      userReviews = userReviews.filter(x => x.id !== r.id);
-      saveUserReviews(userReviews);
-      populateGenres();
-      render();
-    });
-    card.append(del);
-  }
-
-  return card;
-}
-
-els.search.addEventListener("input", render);
-els.genre.addEventListener("change", render);
-els.sort.addEventListener("change", render);
-els.addBtn.addEventListener("click", () => els.dialog.showModal());
-els.cancelBtn.addEventListener("click", () => { els.form.reset(); els.dialog.close(); });
-
-els.form.addEventListener("submit", () => {
-  const data = new FormData(els.form);
-  const review = {
-    id: `user-${Date.now()}`,
-    title: data.get("title").trim(),
-    year: Number(data.get("year")),
-    director: data.get("director").trim(),
-    genre: data.get("genre").trim(),
-    rating: Number(data.get("rating")),
-    body: data.get("body").trim(),
+// Turn a MusicBrainz release group into the album shape the app uses.
+function toAlbum(rg, artist) {
+  const credit = rg["artist-credit"];
+  return {
+    id: rg.id,
+    title: rg.title,
+    artist: credit ? credit.map(c => c.name + (c.joinphrase || "")).join("") : artist?.name,
+    artistId: credit?.[0]?.artist?.id || artist?.id || null,
+    year: yearOf(rg["first-release-date"]),
+    date: rg["first-release-date"] || "",
+    type: [rg["primary-type"], ...(rg["secondary-types"] || [])].filter(Boolean).join(" · "),
+    isStudio: rg["primary-type"] === "Album" && !(rg["secondary-types"] || []).length,
   };
-  userReviews.unshift(review);
-  saveUserReviews(userReviews);
-  els.form.reset();
-  populateGenres();
-  render();
+}
+
+function cover(id, title, size = 250) {
+  const wrap = h("div", { class: "cover" }, h("div", { class: "cover-ph", "aria-hidden": "true" }, initials(title)));
+  const img = h("img", { src: API.coverUrl(id, size), alt: `Cover of ${title}`, loading: "lazy" });
+  img.addEventListener("load", () => wrap.classList.add("loaded"));
+  img.addEventListener("error", () => img.remove());
+  wrap.append(img);
+  return wrap;
+}
+
+function ratingBadge(entry) {
+  if (!entry) return null;
+  return entry.rating != null
+    ? h("span", { class: "badge rating", title: "Your rating" }, `${entry.rating}/10`)
+    : h("span", { class: "badge", title: "Listened, not rated" }, "✓ Listened");
+}
+
+function albumCard(album, { showArtist = true, showReview = false } = {}) {
+  const entry = Store.get(album.id);
+  return h("article", { class: "album-card" + (entry ? " logged" : "") },
+    h("a", { href: `#/album/${album.id}`, class: "cover-link" }, cover(album.id, album.title)),
+    h("div", { class: "album-info" },
+      h("a", { href: `#/album/${album.id}`, class: "album-title" }, album.title),
+      showArtist && album.artist
+        ? (album.artistId
+          ? h("a", { href: `#/artist/${album.artistId}`, class: "album-artist" }, album.artist)
+          : h("span", { class: "album-artist" }, album.artist))
+        : null,
+      h("div", { class: "album-meta" }, [album.year || "—", album.type && !album.isStudio ? album.type : null].filter(Boolean).join(" · ")),
+      showReview && entry?.review ? h("p", { class: "review-snippet" }, entry.review) : null,
+      h("div", { class: "album-actions" },
+        ratingBadge(entry),
+        h("button", { class: "btn small" + (entry ? " secondary" : ""), onclick: () => openLog(album) }, entry ? "Edit" : "+ Log"),
+      ),
+    ),
+  );
+}
+
+function showLoading(text = "Loading…") {
+  app.replaceChildren(h("p", { class: "status" }, h("span", { class: "spinner", "aria-hidden": "true" }), text));
+}
+
+function showError(err) {
+  app.replaceChildren(h("div", { class: "status error" },
+    h("p", null, "Couldn't load that from MusicBrainz. ", h("span", { class: "muted" }, `(${err.message})`)),
+    h("button", { class: "btn", onclick: () => render() }, "Try again"),
+  ));
+}
+
+// ---------- Router ----------
+
+let token = 0;
+let showAllReleases = false;
+let lastRoute = "";
+
+async function render({ keepScroll = false } = {}) {
+  const t = ++token;
+  const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+  const [page, a, b] = parts;
+  const routeKey = location.hash;
+  const y = window.scrollY;
+
+  document.querySelectorAll(".nav-link").forEach(l => l.classList.toggle("active", page === "me"));
+
+  try {
+    if (page === "search") await searchPage(a, b || "", t);
+    else if (page === "artist" && a) await artistPage(a, t);
+    else if (page === "album" && a) await albumPage(a, t);
+    else if (page === "me") mePage();
+    else homePage();
+  } catch (err) {
+    if (t === token) showError(err);
+    console.error(err);
+  }
+
+  if (t !== token) return;
+  if (keepScroll && routeKey === lastRoute) window.scrollTo(0, y);
+  else if (routeKey !== lastRoute) window.scrollTo(0, 0);
+  lastRoute = routeKey;
+}
+
+window.addEventListener("hashchange", () => render());
+
+// ---------- Search form ----------
+
+const searchForm = document.getElementById("search-form");
+const searchInput = document.getElementById("search-input");
+const searchType = document.getElementById("search-type");
+
+searchForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const q = searchInput.value.trim();
+  if (q) location.hash = `#/search/${searchType.value}/${encodeURIComponent(q)}`;
 });
 
-populateGenres();
+// ---------- Pages ----------
+
+function homePage() {
+  const entries = Store.all().sort((x, y) => (y.listenedOn + y.updatedAt).localeCompare(x.listenedOn + x.updatedAt));
+  const suggestions = ["Radiohead", "Kendrick Lamar", "Fleetwood Mac", "Björk", "Daft Punk"];
+
+  app.replaceChildren(
+    h("section", { class: "hero" },
+      h("h1", null, "Your listenography"),
+      h("p", { class: "muted" }, "Search for an artist to see their discography, log the albums you've heard, and rate them out of 10."),
+      h("p", { class: "suggestions" }, "Try: ",
+        suggestions.map((s, i) => [i ? ", " : "", h("a", { href: `#/search/artists/${encodeURIComponent(s)}` }, s)])),
+    ),
+    entries.length
+      ? h("section", null,
+          h("div", { class: "section-head" },
+            h("h2", null, "Recently logged"),
+            h("a", { href: "#/me" }, `See all ${entries.length} →`)),
+          h("div", { class: "album-grid" }, entries.slice(0, 12).map(e => albumCard(e))))
+      : h("p", { class: "empty" }, "Nothing logged yet. Find an album and hit “+ Log”."),
+  );
+}
+
+async function searchPage(type, q, t) {
+  searchInput.value = q;
+  searchType.value = type === "albums" ? "albums" : "artists";
+  if (!q) return homePage();
+
+  showLoading(`Searching for “${q}”…`);
+
+  if (type === "albums") {
+    const results = await API.searchAlbums(q);
+    if (t !== token) return;
+    app.replaceChildren(
+      h("h1", null, `Albums matching “${q}”`),
+      results.length
+        ? h("div", { class: "album-grid" }, results.map(rg => albumCard(toAlbum(rg))))
+        : h("p", { class: "empty" }, "No albums found."),
+    );
+    return;
+  }
+
+  const artists = await API.searchArtists(q);
+  if (t !== token) return;
+  const logged = Store.all();
+  app.replaceChildren(
+    h("h1", null, `Artists matching “${q}”`),
+    artists.length
+      ? h("ul", { class: "artist-list" }, artists.map(ar => {
+          const count = logged.filter(e => e.artistId === ar.id).length;
+          const details = [ar.type, ar.country, ar.disambiguation].filter(Boolean).join(" · ");
+          return h("li", null,
+            h("a", { href: `#/artist/${ar.id}`, class: "artist-row" },
+              h("span", { class: "artist-avatar", "aria-hidden": "true" }, initials(ar.name)),
+              h("span", { class: "artist-text" },
+                h("strong", null, ar.name),
+                details ? h("span", { class: "muted" }, details) : null),
+              count ? h("span", { class: "badge" }, `${count} logged`) : null));
+        }))
+      : h("p", { class: "empty" }, "No artists found."),
+  );
+}
+
+async function artistPage(id, t) {
+  showLoading("Loading discography…");
+  const [artist, groups] = await Promise.all([API.getArtist(id), API.getDiscography(id)]);
+  if (t !== token) return;
+
+  const albums = groups.map(rg => toAlbum(rg, artist)).sort((x, y) => (x.date || "9999").localeCompare(y.date || "9999"));
+  const studio = albums.filter(a => a.isStudio);
+  const showAll = showAllReleases || !studio.length;
+  const shown = showAll ? albums : studio;
+
+  const heard = shown.filter(a => Store.has(a.id)).length;
+  const pct = shown.length ? Math.round((heard / shown.length) * 100) : 0;
+  const myRatings = Store.all().filter(e => e.artistId === id && e.rating != null).map(e => e.rating);
+  const avg = average(myRatings);
+  const noun = showAll ? "releases" : "studio albums";
+
+  const span = artist["life-span"] || {};
+  const years = span.begin ? `${yearOf(span.begin)}–${span.ended ? yearOf(span.end) || "?" : "present"}` : null;
+  const details = [artist.type, artist.country, years, artist.disambiguation].filter(Boolean).join(" · ");
+
+  app.replaceChildren(
+    h("section", { class: "artist-header" },
+      h("h1", null, artist.name),
+      details ? h("p", { class: "muted" }, details) : null,
+      h("div", { class: "progress-block" },
+        h("div", { class: "progress-text" },
+          h("strong", null, `You've heard ${heard} of ${shown.length} ${noun}`),
+          h("span", { class: "muted" }, ` (${pct}%)`),
+          avg != null ? h("span", { class: "muted" }, ` · your average ${avg.toFixed(1)}/10`) : null),
+        h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct) },
+          h("div", { class: "progress-fill", style: `width:${pct}%` }))),
+    ),
+    h("div", { class: "section-head" },
+      h("h2", null, "Discography"),
+      studio.length && studio.length !== albums.length
+        ? h("div", { class: "toggle" },
+            h("button", { class: !showAll ? "active" : "", onclick: () => { showAllReleases = false; render({ keepScroll: true }); } }, `Studio albums (${studio.length})`),
+            h("button", { class: showAll ? "active" : "", onclick: () => { showAllReleases = true; render({ keepScroll: true }); } }, `Everything (${albums.length})`))
+        : null),
+    shown.length
+      ? h("div", { class: "album-grid" }, shown.map(a => albumCard(a, { showArtist: false })))
+      : h("p", { class: "empty" }, "MusicBrainz doesn't list any albums for this artist."),
+  );
+}
+
+async function albumPage(id, t) {
+  showLoading("Loading album…");
+  const rg = await API.getAlbum(id);
+  if (t !== token) return;
+  const album = toAlbum(rg);
+  const entry = Store.get(id);
+
+  const tracks = h("section", { class: "tracklist" }, h("h2", null, "Tracklist"), h("p", { class: "muted" }, "Loading tracks…"));
+
+  app.replaceChildren(
+    h("section", { class: "album-header" },
+      cover(id, album.title, 500),
+      h("div", { class: "album-header-info" },
+        h("p", { class: "muted eyebrow" }, album.type || "Album"),
+        h("h1", null, album.title),
+        album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-header-artist" }, album.artist) : h("p", null, album.artist),
+        h("p", { class: "muted" }, rg["first-release-date"] ? formatDate(rg["first-release-date"].length === 10 ? rg["first-release-date"] : null) || album.year : "Release date unknown"),
+        entry
+          ? h("div", { class: "my-log" },
+              h("div", { class: "my-log-top" },
+                entry.rating != null ? h("span", { class: "big-rating" }, entry.rating, h("small", null, "/10")) : h("span", { class: "badge" }, "✓ Listened"),
+                h("span", { class: "muted" }, `Listened ${formatDate(entry.listenedOn)}`)),
+              entry.review ? h("p", { class: "my-review" }, entry.review) : null,
+              h("button", { class: "btn secondary", onclick: () => openLog(album) }, "Edit log"))
+          : h("button", { class: "btn", onclick: () => openLog(album) }, "+ Log this album"),
+      ),
+    ),
+    tracks,
+  );
+
+  // Tracklist: use the earliest official release in this release group.
+  try {
+    const releases = (rg.releases || []).slice().sort((x, y) =>
+      ((x.status === "Official" ? "0" : "1") + (x.date || "9999")).localeCompare((y.status === "Official" ? "0" : "1") + (y.date || "9999")));
+    if (!releases.length) throw new Error("no releases");
+    const release = await API.getRelease(releases[0].id);
+    if (t !== token) return;
+    const media = release.media || [];
+    const multi = media.length > 1;
+    const fmt = ms => ms ? `${Math.floor(ms / 60000)}:${String(Math.round(ms / 1000) % 60).padStart(2, "0")}` : "";
+    tracks.replaceChildren(h("h2", null, "Tracklist"),
+      ...media.flatMap((m, i) => [
+        multi ? h("h3", null, `${m.format || "Disc"} ${i + 1}`) : null,
+        h("ol", null, (m.tracks || []).map(tr =>
+          h("li", null, h("span", null, tr.title), h("span", { class: "muted" }, fmt(tr.length))))),
+      ]).filter(Boolean));
+  } catch {
+    if (t === token) tracks.replaceChildren(h("h2", null, "Tracklist"), h("p", { class: "muted" }, "Tracklist unavailable."));
+  }
+}
+
+let meFilter = "";
+let meSort = "recent";
+
+function mePage() {
+  const entries = Store.all();
+  const rated = entries.filter(e => e.rating != null).map(e => e.rating);
+  const avg = average(rated);
+  const artistCount = new Set(entries.map(e => e.artistId || e.artist)).size;
+
+  const grid = h("div", { class: "album-grid" });
+  const empty = h("p", { class: "empty" });
+
+  function fill() {
+    const q = meFilter.toLowerCase();
+    const sorters = {
+      recent: (x, y) => (y.listenedOn + y.updatedAt).localeCompare(x.listenedOn + x.updatedAt),
+      high: (x, y) => (y.rating ?? -1) - (x.rating ?? -1),
+      low: (x, y) => (x.rating ?? 11) - (y.rating ?? 11),
+      artist: (x, y) => x.artist.localeCompare(y.artist) || (x.year || "").localeCompare(y.year || ""),
+      year: (x, y) => (y.year || "").localeCompare(x.year || ""),
+    };
+    const list = entries
+      .filter(e => !q || e.title.toLowerCase().includes(q) || e.artist.toLowerCase().includes(q))
+      .sort(sorters[meSort]);
+    grid.replaceChildren(...list.map(e => albumCard(e, { showReview: true })));
+    empty.textContent = entries.length ? "Nothing matches that filter." : "Your listenography is empty. Search for an artist to start logging.";
+    empty.hidden = list.length > 0;
+  }
+
+  const fileInput = h("input", { type: "file", accept: "application/json,.json", hidden: true, onchange: async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const n = Store.importJson(await file.text());
+      alert(`Imported ${n} album${n === 1 ? "" : "s"}.`);
+      render();
+    } catch (err) {
+      alert(`Import failed: ${err.message}`);
+    }
+  } });
+
+  function exportLog() {
+    const blob = new Blob([Store.exportJson()], { type: "application/json" });
+    const a = h("a", { href: URL.createObjectURL(blob), download: `listenography-${today()}.json` });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  app.replaceChildren(
+    h("div", { class: "section-head" },
+      h("div", null,
+        h("h1", null, "My listenography"),
+        h("p", { class: "muted" },
+          `${entries.length} album${entries.length === 1 ? "" : "s"} · ${artistCount} artist${artistCount === 1 ? "" : "s"}`,
+          avg != null ? ` · average rating ${avg.toFixed(1)}/10` : "")),
+      h("div", { class: "row-actions" },
+        h("button", { class: "btn secondary small", onclick: exportLog, disabled: !entries.length }, "Export"),
+        h("button", { class: "btn secondary small", onclick: () => fileInput.click() }, "Import"),
+        fileInput)),
+    entries.length
+      ? h("div", { class: "controls" },
+          h("input", { type: "search", placeholder: "Filter by album or artist…", value: meFilter, "aria-label": "Filter", oninput: e => { meFilter = e.target.value; fill(); } }),
+          (() => {
+            const sel = h("select", { "aria-label": "Sort", onchange: e => { meSort = e.target.value; fill(); } },
+              [["recent", "Recently listened"], ["high", "Highest rated"], ["low", "Lowest rated"], ["artist", "Artist A–Z"], ["year", "Release year (newest)"]]
+                .map(([v, label]) => h("option", { value: v }, label)));
+            sel.value = meSort;
+            return sel;
+          })())
+      : null,
+    grid,
+    empty,
+  );
+  fill();
+}
+
+// ---------- Log dialog ----------
+
+const dialog = document.getElementById("log-dialog");
+const logForm = document.getElementById("log-form");
+const ratingOptions = document.getElementById("rating-options");
+let logTarget = null;
+
+ratingOptions.append(
+  ...[["", "–"], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)])].map(([value, label]) =>
+    h("label", { class: "rating-option", title: value ? `${value}/10` : "No rating" },
+      h("input", { type: "radio", name: "rating", value }),
+      h("span", null, label))),
+);
+
+function openLog(album) {
+  logTarget = album;
+  const entry = Store.get(album.id);
+  document.getElementById("log-title").textContent = album.title;
+  document.getElementById("log-artist").textContent = [album.artist, album.year].filter(Boolean).join(" · ");
+  document.getElementById("log-cover").replaceChildren(cover(album.id, album.title));
+  const rating = entry?.rating != null ? String(entry.rating) : "";
+  logForm.querySelector(`input[name=rating][value="${rating}"]`).checked = true;
+  logForm.listenedOn.value = entry?.listenedOn || today();
+  logForm.review.value = entry?.review || "";
+  document.getElementById("log-remove").hidden = !entry;
+  dialog.showModal();
+}
+
+logForm.addEventListener("submit", () => {
+  const fd = new FormData(logForm);
+  const { id, title, artist, artistId, year } = logTarget;
+  Store.save({ id, title, artist, artistId, year, rating: fd.get("rating"), listenedOn: fd.get("listenedOn"), review: fd.get("review").trim() });
+  render({ keepScroll: true });
+});
+
+document.getElementById("log-cancel").addEventListener("click", () => dialog.close());
+
+document.getElementById("log-remove").addEventListener("click", () => {
+  if (!confirm(`Remove “${logTarget.title}” from your listenography?`)) return;
+  Store.remove(logTarget.id);
+  dialog.close();
+  render({ keepScroll: true });
+});
+
 render();

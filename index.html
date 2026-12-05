@@ -3,65 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reel Talk — Movie Reviews</title>
+  <title>Listenography</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <h1 class="logo">🎬 Reel Talk</h1>
-      <p class="tagline">Honest reviews, no spoilers (mostly).</p>
+      <a href="#/" class="logo">Listenography</a>
+      <form id="search-form" class="search-form" role="search">
+        <select id="search-type" aria-label="Search for">
+          <option value="artists">Artists</option>
+          <option value="albums">Albums</option>
+        </select>
+        <input id="search-input" type="search" placeholder="Search artists or albums…" aria-label="Search" required>
+        <button class="btn">Search</button>
+      </form>
+      <nav><a href="#/me" class="nav-link">My listenography</a></nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="controls">
-      <input type="search" id="search" placeholder="Search by title or director…" aria-label="Search movies">
-      <select id="genre" aria-label="Filter by genre">
-        <option value="">All genres</option>
-      </select>
-      <select id="sort" aria-label="Sort reviews">
-        <option value="rating-desc">Highest rated</option>
-        <option value="rating-asc">Lowest rated</option>
-        <option value="year-desc">Newest</option>
-        <option value="year-asc">Oldest</option>
-        <option value="title">Title A–Z</option>
-      </select>
-      <button id="add-btn" class="btn">+ Write a review</button>
-    </section>
+  <main id="app" class="container"></main>
 
-    <section id="reviews" class="grid" aria-live="polite"></section>
-    <p id="empty" class="empty" hidden>No reviews match your search.</p>
-  </main>
+  <dialog id="log-dialog">
+    <form id="log-form" method="dialog">
+      <div class="log-head">
+        <div id="log-cover" class="log-cover"></div>
+        <div>
+          <h2 id="log-title"></h2>
+          <p id="log-artist" class="muted"></p>
+        </div>
+      </div>
 
-  <dialog id="review-dialog">
-    <form id="review-form" method="dialog">
-      <h2>Write a review</h2>
-      <label>Title <input name="title" required></label>
-      <label>Year <input name="year" type="number" min="1888" max="2100" required></label>
-      <label>Director <input name="director" required></label>
-      <label>Genre <input name="genre" required placeholder="e.g. Drama"></label>
-      <label>Rating
-        <select name="rating" required>
-          <option value="5">★★★★★ (5)</option>
-          <option value="4">★★★★☆ (4)</option>
-          <option value="3">★★★☆☆ (3)</option>
-          <option value="2">★★☆☆☆ (2)</option>
-          <option value="1">★☆☆☆☆ (1)</option>
-        </select>
-      </label>
-      <label>Review <textarea name="body" rows="5" required></textarea></label>
+      <fieldset class="rating-picker">
+        <legend>Rating out of 10</legend>
+        <div id="rating-options"></div>
+      </fieldset>
+
+      <label>Listened on <input type="date" name="listenedOn" required></label>
+      <label>Review <span class="muted">(optional)</span> <textarea name="review" rows="4" placeholder="What did you think?"></textarea></label>
+
       <div class="form-actions">
-        <button type="button" class="btn secondary" id="cancel-btn">Cancel</button>
-        <button type="submit" class="btn">Publish</button>
+        <button type="button" class="btn danger" id="log-remove">Remove from log</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn secondary" id="log-cancel">Cancel</button>
+        <button type="submit" class="btn">Save</button>
       </div>
     </form>
   </dialog>
 
   <footer class="site-footer">
-    <div class="container">© Reel Talk. Reviews you add are saved in your browser.</div>
+    <div class="container">
+      Music data from <a href="https://musicbrainz.org" target="_blank" rel="noopener">MusicBrainz</a>
+      and <a href="https://coverartarchive.org" target="_blank" rel="noopener">Cover Art Archive</a>.
+      Your log is saved in this browser — use Export on your listenography page to back it up.
+    </div>
   </footer>
 
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
