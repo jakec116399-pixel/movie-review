@@ -1,11 +1,12 @@
 # Rebuilds the "best albums by year" chart data from the latest MusicBrainz
-# data dump (published twice a week by MetaBrainz) and commits it to the repo.
+# data dump, ListenBrainz listener counts and Wikidata critic scores, and
+# commits it to the repo. There is no schedule: run it from the Actions tab
+# ("Run workflow") whenever you want fresh charts. It also runs when the
+# chart-building code changes.
 name: Build album charts
 
 on:
   workflow_dispatch: {}          # "Run workflow" button in the Actions tab
-  schedule:
-    - cron: "17 6 * * 1"         # every Monday
   push:
     branches: [main]
     paths:
@@ -23,7 +24,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 

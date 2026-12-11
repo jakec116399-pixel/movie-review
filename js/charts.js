@@ -31,6 +31,21 @@ const Charts = (() => {
 const spotifyUrl = album => `https://open.spotify.com/search/${encodeURIComponent(`${album.title} ${album.artist}`)}`;
 const genreLabel = g => g === "all" ? "All genres" : g.replace(/(^|[\s-])([a-z])/g, (m, p, c) => p + c.toUpperCase()).replace("R&b", "R&B");
 const communityRating = album => `${(album.rating * 2).toFixed(1)}/10`;
+const compact = n => n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `${Math.round(n / 1e3)}k` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}k` : String(n);
+const isListenYear = (tl, year) => !!tl.listenYears && year >= tl.listenYears[0] && year <= tl.listenYears[1];
+
+// One badge per album: listeners (+ rating) for listening-ranked years,
+// community rating for the rest. Hover shows the full breakdown.
+function scoreBadge(album) {
+  if (album.method === "listening") {
+    const parts = [`${album.listeners.toLocaleString()} ListenBrainz listeners`, `${album.plays.toLocaleString()} plays (${(album.plays / album.listeners).toFixed(1)} each)`];
+    if (album.critics != null) parts.push(`critics ${album.critics}/10 (${album.criticCount} review${album.criticCount === 1 ? "" : "s"})`);
+    if (album.votes >= 3 && album.rating != null) parts.push(`MusicBrainz ${communityRating(album)} from ${album.votes} votes`);
+    const rated = album.quality != null ? ` · ${album.quality.toFixed(1)}/10` : "";
+    return h("span", { class: "badge", title: parts.join("\n") }, `${compact(album.listeners)} listeners${rated}`);
+  }
+  return h("span", { class: "badge", title: `MusicBrainz rating ${album.rating}/5 from ${album.votes} votes` }, `${communityRating(album)} · ${album.votes} votes`);
+}
 
 function decadeLabel(decade) {
   return decade === "all" ? "All decades" : `${decade}s`;
@@ -66,11 +81,14 @@ function chartFilters(tl, { decade, year, genre }) {
   return h("div", { class: "controls" }, decadeSel, genreSel);
 }
 
-function chartNote(tl) {
+function chartNote(tl, years) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
-  return h("p", { class: "muted chart-note" },
-    `Ranked by MusicBrainz community ratings: albums need at least ${tl.minVotes} votes and a genre tag, and albums with few votes are weighted toward the average. Recent years have fewer ratings, so expect some surprises there. `,
-    `Click a cover to find the album on Spotify. Updated ${updated}.`);
+  const listening = years.some(y => isListenYear(tl, y));
+  const community = years.some(y => !isListenYear(tl, y));
+  const parts = [];
+  if (listening) parts.push(`${tl.listenYears[0]}s albums are ranked by how many people listen on ListenBrainz and how often they replay them, nudged up or down by critic and MusicBrainz ratings where those exist. Christmas albums are left out. Hover a score for the details.`);
+  if (community) parts.push(`${listening ? "Other years are" : "Ranked"} by MusicBrainz community ratings: albums need at least ${tl.minVotes} votes and a genre tag, and albums with few votes are weighted toward the average.`);
+  return h("p", { class: "muted chart-note" }, `${parts.join(" ")} Click a cover to find the album on Spotify. Updated ${updated}.`);
 }
 
 async function chartsPage(decadeParam, genreParam, t) {
@@ -92,7 +110,7 @@ async function chartsPage(decadeParam, genreParam, t) {
 
   app.replaceChildren(
     h("h1", null, genre === "all" ? title : `${title}: ${genreLabel(genre)}`),
-    chartNote(tl),
+    chartNote(tl, years),
     chartFilters(tl, { decade, genre }),
     years.length ? timelineView(tl, years, genre) : h("p", { class: "empty" }, "No rated albums for this decade yet."),
   );
@@ -119,9 +137,9 @@ function timelineView(tl, years, genre) {
         h("div", { class: "tl-info" },
           h("a", { href: `#/album/${album.id}`, class: "album-title" }, album.title),
           album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-artist" }, album.artist) : h("span", { class: "album-artist" }, album.artist),
-          h("span", { class: "badge", title: `MusicBrainz rating ${album.rating}/5 from ${album.votes} votes` }, `${communityRating(album)} · ${album.votes} votes`),
+          scoreBadge(album),
           h("div", { class: "tl-actions" },
-            h("a", { href: `#/year/${year}/${encodeURIComponent(genre)}`, class: "zoom-link" }, "Top 10 →"),
+            h("a", { href: `#/year/${year}/${encodeURIComponent(genre)}`, class: "zoom-link" }, `Top ${isListenYear(tl, year) ? 20 : 10} →`),
             Store.has(album.id) ? ratingBadge(Store.get(album.id)) : h("button", { class: "btn small secondary", onclick: () => openLog(logAlbum) }, "+ Log")))));
   });
 
@@ -173,8 +191,8 @@ async function yearPage(yearParam, genreParam, t) {
       h("span", { class: "year-nav" },
         prev ? h("a", { href: `#/year/${prev}/${g}` }, `‹ ${prev}`) : null,
         next ? h("a", { href: `#/year/${next}/${g}` }, `${next} ›`) : null)),
-    h("h1", null, `Top 10 albums of ${year}${genre === "all" ? "" : `: ${genreLabel(genre)}`}`),
-    chartNote(tl),
+    h("h1", null, `Top ${isListenYear(tl, year) ? 20 : 10} albums of ${year}${genre === "all" ? "" : `: ${genreLabel(genre)}`}`),
+    chartNote(tl, [year]),
     chartFilters(tl, { year, genre }),
     h("p", { class: "muted" }, "Shown in release order. The # is each album's rank for the year."),
     chronological.length
@@ -189,7 +207,7 @@ async function yearPage(yearParam, genreParam, t) {
               album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-artist" }, album.artist) : h("span", { class: "album-artist" }, album.artist),
               h("span", { class: "album-meta" }, [formatDate(album.date.length === 10 ? album.date : "") || album.date, album.genres.join(", ")].filter(Boolean).join(" · ")),
               h("div", { class: "album-actions" },
-                h("span", { class: "badge", title: `MusicBrainz rating ${album.rating}/5 from ${album.votes} votes` }, `${communityRating(album)} · ${album.votes} votes`),
+                scoreBadge(album),
                 mine ? ratingBadge(mine) : null,
                 h("button", { class: "btn small" + (mine ? " secondary" : ""), onclick: () => openLog(logAlbum) }, mine ? "Edit" : "+ Log"))));
         }))

@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript — no build step, no accounts, no API keys.
 - **Album pages** with cover, release date, tracklist and your rating/review
 - **My listenography**: everything you've logged, with filter and sort (recent, highest/lowest rated, artist, year), plus album/artist counts and your average rating
 - **Export / Import** your log as a JSON file
-- **Best albums by decade**: pick a decade (or all decades) to see the top-rated album of every year, with its cover. Filter by genre, open any year's top 10 (shown in release order), and click a cover to find the album on Spotify
+- **Best albums by decade**: a scrolling timeline of the top album of every year, with covers. Filter by genre, open any year's top 20 (1960s) or top 10 (other years) in release order, and click a cover to find the album on Spotify
 
 Your log is stored in your browser's `localStorage`, so it stays on the device and browser you use. Export it now and then as a backup.
 
@@ -30,23 +30,21 @@ To host it free, enable **GitHub Pages** in the repo settings (Settings → Page
 
 ## How the decade charts are made
 
-MusicBrainz can't be asked "what were the top-rated albums of 1994?" directly, so a GitHub Action
-(`.github/workflows/build-charts.yml`) builds the charts every Monday:
+MusicBrainz can't be asked "what were the top albums of 1964?" directly, so a GitHub Action
+(`.github/workflows/build-charts.yml`) builds the charts and commits them to `data/charts/`, which
+the site reads. **It has no schedule**: run it from the repo's **Actions** tab → *Build album charts*
+→ **Run workflow** whenever you want fresh charts. It also runs when the chart code changes.
 
-1. It downloads the latest MusicBrainz release-group data dump from data.metabrainz.org (the full
-   catalog with community ratings, published twice a week).
-2. `scripts/build-charts.js` keeps studio albums from 1950 onward with at least 6 ratings and at
-   least one genre tag, ranks them by a weighted average (so an album with a few 5-star votes doesn't
-   beat one with 90 votes at 4.6), and works out the top 10 per year, overall and per genre. The
-   genre requirement filters out albums rated by small groups of accounts that never tag anything.
-3. The results are committed to `data/charts/`, and the site reads those files. No MusicBrainz
-   requests are made in your browser for these pages.
+1. It downloads the latest MusicBrainz release-group data dump from data.metabrainz.org.
+2. **1960s (listening method, top 20 per year):** every studio album is scored by how many people
+   play it on [ListenBrainz](https://listenbrainz.org) (log scale), plus a bonus for replays (plays per
+   listener), nudged up or down by critic scores from Wikidata or MusicBrainz ratings where they
+   exist. Albums need 10+ listeners; Christmas albums are left out.
+3. **Other years (community method, top 10 per year, for now):** MusicBrainz community ratings,
+   needing 6+ votes and a genre tag, ranked by a weighted average.
 
-Run it by hand from the repo's **Actions** tab → *Build album charts* → **Run workflow**.
-To build locally from a downloaded dump: `node scripts/build-charts.js path/to/mbdump/release-group`.
-
-MusicBrainz ratings come from its (fairly small) community and are on a 5-star scale; the site shows
-them doubled, out of 10. Spotify links open a Spotify search for the album and artist.
+The listening method is set by `LISTEN_YEARS` in `scripts/build-charts.js` (default `1960-1969`);
+widen it to move more decades over.
 
 ## Project structure
 
@@ -57,8 +55,8 @@ js/api.js       MusicBrainz / Cover Art Archive client (rate-limited to ~1 req/s
 js/store.js     Your log in localStorage, plus export/import
 js/charts.js    Decade timeline and year top-10 pages
 js/app.js       Routing (#/search, #/artist, #/album, #/charts, #/year, #/me), pages, and the log dialog
-scripts/        build-charts.js: turns a MusicBrainz dump into data/charts/
-.github/        Weekly GitHub Action that rebuilds the charts
+scripts/        build-charts.js: turns a MusicBrainz dump + ListenBrainz + Wikidata into data/charts/
+.github/        GitHub Action that rebuilds the charts when run
 ```
 
 ## Ideas for later
