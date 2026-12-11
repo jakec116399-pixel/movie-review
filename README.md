@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript — no build step, no accounts, no API keys.
 - **Album pages** with cover, release date, tracklist and your rating/review
 - **My listenography**: everything you've logged, with filter and sort (recent, highest/lowest rated, artist, year), plus album/artist counts and your average rating
 - **Export / Import** your log as a JSON file
-- **Best albums by decade**: a scrolling timeline of the top album of every year, with covers. Filter by genre, open any year's top 20 (1960s) or top 10 (other years) in release order, and click a cover to find the album on Spotify
+- **Best albums by decade**: a scrolling timeline of the top album of every year, with covers. Filter by genre, open any year's top 10 in release order, and click a cover to find the album on Spotify
 
 Your log is stored in your browser's `localStorage`, so it stays on the device and browser you use. Export it now and then as a backup.
 
@@ -33,14 +33,14 @@ To host it free, enable **GitHub Pages** in the repo settings (Settings → Page
 MusicBrainz can't be asked "what were the top albums of 1964?" directly, so a GitHub Action
 (`.github/workflows/build-charts.yml`) builds the charts and commits them to `data/charts/`, which
 the site reads. **It has no schedule**: run it from the repo's **Actions** tab → *Build album charts*
-→ **Run workflow** whenever you want fresh charts. It also runs when the chart code changes.
+→ **Run workflow** whenever you want fresh charts.
 
 1. It downloads the latest MusicBrainz release-group data dump from data.metabrainz.org.
-2. **1960s (listening method, top 20 per year):** every studio album is scored by how many people
+2. **1960s (listening method):** every studio album is scored by how many people
    play it on [ListenBrainz](https://listenbrainz.org) (log scale), plus a bonus for replays (plays per
    listener), nudged up or down by critic scores from Wikidata or MusicBrainz ratings where they
    exist. Albums need 10+ listeners; Christmas albums are left out.
-3. **Other years (community method, top 10 per year, for now):** MusicBrainz community ratings,
+3. **Other years (community method, for now):** MusicBrainz community ratings,
    needing 6+ votes and a genre tag, ranked by a weighted average.
 
 The listening method is set by `LISTEN_YEARS` in `scripts/build-charts.js` (default `1960-1969`);

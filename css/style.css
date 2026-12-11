@@ -255,6 +255,10 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
   scroll-snap-align: start;
 }
 .tl-item:last-child { margin-right: 0; }
+/* Items overlap their neighbours' empty space; only the card and dot take clicks,
+   so an overlapping item never blocks the links on the card next to it. */
+.tl-item { pointer-events: none; }
+.tl-card, .tl-marker { pointer-events: auto; }
 /* the main line through every year's dot */
 .tl-item::before {
   content: ""; position: absolute; left: 0; right: 0; top: calc(var(--card-area) + var(--line-row) / 2 - 1px);

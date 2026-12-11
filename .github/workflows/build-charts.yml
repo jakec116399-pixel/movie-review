@@ -1,17 +1,11 @@
 # Rebuilds the "best albums by year" chart data from the latest MusicBrainz
 # data dump, ListenBrainz listener counts and Wikidata critic scores, and
-# commits it to the repo. There is no schedule: run it from the Actions tab
-# ("Run workflow") whenever you want fresh charts. It also runs when the
-# chart-building code changes.
+# commits it to the repo. It only runs when you start it: Actions tab ->
+# "Build album charts" -> "Run workflow".
 name: Build album charts
 
 on:
   workflow_dispatch: {}          # "Run workflow" button in the Actions tab
-  push:
-    branches: [main]
-    paths:
-      - scripts/build-charts.js
-      - .github/workflows/build-charts.yml
 
 permissions:
   contents: write

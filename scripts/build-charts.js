@@ -6,7 +6,7 @@
 //
 // Writes:
 //   data/charts/timeline.json   #1 album for every year, overall and per genre
-//   data/charts/years/YYYY.json top 10 (top 20 for listening-ranked years) per year
+//   data/charts/years/YYYY.json top 10 for that year, overall and per genre
 //
 // Two ranking methods:
 //
@@ -38,7 +38,7 @@ const TOP_N = 10;
 // Years ranked by the listening method, e.g. "1960-1969". Widen once happy.
 const [LISTEN_FROM, LISTEN_TO] = (process.env.LISTEN_YEARS || "1960-1969").split("-").map(Number);
 const isListenYear = y => y >= LISTEN_FROM && y <= LISTEN_TO;
-const LISTEN_TOP_N = 20;
+const LISTEN_TOP_N = 10;
 const MIN_LISTENERS = 10;
 const UA = "listenography-charts/0.2 (personal music site; GitHub Actions)";
 const sleep = ms => new Promise(r => setTimeout(r, ms));

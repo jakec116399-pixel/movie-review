@@ -139,7 +139,7 @@ function timelineView(tl, years, genre) {
           album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-artist" }, album.artist) : h("span", { class: "album-artist" }, album.artist),
           scoreBadge(album),
           h("div", { class: "tl-actions" },
-            h("a", { href: `#/year/${year}/${encodeURIComponent(genre)}`, class: "zoom-link" }, `Top ${isListenYear(tl, year) ? 20 : 10} →`),
+            h("a", { href: `#/year/${year}/${encodeURIComponent(genre)}`, class: "zoom-link" }, `Top 10 →`),
             Store.has(album.id) ? ratingBadge(Store.get(album.id)) : h("button", { class: "btn small secondary", onclick: () => openLog(logAlbum) }, "+ Log")))));
   });
 
@@ -191,7 +191,7 @@ async function yearPage(yearParam, genreParam, t) {
       h("span", { class: "year-nav" },
         prev ? h("a", { href: `#/year/${prev}/${g}` }, `‹ ${prev}`) : null,
         next ? h("a", { href: `#/year/${next}/${g}` }, `${next} ›`) : null)),
-    h("h1", null, `Top ${isListenYear(tl, year) ? 20 : 10} albums of ${year}${genre === "all" ? "" : `: ${genreLabel(genre)}`}`),
+    h("h1", null, `Top 10 albums of ${year}${genre === "all" ? "" : `: ${genreLabel(genre)}`}`),
     chartNote(tl, [year]),
     chartFilters(tl, { year, genre }),
     h("p", { class: "muted" }, "Shown in release order. The # is each album's rank for the year."),
