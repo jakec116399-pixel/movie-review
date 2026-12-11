@@ -46,6 +46,11 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab â
 The listening method is set by `LISTEN_YEARS` in `scripts/build-charts.js` (default `1960-1969`);
 widen it to move more decades over.
 
+## Publishing changes
+
+`index.html` loads the CSS and JS with a version tag (`?v=20261211b`). Change it whenever those files
+change, so browsers fetch the new code instead of a cached copy.
+
 ## Project structure
 
 ```

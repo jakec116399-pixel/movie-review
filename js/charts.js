@@ -9,7 +9,7 @@ const Charts = (() => {
   const yearCache = new Map();
 
   async function loadJson(url) {
-    const res = await fetch(url);
+    const res = await fetch(url, { cache: "no-cache" }); // always check for freshly built charts
     if (res.status === 404) return null;
     if (!res.ok) throw new Error(`couldn't load chart data (${res.status})`);
     return res.json();
