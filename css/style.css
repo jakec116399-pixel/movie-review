@@ -234,6 +234,45 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 .form-actions { display: flex; align-items: center; gap: .5rem; }
 .spacer { flex: 1; }
 
+/* Charts */
+.site-nav { display: flex; align-items: center; gap: 1rem; }
+#decade-select { padding: .45rem .6rem; }
+.chart-note { font-size: .85rem; max-width: 760px; }
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+.year-tile { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.year-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: .2rem; }
+.year-label { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.zoom-link { font-size: .85rem; font-weight: 600; }
+.empty-year { opacity: .6; }
+.empty-year p { margin: 0; aspect-ratio: 1; display: grid; place-items: center; text-align: center;
+  border: 1px dashed var(--border); border-radius: 6px; font-size: .9rem; padding: 1rem; }
+
+.spotify-cover { position: relative; display: block; }
+.spotify-tag {
+  position: absolute; right: .4rem; bottom: .4rem;
+  background: #1db954; color: #000; font-size: .75rem; font-weight: 700;
+  padding: .15rem .5rem; border-radius: 999px; opacity: 0; transition: opacity .15s;
+}
+.spotify-cover:hover .spotify-tag, .spotify-cover:focus-visible .spotify-tag { opacity: 1; }
+.spotify-cover:hover .cover { filter: brightness(1.1); }
+
+.crumbs { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; }
+.year-nav { display: flex; gap: 1rem; }
+.year-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; }
+.year-row {
+  display: grid; grid-template-columns: 3rem 140px 1fr; gap: 1.25rem; align-items: center;
+  padding: .75rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.rank { font-size: 1.3rem; font-weight: 800; color: var(--accent); text-align: center; }
+.year-row-info { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.year-row-info .album-title { font-size: 1.1rem; }
+.year-row-info .album-actions { justify-content: flex-start; }
+.year-row-info .album-actions .btn { margin-left: .25rem; }
+
 /* Footer */
 .site-footer {
   margin-top: 4rem; padding: 1.5rem 0;
@@ -247,4 +286,6 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
   .album-header .cover { max-width: 280px; }
   .album-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
   #rating-options { grid-template-columns: repeat(6, 1fr); }
+  .year-row { grid-template-columns: 2.2rem 90px 1fr; gap: .75rem; }
+  .site-nav { width: 100%; justify-content: space-between; }
 }

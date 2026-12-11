@@ -12,6 +12,7 @@ Plain HTML, CSS and JavaScript — no build step, no accounts, no API keys.
 - **Album pages** with cover, release date, tracklist and your rating/review
 - **My listenography**: everything you've logged, with filter and sort (recent, highest/lowest rated, artist, year), plus album/artist counts and your average rating
 - **Export / Import** your log as a JSON file
+- **Best albums by decade**: pick a decade (or all decades) to see the top-rated album of every year, with its cover. Filter by genre, open any year's top 10 (shown in release order), and click a cover to find the album on Spotify
 
 Your log is stored in your browser's `localStorage`, so it stays on the device and browser you use. Export it now and then as a backup.
 
@@ -23,9 +24,28 @@ Serve the folder with any static server:
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. Opening `index.html` directly also works.
+Then open http://localhost:8000. (Opening `index.html` directly works too, except the decade charts, which need a server.)
 
 To host it free, enable **GitHub Pages** in the repo settings (Settings → Pages → deploy from `main`, root folder).
+
+## How the decade charts are made
+
+MusicBrainz can't be asked "what were the top-rated albums of 1994?" directly, so a GitHub Action
+(`.github/workflows/build-charts.yml`) builds the charts every Monday:
+
+1. It downloads the latest MusicBrainz release-group data dump from data.metabrainz.org (the full
+   catalog with community ratings, published twice a week).
+2. `scripts/build-charts.js` keeps studio albums from 1950 onward with at least 3 ratings, ranks
+   them by a weighted average (so an album with one 5-star vote doesn't beat one with 200 votes at
+   4.6), and works out the top 10 per year, overall and per genre.
+3. The results are committed to `data/charts/`, and the site reads those files. No MusicBrainz
+   requests are made in your browser for these pages.
+
+Run it by hand from the repo's **Actions** tab → *Build album charts* → **Run workflow**.
+To build locally from a downloaded dump: `node scripts/build-charts.js path/to/mbdump/release-group`.
+
+MusicBrainz ratings come from its (fairly small) community and are on a 5-star scale; the site shows
+them doubled, out of 10. Spotify links open a Spotify search for the album and artist.
 
 ## Project structure
 
@@ -34,7 +54,10 @@ index.html      Page shell, search bar, log dialog
 css/style.css   Styles
 js/api.js       MusicBrainz / Cover Art Archive client (rate-limited to ~1 req/sec, cached)
 js/store.js     Your log in localStorage, plus export/import
-js/app.js       Routing (#/search, #/artist, #/album, #/me), pages, and the log dialog
+js/charts.js    Decade timeline and year top-10 pages
+js/app.js       Routing (#/search, #/artist, #/album, #/charts, #/year, #/me), pages, and the log dialog
+scripts/        build-charts.js: turns a MusicBrainz dump into data/charts/
+.github/        Weekly GitHub Action that rebuilds the charts
 ```
 
 ## Ideas for later

@@ -1,0 +1,168 @@
+// "Best albums by year" charts, built weekly from MusicBrainz community ratings
+// by .github/workflows/build-charts.yml (see scripts/build-charts.js).
+// Loaded before app.js; uses its helpers (h, cover, openLog, app) at call time.
+
+const Charts = (() => {
+  const BASE = "data/charts";
+  const DECADES = Array.from({ length: Math.floor((new Date().getFullYear() - 1950) / 10) + 1 }, (_, i) => 1950 + i * 10).reverse();
+  let timeline = null;
+  const yearCache = new Map();
+
+  async function loadJson(url) {
+    const res = await fetch(url);
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`couldn't load chart data (${res.status})`);
+    return res.json();
+  }
+
+  async function getTimeline() {
+    if (!timeline) timeline = await loadJson(`${BASE}/timeline.json`);
+    return timeline;
+  }
+
+  async function getYear(year) {
+    if (!yearCache.has(year)) yearCache.set(year, await loadJson(`${BASE}/years/${year}.json`));
+    return yearCache.get(year);
+  }
+
+  return { DECADES, getTimeline, getYear };
+})();
+
+const spotifyUrl = album => `https://open.spotify.com/search/${encodeURIComponent(`${album.title} ${album.artist}`)}`;
+const genreLabel = g => g === "all" ? "All genres" : g.replace(/(^|[\s-])([a-z])/g, (m, p, c) => p + c.toUpperCase()).replace("R&b", "R&B");
+const communityRating = album => `${(album.rating * 2).toFixed(1)}/10`;
+
+function decadeLabel(decade) {
+  return decade === "all" ? "All decades" : `${decade}s`;
+}
+
+function chartsNotBuilt() {
+  app.replaceChildren(h("div", { class: "status" },
+    h("h1", null, "Charts aren't built yet"),
+    h("p", null, "The chart data is made by the “Build album charts” job in the repo's Actions tab. It runs every Monday, and you can start it by hand with “Run workflow”. It takes about 15 minutes."),
+  ));
+}
+
+function spotifyCover(album, size = 250) {
+  return h("a", { href: spotifyUrl(album), target: "_blank", rel: "noopener", class: "spotify-cover", title: `Find “${album.title}” on Spotify` },
+    cover(album.id, album.title, size),
+    h("span", { class: "spotify-tag" }, "▶ Spotify"));
+}
+
+function chartFilters(tl, { decade, year, genre }) {
+  const decadeSel = h("select", { "aria-label": "Decade", onchange: e => { location.hash = `#/charts/${e.target.value}/${encodeURIComponent(genre)}`; } },
+    h("option", { value: "all" }, "All decades"),
+    Charts.DECADES.map(d => h("option", { value: String(d) }, `${d}s`)));
+  decadeSel.value = decade ?? String(Math.floor(year / 10) * 10);
+
+  const genreSel = h("select", { "aria-label": "Genre", onchange: e => {
+    const g = encodeURIComponent(e.target.value);
+    location.hash = year ? `#/year/${year}/${g}` : `#/charts/${decade}/${g}`;
+  } },
+    h("option", { value: "all" }, "All genres"),
+    tl.genres.map(g => h("option", { value: g }, genreLabel(g))));
+  genreSel.value = tl.genres.includes(genre) ? genre : "all";
+
+  return h("div", { class: "controls" }, decadeSel, genreSel);
+}
+
+function chartNote(tl) {
+  const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
+  return h("p", { class: "muted chart-note" },
+    `Ranked by MusicBrainz community ratings (at least ${tl.minVotes} votes; albums with few votes are weighted toward the average). `,
+    `Click a cover to find the album on Spotify. Updated ${updated}.`);
+}
+
+async function chartsPage(decadeParam, genreParam, t) {
+  showLoading("Loading charts…");
+  const tl = await Charts.getTimeline();
+  if (t !== token) return;
+  if (!tl) return chartsNotBuilt();
+
+  const genre = tl.genres.includes(genreParam) ? genreParam : "all";
+  const decade = /^\d{4}$/.test(decadeParam) ? decadeParam : "all";
+  const years = Object.keys(tl.years).map(Number)
+    .filter(y => decade === "all" || Math.floor(y / 10) * 10 === Number(decade))
+    .sort((a, b) => a - b);
+  document.getElementById("decade-select").value = decade;
+
+  const title = decade === "all"
+    ? `Best albums of every year${years.length ? `, ${years[0]}–${years[years.length - 1]}` : ""}`
+    : `Best albums of the ${decade}s`;
+
+  app.replaceChildren(
+    h("h1", null, genre === "all" ? title : `${title}: ${genreLabel(genre)}`),
+    chartNote(tl),
+    chartFilters(tl, { decade, genre }),
+    years.length
+      ? h("div", { class: "timeline" }, years.map(year => {
+          const id = tl.years[year][genre];
+          const album = id && tl.albums[id];
+          const zoom = h("a", { href: `#/year/${year}/${encodeURIComponent(genre)}`, class: "zoom-link" }, "Top 10 →");
+          if (!album) {
+            return h("article", { class: "year-tile empty-year" },
+              h("div", { class: "year-head" }, h("span", { class: "year-label" }, year)),
+              h("p", { class: "muted" }, `No rated ${genreLabel(genre)} albums`));
+          }
+          const logAlbum = { id: album.id, title: album.title, artist: album.artist, artistId: album.artistId, year: String(year) };
+          return h("article", { class: "year-tile" },
+            h("div", { class: "year-head" }, h("span", { class: "year-label" }, year), zoom),
+            spotifyCover(album),
+            h("a", { href: `#/album/${album.id}`, class: "album-title" }, album.title),
+            album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-artist" }, album.artist) : h("span", { class: "album-artist" }, album.artist),
+            h("div", { class: "album-actions" },
+              h("span", { class: "badge", title: `MusicBrainz rating ${album.rating}/5 from ${album.votes} votes` }, `${communityRating(album)} · ${album.votes} votes`),
+              Store.has(album.id) ? ratingBadge(Store.get(album.id)) : h("button", { class: "btn small secondary", onclick: () => openLog(logAlbum) }, "+ Log")));
+        }))
+      : h("p", { class: "empty" }, "No rated albums for this decade yet."),
+  );
+}
+
+async function yearPage(yearParam, genreParam, t) {
+  const year = Number(yearParam);
+  showLoading(`Loading ${year}…`);
+  const [tl, data] = await Promise.all([Charts.getTimeline(), Charts.getYear(year)]);
+  if (t !== token) return;
+  if (!tl) return chartsNotBuilt();
+
+  const genre = tl.genres.includes(genreParam) ? genreParam : "all";
+  const ids = data?.lists[genre] || [];
+  // Rank within the year, then show in release order as asked.
+  const ranked = ids.map((id, i) => ({ ...data.albums[id], rank: i + 1 }));
+  const chronological = ranked.slice().sort((a, b) => (a.date || "").localeCompare(b.date || "") || a.rank - b.rank);
+  document.getElementById("decade-select").value = String(Math.floor(year / 10) * 10);
+
+  const allYears = Object.keys(tl.years).map(Number).sort((a, b) => a - b);
+  const prev = allYears.filter(y => y < year).pop();
+  const next = allYears.find(y => y > year);
+  const g = encodeURIComponent(genre);
+
+  app.replaceChildren(
+    h("p", { class: "crumbs" },
+      h("a", { href: `#/charts/${Math.floor(year / 10) * 10}/${g}` }, `← The ${Math.floor(year / 10) * 10}s`),
+      h("span", { class: "year-nav" },
+        prev ? h("a", { href: `#/year/${prev}/${g}` }, `‹ ${prev}`) : null,
+        next ? h("a", { href: `#/year/${next}/${g}` }, `${next} ›`) : null)),
+    h("h1", null, `Top 10 albums of ${year}${genre === "all" ? "" : `: ${genreLabel(genre)}`}`),
+    chartNote(tl),
+    chartFilters(tl, { year, genre }),
+    h("p", { class: "muted" }, "Shown in release order. The # is each album's rank for the year."),
+    chronological.length
+      ? h("ol", { class: "year-list" }, chronological.map(album => {
+          const logAlbum = { id: album.id, title: album.title, artist: album.artist, artistId: album.artistId, year: String(year) };
+          const mine = Store.get(album.id);
+          return h("li", { class: "year-row" },
+            h("span", { class: "rank", title: `Ranked #${album.rank} for ${year}` }, `#${album.rank}`),
+            spotifyCover(album),
+            h("div", { class: "year-row-info" },
+              h("a", { href: `#/album/${album.id}`, class: "album-title" }, album.title),
+              album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-artist" }, album.artist) : h("span", { class: "album-artist" }, album.artist),
+              h("span", { class: "album-meta" }, [formatDate(album.date.length === 10 ? album.date : "") || album.date, album.genres.join(", ")].filter(Boolean).join(" · ")),
+              h("div", { class: "album-actions" },
+                h("span", { class: "badge", title: `MusicBrainz rating ${album.rating}/5 from ${album.votes} votes` }, `${communityRating(album)} · ${album.votes} votes`),
+                mine ? ratingBadge(mine) : null,
+                h("button", { class: "btn small" + (mine ? " secondary" : ""), onclick: () => openLog(logAlbum) }, mine ? "Edit" : "+ Log"))));
+        }))
+      : h("p", { class: "empty" }, `No rated ${genre === "all" ? "" : genreLabel(genre) + " "}albums for ${year}.`),
+  );
+}

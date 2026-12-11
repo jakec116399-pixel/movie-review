@@ -1,0 +1,70 @@
+# Rebuilds the "best albums by year" chart data from the latest MusicBrainz
+# data dump (published twice a week by MetaBrainz) and commits it to the repo.
+name: Build album charts
+
+on:
+  workflow_dispatch: {}          # "Run workflow" button in the Actions tab
+  schedule:
+    - cron: "17 6 * * 1"         # every Monday
+  push:
+    branches: [main]
+    paths:
+      - scripts/build-charts.js
+      - .github/workflows/build-charts.yml
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-charts
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Find the latest MusicBrainz JSON dump
+        id: dump
+        run: |
+          base=https://data.metabrainz.org/pub/musicbrainz/data/json-dumps
+          name=$(curl -fsSL "$base/LATEST" | tr -d '[:space:]' || true)
+          if [ -z "$name" ]; then
+            name=$(curl -fsSL "$base/" | grep -oE '[0-9]{8}-[0-9]{6}' | sort -u | tail -1)
+          fi
+          test -n "$name"
+          echo "Using dump $name"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "url=$base/$name/release-group.tar.xz" >> "$GITHUB_OUTPUT"
+
+      - name: Download and build charts
+        run: |
+          set -o pipefail
+          curl -fsSL --retry 3 "${{ steps.dump.outputs.url }}" \
+            | tar -xJO --wildcards -f - '*release-group' \
+            | node scripts/build-charts.js --dump "${{ steps.dump.outputs.name }}"
+
+      - name: Commit updated charts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/charts
+          if git diff --cached --quiet; then
+            echo "Charts unchanged."
+          else
+            git commit -m "Update album charts from MusicBrainz dump ${{ steps.dump.outputs.name }}"
+            git push
+            # A bot's push may not republish the site on its own, so ask Pages to rebuild.
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null \
+              && echo "Requested a GitHub Pages rebuild." \
+              || echo "Could not request a Pages rebuild (is Pages turned on?)."
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

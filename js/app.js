@@ -112,11 +112,14 @@ async function render({ keepScroll = false } = {}) {
   const y = window.scrollY;
 
   document.querySelectorAll(".nav-link").forEach(l => l.classList.toggle("active", page === "me"));
+  if (page !== "charts" && page !== "year") document.getElementById("decade-select").value = "";
 
   try {
     if (page === "search") await searchPage(a, b || "", t);
     else if (page === "artist" && a) await artistPage(a, t);
     else if (page === "album" && a) await albumPage(a, t);
+    else if (page === "charts") await chartsPage(a || "all", b || "all", t);
+    else if (page === "year" && a) await yearPage(a, b || "all", t);
     else if (page === "me") mePage();
     else homePage();
   } catch (err) {
@@ -131,6 +134,10 @@ async function render({ keepScroll = false } = {}) {
 }
 
 window.addEventListener("hashchange", () => render());
+
+document.getElementById("decade-select").addEventListener("change", e => {
+  if (e.target.value) location.hash = `#/charts/${e.target.value}/all`;
+});
 
 // ---------- Search form ----------
 
