@@ -94,28 +94,53 @@ async function chartsPage(decadeParam, genreParam, t) {
     h("h1", null, genre === "all" ? title : `${title}: ${genreLabel(genre)}`),
     chartNote(tl),
     chartFilters(tl, { decade, genre }),
-    years.length
-      ? h("div", { class: "timeline" }, years.map(year => {
-          const id = tl.years[year][genre];
-          const album = id && tl.albums[id];
-          const zoom = h("a", { href: `#/year/${year}/${encodeURIComponent(genre)}`, class: "zoom-link" }, "Top 10 →");
-          if (!album) {
-            return h("article", { class: "year-tile empty-year" },
-              h("div", { class: "year-head" }, h("span", { class: "year-label" }, year)),
-              h("p", { class: "muted" }, `No rated ${genreLabel(genre)} albums`));
-          }
-          const logAlbum = { id: album.id, title: album.title, artist: album.artist, artistId: album.artistId, year: String(year) };
-          return h("article", { class: "year-tile" },
-            h("div", { class: "year-head" }, h("span", { class: "year-label" }, year), zoom),
-            spotifyCover(album),
-            h("a", { href: `#/album/${album.id}`, class: "album-title" }, album.title),
-            album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-artist" }, album.artist) : h("span", { class: "album-artist" }, album.artist),
-            h("div", { class: "album-actions" },
-              h("span", { class: "badge", title: `MusicBrainz rating ${album.rating}/5 from ${album.votes} votes` }, `${communityRating(album)} · ${album.votes} votes`),
-              Store.has(album.id) ? ratingBadge(Store.get(album.id)) : h("button", { class: "btn small secondary", onclick: () => openLog(logAlbum) }, "+ Log")));
-        }))
-      : h("p", { class: "empty" }, "No rated albums for this decade yet."),
+    years.length ? timelineView(tl, years, genre) : h("p", { class: "empty" }, "No rated albums for this decade yet."),
   );
+}
+
+// A timeline: left to right on wide screens, top to bottom on phones (CSS decides).
+function timelineView(tl, years, genre) {
+  const items = years.map(year => {
+    const id = tl.years[year][genre];
+    const album = id && tl.albums[id];
+    const marker = h("div", { class: "tl-marker" },
+      h("span", { class: "tl-year" }, year),
+      h("span", { class: "tl-dot", "aria-hidden": "true" }));
+    if (!album) {
+      return h("li", { class: "tl-item empty-year" }, marker,
+        h("div", { class: "tl-card" }, h("p", { class: "muted" }, `No rated ${genreLabel(genre)} albums`)));
+    }
+    const logAlbum = { id: album.id, title: album.title, artist: album.artist, artistId: album.artistId, year: String(year) };
+    return h("li", { class: "tl-item" }, marker,
+      h("div", { class: "tl-card" },
+        spotifyCover(album),
+        h("div", { class: "tl-info" },
+          h("a", { href: `#/album/${album.id}`, class: "album-title" }, album.title),
+          album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-artist" }, album.artist) : h("span", { class: "album-artist" }, album.artist),
+          h("span", { class: "badge", title: `MusicBrainz rating ${album.rating}/5 from ${album.votes} votes` }, `${communityRating(album)} · ${album.votes} votes`),
+          h("div", { class: "tl-actions" },
+            h("a", { href: `#/year/${year}/${encodeURIComponent(genre)}`, class: "zoom-link" }, "Top 10 →"),
+            Store.has(album.id) ? ratingBadge(Store.get(album.id)) : h("button", { class: "btn small secondary", onclick: () => openLog(logAlbum) }, "+ Log")))));
+  });
+
+  const track = h("ol", { class: "timeline", tabindex: "0", "aria-label": "Timeline of best albums by year" }, items);
+  const isHorizontal = () => track.scrollWidth > track.clientWidth + 1;
+  const scrollByCards = dir => track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: "smooth" });
+
+  // On desktop, let an ordinary mouse wheel move the timeline sideways,
+  // until it reaches either end (then the page scrolls as usual).
+  track.addEventListener("wheel", e => {
+    if (!isHorizontal() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const atStart = track.scrollLeft <= 0, atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;
+    e.preventDefault();
+    track.scrollLeft += e.deltaY;
+  }, { passive: false });
+
+  return h("div", { class: "timeline-wrap" },
+    h("button", { class: "tl-nav prev", "aria-label": "Scroll timeline left", onclick: () => scrollByCards(-1) }, "‹"),
+    track,
+    h("button", { class: "tl-nav next", "aria-label": "Scroll timeline right", onclick: () => scrollByCards(1) }, "›"));
 }
 
 async function yearPage(yearParam, genreParam, t) {
