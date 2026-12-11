@@ -69,7 +69,7 @@ function chartFilters(tl, { decade, year, genre }) {
 function chartNote(tl) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
   return h("p", { class: "muted chart-note" },
-    `Ranked by MusicBrainz community ratings (at least ${tl.minVotes} votes; albums with few votes are weighted toward the average). `,
+    `Ranked by MusicBrainz community ratings: albums need at least ${tl.minVotes} votes and a genre tag, and albums with few votes are weighted toward the average. Recent years have fewer ratings, so expect some surprises there. `,
     `Click a cover to find the album on Spotify. Updated ${updated}.`);
 }
 

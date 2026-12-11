@@ -8,9 +8,13 @@
 //   data/charts/timeline.json   #1 album for every year, overall and per genre
 //   data/charts/years/YYYY.json top 10 for that year, overall and per genre
 //
-// Ranking uses MusicBrainz community ratings (0–5 stars). Ratings are sparse,
-// so albums need MIN_VOTES votes and are ranked by a weighted score that pulls
-// albums with few votes toward the average (a "Bayesian average").
+// Ranking uses MusicBrainz community ratings (0–5 stars). Ratings are sparse
+// (the typical rated album has 4 votes), so albums need MIN_VOTES votes and at
+// least one genre or tag, and are ranked by a weighted score that pulls albums
+// with few votes toward the average (a "Bayesian average").
+// The genre requirement matters: in the Dec 2026 data, dozens of untagged
+// albums were rated a perfect 5 by the same small group of accounts, which
+// pushed real acclaim (Nevermind, OK Computer…) out of the top spot.
 
 const fs = require("fs");
 const path = require("path");
@@ -18,8 +22,8 @@ const readline = require("readline");
 
 const FIRST_YEAR = 1950;
 const LAST_YEAR = new Date().getFullYear();
-const MIN_VOTES = 3;
-const PRIOR_VOTES = 5; // how many "average" votes every album starts with
+const MIN_VOTES = 6;
+const PRIOR_VOTES = 25; // how many "average" votes every album starts with
 const TOP_N = 10;
 
 // Broad genres offered in the dropdown. An album counts as a genre if one of
@@ -65,6 +69,7 @@ function consider(rg) {
 
   const credit = rg["artist-credit"] || [];
   const genres = genresOf(rg);
+  if (!genres.length) return; // nobody tagged it: usually a sign of drive-by ratings
   candidates.push({
     year,
     value: Number(rating.value),

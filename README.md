@@ -35,9 +35,10 @@ MusicBrainz can't be asked "what were the top-rated albums of 1994?" directly, s
 
 1. It downloads the latest MusicBrainz release-group data dump from data.metabrainz.org (the full
    catalog with community ratings, published twice a week).
-2. `scripts/build-charts.js` keeps studio albums from 1950 onward with at least 3 ratings, ranks
-   them by a weighted average (so an album with one 5-star vote doesn't beat one with 200 votes at
-   4.6), and works out the top 10 per year, overall and per genre.
+2. `scripts/build-charts.js` keeps studio albums from 1950 onward with at least 6 ratings and at
+   least one genre tag, ranks them by a weighted average (so an album with a few 5-star votes doesn't
+   beat one with 90 votes at 4.6), and works out the top 10 per year, overall and per genre. The
+   genre requirement filters out albums rated by small groups of accounts that never tag anything.
 3. The results are committed to `data/charts/`, and the site reads those files. No MusicBrainz
    requests are made in your browser for these pages.
 
