@@ -1,0 +1,55 @@
+# One-off experiment: compares ways of ranking one year's albums using critic
+# scores (Wikidata), listener counts (ListenBrainz) and MusicBrainz ratings.
+# Results are committed to experiments/ranking-<year>.json.
+name: Ranking experiment
+
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: Year to test
+        default: "1960"
+  push:
+    branches: [main]
+    paths:
+      - scripts/experiment-ranking.js
+      - .github/workflows/experiment-ranking.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: experiment-ranking
+  cancel-in-progress: true
+
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      YEAR: ${{ github.event.inputs.year || '1960' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run the experiment
+        run: |
+          set -o pipefail
+          base=https://data.metabrainz.org/pub/musicbrainz/data/json-dumps
+          name=$(curl -fsSL "$base/LATEST" | tr -d '[:space:]' || true)
+          [ -n "$name" ] || name=$(curl -fsSL "$base/" | grep -oE '[0-9]{8}-[0-9]{6}' | sort -u | tail -1)
+          echo "Using dump $name"
+          curl -fsSL --retry 3 "$base/$name/release-group.tar.xz" \
+            | tar -xJO --wildcards -f - '*release-group' \
+            | node scripts/experiment-ranking.js "$YEAR"
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add experiments
+          git diff --cached --quiet && exit 0
+          git commit -m "Ranking experiment results for $YEAR"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
