@@ -85,7 +85,16 @@ async function addListenBrainz(albums) {
 
 const GRADES = { "A+": 10, A: 9.3, "A-": 8.7, "B+": 8.3, B: 7.7, "B-": 7.3, "C+": 6.7, C: 6.3, "C-": 5.7, "D+": 5.3, D: 4.7, "D-": 4.3, E: 2, F: 2 };
 
-function parseScore(raw) {
+// Wikidata often stores a bare number ("4.5", "96"); the scale depends on who
+// wrote the review. Known scales, matched against the reviewer's name:
+const SCALES = [
+  [/penguin guide to jazz/, 4],
+  [/metacritic|anydecentmusic/, 100],
+  [/pitchfork|nme|popmatters|exclaim|drowned in sound|line of best fit|clash|spin|uncut|the skinny|resident advisor|ultimate guitar/, 10],
+  [/allmusic|rolling stone|musichound|encyclopedia of popular music|guardian|mojo|^q$|q magazine|telegraph|independent|sputnikmusic|down ?beat|record collector|slant|musicomh|tiny mix tapes|the times|evening standard|virgin encyclopedia|jazz|great rock discography|kerrang|record mirror|blender|the observer|financial times|irish times|consequence/, 5],
+];
+
+function parseScore(raw, by = "") {
   const s = String(raw).trim().replace(/\s+/g, "").replace(",", ".");
   let m = s.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);           // 4.5/5, 88/100, 9/10
   if (m && Number(m[2]) > 0) return Math.min(10, (Number(m[1]) / Number(m[2])) * 10);
@@ -95,12 +104,20 @@ function parseScore(raw) {
     return ((full + half) / (total >= 5 ? total : 5)) * 10;
   }
   if (GRADES[s.toUpperCase()] != null) return GRADES[s.toUpperCase()];  // A-, B+
+  m = s.match(/^(\d+(?:\.\d+)?)$/);                                 // bare number
+  if (m) {
+    const n = Number(m[1]);
+    const known = SCALES.find(([re]) => re.test(by.toLowerCase()));
+    const scale = known ? known[1] : n <= 5 ? 5 : n <= 10 ? 10 : 100;  // guess if reviewer unknown
+    if (n <= scale) return (n / scale) * 10;
+  }
   return null;
 }
 
 async function addWikidata(albums) {
   const ids = [...albums.keys()];
   const unparsed = new Set();
+  const samples = [];
   let withScores = 0;
   for (let i = 0; i < ids.length; i += 200) {
     const chunk = ids.slice(i, i + 200);
@@ -127,7 +144,9 @@ async function addWikidata(albums) {
     for (const b of data.results.bindings) {
       const a = albums.get(b.rgid.value);
       const raw = b.score.value;
-      const score10 = parseScore(raw);
+      const by0 = b.byLabel?.value || "";
+      const score10 = parseScore(raw, by0);
+      if (samples.length < 60) samples.push(`${by0 || "?"}: ${raw} -> ${score10?.toFixed(1)}`);
       if (score10 == null) { unparsed.add(raw); continue; }
       const by = b.byLabel?.value || "unknown";
       if (!a.critics.some(c => c.by === by && c.raw === raw)) a.critics.push({ by, raw, score10: Math.round(score10 * 100) / 100 });
@@ -137,6 +156,7 @@ async function addWikidata(albums) {
   for (const a of albums.values()) if (a.critics.length) withScores++;
   log(`Wikidata: critic scores for ${withScores} of ${ids.length} albums`);
   if (unparsed.size) log("Unparsed score formats (sample):", [...unparsed].slice(0, 25).join(" | "));
+  log("Wikidata score samples (reviewer: raw -> out of 10):\n  " + samples.join("\n  "));
 }
 
 // ---------- 4. The three methods ----------
