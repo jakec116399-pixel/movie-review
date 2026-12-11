@@ -100,19 +100,21 @@ async function chartsPage(decadeParam, genreParam, t) {
 
 // A timeline: left to right on wide screens, top to bottom on phones (CSS decides).
 function timelineView(tl, years, genre) {
-  const items = years.map(year => {
+  const items = years.map((year, i) => {
+    const side = i % 2 ? "side-b" : "side-a"; // alternate above/below (left/right on phones)
     const id = tl.years[year][genre];
     const album = id && tl.albums[id];
     const marker = h("div", { class: "tl-marker" },
       h("span", { class: "tl-year" }, year),
       h("span", { class: "tl-dot", "aria-hidden": "true" }));
     if (!album) {
-      return h("li", { class: "tl-item empty-year" }, marker,
-        h("div", { class: "tl-card" }, h("p", { class: "muted" }, `No rated ${genreLabel(genre)} albums`)));
+      return h("li", { class: `tl-item ${side} empty-year` }, marker,
+        h("div", { class: "tl-card" }, h("span", { class: "tl-card-year" }, year), h("p", { class: "muted" }, `No rated ${genreLabel(genre)} albums`)));
     }
     const logAlbum = { id: album.id, title: album.title, artist: album.artist, artistId: album.artistId, year: String(year) };
-    return h("li", { class: "tl-item" }, marker,
+    return h("li", { class: `tl-item ${side}` }, marker,
       h("div", { class: "tl-card" },
+        h("span", { class: "tl-card-year" }, year),
         spotifyCover(album),
         h("div", { class: "tl-info" },
           h("a", { href: `#/album/${album.id}`, class: "album-title" }, album.title),
@@ -137,10 +139,13 @@ function timelineView(tl, years, genre) {
     track.scrollLeft += e.deltaY;
   }, { passive: false });
 
-  return h("div", { class: "timeline-wrap" },
+  const wrap = h("div", { class: "timeline-wrap" },
     h("button", { class: "tl-nav prev", "aria-label": "Scroll timeline left", onclick: () => scrollByCards(-1) }, "‹"),
     track,
     h("button", { class: "tl-nav next", "aria-label": "Scroll timeline right", onclick: () => scrollByCards(1) }, "›"));
+  // Only show the arrow buttons when there is something to scroll to.
+  new ResizeObserver(() => wrap.classList.toggle("scrollable", isHorizontal())).observe(track);
+  return wrap;
 }
 
 async function yearPage(yearParam, genreParam, t) {
