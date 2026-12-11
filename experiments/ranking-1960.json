@@ -1,47 +1,77 @@
 {
  "year": 1960,
- "generatedAt": "2026-12-11T12:10:28.399Z",
+ "generatedAt": "2026-12-11T12:18:50.183Z",
  "params": {
-  "meanQuality": 7.79,
-  "trustListeners": 2652,
-  "gateListeners": 2652,
+  "meanQuality": 8.39,
+  "trustListeners": 693,
+  "gateListeners": 693,
   "blendWeights": "70% quality / 30% listeners"
  },
  "coverage": {
   "albums": 1362,
   "withListeners": 1026,
-  "withCritics": 0,
+  "withCritics": 18,
   "withCommunity3": 9,
-  "withQuality": 9
+  "withQuality": 25
  },
  "tops": {
   "blend": [
-   "58a66044-fe3b-3b04-98b0-b955c24a2f62",
-   "56933d06-34a0-3a49-8e42-7c39f8c356dd",
-   "a42656d2-87f7-31a3-99ca-b7ba7250255c",
+   "ba93a16f-97a6-3167-ba35-ddfccc75ceb7",
+   "3383e288-26d5-3504-9c91-9801a07b4a96",
+   "637441f0-6ca3-3557-96f7-68f6701893fb",
    "966fede2-31b2-3b6a-ab50-4a650d3bb97d",
-   "2cdca11d-3e45-3152-93e5-4d2a4ddb1bc6",
-   "4524e346-681e-364d-b975-bad70d71f2d7",
    "d76fa095-8801-30b7-85be-65cbad806378",
-   "fade9bb3-0305-4ebd-9624-5394f79e23c2",
-   "f03b8302-d027-3560-b73a-f048104d5bfc"
+   "edd8e0ce-ee98-39ee-ae9e-d1bb1048109f",
+   "d4062cb9-0e0d-3ca5-b003-4ab80c9d8bb5",
+   "21ef891b-bc3a-3e0f-9fc2-9ca294818dbd",
+   "a5fd9381-7b45-3a73-b802-29e067b1ed29",
+   "56933d06-34a0-3a49-8e42-7c39f8c356dd",
+   "58a66044-fe3b-3b04-98b0-b955c24a2f62",
+   "8e4dc194-2e80-496b-851b-50281cfee959",
+   "2cdca11d-3e45-3152-93e5-4d2a4ddb1bc6",
+   "a42656d2-87f7-31a3-99ca-b7ba7250255c",
+   "64b75de0-e230-3421-8093-20338ccd6316",
+   "79c016bc-e927-4942-9096-2e868eb2e38e",
+   "4524e346-681e-364d-b975-bad70d71f2d7",
+   "6c152aa8-f6a3-3ab2-a5b5-c68a19a8bd38",
+   "a587f870-e923-356e-bbb8-dacde1dc608e",
+   "04f9ff75-abce-3a33-b87b-75e56c5e6b6c"
   ],
   "gated": [
-   "56933d06-34a0-3a49-8e42-7c39f8c356dd",
+   "3383e288-26d5-3504-9c91-9801a07b4a96",
+   "ba93a16f-97a6-3167-ba35-ddfccc75ceb7",
+   "637441f0-6ca3-3557-96f7-68f6701893fb",
    "966fede2-31b2-3b6a-ab50-4a650d3bb97d",
+   "d76fa095-8801-30b7-85be-65cbad806378",
+   "edd8e0ce-ee98-39ee-ae9e-d1bb1048109f",
+   "58a66044-fe3b-3b04-98b0-b955c24a2f62",
+   "56933d06-34a0-3a49-8e42-7c39f8c356dd",
    "2cdca11d-3e45-3152-93e5-4d2a4ddb1bc6",
-   "4524e346-681e-364d-b975-bad70d71f2d7"
+   "64b75de0-e230-3421-8093-20338ccd6316",
+   "4524e346-681e-364d-b975-bad70d71f2d7",
+   "04f9ff75-abce-3a33-b87b-75e56c5e6b6c"
   ],
   "confident": [
-   "56933d06-34a0-3a49-8e42-7c39f8c356dd",
-   "58a66044-fe3b-3b04-98b0-b955c24a2f62",
+   "ba93a16f-97a6-3167-ba35-ddfccc75ceb7",
+   "3383e288-26d5-3504-9c91-9801a07b4a96",
    "966fede2-31b2-3b6a-ab50-4a650d3bb97d",
-   "2cdca11d-3e45-3152-93e5-4d2a4ddb1bc6",
+   "637441f0-6ca3-3557-96f7-68f6701893fb",
+   "d76fa095-8801-30b7-85be-65cbad806378",
+   "edd8e0ce-ee98-39ee-ae9e-d1bb1048109f",
+   "d4062cb9-0e0d-3ca5-b003-4ab80c9d8bb5",
+   "58a66044-fe3b-3b04-98b0-b955c24a2f62",
+   "21ef891b-bc3a-3e0f-9fc2-9ca294818dbd",
    "a42656d2-87f7-31a3-99ca-b7ba7250255c",
+   "56933d06-34a0-3a49-8e42-7c39f8c356dd",
+   "a5fd9381-7b45-3a73-b802-29e067b1ed29",
+   "8e4dc194-2e80-496b-851b-50281cfee959",
    "fade9bb3-0305-4ebd-9624-5394f79e23c2",
+   "01702f13-a9ce-4caa-9d83-d07d7236864f",
+   "42090f2f-8456-303e-a6e1-56db56facab0",
+   "a587f870-e923-356e-bbb8-dacde1dc608e",
+   "6c152aa8-f6a3-3ab2-a5b5-c68a19a8bd38",
    "f03b8302-d027-3560-b73a-f048104d5bfc",
-   "4524e346-681e-364d-b975-bad70d71f2d7",
-   "d76fa095-8801-30b7-85be-65cbad806378"
+   "79c016bc-e927-4942-9096-2e868eb2e38e"
   ]
  },
  "mostListened": [
@@ -87,28 +117,267 @@
   "296dbbed-d02f-3729-81ef-6937f4882cb4"
  ],
  "albums": {
-  "58a66044-fe3b-3b04-98b0-b955c24a2f62": {
-   "id": "58a66044-fe3b-3b04-98b0-b955c24a2f62",
-   "title": "Blues & Roots",
-   "artist": "Charles Mingus",
-   "artistId": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
-   "date": "1960-04-04",
+  "ba93a16f-97a6-3167-ba35-ddfccc75ceb7": {
+   "id": "ba93a16f-97a6-3167-ba35-ddfccc75ceb7",
+   "title": "The Incredible Jazz Guitar of Wes Montgomery",
+   "artist": "Wes Montgomery",
+   "artistId": "663f8232-8c46-4851-803f-a91d31593b14",
+   "date": "1960",
    "genres": [
     "jazz",
-    "post-bop",
-    "hard bop"
+    "hard bop",
+    "instrumental"
    ],
-   "mbRating": 4.35,
+   "mbRating": null,
+   "mbVotes": 0,
+   "listeners": 3257,
+   "listens": 28546,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "5",
+     "score10": 10
+    }
+   ],
+   "criticAvg": 10,
+   "quality": 10,
+   "qualitySource": "critics",
+   "blend": 9.52,
+   "gated": 10,
+   "confident": 9.717887594936709
+  },
+  "3383e288-26d5-3504-9c91-9801a07b4a96": {
+   "id": "3383e288-26d5-3504-9c91-9801a07b4a96",
+   "title": "Nice ’n’ Easy",
+   "artist": "Frank Sinatra",
+   "artistId": "197450cd-0124-4164-b723-3c22dd16494d",
+   "date": "1960-08",
+   "genres": [
+    "vocal jazz",
+    "jazz"
+   ],
+   "mbRating": null,
+   "mbVotes": 0,
+   "listeners": 2529,
+   "listens": 17946,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "5",
+     "score10": 10
+    }
+   ],
+   "criticAvg": 10,
+   "quality": 10,
+   "qualitySource": "critics",
+   "blend": 9.28,
+   "gated": 10,
+   "confident": 9.654145251396649
+  },
+  "637441f0-6ca3-3557-96f7-68f6701893fb": {
+   "id": "637441f0-6ca3-3557-96f7-68f6701893fb",
+   "title": "Joan Baez",
+   "artist": "Joan Baez",
+   "artistId": "92d37892-6186-4459-9cc1-f0dde57652d0",
+   "date": "1960-10",
+   "genres": [
+    "folk",
+    "contemporary folk",
+    "folk rock"
+   ],
+   "mbRating": 3,
+   "mbVotes": 2,
+   "listeners": 1177,
+   "listens": 13836,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "5",
+     "score10": 10
+    }
+   ],
+   "criticAvg": 10,
+   "quality": 10,
+   "qualitySource": "critics",
+   "blend": 9.04,
+   "gated": 10,
+   "confident": 9.404094117647059
+  },
+  "966fede2-31b2-3b6a-ab50-4a650d3bb97d": {
+   "id": "966fede2-31b2-3b6a-ab50-4a650d3bb97d",
+   "title": "Sketches of Spain",
+   "artist": "Miles Davis",
+   "artistId": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+   "date": "1960-08",
+   "genres": [
+    "jazz",
+    "third stream",
+    "modal jazz"
+   ],
+   "mbRating": 4.2,
+   "mbVotes": 11,
+   "listeners": 2652,
+   "listens": 29345,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "5",
+     "score10": 10
+    },
+    {
+     "by": "Album of the Year",
+     "raw": "96",
+     "score10": 9.6
+    }
+   ],
+   "criticAvg": 9.8,
+   "quality": 9.8,
+   "qualitySource": "critics",
+   "blend": 8.56,
+   "gated": 9.8,
+   "confident": 9.508297757847535
+  },
+  "d76fa095-8801-30b7-85be-65cbad806378": {
+   "id": "d76fa095-8801-30b7-85be-65cbad806378",
+   "title": "His Hand in Mine",
+   "artist": "Elvis Presley with The Jordanaires",
+   "artistId": "01809552-4f87-45b0-afff-2c6f0730a3be",
+   "date": "1960-11-10",
+   "genres": [
+    "gospel",
+    "pop",
+    "rock"
+   ],
+   "mbRating": 3.35,
    "mbVotes": 3,
-   "listeners": 2161,
-   "listens": 19343,
-   "critics": [],
-   "criticAvg": null,
-   "quality": 8.7,
-   "qualitySource": "community",
-   "blend": 8.666666666666666,
+   "listeners": 1001,
+   "listens": 10991,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "4.5",
+     "score10": 9
+    }
+   ],
+   "criticAvg": 9,
+   "quality": 9,
+   "qualitySource": "critics",
+   "blend": 7.800000000000001,
+   "gated": 9,
+   "confident": 8.751272727272728
+  },
+  "edd8e0ce-ee98-39ee-ae9e-d1bb1048109f": {
+   "id": "edd8e0ce-ee98-39ee-ae9e-d1bb1048109f",
+   "title": "O amor, o sorriso e a flor",
+   "artist": "João Gilberto",
+   "artistId": "286ec4c2-b5ca-4f85-b331-280a6d73dd14",
+   "date": "1960",
+   "genres": [
+    "bossa nova",
+    "jazz"
+   ],
+   "mbRating": 5,
+   "mbVotes": 1,
+   "listeners": 861,
+   "listens": 4408,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "4.5",
+     "score10": 9
+    }
+   ],
+   "criticAvg": 9,
+   "quality": 9,
+   "qualitySource": "critics",
+   "blend": 7.68,
+   "gated": 9,
+   "confident": 8.728864864864866
+  },
+  "d4062cb9-0e0d-3ca5-b003-4ab80c9d8bb5": {
+   "id": "d4062cb9-0e0d-3ca5-b003-4ab80c9d8bb5",
+   "title": "Work Song",
+   "artist": "Nat Adderley",
+   "artistId": "a9e79d89-f90b-4cef-943e-68151336a430",
+   "date": "1960-11",
+   "genres": [
+    "jazz"
+   ],
+   "mbRating": 5,
+   "mbVotes": 1,
+   "listeners": 657,
+   "listens": 2796,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "4.5",
+     "score10": 9
+    }
+   ],
+   "criticAvg": 9,
+   "quality": 9,
+   "qualitySource": "critics",
+   "blend": 7.4399999999999995,
    "gated": null,
-   "confident": 8.197970773599279
+   "confident": 8.687893333333333
+  },
+  "21ef891b-bc3a-3e0f-9fc2-9ca294818dbd": {
+   "id": "21ef891b-bc3a-3e0f-9fc2-9ca294818dbd",
+   "title": "A Date With The Everly Brothers",
+   "artist": "The Everly Brothers",
+   "artistId": "091ec508-877f-4e3c-92a3-10903bbbc7ad",
+   "date": "1960-10",
+   "genres": [
+    "brill building",
+    "close harmony",
+    "pop"
+   ],
+   "mbRating": 2.5,
+   "mbVotes": 2,
+   "listeners": 346,
+   "listens": 3043,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "4.5",
+     "score10": 9
+    }
+   ],
+   "criticAvg": 9,
+   "quality": 9,
+   "qualitySource": "critics",
+   "blend": 7.199999999999999,
+   "gated": null,
+   "confident": 8.594471607314727
+  },
+  "a5fd9381-7b45-3a73-b802-29e067b1ed29": {
+   "id": "a5fd9381-7b45-3a73-b802-29e067b1ed29",
+   "title": "This Time I’m Swingin’!",
+   "artist": "Dean Martin with orchestra conducted by Nelson Riddle",
+   "artistId": "5e6c760b-42e0-4df4-a221-0269355da00a",
+   "date": "1960-10-03",
+   "genres": [
+    "easy listening",
+    "swing",
+    "vocal jazz"
+   ],
+   "mbRating": null,
+   "mbVotes": 0,
+   "listeners": 45,
+   "listens": 478,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "4.5",
+     "score10": 9
+    }
+   ],
+   "criticAvg": 9,
+   "quality": 9,
+   "qualitySource": "critics",
+   "blend": 6.719999999999999,
+   "gated": null,
+   "confident": 8.429073170731709
   },
   "56933d06-34a0-3a49-8e42-7c39f8c356dd": {
    "id": "56933d06-34a0-3a49-8e42-7c39f8c356dd",
@@ -129,54 +398,59 @@
    "criticAvg": null,
    "quality": 8.5,
    "qualitySource": "community",
-   "blend": 8.444444444444443,
+   "blend": 6.639999999999999,
    "gated": 8.5,
-   "confident": 8.320410754531315
+   "confident": 8.491238117536877
   },
-  "a42656d2-87f7-31a3-99ca-b7ba7250255c": {
-   "id": "a42656d2-87f7-31a3-99ca-b7ba7250255c",
-   "title": "Change of the Century",
-   "artist": "Ornette Coleman",
-   "artistId": "169c0d1b-fcb8-4a43-9097-829aa7b39205",
-   "date": "1960-06",
+  "58a66044-fe3b-3b04-98b0-b955c24a2f62": {
+   "id": "58a66044-fe3b-3b04-98b0-b955c24a2f62",
+   "title": "Blues & Roots",
+   "artist": "Charles Mingus",
+   "artistId": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+   "date": "1960-04-04",
    "genres": [
     "jazz",
-    "free jazz"
+    "post-bop",
+    "hard bop"
    ],
    "mbRating": 4.35,
    "mbVotes": 3,
-   "listeners": 634,
-   "listens": 5393,
+   "listeners": 2161,
+   "listens": 19343,
    "critics": [],
    "criticAvg": null,
    "quality": 8.7,
    "qualitySource": "community",
-   "blend": 7.999999999999999,
-   "gated": null,
-   "confident": 7.964678433759382
+   "blend": 6.36,
+   "gated": 8.7,
+   "confident": 8.625212333566923
   },
-  "966fede2-31b2-3b6a-ab50-4a650d3bb97d": {
-   "id": "966fede2-31b2-3b6a-ab50-4a650d3bb97d",
-   "title": "Sketches of Spain",
-   "artist": "Miles Davis",
-   "artistId": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
-   "date": "1960-08",
+  "8e4dc194-2e80-496b-851b-50281cfee959": {
+   "id": "8e4dc194-2e80-496b-851b-50281cfee959",
+   "title": "Please Help Me, I’m Falling",
+   "artist": "Hank Locklin",
+   "artistId": "c8d0d74b-80eb-4746-8cea-f5df78b4b90c",
+   "date": "1960",
    "genres": [
-    "jazz",
-    "third stream",
-    "modal jazz"
+    "country"
    ],
-   "mbRating": 4.2,
-   "mbVotes": 11,
-   "listeners": 2652,
-   "listens": 29345,
-   "critics": [],
-   "criticAvg": null,
-   "quality": 8.4,
-   "qualitySource": "community",
-   "blend": 6.666666666666666,
-   "gated": 8.4,
-   "confident": 8.094444444444445
+   "mbRating": null,
+   "mbVotes": 0,
+   "listeners": 8,
+   "listens": 23,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "4.5",
+     "score10": 9
+    }
+   ],
+   "criticAvg": 9,
+   "quality": 9,
+   "qualitySource": "critics",
+   "blend": 6.24,
+   "gated": null,
+   "confident": 8.398938659058489
   },
   "2cdca11d-3e45-3152-93e5-4d2a4ddb1bc6": {
    "id": "2cdca11d-3e45-3152-93e5-4d2a4ddb1bc6",
@@ -197,9 +471,89 @@
    "criticAvg": null,
    "quality": 8.2,
    "qualitySource": "community",
-   "blend": 6.555555555555555,
+   "blend": 6.12,
    "gated": 8.2,
-   "confident": 8.078616492243746
+   "confident": 8.218945749679623
+  },
+  "a42656d2-87f7-31a3-99ca-b7ba7250255c": {
+   "id": "a42656d2-87f7-31a3-99ca-b7ba7250255c",
+   "title": "Change of the Century",
+   "artist": "Ornette Coleman",
+   "artistId": "169c0d1b-fcb8-4a43-9097-829aa7b39205",
+   "date": "1960-06",
+   "genres": [
+    "jazz",
+    "free jazz"
+   ],
+   "mbRating": 4.35,
+   "mbVotes": 3,
+   "listeners": 634,
+   "listens": 5393,
+   "critics": [],
+   "criticAvg": null,
+   "quality": 8.7,
+   "qualitySource": "community",
+   "blend": 5.64,
+   "gated": null,
+   "confident": 8.539152976639036
+  },
+  "64b75de0-e230-3421-8093-20338ccd6316": {
+   "id": "64b75de0-e230-3421-8093-20338ccd6316",
+   "title": "Miriam Makeba",
+   "artist": "Miriam Makeba",
+   "artistId": "bc5c2918-4aba-4ef6-a245-100563a4487f",
+   "date": "1960",
+   "genres": [
+    "soul",
+    "folk",
+    "marabi"
+   ],
+   "mbRating": 3,
+   "mbVotes": 2,
+   "listeners": 693,
+   "listens": 6035,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "4",
+     "score10": 8
+    }
+   ],
+   "criticAvg": 8,
+   "quality": 8,
+   "qualitySource": "critics",
+   "blend": 4.76,
+   "gated": 8,
+   "confident": 8.196000000000002
+  },
+  "79c016bc-e927-4942-9096-2e868eb2e38e": {
+   "id": "79c016bc-e927-4942-9096-2e868eb2e38e",
+   "title": "This Is... Brenda",
+   "artist": "Brenda Lee",
+   "artistId": "6ca4886a-8f77-4133-b404-46fb3908e24a",
+   "date": "1960-10-10",
+   "genres": [
+    "country",
+    "pop",
+    "rock"
+   ],
+   "mbRating": null,
+   "mbVotes": 0,
+   "listeners": 238,
+   "listens": 1245,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "4",
+     "score10": 8
+    }
+   ],
+   "criticAvg": 8,
+   "quality": 8,
+   "qualitySource": "critics",
+   "blend": 4.28,
+   "gated": null,
+   "confident": 8.291789473684211
   },
   "4524e346-681e-364d-b975-bad70d71f2d7": {
    "id": "4524e346-681e-364d-b975-bad70d71f2d7",
@@ -220,32 +574,93 @@
    "criticAvg": null,
    "quality": 7.6,
    "qualitySource": "community",
-   "blend": 5.444444444444444,
+   "blend": 4.04,
    "gated": 7.6,
-   "confident": 7.679349490469401
+   "confident": 7.7260578778135045
   },
-  "d76fa095-8801-30b7-85be-65cbad806378": {
-   "id": "d76fa095-8801-30b7-85be-65cbad806378",
-   "title": "His Hand in Mine",
-   "artist": "Elvis Presley with The Jordanaires",
-   "artistId": "01809552-4f87-45b0-afff-2c6f0730a3be",
-   "date": "1960-11-10",
+  "6c152aa8-f6a3-3ab2-a5b5-c68a19a8bd38": {
+   "id": "6c152aa8-f6a3-3ab2-a5b5-c68a19a8bd38",
+   "title": "George Jones Salutes Hank Williams",
+   "artist": "George Jones",
+   "artistId": "f2903be0-79a7-4334-8cc5-e45309482a97",
+   "date": "1960",
    "genres": [
-    "gospel",
-    "pop",
-    "rock"
+    "country"
    ],
-   "mbRating": 3.35,
-   "mbVotes": 3,
-   "listeners": 1001,
-   "listens": 10991,
-   "critics": [],
-   "criticAvg": null,
-   "quality": 6.7,
-   "qualitySource": "community",
-   "blend": 2.8888888888888884,
+   "mbRating": null,
+   "mbVotes": 0,
+   "listeners": 69,
+   "listens": 483,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "4",
+     "score10": 8
+    }
+   ],
+   "criticAvg": 8,
+   "quality": 8,
+   "qualitySource": "critics",
+   "blend": 4.04,
    "gated": null,
-   "confident": 7.490510083036773
+   "confident": 8.356503937007874
+  },
+  "a587f870-e923-356e-bbb8-dacde1dc608e": {
+   "id": "a587f870-e923-356e-bbb8-dacde1dc608e",
+   "title": "Twist With Chubby Checker",
+   "artist": "Chubby Checker",
+   "artistId": "920febb2-ea05-4339-8a08-17294e60c736",
+   "date": "1960",
+   "genres": [
+    "rock",
+    "rock and roll"
+   ],
+   "mbRating": null,
+   "mbVotes": 0,
+   "listeners": 31,
+   "listens": 104,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "4",
+     "score10": 8
+    }
+   ],
+   "criticAvg": 8,
+   "quality": 8,
+   "qualitySource": "critics",
+   "blend": 3.8,
+   "gated": null,
+   "confident": 8.375215469613261
+  },
+  "04f9ff75-abce-3a33-b87b-75e56c5e6b6c": {
+   "id": "04f9ff75-abce-3a33-b87b-75e56c5e6b6c",
+   "title": "The Genius Hits the Road",
+   "artist": "Ray Charles",
+   "artistId": "2ce02909-598b-44ef-a456-151ba0a3bd70",
+   "date": "1960",
+   "genres": [
+    "jazz",
+    "soul",
+    "blues"
+   ],
+   "mbRating": null,
+   "mbVotes": 0,
+   "listeners": 6678,
+   "listens": 44081,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "3.5",
+     "score10": 7
+    }
+   ],
+   "criticAvg": 7,
+   "quality": 7,
+   "qualitySource": "critics",
+   "blend": 3.7199999999999998,
+   "gated": 7,
+   "confident": 7.130871794871795
   },
   "fade9bb3-0305-4ebd-9624-5394f79e23c2": {
    "id": "fade9bb3-0305-4ebd-9624-5394f79e23c2",
@@ -264,9 +679,66 @@
    "criticAvg": null,
    "quality": 7.3,
    "qualitySource": "community",
-   "blend": 2.6666666666666665,
+   "blend": 1.2399999999999998,
    "gated": null,
-   "confident": 7.788888888888888
+   "confident": 8.392000000000001
+  },
+  "01702f13-a9ce-4caa-9d83-d07d7236864f": {
+   "id": "01702f13-a9ce-4caa-9d83-d07d7236864f",
+   "title": "Organ-izing",
+   "artist": "Mel Rhyne",
+   "artistId": "d07ac056-8e11-4fe8-8e0c-11d591800fa8",
+   "date": "1960",
+   "genres": [
+    "blues",
+    "jazz",
+    "soul jazz"
+   ],
+   "mbRating": null,
+   "mbVotes": 0,
+   "listeners": 6,
+   "listens": 9,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "4",
+     "score10": 8
+    }
+   ],
+   "criticAvg": 8,
+   "quality": 8,
+   "qualitySource": "critics",
+   "blend": 3.3200000000000003,
+   "gated": null,
+   "confident": 8.388635193133048
+  },
+  "42090f2f-8456-303e-a6e1-56db56facab0": {
+   "id": "42090f2f-8456-303e-a6e1-56db56facab0",
+   "title": "Tommy Turrentine",
+   "artist": "Tommy Turrentine",
+   "artistId": "2ca514e8-79c2-4720-9402-49cdb97f0b18",
+   "date": "1960",
+   "genres": [
+    "jazz",
+    "hard bop"
+   ],
+   "mbRating": null,
+   "mbVotes": 0,
+   "listeners": 23,
+   "listens": 53,
+   "critics": [
+    {
+     "by": "AllMusic",
+     "raw": "4",
+     "score10": 8
+    }
+   ],
+   "criticAvg": 8,
+   "quality": 8,
+   "qualitySource": "critics",
+   "blend": 3.5599999999999996,
+   "gated": null,
+   "confident": 8.379407821229053
   },
   "f03b8302-d027-3560-b73a-f048104d5bfc": {
    "id": "f03b8302-d027-3560-b73a-f048104d5bfc",
@@ -285,9 +757,9 @@
    "criticAvg": null,
    "quality": 6,
    "qualitySource": "community",
-   "blend": 1.4444444444444442,
+   "blend": 1.16,
    "gated": null,
-   "confident": 7.771521035598704
+   "confident": 8.305502086230877
   },
   "9cedba59-9bfe-36bd-81fc-bed263ddfd62": {
    "id": "9cedba59-9bfe-36bd-81fc-bed263ddfd62",
@@ -304,26 +776,6 @@
    "mbVotes": 2,
    "listeners": 7487,
    "listens": 91397,
-   "critics": [],
-   "criticAvg": null,
-   "quality": null,
-   "qualitySource": null
-  },
-  "04f9ff75-abce-3a33-b87b-75e56c5e6b6c": {
-   "id": "04f9ff75-abce-3a33-b87b-75e56c5e6b6c",
-   "title": "The Genius Hits the Road",
-   "artist": "Ray Charles",
-   "artistId": "2ce02909-598b-44ef-a456-151ba0a3bd70",
-   "date": "1960",
-   "genres": [
-    "jazz",
-    "soul",
-    "blues"
-   ],
-   "mbRating": null,
-   "mbVotes": 0,
-   "listeners": 6678,
-   "listens": 44081,
    "critics": [],
    "criticAvg": null,
    "quality": null,
@@ -364,45 +816,6 @@
    "mbVotes": 0,
    "listeners": 3273,
    "listens": 23225,
-   "critics": [],
-   "criticAvg": null,
-   "quality": null,
-   "qualitySource": null
-  },
-  "ba93a16f-97a6-3167-ba35-ddfccc75ceb7": {
-   "id": "ba93a16f-97a6-3167-ba35-ddfccc75ceb7",
-   "title": "The Incredible Jazz Guitar of Wes Montgomery",
-   "artist": "Wes Montgomery",
-   "artistId": "663f8232-8c46-4851-803f-a91d31593b14",
-   "date": "1960",
-   "genres": [
-    "jazz",
-    "hard bop",
-    "instrumental"
-   ],
-   "mbRating": null,
-   "mbVotes": 0,
-   "listeners": 3257,
-   "listens": 28546,
-   "critics": [],
-   "criticAvg": null,
-   "quality": null,
-   "qualitySource": null
-  },
-  "3383e288-26d5-3504-9c91-9801a07b4a96": {
-   "id": "3383e288-26d5-3504-9c91-9801a07b4a96",
-   "title": "Nice ’n’ Easy",
-   "artist": "Frank Sinatra",
-   "artistId": "197450cd-0124-4164-b723-3c22dd16494d",
-   "date": "1960-08",
-   "genres": [
-    "vocal jazz",
-    "jazz"
-   ],
-   "mbRating": null,
-   "mbVotes": 0,
-   "listeners": 2529,
-   "listens": 17946,
    "critics": [],
    "criticAvg": null,
    "quality": null,
@@ -676,26 +1089,6 @@
    "quality": null,
    "qualitySource": null
   },
-  "637441f0-6ca3-3557-96f7-68f6701893fb": {
-   "id": "637441f0-6ca3-3557-96f7-68f6701893fb",
-   "title": "Joan Baez",
-   "artist": "Joan Baez",
-   "artistId": "92d37892-6186-4459-9cc1-f0dde57652d0",
-   "date": "1960-10",
-   "genres": [
-    "folk",
-    "contemporary folk",
-    "folk rock"
-   ],
-   "mbRating": 3,
-   "mbVotes": 2,
-   "listeners": 1177,
-   "listens": 13836,
-   "critics": [],
-   "criticAvg": null,
-   "quality": null,
-   "qualitySource": null
-  },
   "3e9d2e3a-0232-4101-b00d-0f260d42df8c": {
    "id": "3e9d2e3a-0232-4101-b00d-0f260d42df8c",
    "title": "Eden’s Island: The Music of an Enchanted Isle",
@@ -859,25 +1252,6 @@
    "mbVotes": 0,
    "listeners": 886,
    "listens": 5146,
-   "critics": [],
-   "criticAvg": null,
-   "quality": null,
-   "qualitySource": null
-  },
-  "edd8e0ce-ee98-39ee-ae9e-d1bb1048109f": {
-   "id": "edd8e0ce-ee98-39ee-ae9e-d1bb1048109f",
-   "title": "O amor, o sorriso e a flor",
-   "artist": "João Gilberto",
-   "artistId": "286ec4c2-b5ca-4f85-b331-280a6d73dd14",
-   "date": "1960",
-   "genres": [
-    "bossa nova",
-    "jazz"
-   ],
-   "mbRating": 5,
-   "mbVotes": 1,
-   "listeners": 861,
-   "listens": 4408,
    "critics": [],
    "criticAvg": null,
    "quality": null,
