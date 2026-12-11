@@ -53,12 +53,15 @@ jobs:
         env:
           CANDIDATES_OUT: ${{ runner.temp }}/rated-albums.jsonl
 
-      - name: Save the rated-album list (for tuning the ranking)
-        uses: actions/upload-artifact@v4
-        with:
-          name: rated-albums
-          path: ${{ runner.temp }}/rated-albums.jsonl
-          retention-days: 14
+      # Temporary: share the full rated-album list on a side branch for tuning the ranking.
+      - name: Publish rated-album list to the ranking-data branch
+        run: |
+          cd "$RUNNER_TEMP" && rm -rf rd && mkdir rd && cd rd
+          git init -q -b ranking-data && cp ../rated-albums.jsonl .
+          git add . && git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -qm "Rated albums (temporary, for ranking tuning)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ranking-data
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Commit updated charts
         run: |
