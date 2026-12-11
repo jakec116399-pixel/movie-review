@@ -50,6 +50,15 @@ jobs:
           curl -fsSL --retry 3 "${{ steps.dump.outputs.url }}" \
             | tar -xJO --wildcards -f - '*release-group' \
             | node scripts/build-charts.js --dump "${{ steps.dump.outputs.name }}"
+        env:
+          CANDIDATES_OUT: ${{ runner.temp }}/rated-albums.jsonl
+
+      - name: Save the rated-album list (for tuning the ranking)
+        uses: actions/upload-artifact@v4
+        with:
+          name: rated-albums
+          path: ${{ runner.temp }}/rated-albums.jsonl
+          retention-days: 14
 
       - name: Commit updated charts
         run: |

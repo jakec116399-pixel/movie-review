@@ -96,6 +96,11 @@ async function main() {
   if (!lines) throw new Error("No input lines read. Is the dump path right?");
   if (!kept) throw new Error(`Read ${lines} lines but found no rated albums. The dump format may have changed.`);
 
+  // Optional: save every rated album, for tuning the ranking offline.
+  if (process.env.CANDIDATES_OUT) {
+    fs.writeFileSync(process.env.CANDIDATES_OUT, candidates.map(c => JSON.stringify({ year: c.year, value: c.value, votes: c.votes, ...c.album })).join("\n"));
+  }
+
   // Weighted score: albums with few votes are pulled toward the overall mean.
   const mean = candidates.reduce((s, c) => s + c.value, 0) / candidates.length;
   for (const c of candidates) c.score = (c.votes * c.value + PRIOR_VOTES * mean) / (c.votes + PRIOR_VOTES);
