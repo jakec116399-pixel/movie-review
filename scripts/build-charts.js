@@ -3,6 +3,12 @@
 // JSON dump (one JSON object per line), read from a file or from stdin.
 //
 //   node scripts/build-charts.js [path/to/release-group] [--dump NAME]
+//   node scripts/build-charts.js --from-metrics
+//
+// Every run saves the numbers it collected for each year's strongest albums
+// to sources/metrics/YYYY.json.gz. With --from-metrics the script skips the
+// dump and the web lookups and re-ranks from those saved numbers in seconds,
+// which is how weighting changes are tried out.
 //
 // Environment:
 //   YEARS="1965,1975"   only build these years and write a preview report
@@ -57,7 +63,11 @@ const GENRES = [
 
 const args = process.argv.slice(2);
 const dumpIdx = args.indexOf("--dump");
-const dumpName = dumpIdx >= 0 ? args.splice(dumpIdx, 2)[1] : null;
+let dumpName = dumpIdx >= 0 ? args.splice(dumpIdx, 2)[1] : null;
+const metricsIdx = args.indexOf("--from-metrics");
+const FROM_METRICS = metricsIdx >= 0 && args.splice(metricsIdx, 1).length > 0;
+const zlib = require("zlib");
+const metricsDir = path.join(__dirname, "..", "sources", "metrics");
 const inputPath = args[0];
 const root = path.join(__dirname, "..");
 const outDir = path.join(root, "data", "charts");
@@ -418,8 +428,37 @@ function yearReport(year, candidates, top) {
   return out.join("\n");
 }
 
-async function main() {
-  const started = Date.now();
+// Saves each year's strongest candidates with everything collected about them,
+// and returns just those, so a normal build and --from-metrics rank the same pool.
+const SAVED_FIELDS = ["id", "title", "artist", "artistId", "year", "date", "genres", "broad", "rating", "votes", "listeners", "plays",
+  "wikipedias", "wikipedia", "honors", "sales", "criticCount", "critics"];
+function saveMetrics(byYear, meta) {
+  fs.mkdirSync(metricsDir, { recursive: true });
+  const kept = new Map();
+  for (const [year, list] of byYear) {
+    const n = topNFor(year);
+    const keep = new Set([...list].sort((x, y) => prelim(y) - prelim(x)).slice(0, Math.max(600, 6 * n)));
+    for (const g of GENRES) list.filter(a => a.broad.includes(g)).sort((x, y) => prelim(y) - prelim(x)).slice(0, n).forEach(a => keep.add(a));
+    kept.set(year, [...keep]);
+    const rows = [...keep].map(a => Object.fromEntries(SAVED_FIELDS.filter(k => a[k] != null).map(k => [k, a[k]])));
+    fs.writeFileSync(path.join(metricsDir, `${year}.json.gz`), zlib.gzipSync(JSON.stringify({ ...meta, year, albums: rows })));
+  }
+  return kept;
+}
+
+function loadMetrics() {
+  const byYear = new Map();
+  for (const file of fs.readdirSync(metricsDir).filter(f => f.endsWith(".json.gz")).sort()) {
+    const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(metricsDir, file))));
+    if (SAMPLE_YEARS && !SAMPLE_YEARS.has(data.year)) continue;
+    dumpName = data.dump || dumpName;
+    byYear.set(data.year, data.albums.map(a => ({ honors: [], ...a })));
+  }
+  if (!byYear.size) throw new Error("No saved metrics in sources/metrics. Run a normal build first.");
+  return byYear;
+}
+
+async function collect(started) {
   const input = inputPath ? fs.createReadStream(inputPath) : process.stdin;
   const rl = readline.createInterface({ input, crlfDelay: Infinity });
   for await (const line of rl) {
@@ -444,6 +483,18 @@ async function main() {
 
   const shortSet = new Set(short);
   const byYear = groupByYear([...albums.values()].filter(a => shortSet.has(a.id) && !a.notStudio));
+  const pool = saveMetrics(byYear, { dump: dumpName, collectedAt: new Date().toISOString() });
+  const summary = `Dump ${dumpName || "(local file)"}: ${lines.toLocaleString()} release groups, ${studio.toLocaleString()} studio albums, ` +
+    `${albums.size.toLocaleString()} tagged or rated candidates, ${withListeners.toLocaleString()} with ListenBrainz listeners, ` +
+    `${short.length.toLocaleString()} looked up on Wikidata. Took ${mins(started)} minutes.`;
+  return { byYear: pool, summary };
+}
+
+async function main() {
+  const started = Date.now();
+  const { byYear, summary } = FROM_METRICS
+    ? { byYear: loadMetrics(), summary: "Re-ranked from saved metrics (sources/metrics)." }
+    : await collect(started);
   const years = [...byYear.keys()].sort((a, b) => a - b);
 
   const timeline = { generatedAt: new Date().toISOString(), dump: dumpName, method: "fusion", topN: TOP_N, genres: [], years: {}, albums: {} };
@@ -478,9 +529,7 @@ async function main() {
   const header = [
     `# ${SAMPLE_YEARS ? "Chart preview" : "Chart build"}, ${new Date().toISOString().slice(0, 10)}`,
     "",
-    `Dump ${dumpName || "(local file)"}: ${lines.toLocaleString()} release groups, ${studio.toLocaleString()} studio albums, ` +
-      `${albums.size.toLocaleString()} tagged or rated candidates, ${withListeners.toLocaleString()} with ListenBrainz listeners, ` +
-      `${short.length.toLocaleString()} looked up on Wikidata. Took ${mins(started)} minutes.`,
+    summary,
     "",
     `Charted albums: ${inMain.size.toLocaleString()} in the main lists, ${unique.size.toLocaleString()} including genre lists.`,
     "",
