@@ -21,8 +21,9 @@
 //    an article, awards and nominations (Grammys, Mercury…), the National
 //    Recording Registry and Grammy Hall of Fame, best-of lists (Rolling Stone
 //    500, 1001 Albums…), certifications and sales, and critic review scores.
-// 4. Each signal becomes a 0–1 percentile within the album's year, and the
-//    weighted sum (× 100) is the chart score. Albums Wikidata calls a
+// 4. Each signal becomes a 0–1 value (listeners and Wikipedia coverage on a
+//    log scale from the year's median to its best album, so a big lead still
+//    counts), and the weighted sum (× 100) is the chart score. Albums Wikidata calls a
 //    compilation, live album or soundtrack are dropped, and one artist can
 //    take at most a few places per list.
 
@@ -37,10 +38,7 @@ const topNFor = y => TOP_N[Math.max(...Object.keys(TOP_N).map(Number).filter(k =
 const artistCapFor = n => (n <= 40 ? 2 : 3);
 
 // How much each signal counts (sums to 1).
-const WEIGHTS = { listeners: 0.30, wikipedias: 0.25, honors: 0.17, critics: 0.13, community: 0.10, sales: 0.05 };
-// Percentile used when an album has no critic or community score at all: a bit
-// below the middle, so missing data neither sinks nor lifts an album much.
-const MISSING_REVIEW = 0.35;
+const WEIGHTS = { listeners: 0.35, wikipedias: 0.27, honors: 0.13, critics: 0.12, community: 0.10, sales: 0.03 };
 
 const SAMPLE_YEARS = process.env.YEARS ? new Set(process.env.YEARS.split(",").map(s => Number(s.trim()))) : null;
 const UA = "listenography-charts/0.3 (personal music site; GitHub Actions)";
@@ -223,6 +221,7 @@ function parseScore(raw, by = "") {
 }
 
 const NOT_STUDIO = /compilation|greatest hits|live album|soundtrack|remix album|box set|video album|extended play|cover album|tribute album/i;
+const NOT_LIST = /chronological order|discography|'s albums|albums by /i;
 const LISTY = /greatest|best albums|best \d+|\b\d{2,4} albums|1001|essential|all time|top \d+|must hear|definitive|classic albums|albums of the (decade|year|century)/i;
 
 function honorKind(prop, label) {
@@ -231,13 +230,15 @@ function honorKind(prop, label) {
   if (prop === "P1411") return "nomination";
   if (/certification|^(gold|platinum|diamond|multi-platinum)\b|\b(gold|platinum|diamond) (record|album|disc)\b/i.test(label)) return "certification";
   if (prop === "P166") return "award";
-  if (LISTY.test(label)) return "list";
+  if (LISTY.test(label) && !NOT_LIST.test(label)) return "list";
   return null; // other "part of"/"described by" entries, e.g. encyclopedias
 }
 
-const HONOR_POINTS = { registry: 10, "hall-of-fame": 7, award: 5, nomination: 2, list: 3 };
-const certPoints = label => (/diamond/i.test(label) ? 5 : /multi|\d\s*[x×]\s*platinum/i.test(label) ? 4 : /platinum/i.test(label) ? 3 : /gold/i.test(label) ? 1.5 : 1);
-const MAJOR_AWARD = /album of the year|mercury prize|polar music|best (new )?album|best rap album|best rock album|best jazz|best country album|best r&b album|best pop vocal album|best alternative/i;
+// Points per honour. Major awards (Album of the Year, Mercury…) count most;
+// genre awards and certifications from any one country count a little.
+const HONOR_POINTS = { registry: 10, "hall-of-fame": 7, award: 3, nomination: 1, list: 4 };
+const certPoints = label => (/diamond/i.test(label) ? 3 : /multi|double|triple|\d\s*[x×]\s*platinum/i.test(label) ? 2 : /platinum/i.test(label) ? 1.5 : 0.5);
+const MAJOR_AWARD = /grammy award for album of the year|mercury prize|polar music prize|brit award for (british )?album of the year|pulitzer prize for music/i;
 
 async function addWikidata(ids) {
   const batches = [];
@@ -308,45 +309,52 @@ function honorPoints(a) {
   let pts = 0;
   for (const h of a.honors || []) {
     if (h.kind === "certification") pts += certPoints(h.label);
-    else pts += HONOR_POINTS[h.kind] + (h.kind === "award" && MAJOR_AWARD.test(h.label) ? 3 : 0);
+    else pts += HONOR_POINTS[h.kind] + (h.kind === "award" && MAJOR_AWARD.test(h.label) ? 5 : 0);
   }
   return pts;
 }
 
-// Percentile (0–1) of each album's value within the year; albums without a
-// value get `missing`. Also stores the 1-based rank in a._rank[name].
-function percentiles(list, name, valueOf, missing = 0) {
+// Rank (1 = best) of each album for one signal within the year; ties share a rank.
+function rankBy(list, name, valueOf) {
   const have = list.filter(a => valueOf(a) != null).sort((x, y) => valueOf(y) - valueOf(x));
-  const pct = new Map();
   have.forEach((a, i) => {
-    const rank = i > 0 && valueOf(have[i - 1]) === valueOf(a) ? have[i - 1]._rank[name] : i + 1; // ties share a rank
-    a._rank[name] = rank;
-    pct.set(a.id, have.length > 1 ? 1 - (rank - 1) / (have.length - 1) : 1);
+    a._rank[name] = i > 0 && valueOf(have[i - 1]) === valueOf(a) ? have[i - 1]._rank[name] : i + 1;
   });
-  return a => (pct.has(a.id) ? pct.get(a.id) : missing);
+}
+
+const clip = x => Math.max(0, Math.min(1, x));
+const median = xs => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : 0; };
+
+// 0 at the year's median (or below), 1 for the year's best, on a log scale.
+function logScale(list, valueOf) {
+  const vals = list.map(valueOf).filter(v => v > 0);
+  const lo = Math.log10(Math.max(1, median(vals))), hi = Math.log10(Math.max(2, ...vals));
+  return a => (valueOf(a) > 0 && hi > lo ? clip((Math.log10(valueOf(a)) - lo) / (hi - lo)) : 0);
 }
 
 function scoreYear(list) {
   for (const a of list) a._rank = {};
   // Critic and community scores are pulled toward a typical value when based
-  // on few reviews/votes, so one 10/10 doesn't beat twenty 9/10s.
-  const critVal = a => (a.criticCount ? (a.critics * a.criticCount + 7.5) / (a.criticCount + 1) : null);
-  const commVal = a => (a.votes >= 3 && a.rating != null ? (a.rating * 2 * a.votes + 7 * 5) / (a.votes + 5) : null);
-  const p = {
-    listeners: percentiles(list, "listeners", a => (a.listeners > 0 ? a.listeners : null)),
-    wikipedias: percentiles(list, "wikipedias", a => (a.wikipedias > 0 ? a.wikipedias : null)),
-    critics: percentiles(list, "critics", critVal, MISSING_REVIEW),
-    community: percentiles(list, "community", commVal, MISSING_REVIEW),
-    honors: percentiles(list, "honors", a => (honorPoints(a) > 0 ? honorPoints(a) : null)),
-    sales: percentiles(list, "sales", a => a.sales || null),
-  };
+  // on few reviews/votes, so one 10/10 doesn't beat twenty 9/10s. Albums with
+  // no score at all get that typical value.
+  const critVal = a => (a.criticCount ? (a.critics * a.criticCount + 7.5 * 2) / (a.criticCount + 2) : null);
+  const commVal = a => (a.votes >= 3 && a.rating != null ? (a.rating * 2 * a.votes + 7 * 10) / (a.votes + 10) : null);
+  const listeners = logScale(list, a => a.listeners);
+  const wikipedias = logScale(list, a => a.wikipedias || 0);
+  rankBy(list, "listeners", a => (a.listeners > 0 ? a.listeners : null));
+  rankBy(list, "wikipedias", a => (a.wikipedias > 0 ? a.wikipedias : null));
+  rankBy(list, "critics", critVal);
+  rankBy(list, "community", commVal);
+  rankBy(list, "honors", a => (honorPoints(a) > 0 ? honorPoints(a) : null));
+  rankBy(list, "sales", a => a.sales || null);
   for (const a of list) {
-    // Honors and sales: most albums have none, so having any at all counts
-    // for half; the percentile among those that have some does the rest.
     const parts = {
-      listeners: p.listeners(a), wikipedias: p.wikipedias(a), critics: p.critics(a), community: p.community(a),
-      honors: a._rank.honors ? 0.5 + 0.5 * p.honors(a) : 0,
-      sales: a._rank.sales ? 0.5 + 0.5 * p.sales(a) : 0,
+      listeners: listeners(a),
+      wikipedias: wikipedias(a),
+      critics: clip(((critVal(a) ?? 7.5) - 6) / 4),
+      community: clip(((commVal(a) ?? 7) - 5) / 4.5),
+      honors: Math.min(1, Math.sqrt(honorPoints(a) / 12)),
+      sales: a.sales ? clip(Math.log10(a.sales / 1e5) / 2) : 0,
     };
     a.score = round1(100 * Object.entries(WEIGHTS).reduce((t, [k, w]) => t + w * parts[k], 0));
     a.commVal = commVal(a);
