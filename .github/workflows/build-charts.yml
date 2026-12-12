@@ -1,11 +1,18 @@
-# Rebuilds the "best albums by year" chart data from the latest MusicBrainz
-# data dump, ListenBrainz listener counts and Wikidata critic scores, and
-# commits it to the repo. It only runs when you start it: Actions tab ->
-# "Build album charts" -> "Run workflow".
+# Rebuilds the "best albums by year" charts from the latest MusicBrainz data
+# dump, ListenBrainz listener counts and Wikidata (Wikipedia coverage, awards,
+# registries, best-of lists, sales, critic scores), and commits them to the
+# repo. It only runs when you start it: Actions tab -> "Build album charts" ->
+# "Run workflow". Fill in "years" to try a few years first: that writes
+# reports/chart-preview.md and leaves the charts alone.
 name: Build album charts
 
 on:
-  workflow_dispatch: {}          # "Run workflow" button in the Actions tab
+  workflow_dispatch:             # "Run workflow" button in the Actions tab
+    inputs:
+      years:
+        description: "Preview only these years, e.g. 1965,1975,1985 (leave empty for a full rebuild)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -18,7 +25,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
 
@@ -45,16 +52,20 @@ jobs:
           curl -fsSL --retry 3 "${{ steps.dump.outputs.url }}" \
             | tar -xJO --wildcards -f - '*release-group' \
             | node scripts/build-charts.js --dump "${{ steps.dump.outputs.name }}"
+        env:
+          YEARS: ${{ inputs.years }}
 
       - name: Commit updated charts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/charts
+          git add data/charts reports
           if git diff --cached --quiet; then
             echo "Charts unchanged."
           else
-            git commit -m "Update album charts from MusicBrainz dump ${{ steps.dump.outputs.name }}"
+            if [ -n "$YEARS" ]; then msg="Chart preview for $YEARS"; else msg="Update album charts from MusicBrainz dump ${{ steps.dump.outputs.name }}"; fi
+            git commit -m "$msg"
+            git pull --rebase
             git push
             # A bot's push may not republish the site on its own, so ask Pages to rebuild.
             gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null \
@@ -63,3 +74,4 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ github.token }}
+          YEARS: ${{ inputs.years }}

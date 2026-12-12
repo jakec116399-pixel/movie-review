@@ -1,0 +1,103 @@
+# Chart data format
+
+Written by `scripts/build-charts.js` and `scripts/describe-albums.js`; read by `js/charts.js`.
+All files live in `data/` and are plain JSON served by GitHub Pages.
+
+## Chart size per year
+
+| Years        | Albums per year |
+|--------------|-----------------|
+| up to 1969   | 40              |
+| 1970–1979    | 60              |
+| 1980–1989    | 80              |
+| 1990 onward  | 100             |
+
+The same size applies to each genre list (a genre list may be shorter if fewer albums qualify).
+An album appears in every genre it belongs to.
+
+## `data/charts/timeline.json`
+
+```json
+{
+  "generatedAt": "2026-12-12T10:00:00Z",
+  "dump": "20261209-001001",
+  "method": "fusion",
+  "topN": { "1950": 40, "1970": 60, "1980": 80, "1990": 100 },
+  "genres": ["rock", "pop", "jazz", "..."],
+  "years": { "1967": { "all": "<album id>", "rock": "<album id>", "...": "..." } },
+  "albums": { "<album id>": { "...album object, see below..." } }
+}
+```
+
+`years[Y][genre]` is the #1 album of that year overall (`all`) or in that genre.
+`topN` maps the first year of each band to its chart size (look up the largest key <= year).
+
+## `data/charts/years/YYYY.json`
+
+```json
+{
+  "year": 1967,
+  "topN": 40,
+  "lists": { "all": ["<id>", "..."], "rock": ["<id>", "..."] },
+  "albums": { "<id>": { "...album object..." } }
+}
+```
+
+Each list is in **rank order** (index 0 = #1). The site shows them in release-date order with
+the rank as a badge.
+
+## Album object
+
+```json
+{
+  "id": "MusicBrainz release-group id",
+  "title": "Sgt. Pepper's Lonely Hearts Club Band",
+  "artist": "The Beatles",
+  "artistId": "MusicBrainz artist id or null",
+  "date": "1967-05-26",
+  "genres": ["psychedelic pop", "rock", "pop rock"],
+  "broad": ["rock", "pop"],
+  "score": 97.4,
+  "wikipedia": "https://en.wikipedia.org/wiki/Sgt._Pepper%27s_Lonely_Hearts_Club_Band",
+  "honors": [
+    { "label": "Grammy Award for Album of the Year", "kind": "award" },
+    { "label": "Grammy Award for Best Engineered Album", "kind": "nomination" },
+    { "label": "National Recording Registry", "kind": "registry" },
+    { "label": "Grammy Hall of Fame", "kind": "hall-of-fame" },
+    { "label": "Rolling Stone's 500 Greatest Albums of All Time", "kind": "list" },
+    { "label": "Diamond (RIAA)", "kind": "certification" }
+  ],
+  "metrics": {
+    "listeners":  { "value": 11433, "plays": 140000, "rank": 3 },
+    "wikipedias": { "value": 74, "rank": 1 },
+    "critics":    { "value": 9.4, "count": 6, "rank": 2 },
+    "community":  { "value": 9.1, "votes": 73, "rank": 1 },
+    "honors":     { "value": 23, "rank": 1 },
+    "sales":      { "value": 32000000, "rank": 1 }
+  }
+}
+```
+
+- `score` is 0–100, the album's combined chart score; lists are sorted by it.
+- Every `metrics` entry is optional (missing = no data). `rank` is the album's rank for that metric
+  among that year's candidates. `critics` and `community` values are out of 10.
+- `honors` may be empty. `kind` is one of `award`, `nomination`, `registry`, `hall-of-fame`, `list`,
+  `certification`.
+
+## `data/descriptions/YYYY.json`
+
+Written separately by `scripts/describe-albums.js` (AI summaries of Wikipedia articles), so the
+site loads it only when a card is flipped:
+
+```json
+{
+  "<album id>": {
+    "text": "Two or three sentences on the album's sound and influence.",
+    "source": "https://en.wikipedia.org/wiki/...",
+    "model": "claude-...",
+    "createdAt": "2026-12-12T10:00:00Z"
+  }
+}
+```
+
+A missing file or missing id means no description yet.

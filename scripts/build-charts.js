@@ -1,29 +1,30 @@
 #!/usr/bin/env node
-// Builds the "best albums by year" chart data from a MusicBrainz release-group
+// Builds the "best albums by year" charts from a MusicBrainz release-group
 // JSON dump (one JSON object per line), read from a file or from stdin.
 //
 //   node scripts/build-charts.js [path/to/release-group] [--dump NAME]
 //
-// Writes:
-//   data/charts/timeline.json   #1 album for every year, overall and per genre
-//   data/charts/years/YYYY.json top 10 for that year, overall and per genre
+// Environment:
+//   YEARS="1965,1975"   only build these years and write a preview report
+//                       (reports/chart-preview.md) instead of the charts
 //
-// Two ranking methods:
+// Writes data/charts/timeline.json, data/charts/years/YYYY.json (format in
+// docs/chart-data.md) and reports/chart-build.md (coverage numbers).
 //
-// 1. "listening" (years in LISTEN_YEARS, currently the 1960s): every studio
-//    album is scored by how many people play it on ListenBrainz, plus a bonus
-//    for replays, nudged up or down by critic scores (Wikidata) or MusicBrainz
-//    ratings where they exist. Listening data covers ~75% of albums, ratings
-//    only a few percent, so listening leads and ratings adjust.
-//
-// 2. "community" (all other years, for now): MusicBrainz community ratings
-//    (0–5 stars). Ratings are sparse
-// (the typical rated album has 4 votes), so albums need MIN_VOTES votes and at
-// least one genre or tag, and are ranked by a weighted score that pulls albums
-// with few votes toward the average (a "Bayesian average").
-// The genre requirement matters: in the Dec 2026 data, dozens of untagged
-// albums were rated a perfect 5 by the same small group of accounts, which
-// pushed real acclaim (Nevermind, OK Computer…) out of the top spot.
+// How albums are ranked ("fusion" method)
+// ----------------------------------------
+// 1. Every studio album from the dump (no live albums, compilations,
+//    soundtracks…) that someone has tagged or rated is a candidate.
+// 2. ListenBrainz says how many people listen to each candidate.
+// 3. The strongest candidates of each year (by listeners and ratings, plus the
+//    strongest per genre) are looked up on Wikidata: how many Wikipedias have
+//    an article, awards and nominations (Grammys, Mercury…), the National
+//    Recording Registry and Grammy Hall of Fame, best-of lists (Rolling Stone
+//    500, 1001 Albums…), certifications and sales, and critic review scores.
+// 4. Each signal becomes a 0–1 percentile within the album's year, and the
+//    weighted sum (× 100) is the chart score. Albums Wikidata calls a
+//    compilation, live album or soundtrack are dropped, and one artist can
+//    take at most a few places per list.
 
 const fs = require("fs");
 const path = require("path");
@@ -31,18 +32,21 @@ const readline = require("readline");
 
 const FIRST_YEAR = 1950;
 const LAST_YEAR = new Date().getFullYear();
-const MIN_VOTES = 6;
-const PRIOR_VOTES = 25; // how many "average" votes every album starts with
-const TOP_N = 10;
+const TOP_N = { 1950: 40, 1970: 60, 1980: 80, 1990: 100 };
+const topNFor = y => TOP_N[Math.max(...Object.keys(TOP_N).map(Number).filter(k => k <= y))];
+const artistCapFor = n => (n <= 40 ? 2 : 3);
 
-// Years ranked by the listening method, e.g. "1960-1969". Widen once happy.
-const [LISTEN_FROM, LISTEN_TO] = (process.env.LISTEN_YEARS || "1960-1969").split("-").map(Number);
-const isListenYear = y => y >= LISTEN_FROM && y <= LISTEN_TO;
-const LISTEN_TOP_N = 10;
-const MIN_LISTENERS = 10;
-const UA = "listenography-charts/0.2 (personal music site; GitHub Actions)";
+// How much each signal counts (sums to 1).
+const WEIGHTS = { listeners: 0.30, wikipedias: 0.25, honors: 0.17, critics: 0.13, community: 0.10, sales: 0.05 };
+// Percentile used when an album has no critic or community score at all: a bit
+// below the middle, so missing data neither sinks nor lifts an album much.
+const MISSING_REVIEW = 0.35;
+
+const SAMPLE_YEARS = process.env.YEARS ? new Set(process.env.YEARS.split(",").map(s => Number(s.trim()))) : null;
+const UA = "listenography-charts/0.3 (personal music site; GitHub Actions)";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const isChristmas = (title, genres) => /\bchristmas\b|\bxmas\b/i.test(title) || genres.some(g => /christmas|holiday/.test(g));
+const COMPILATION_TITLE = /\b(greatest hits|best of|the very best|golden hits|all the hits|biggest hits|super hits|hit collection|the essential|anthology|the (definitive |ultimate |complete )?collection|the singles|\d+ (greatest|golden) hits)\b/i;
 
 // Broad genres offered in the dropdown. An album counts as a genre if one of
 // its MusicBrainz genres is that name or contains it as a word
@@ -57,113 +61,136 @@ const args = process.argv.slice(2);
 const dumpIdx = args.indexOf("--dump");
 const dumpName = dumpIdx >= 0 ? args.splice(dumpIdx, 2)[1] : null;
 const inputPath = args[0];
-const outDir = path.join(__dirname, "..", "data", "charts");
+const root = path.join(__dirname, "..");
+const outDir = path.join(root, "data", "charts");
+const reportPath = path.join(root, "reports", SAMPLE_YEARS ? "chart-preview.md" : "chart-build.md");
 
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const genreTests = GENRES.map(g => [g, new RegExp(`(^|[^a-z&])${escapeRe(g)}($|[^a-z&])`)]);
+const genreTests = GENRES.map(g => new RegExp(`(^|[^a-z&])${escapeRe(g)}($|[^a-z&])`));
 
 function genresOf(rg) {
   // Prefer official genres; fall back to free-form tags.
-  const list = (rg.genres && rg.genres.length ? rg.genres : rg.tags || [])
+  return (rg.genres && rg.genres.length ? rg.genres : rg.tags || [])
     .filter(x => x && x.name && (x.count ?? 1) > 0)
     .sort((a, b) => (b.count ?? 0) - (a.count ?? 0))
     .slice(0, 6)
     .map(x => x.name.toLowerCase());
-  return list;
 }
 
-const candidates = []; // { year, score, album } for community-ranked years
-const listenAlbums = new Map(); // id -> { year, album } for listening-ranked years
-let lines = 0, kept = 0, bad = 0;
+// ---------- 1. Read the dump ----------
+
+const albums = new Map(); // id -> candidate
+let lines = 0, bad = 0, studio = 0;
 
 function consider(rg) {
   if (rg["primary-type"] !== "Album") return;
-  if ((rg["secondary-types"] || []).length) return; // skip live, compilations, soundtracks…
+  if ((rg["secondary-types"] || []).length) return; // live, compilation, soundtrack…
   const date = rg["first-release-date"] || "";
   const year = Number(date.slice(0, 4));
   if (!(year >= FIRST_YEAR && year <= LAST_YEAR)) return;
+  if (SAMPLE_YEARS && !SAMPLE_YEARS.has(year)) return;
+  studio++;
   const rating = rg.rating || {};
   const votes = rating["votes-count"] || 0;
-  const credit = rg["artist-credit"] || [];
   const genres = genresOf(rg);
-
-  if (isListenYear(year)) {
-    // Keep every studio album; listening data decides later.
-    if (isChristmas(rg.title || "", genres)) return;
-    listenAlbums.set(rg.id, {
-      year,
-      album: {
-        id: rg.id,
-        title: rg.title,
-        artist: credit.map(c => (c.name || c.artist?.name || "") + (c.joinphrase || "")).join("") || "Unknown artist",
-        artistId: credit[0]?.artist?.id || null,
-        date,
-        method: "listening",
-        genres: genres.slice(0, 3),
-        broad: GENRES.filter((g, i) => genres.some(name => genreTests[i][1].test(name))),
-        rating: rating.value != null ? Math.round(Number(rating.value) * 100) / 100 : null,
-        votes,
-        listeners: null,
-        plays: null,
-        critics: null,   // average critic score out of 10
-        criticCount: 0,
-      },
-    });
-    kept++;
-    return;
-  }
-
-  if (rating.value == null || votes < MIN_VOTES) return;
-  if (!genres.length) return; // nobody tagged it: usually a sign of drive-by ratings
-  candidates.push({
+  if (!genres.length && !votes) return; // nobody has tagged or rated it
+  const title = rg.title || "";
+  if (isChristmas(title, genres) || COMPILATION_TITLE.test(title)) return;
+  const credit = rg["artist-credit"] || [];
+  albums.set(rg.id, {
+    id: rg.id,
+    title,
+    artist: credit.map(c => (c.name || c.artist?.name || "") + (c.joinphrase || "")).join("") || "Unknown artist",
+    artistId: credit[0]?.artist?.id || null,
     year,
-    value: Number(rating.value),
+    date,
+    genres: genres.slice(0, 3),
+    broad: GENRES.filter((g, i) => genres.some(name => genreTests[i].test(name))),
+    rating: rating.value != null ? Number(rating.value) : null,
     votes,
-    album: {
-      id: rg.id,
-      title: rg.title,
-      artist: credit.map(c => (c.name || c.artist?.name || "") + (c.joinphrase || "")).join("") || "Unknown artist",
-      artistId: credit[0]?.artist?.id || null,
-      date,
-      rating: Math.round(Number(rating.value) * 100) / 100,
-      votes,
-      method: "community",
-      genres: genres.slice(0, 3),
-      broad: GENRES.filter((g, i) => genres.some(name => genreTests[i][1].test(name))),
-    },
+    listeners: 0, plays: 0,
   });
-  kept++;
 }
 
+// ---------- HTTP helpers ----------
 
-// ---------- Listening method: ListenBrainz + Wikidata ----------
-
-async function postJson(url, body, headers, label) {
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const res = await fetch(url, { method: "POST", headers: { "User-Agent": UA, ...headers }, body });
-    if (res.ok) return { res, data: await res.json() };
-    if (res.status !== 429 && res.status < 500) throw new Error(`${label} returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
+async function request(url, opts, label) {
+  for (let attempt = 0; attempt < 6; attempt++) {
+    let res;
+    try {
+      res = await fetch(url, { ...opts, headers: { "User-Agent": UA, ...(opts.headers || {}) } });
+    } catch (err) {
+      await sleep(5000 * (attempt + 1));
+      continue;
+    }
+    if (res.ok) return res;
+    if (res.status !== 429 && res.status < 500) throw new Error(`${label} returned ${res.status}: ${(await res.text()).slice(0, 300)}`);
     const wait = Number(res.headers.get("Retry-After")) || Number(res.headers.get("X-RateLimit-Reset-In")) || 5 * (attempt + 1);
     await sleep(wait * 1000);
   }
   throw new Error(`${label} kept refusing requests`);
 }
 
+async function pool(items, size, worker) {
+  let next = 0;
+  await Promise.all(Array.from({ length: size }, async () => {
+    while (next < items.length) await worker(items[next++]);
+  }));
+}
+
+// ---------- 2. ListenBrainz listeners ----------
+
 async function addListeners() {
-  const ids = [...listenAlbums.keys()];
+  const ids = [...albums.keys()];
+  let done = 0;
   for (let i = 0; i < ids.length; i += 100) {
-    const { res, data } = await postJson("https://api.listenbrainz.org/1/popularity/release-group",
-      JSON.stringify({ release_group_mbids: ids.slice(i, i + 100) }), { "Content-Type": "application/json" }, "ListenBrainz");
+    const res = await request("https://api.listenbrainz.org/1/popularity/release-group",
+      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ release_group_mbids: ids.slice(i, i + 100) }) }, "ListenBrainz");
+    const data = await res.json();
     for (const row of Array.isArray(data) ? data : []) {
-      const entry = listenAlbums.get(row.release_group_mbid);
-      if (!entry) continue;
-      entry.album.listeners = row.total_user_count ?? null;
-      entry.album.plays = row.total_listen_count ?? null;
+      const a = albums.get(row.release_group_mbid);
+      if (!a) continue;
+      a.listeners = row.total_user_count || 0;
+      a.plays = row.total_listen_count || 0;
     }
     const left = Number(res.headers.get("X-RateLimit-Remaining"));
-    await sleep(left === 0 ? (Number(res.headers.get("X-RateLimit-Reset-In")) || 5) * 1000 : 300);
-    if ((i / 100) % 50 === 0) console.error(`…ListenBrainz: ${Math.min(i + 100, ids.length)} of ${ids.length} albums`);
+    if (left === 0) await sleep((Number(res.headers.get("X-RateLimit-Reset-In")) || 5) * 1000);
+    if (++done % 500 === 0) console.error(`…ListenBrainz: ${done * 100} of ${ids.length} albums`);
   }
+}
+
+// ---------- 3. Shortlist ----------
+
+// Rough strength used only to decide which albums are worth looking up on Wikidata.
+const prelim = a => Math.log10(1 + a.listeners) + 0.5 * Math.log10(1 + a.votes);
+
+function groupByYear(list) {
+  const m = new Map();
+  for (const a of list) {
+    if (!m.has(a.year)) m.set(a.year, []);
+    m.get(a.year).push(a);
+  }
+  return m;
+}
+
+function shortlist() {
+  const keep = new Set();
+  for (const [year, list] of groupByYear([...albums.values()])) {
+    const n = topNFor(year);
+    list.sort((x, y) => prelim(y) - prelim(x));
+    list.slice(0, Math.max(800, 8 * n)).forEach(a => keep.add(a.id));
+    for (const g of GENRES) list.filter(a => a.broad.includes(g)).slice(0, 3 * n).forEach(a => keep.add(a.id));
+  }
+  return [...keep];
+}
+
+// ---------- 4. Wikidata ----------
+
+async function sparql(query) {
+  const res = await request("https://query.wikidata.org/sparql",
+    { method: "POST", body: new URLSearchParams({ query }),
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/sparql-results+json" } }, "Wikidata");
+  return (await res.json()).results.bindings;
 }
 
 const GRADES = { "A+": 10, A: 9.3, "A-": 8.7, "B+": 8.3, B: 7.7, "B-": 7.3, "C+": 6.7, C: 6.3, "C-": 5.7, "D+": 5.3, D: 4.7, "D-": 4.3, E: 2, F: 2 };
@@ -195,18 +222,66 @@ function parseScore(raw, by = "") {
   return null;
 }
 
-async function addCritics() {
-  const ids = [...listenAlbums.keys()];
-  const scores = new Map(); // id -> [{ by, raw, score }]
-  for (let i = 0; i < ids.length; i += 200) {
-    const query = `SELECT ?rgid ?score ?byLabel WHERE {
-      VALUES ?rgid { ${ids.slice(i, i + 200).map(id => `"${id}"`).join(" ")} }
-      ?item wdt:P436 ?rgid . ?item p:P444 ?st . ?st ps:P444 ?score .
-      OPTIONAL { ?st pq:P447 ?by . }
-      SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }`;
-    const { data } = await postJson("https://query.wikidata.org/sparql", new URLSearchParams({ query }),
-      { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/sparql-results+json" }, "Wikidata");
-    for (const b of data.results.bindings) {
+const NOT_STUDIO = /compilation|greatest hits|live album|soundtrack|remix album|box set|video album|extended play|cover album|tribute album/i;
+const LISTY = /greatest|best albums|best \d+|\b\d{2,4} albums|1001|essential|all time|top \d+|must hear|definitive|classic albums|albums of the (decade|year|century)/i;
+
+function honorKind(prop, label) {
+  if (/national recording registry/i.test(label)) return "registry";
+  if (/hall of fame/i.test(label)) return "hall-of-fame";
+  if (prop === "P1411") return "nomination";
+  if (/certification|^(gold|platinum|diamond|multi-platinum)\b|\b(gold|platinum|diamond) (record|album|disc)\b/i.test(label)) return "certification";
+  if (prop === "P166") return "award";
+  if (LISTY.test(label)) return "list";
+  return null; // other "part of"/"described by" entries, e.g. encyclopedias
+}
+
+const HONOR_POINTS = { registry: 10, "hall-of-fame": 7, award: 5, nomination: 2, list: 3 };
+const certPoints = label => (/diamond/i.test(label) ? 5 : /multi|\d\s*[x×]\s*platinum/i.test(label) ? 4 : /platinum/i.test(label) ? 3 : /gold/i.test(label) ? 1.5 : 1);
+const MAJOR_AWARD = /album of the year|mercury prize|polar music|best (new )?album|best rap album|best rock album|best jazz|best country album|best r&b album|best pop vocal album|best alternative/i;
+
+async function addWikidata(ids) {
+  const batches = [];
+  for (let i = 0; i < ids.length; i += 250) batches.push(ids.slice(i, i + 250));
+  let done = 0;
+  await pool(batches, 3, async batch => {
+    const values = `VALUES ?rgid { ${batch.map(id => `"${id}"`).join(" ")} }`;
+    const basics = await sparql(`SELECT ?rgid ?links ?article (GROUP_CONCAT(DISTINCT ?typeLabel; separator="|") AS ?types) WHERE {
+        ${values} ?item wdt:P436 ?rgid ; wikibase:sitelinks ?links .
+        OPTIONAL { ?article schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
+        OPTIONAL { ?item wdt:P31 ?type . ?type rdfs:label ?typeLabel . FILTER(lang(?typeLabel) = "en") }
+      } GROUP BY ?rgid ?links ?article`);
+    const statements = await sparql(`SELECT ?rgid ?p ?vLabel WHERE {
+        ${values} VALUES ?p { wdt:P166 wdt:P1411 wdt:P361 wdt:P1343 wdt:P1435 }
+        ?item wdt:P436 ?rgid ; ?p ?v . ?v rdfs:label ?vLabel . FILTER(lang(?vLabel) = "en")
+      }`);
+    const units = await sparql(`SELECT ?rgid (MAX(?u) AS ?units) WHERE { ${values} ?item wdt:P436 ?rgid ; wdt:P2664 ?u . } GROUP BY ?rgid`);
+    const reviews = await sparql(`SELECT ?rgid ?score ?byLabel WHERE {
+        ${values} ?item wdt:P436 ?rgid . ?item p:P444 ?st . ?st ps:P444 ?score .
+        OPTIONAL { ?st pq:P447 ?by . ?by rdfs:label ?byLabel . FILTER(lang(?byLabel) = "en") }
+      }`);
+    for (const b of basics) {
+      const a = albums.get(b.rgid.value);
+      if (!a) continue;
+      a.wikipedias = Math.max(a.wikipedias || 0, Number(b.links.value) || 0);
+      if (b.article) a.wikipedia = b.article.value;
+      const types = (b.types?.value || "").split("|");
+      if (types.some(t => NOT_STUDIO.test(t)) && !types.some(t => /studio album/i.test(t))) a.notStudio = true;
+    }
+    for (const b of statements) {
+      const a = albums.get(b.rgid.value);
+      if (!a) continue;
+      const label = b.vLabel.value;
+      const kind = honorKind(b.p.value.split("/").pop(), label);
+      if (!kind) continue;
+      a.honors = a.honors || [];
+      if (!a.honors.some(h => h.label === label && h.kind === kind)) a.honors.push({ label, kind });
+    }
+    for (const b of units) {
+      const a = albums.get(b.rgid.value);
+      if (a) a.sales = Number(b.units.value) || null;
+    }
+    const scores = new Map();
+    for (const b of reviews) {
       const by = b.byLabel?.value || "";
       const score = parseScore(b.score.value, by);
       if (score == null) continue;
@@ -214,109 +289,208 @@ async function addCritics() {
       if (!list.some(x => x.by === by && x.raw === b.score.value)) list.push({ by, raw: b.score.value, score });
       scores.set(b.rgid.value, list);
     }
-    await sleep(1000);
-  }
-  for (const [id, list] of scores) {
-    const a = listenAlbums.get(id).album;
-    a.criticCount = list.length;
-    a.critics = Math.round((list.reduce((t, x) => t + x.score, 0) / list.length) * 10) / 10;
-  }
+    for (const [id, list] of scores) {
+      const a = albums.get(id);
+      if (!a) continue;
+      a.criticCount = list.length;
+      a.critics = list.reduce((t, x) => t + x.score, 0) / list.length;
+    }
+    await sleep(300);
+    if (++done % 40 === 0) console.error(`…Wikidata: ${Math.min(done * 250, ids.length)} of ${ids.length} albums`);
+  });
 }
 
-// Score = how many people listen (log scale, so 100 -> 1,000 counts as much as
-// 1,000 -> 10,000) + half the log of plays per listener (replays mean people
-// love it) + a nudge from ratings where known. Christmas albums are excluded.
-function scoreListening() {
-  const all = [...listenAlbums.values()];
-  for (const { album: a } of all) {
-    a.quality = a.critics ?? (a.votes >= 3 && a.rating != null ? Math.round(a.rating * 20) / 10 : null);
+// ---------- 5. Score ----------
+
+const round1 = x => Math.round(x * 10) / 10;
+
+function honorPoints(a) {
+  let pts = 0;
+  for (const h of a.honors || []) {
+    if (h.kind === "certification") pts += certPoints(h.label);
+    else pts += HONOR_POINTS[h.kind] + (h.kind === "award" && MAJOR_AWARD.test(h.label) ? 3 : 0);
   }
-  const rated = all.filter(e => e.album.quality != null);
-  const meanQuality = rated.length ? rated.reduce((t, e) => t + e.album.quality, 0) / rated.length : 7.5;
-  const scored = [];
-  for (const e of all) {
-    const a = e.album;
-    if (!(a.listeners >= MIN_LISTENERS)) continue;
-    const replay = Math.log10(Math.max(1, (a.plays || 0) / a.listeners));
-    e.score = Math.log10(a.listeners) + 0.5 * replay + (a.quality != null ? 0.15 * (a.quality - meanQuality) : 0);
-    scored.push(e);
+  return pts;
+}
+
+// Percentile (0–1) of each album's value within the year; albums without a
+// value get `missing`. Also stores the 1-based rank in a._rank[name].
+function percentiles(list, name, valueOf, missing = 0) {
+  const have = list.filter(a => valueOf(a) != null).sort((x, y) => valueOf(y) - valueOf(x));
+  const pct = new Map();
+  have.forEach((a, i) => {
+    const rank = i > 0 && valueOf(have[i - 1]) === valueOf(a) ? have[i - 1]._rank[name] : i + 1; // ties share a rank
+    a._rank[name] = rank;
+    pct.set(a.id, have.length > 1 ? 1 - (rank - 1) / (have.length - 1) : 1);
+  });
+  return a => (pct.has(a.id) ? pct.get(a.id) : missing);
+}
+
+function scoreYear(list) {
+  for (const a of list) a._rank = {};
+  // Critic and community scores are pulled toward a typical value when based
+  // on few reviews/votes, so one 10/10 doesn't beat twenty 9/10s.
+  const critVal = a => (a.criticCount ? (a.critics * a.criticCount + 7.5) / (a.criticCount + 1) : null);
+  const commVal = a => (a.votes >= 3 && a.rating != null ? (a.rating * 2 * a.votes + 7 * 5) / (a.votes + 5) : null);
+  const p = {
+    listeners: percentiles(list, "listeners", a => (a.listeners > 0 ? a.listeners : null)),
+    wikipedias: percentiles(list, "wikipedias", a => (a.wikipedias > 0 ? a.wikipedias : null)),
+    critics: percentiles(list, "critics", critVal, MISSING_REVIEW),
+    community: percentiles(list, "community", commVal, MISSING_REVIEW),
+    honors: percentiles(list, "honors", a => (honorPoints(a) > 0 ? honorPoints(a) : null)),
+    sales: percentiles(list, "sales", a => a.sales || null),
+  };
+  for (const a of list) {
+    // Honors and sales: most albums have none, so having any at all counts
+    // for half; the percentile among those that have some does the rest.
+    const parts = {
+      listeners: p.listeners(a), wikipedias: p.wikipedias(a), critics: p.critics(a), community: p.community(a),
+      honors: a._rank.honors ? 0.5 + 0.5 * p.honors(a) : 0,
+      sales: a._rank.sales ? 0.5 + 0.5 * p.sales(a) : 0,
+    };
+    a.score = round1(100 * Object.entries(WEIGHTS).reduce((t, [k, w]) => t + w * parts[k], 0));
+    a.commVal = commVal(a);
   }
-  scored.sort((x, y) => y.score - x.score);
-  console.error(`Listening method: ${all.length} albums, ${all.filter(e => e.album.listeners > 0).length} with listeners, ` +
-    `${all.filter(e => e.album.criticCount).length} with critic scores, ${scored.length} eligible (${MIN_LISTENERS}+ listeners)`);
-  return scored;
+  list.sort((x, y) => y.score - x.score || y.listeners - x.listeners);
+}
+
+function publicAlbum(a) {
+  const m = {};
+  if (a.listeners) m.listeners = { value: a.listeners, plays: a.plays, rank: a._rank.listeners };
+  if (a.wikipedias) m.wikipedias = { value: a.wikipedias, rank: a._rank.wikipedias };
+  if (a.criticCount) m.critics = { value: round1(a.critics), count: a.criticCount, rank: a._rank.critics };
+  if (a.commVal != null) m.community = { value: round1(a.rating * 2), votes: a.votes, rank: a._rank.community };
+  if (a._rank.honors) m.honors = { value: round1(honorPoints(a)), rank: a._rank.honors };
+  if (a.sales) m.sales = { value: a.sales, rank: a._rank.sales };
+  const order = { registry: 0, "hall-of-fame": 1, award: 2, list: 3, nomination: 4, certification: 5 };
+  return {
+    id: a.id, title: a.title, artist: a.artist, artistId: a.artistId, date: a.date,
+    genres: a.genres, broad: a.broad, score: a.score,
+    wikipedia: a.wikipedia || null,
+    honors: (a.honors || []).sort((x, y) => order[x.kind] - order[y.kind]),
+    metrics: m,
+  };
+}
+
+// Top n of a ranked list, with at most a few albums per artist.
+function pick(list, n) {
+  const cap = artistCapFor(n), perArtist = new Map(), out = [];
+  for (const a of list) {
+    const key = a.artistId || a.artist;
+    if ((perArtist.get(key) || 0) >= cap) continue;
+    perArtist.set(key, (perArtist.get(key) || 0) + 1);
+    out.push(a);
+    if (out.length === n) break;
+  }
+  return out;
+}
+
+// ---------- main ----------
+
+const mins = t => Math.round((Date.now() - t) / 60000);
+const pctOf = (k, n) => (n ? `${Math.round((100 * k) / n)}%` : "–");
+
+function yearReport(year, candidates, top) {
+  const count = f => top.filter(f).length;
+  const out = [
+    `## ${year}`,
+    "",
+    `${candidates.length} candidates. Of the top ${top.length}: listeners ${pctOf(count(a => a.listeners), top.length)}, ` +
+      `Wikipedia ${pctOf(count(a => a.wikipedias), top.length)}, critic scores ${pctOf(count(a => a.criticCount), top.length)}, ` +
+      `MusicBrainz ratings ${pctOf(count(a => a.commVal != null), top.length)}, honors ${pctOf(count(a => a._rank.honors), top.length)}, ` +
+      `sales ${pctOf(count(a => a.sales), top.length)}, English Wikipedia article ${pctOf(count(a => a.wikipedia), top.length)}.`,
+    "",
+    "| # | Album | Score | Listeners | Wikipedias | Critics | Honors |",
+    "|---|---|---|---|---|---|---|",
+  ];
+  top.slice(0, 25).forEach((a, i) => out.push(
+    `| ${i + 1} | ${a.artist.replace(/\|/g, "/")} — ${a.title.replace(/\|/g, "/")} | ${a.score} | ${a.listeners || ""} | ${a.wikipedias || ""} | ` +
+    `${a.criticCount ? `${round1(a.critics)} (${a.criticCount})` : ""} | ${(a.honors || []).filter(h => h.kind !== "nomination").map(h => h.label).slice(0, 3).join("; ").replace(/\|/g, "/")} |`));
+  out.push("");
+  return out.join("\n");
 }
 
 async function main() {
+  const started = Date.now();
   const input = inputPath ? fs.createReadStream(inputPath) : process.stdin;
   const rl = readline.createInterface({ input, crlfDelay: Infinity });
   for await (const line of rl) {
     if (!line.trim()) continue;
     lines++;
     try { consider(JSON.parse(line)); } catch { bad++; }
-    if (lines % 500000 === 0) console.error(`…${lines.toLocaleString()} release groups read, ${kept.toLocaleString()} albums kept`);
+    if (lines % 500000 === 0) console.error(`…${lines.toLocaleString()} release groups read, ${albums.size.toLocaleString()} candidates`);
   }
   if (!lines) throw new Error("No input lines read. Is the dump path right?");
-  if (!kept) throw new Error(`Read ${lines} lines but found no usable albums. The dump format may have changed.`);
+  if (!albums.size) throw new Error(`Read ${lines} lines but found no usable albums. The dump format may have changed.`);
+  console.error(`Dump: ${lines.toLocaleString()} release groups, ${studio.toLocaleString()} studio albums, ${albums.size.toLocaleString()} tagged or rated candidates`);
 
-  let listenRanked = [];
-  if (listenAlbums.size) {
-    await addListeners();
-    await addCritics();
-    listenRanked = scoreListening();
-    // Refuse to publish if ListenBrainz gave us nothing usable (the old charts stay up).
-    if (listenRanked.length < 20) throw new Error(`Only ${listenRanked.length} albums had listening data; not publishing.`);
-  }
+  await addListeners();
+  const withListeners = [...albums.values()].filter(a => a.listeners > 0).length;
+  if (withListeners < 100) throw new Error(`Only ${withListeners} albums had ListenBrainz data; not publishing.`);
+  console.error(`ListenBrainz: ${withListeners.toLocaleString()} candidates have listeners (${mins(started)} min so far)`);
 
-  // Weighted score: albums with few votes are pulled toward the overall mean.
-  const mean = candidates.length ? candidates.reduce((s, c) => s + c.value, 0) / candidates.length : 0;
-  for (const c of candidates) c.score = (c.votes * c.value + PRIOR_VOTES * mean) / (c.votes + PRIOR_VOTES);
-  candidates.sort((a, b) => b.score - a.score || b.votes - a.votes);
+  const short = shortlist();
+  console.error(`Shortlist for Wikidata: ${short.length.toLocaleString()} albums`);
+  await addWikidata(short);
+  console.error(`Wikidata done (${mins(started)} min so far)`);
 
-  const byYear = new Map();
-  for (const c of [...candidates, ...listenRanked]) {
-    if (!byYear.has(c.year)) byYear.set(c.year, []);
-    byYear.get(c.year).push(c);
-  }
+  const shortSet = new Set(short);
+  const byYear = groupByYear([...albums.values()].filter(a => shortSet.has(a.id) && !a.notStudio));
+  const years = [...byYear.keys()].sort((a, b) => a - b);
 
-  fs.rmSync(outDir, { recursive: true, force: true });
-  fs.mkdirSync(path.join(outDir, "years"), { recursive: true });
-
-  const timeline = { generatedAt: new Date().toISOString(), dump: dumpName, minVotes: MIN_VOTES,
-    listenYears: listenAlbums.size ? [LISTEN_FROM, LISTEN_TO] : null, genres: [], years: {}, albums: {} };
+  const timeline = { generatedAt: new Date().toISOString(), dump: dumpName, method: "fusion", topN: TOP_N, genres: [], years: {}, albums: {} };
   const genreYears = Object.fromEntries(GENRES.map(g => [g, 0]));
+  const yearFiles = {};
+  const report = [];
 
-  for (let year = FIRST_YEAR; year <= LAST_YEAR; year++) {
-    const list = byYear.get(year) || [];
-    if (!list.length) continue;
-    const n = isListenYear(year) ? LISTEN_TOP_N : TOP_N;
-    const lists = { all: list.slice(0, n) };
+  for (const year of years) {
+    const list = byYear.get(year);
+    scoreYear(list);
+    const n = topNFor(year);
+    const lists = { all: pick(list, n) };
     for (const g of GENRES) {
-      const inGenre = list.filter(c => c.album.broad.includes(g)).slice(0, n);
-      if (inGenre.length) { lists[g] = inGenre; genreYears[g]++; }
+      const inGenre = pick(list.filter(a => a.broad.includes(g)), n);
+      if (inGenre.length >= 3) { lists[g] = inGenre; genreYears[g]++; }
     }
-
-    const yearFile = { year, method: isListenYear(year) ? "listening" : "community", lists: {}, albums: {} };
+    const yearFile = { year, topN: n, lists: {}, albums: {} };
     timeline.years[year] = {};
     for (const [key, items] of Object.entries(lists)) {
-      yearFile.lists[key] = items.map(c => c.album.id);
-      for (const c of items) yearFile.albums[c.album.id] = c.album;
-      timeline.years[year][key] = items[0].album.id;
-      timeline.albums[items[0].album.id] = items[0].album;
+      yearFile.lists[key] = items.map(a => a.id);
+      for (const a of items) yearFile.albums[a.id] = yearFile.albums[a.id] || publicAlbum(a);
+      timeline.years[year][key] = items[0].id;
+      timeline.albums[items[0].id] = yearFile.albums[items[0].id];
     }
-    fs.writeFileSync(path.join(outDir, "years", `${year}.json`), JSON.stringify(yearFile));
+    yearFiles[year] = yearFile;
+    report.push(yearReport(year, list, lists.all));
   }
+  timeline.genres = GENRES.filter(g => genreYears[g] >= 5 || (SAMPLE_YEARS && genreYears[g] > 0));
 
-  // Only offer genres that have albums in a reasonable number of years.
-  timeline.genres = GENRES.filter(g => genreYears[g] >= 5);
+  const unique = new Set(Object.values(yearFiles).flatMap(f => Object.keys(f.albums)));
+  const inMain = new Set(Object.values(yearFiles).flatMap(f => f.lists.all));
+  const header = [
+    `# ${SAMPLE_YEARS ? "Chart preview" : "Chart build"}, ${new Date().toISOString().slice(0, 10)}`,
+    "",
+    `Dump ${dumpName || "(local file)"}: ${lines.toLocaleString()} release groups, ${studio.toLocaleString()} studio albums, ` +
+      `${albums.size.toLocaleString()} tagged or rated candidates, ${withListeners.toLocaleString()} with ListenBrainz listeners, ` +
+      `${short.length.toLocaleString()} looked up on Wikidata. Took ${mins(started)} minutes.`,
+    "",
+    `Charted albums: ${inMain.size.toLocaleString()} in the main lists, ${unique.size.toLocaleString()} including genre lists.`,
+    "",
+    `Weights: ${Object.entries(WEIGHTS).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}.`,
+    "",
+  ];
+  fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+  fs.writeFileSync(reportPath, header.concat(report).join("\n") + "\n");
+
+  if (SAMPLE_YEARS) {
+    console.error(`Preview written to ${path.relative(root, reportPath)}; charts left unchanged.`);
+    return;
+  }
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(path.join(outDir, "years"), { recursive: true });
+  for (const [year, file] of Object.entries(yearFiles)) fs.writeFileSync(path.join(outDir, "years", `${year}.json`), JSON.stringify(file));
   fs.writeFileSync(path.join(outDir, "timeline.json"), JSON.stringify(timeline));
-
-  console.error(`Done: ${lines.toLocaleString()} release groups read (${bad} unreadable), ${kept.toLocaleString()} rated albums, ` +
-    `${Object.keys(timeline.years).length} years, genres: ${timeline.genres.join(", ")}`);
-  for (let y = LISTEN_FROM; y <= LISTEN_TO; y++) {
-    const ids = timeline.years[y] ? JSON.parse(fs.readFileSync(path.join(outDir, "years", `${y}.json`))).lists.all : [];
-    console.error(`  ${y}: ${ids.length} albums in the main chart`);
-  }
+  console.error(`Done: ${years.length} years, genres: ${timeline.genres.join(", ")} (${mins(started)} min)`);
 }
 
-main().catch(err => { console.error(err.message); process.exit(1); });
+main().catch(err => { console.error(err.stack || err.message); process.exit(1); });
