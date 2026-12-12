@@ -27,6 +27,8 @@
 //    an article, awards and nominations (Grammys, Mercury…), the National
 //    Recording Registry and Grammy Hall of Fame, best-of lists (Rolling Stone
 //    500, 1001 Albums…), certifications and sales, and critic review scores.
+//    Their English Wikipedia articles add the "Professional ratings" review
+//    scores and the best-of lists and honours the article mentions.
 // 4. Each signal becomes a 0–1 value (listeners and Wikipedia coverage on a
 //    log scale from the year's median to its best album, so a big lead still
 //    counts), and the weighted sum (× 100) is the chart score. Albums Wikidata calls a
@@ -306,13 +308,155 @@ async function addWikidata(ids) {
     }
     for (const [id, list] of scores) {
       const a = albums.get(id);
-      if (!a) continue;
-      a.criticCount = list.length;
-      a.critics = list.reduce((t, x) => t + x.score, 0) / list.length;
+      if (a) addReviews(a, list.map(x => ({ by: x.by, score: x.score })));
     }
     await sleep(300);
     if (++done % 40 === 0) console.error(`…Wikidata: ${Math.min(done * 250, ids.length)} of ${ids.length} albums`);
   });
+}
+
+// Critic reviews from all sources, one per publication.
+const reviewerKey = by => by.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, "");
+function addReviews(a, list) {
+  a.reviews = a.reviews || [];
+  for (const r of list) {
+    const key = reviewerKey(r.by);
+    if (r.score == null || (key && a.reviews.some(x => reviewerKey(x.by) === key))) continue;
+    a.reviews.push({ by: r.by, score: Math.round(r.score * 100) / 100 });
+  }
+  a.criticCount = a.reviews.length;
+  a.critics = a.reviews.length ? a.reviews.reduce((t, x) => t + x.score, 0) / a.reviews.length : undefined;
+}
+
+// ---------- 4b. Wikipedia: review scores and best-of lists ----------
+// Most English album articles have a "Professional ratings" box (AllMusic,
+// Rolling Stone, Pitchfork, Christgau…), and their text says when an album was
+// named in Rolling Stone's 500 Greatest Albums, 1001 Albums You Must Hear…
+
+// Finds "{{Name ...}}" templates in wikitext, handling nested templates.
+function templates(text, nameRe) {
+  const out = [];
+  const re = new RegExp(`\\{\\{\\s*(${nameRe})\\s*[|}]`, "gi");
+  let m;
+  while ((m = re.exec(text))) {
+    let depth = 0, i = m.index;
+    for (; i < text.length - 1; i++) {
+      if (text[i] === "{" && text[i + 1] === "{") { depth++; i++; }
+      else if (text[i] === "}" && text[i + 1] === "}") { depth--; i++; if (!depth) break; }
+    }
+    out.push(text.slice(m.index + 2, i - 1));
+    re.lastIndex = i;
+  }
+  return out;
+}
+
+// Splits template content on top-level "|" into { name: value } (and numbered args).
+function templateParams(body) {
+  const parts = [];
+  let depth = 0, cur = "";
+  for (let i = 0; i < body.length; i++) {
+    const two = body.slice(i, i + 2);
+    if (two === "{{" || two === "[[") { depth++; cur += two; i++; continue; }
+    if (two === "}}" || two === "]]") { depth--; cur += two; i++; continue; }
+    if (body[i] === "|" && depth === 0) { parts.push(cur); cur = ""; continue; }
+    cur += body[i];
+  }
+  parts.push(cur);
+  const params = {};
+  parts.slice(1).forEach((p, i) => {
+    const eq = p.indexOf("=");
+    if (eq > 0 && !p.slice(0, eq).includes("{")) params[p.slice(0, eq).trim().toLowerCase()] = p.slice(eq + 1).trim();
+    else params[String(i + 1)] = p.trim();
+  });
+  return params;
+}
+
+const cleanWiki = s => s
+  .replace(/<ref[^>]*\/>/gi, "").replace(/<ref[\s\S]*?<\/ref>/gi, "").replace(/<!--[\s\S]*?-->/g, "")
+  .replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/'{2,}/g, "").replace(/<[^>]+>/g, "").trim();
+
+function ratingValue(raw) {
+  let s = raw.replace(/<ref[^>]*\/>/gi, "").replace(/<ref[\s\S]*?<\/ref>/gi, "").replace(/<!--[\s\S]*?-->/g, "");
+  // {{Rating|4.5|5}} -> 4.5/5; other templates (e.g. {{sfn}}) are dropped.
+  s = s.replace(/\{\{\s*rating\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)[^}]*\}\}/gi, "$1/$2").replace(/\{\{[^{}]*\}\}/g, "");
+  s = cleanWiki(s).replace(/[–—−]/g, "-");
+  const m = s.match(/\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?|\b[A-E][+-]?(?![a-z])|[★☆½]+/);
+  return m ? m[0].replace(/\s+/g, "") : null;
+}
+
+function reviewsFromWikitext(text) {
+  const reviews = [];
+  for (const body of templates(text, "music ratings|album ratings|album reviews")) {
+    const p = templateParams(body);
+    for (const [k, v] of Object.entries(p)) {
+      const m = k.match(/^rev(\d+)$/);
+      if (!m || !v) continue;
+      const by = cleanWiki(v);
+      const raw = ratingValue(p[`rev${m[1]}score`] || "");
+      const score = raw && parseScore(raw, by);
+      if (by && score != null) reviews.push({ by, score });
+    }
+    for (const [k, by] of [["mc", "Metacritic"], ["adm", "AnyDecentMusic?"], ["aotya", "Album of the Year"]]) {
+      const raw = p[k] && ratingValue(p[k]);
+      const score = raw && parseScore(raw, by);
+      if (score != null) reviews.push({ by, score });
+    }
+  }
+  return reviews;
+}
+
+// Best-of lists and honours mentioned in the article text.
+const ARTICLE_HONORS = [
+  [/500 Greatest Albums of All Time/i, "Rolling Stone's 500 Greatest Albums of All Time", "list"],
+  [/1001 Albums You Must Hear/i, "1001 Albums You Must Hear Before You Die", "list"],
+  [/Grammy Hall of Fame/i, "Grammy Hall of Fame", "hall-of-fame"],
+  [/National Recording Registry/i, "National Recording Registry", "registry"],
+  [/All-TIME 100 Albums|Time'?s? (list of the )?100 (best|greatest) albums/i, "Time's All-Time 100 Albums", "list"],
+  [/Pitchfork[^.\n]{0,120}(best|greatest|top \d+) albums of the (19|20)\d0s/i, "Pitchfork's best albums of the decade", "list"],
+  [/NME[^.\n]{0,80}(500 )?greatest albums of all time/i, "NME's greatest albums of all time", "list"],
+  [/Apple Music 100 Best Albums/i, "Apple Music 100 Best Albums", "list"],
+];
+
+function honorsFromWikitext(text) {
+  const prose = cleanWiki(text.replace(/\{\{[^{}]*\}\}/g, " "));
+  return ARTICLE_HONORS.filter(([re]) => re.test(prose)).map(([, label, kind]) => ({ label, kind }));
+}
+
+async function addWikipediaAcclaim(list) {
+  const byTitle = new Map();
+  for (const a of list) {
+    if (!a.wikipedia) continue;
+    const title = decodeURIComponent(a.wikipedia.split("/wiki/")[1] || "").replace(/_/g, " ");
+    if (title) byTitle.set(title, a);
+  }
+  const titles = [...byTitle.keys()];
+  let withReviews = 0, withLists = 0;
+  for (let i = 0; i < titles.length; i += 50) {
+    const chunk = titles.slice(i, i + 50);
+    const res = await request("https://en.wikipedia.org/w/api.php?" + new URLSearchParams({
+      action: "query", prop: "revisions", rvprop: "content", rvslots: "main", redirects: "1",
+      format: "json", formatversion: "2", titles: chunk.join("|"),
+    }), { headers: {} }, "Wikipedia");
+    const q = (await res.json()).query || {};
+    // Map redirected/normalised titles back to the ones we asked for.
+    const back = new Map(chunk.map(t => [t, t]));
+    for (const n of q.normalized || []) back.set(n.to, back.get(n.from) || n.from);
+    for (const r of q.redirects || []) back.set(r.to, back.get(r.from) || r.from);
+    for (const page of q.pages || []) {
+      const a = byTitle.get(back.get(page.title) || page.title);
+      const text = page.revisions?.[0]?.slots?.main?.content;
+      if (!a || !text) continue;
+      const reviews = reviewsFromWikitext(text);
+      if (reviews.length) { withReviews++; addReviews(a, reviews); }
+      const honors = honorsFromWikitext(text);
+      if (honors.length) withLists++;
+      a.honors = a.honors || [];
+      for (const h of honors) if (!a.honors.some(x => x.kind === h.kind && x.label.toLowerCase() === h.label.toLowerCase())) a.honors.push(h);
+    }
+    await sleep(200);
+    if ((i / 50) % 100 === 99) console.error(`…Wikipedia: ${i + 50} of ${titles.length} articles`);
+  }
+  console.error(`Wikipedia: ${titles.length} articles read, ${withReviews} with review scores, ${withLists} naming best-of lists or honours`);
 }
 
 // ---------- 5. Score ----------
@@ -435,19 +579,26 @@ function yearReport(year, candidates, top) {
 // Saves each year's strongest candidates with everything collected about them,
 // and returns just those, so a normal build and --from-metrics rank the same pool.
 const SAVED_FIELDS = ["id", "title", "artist", "artistId", "year", "date", "genres", "broad", "rating", "votes", "listeners", "plays",
-  "wikipedias", "wikipedia", "honors", "sales", "criticCount", "critics"];
-function saveMetrics(byYear, meta) {
-  fs.mkdirSync(metricsDir, { recursive: true });
+  "wikipedias", "wikipedia", "honors", "sales", "criticCount", "critics", "reviews"];
+
+// Each year's strongest candidates: the pool that gets ranked and saved.
+function choosePool(byYear) {
   const kept = new Map();
   for (const [year, list] of byYear) {
     const n = topNFor(year);
     const keep = new Set([...list].sort((x, y) => prelim(y) - prelim(x)).slice(0, Math.max(600, 6 * n)));
     for (const g of GENRES) list.filter(a => a.broad.includes(g)).sort((x, y) => prelim(y) - prelim(x)).slice(0, n).forEach(a => keep.add(a));
     kept.set(year, [...keep]);
-    const rows = [...keep].map(a => Object.fromEntries(SAVED_FIELDS.filter(k => a[k] != null).map(k => [k, a[k]])));
-    fs.writeFileSync(path.join(metricsDir, `${year}.json.gz`), zlib.gzipSync(JSON.stringify({ ...meta, year, albums: rows })));
   }
   return kept;
+}
+
+function saveMetrics(pool, meta) {
+  fs.mkdirSync(metricsDir, { recursive: true });
+  for (const [year, list] of pool) {
+    const rows = list.map(a => Object.fromEntries(SAVED_FIELDS.filter(k => a[k] != null).map(k => [k, a[k]])));
+    fs.writeFileSync(path.join(metricsDir, `${year}.json.gz`), zlib.gzipSync(JSON.stringify({ ...meta, year, albums: rows })));
+  }
 }
 
 function loadMetrics() {
@@ -488,7 +639,10 @@ async function collect(started) {
 
   const shortSet = new Set(short);
   const byYear = groupByYear([...albums.values()].filter(a => shortSet.has(a.id) && !a.notStudio));
-  const pool = saveMetrics(byYear, { dump: dumpName, collectedAt: new Date().toISOString() });
+  const pool = choosePool(byYear);
+  await addWikipediaAcclaim([...pool.values()].flat());
+  console.error(`Wikipedia done (${mins(started)} min so far)`);
+  saveMetrics(pool, { dump: dumpName, collectedAt: new Date().toISOString() });
   const summary = `Dump ${dumpName || "(local file)"}: ${lines.toLocaleString()} release groups, ${studio.toLocaleString()} studio albums, ` +
     `${albums.size.toLocaleString()} tagged or rated candidates, ${withListeners.toLocaleString()} with ListenBrainz listeners, ` +
     `${short.length.toLocaleString()} looked up on Wikidata. Took ${mins(started)} minutes.`;
