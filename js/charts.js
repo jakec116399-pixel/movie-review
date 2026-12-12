@@ -1,12 +1,13 @@
-// "Best albums by year" charts, built weekly from MusicBrainz community ratings
-// by .github/workflows/build-charts.yml (see scripts/build-charts.js).
-// Loaded before app.js; uses its helpers (h, cover, openLog, app) at call time.
+// "Best albums by year" charts, built weekly by .github/workflows (see scripts/ and
+// docs/chart-data.md for the data format). Every year is ranked by one combined
+// "fusion" score. Loaded before app.js; uses its helpers (h, cover, openLog, app) at call time.
 
 const Charts = (() => {
   const BASE = "data/charts";
   const DECADES = Array.from({ length: Math.floor((new Date().getFullYear() - 1950) / 10) + 1 }, (_, i) => 1950 + i * 10).reverse();
   let timeline = null;
   const yearCache = new Map();
+  const descCache = new Map();
 
   async function loadJson(url) {
     const res = await fetch(url, { cache: "no-cache" }); // always check for freshly built charts
@@ -25,27 +26,144 @@ const Charts = (() => {
     return yearCache.get(year);
   }
 
-  return { DECADES, getTimeline, getYear };
+  // AI descriptions, loaded only when a card is first flipped; one file per year.
+  // A missing file means "no descriptions yet" ({}); a failed request isn't cached.
+  function getDescriptions(year) {
+    if (!descCache.has(year)) {
+      const p = loadJson(`data/descriptions/${year}.json`).then(d => d || {});
+      p.catch(() => descCache.delete(year));
+      descCache.set(year, p);
+    }
+    return descCache.get(year);
+  }
+
+  return { DECADES, getTimeline, getYear, getDescriptions };
 })();
 
 const spotifyUrl = album => `https://open.spotify.com/search/${encodeURIComponent(`${album.title} ${album.artist}`)}`;
 const genreLabel = g => g === "all" ? "All genres" : g.replace(/(^|[\s-])([a-z])/g, (m, p, c) => p + c.toUpperCase()).replace("R&b", "R&B");
-const communityRating = album => `${(album.rating * 2).toFixed(1)}/10`;
-const compact = n => n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `${Math.round(n / 1e3)}k` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}k` : String(n);
-const isListenYear = (tl, year) => !!tl.listenYears && year >= tl.listenYears[0] && year <= tl.listenYears[1];
+const trim0 = s => s.replace(/\.0$/, "");
+const compact = n => n >= 1e6 ? `${trim0((n / 1e6).toFixed(1))}M` : n >= 1e4 ? `${Math.round(n / 1e3)}k` : n >= 1e3 ? `${trim0((n / 1e3).toFixed(1))}k` : String(n);
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const safeUrl = url => typeof url === "string" && /^https?:\/\//i.test(url) ? url : null;
 
-// One badge per album: listeners (+ rating) for listening-ranked years,
-// community rating for the rest. Hover shows the full breakdown.
-function scoreBadge(album) {
-  if (album.method === "listening") {
-    const parts = [`${album.listeners.toLocaleString()} ListenBrainz listeners`, `${album.plays.toLocaleString()} plays (${(album.plays / album.listeners).toFixed(1)} each)`];
-    if (album.critics != null) parts.push(`critics ${album.critics}/10 (${album.criticCount} review${album.criticCount === 1 ? "" : "s"})`);
-    if (album.votes >= 3 && album.rating != null) parts.push(`MusicBrainz ${communityRating(album)} from ${album.votes} votes`);
-    const rated = album.quality != null ? ` · ${album.quality.toFixed(1)}/10` : "";
-    return h("span", { class: "badge", title: parts.join("\n") }, `${compact(album.listeners)} listeners${rated}`);
-  }
-  return h("span", { class: "badge", title: `MusicBrainz rating ${album.rating}/5 from ${album.votes} votes` }, `${communityRating(album)} · ${album.votes} votes`);
+// Chart size for a year: the largest topN key <= year.
+function topNFor(tl, year) {
+  const keys = Object.keys(tl.topN || {}).map(Number).filter(k => k <= year).sort((a, b) => b - a);
+  return keys.length ? tl.topN[keys[0]] : 40;
 }
+
+// ---------- Score + breakdown ----------
+
+// The album's metrics in plain words, e.g. "Listeners 11k (#3)". Only metrics that exist.
+function scoreBreakdown(album) {
+  const m = album.metrics || {};
+  const rank = x => x.rank != null ? ` (#${x.rank})` : "";
+  const parts = [];
+  if (m.listeners?.value != null) parts.push(`Listeners ${compact(m.listeners.value)}${rank(m.listeners)}`);
+  if (m.wikipedias?.value != null) parts.push(`In ${plural(m.wikipedias.value, "Wikipedia")}${rank(m.wikipedias)}`);
+  if (m.critics?.value != null) parts.push(`Critics ${m.critics.value.toFixed(1)}/10${m.critics.count ? ` from ${plural(m.critics.count, "review")}` : ""}${rank(m.critics)}`);
+  if (m.community?.value != null) parts.push(`MusicBrainz ${m.community.value.toFixed(1)}/10${m.community.votes ? ` from ${plural(m.community.votes, "vote")}` : ""}`);
+  if (m.honors?.value != null) parts.push(`Honors${rank(m.honors)}`);
+  if (m.sales?.value != null) parts.push(`Sales ${compact(m.sales.value)}${rank(m.sales)}`);
+  return parts;
+}
+
+function scoreBadge(album) {
+  if (album.score == null) return null;
+  const parts = scoreBreakdown(album);
+  return h("span", { class: "badge score", title: [`Chart score ${album.score.toFixed(1)} of 100`, parts.join(" · ")].filter(Boolean).join("\n") },
+    `Score ${Math.round(album.score)}`);
+}
+
+// ---------- Honors ----------
+
+const HONOR_PRIORITY = ["registry", "hall-of-fame", "award", "list"];
+const HONOR_ICON = { award: "🏆", registry: "🏛", "hall-of-fame": "★", list: "☰", nomination: "◎", certification: "◆" };
+
+function shortHonor(honor) {
+  const label = honor.label || "";
+  if (honor.kind === "registry") return "National Recording Registry";
+  let m = label.match(/^Grammy Award for (.+)$/i);
+  if (m) return `Grammy: ${m[1]}`;
+  m = label.match(/^(.+?)['’]s?\s+(\d+)\s+(Greatest|Best)\b/i);
+  if (m) return `${m[1]} ${m[2]}`;
+  return label;
+}
+
+function honorBadge(honor) {
+  return h("span", { class: `badge honor ${honor.kind}`, title: honor.label }, `${HONOR_ICON[honor.kind] || ""} ${shortHonor(honor)}`.trim());
+}
+
+// Front of a card: at most two notable honors (registry, hall of fame, award, list),
+// plus "+N more" for the rest (nominations and certifications are only on the back).
+function frontHonors(album) {
+  const all = album.honors || [];
+  const shown = all.filter(x => HONOR_PRIORITY.includes(x.kind))
+    .sort((a, b) => HONOR_PRIORITY.indexOf(a.kind) - HONOR_PRIORITY.indexOf(b.kind))
+    .slice(0, 2);
+  const more = all.length - shown.length;
+  return {
+    shown: shown.map(honorBadge),
+    more: more > 0 ? h("span", { class: "badge more", title: "See “About” for every honor" }, `+${more} more`) : null,
+  };
+}
+
+function honorsList(album) {
+  const all = album.honors || [];
+  if (!all.length) return null;
+  const order = [...HONOR_PRIORITY, "nomination", "certification"];
+  const words = { nomination: "Nominated: ", certification: "Certified " };
+  const sorted = all.slice().sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+  return h("section", { class: "about-honors" },
+    h("h4", null, "Honors"),
+    h("ul", null, sorted.map(x => h("li", { class: x.kind },
+      h("span", { class: "honor-icon", "aria-hidden": "true" }, HONOR_ICON[x.kind] || "•"),
+      `${words[x.kind] || ""}${x.label}`))));
+}
+
+// ---------- The "About" side of a card ----------
+
+// Builds the about panel (description, source, honors, score breakdown).
+// The description is fetched the first time load() is called.
+function aboutPanel(album, year) {
+  const desc = h("p", { class: "about-desc muted" }, "Loading description…");
+  const source = h("p", { class: "about-source" });
+  source.hidden = true;
+  const parts = scoreBreakdown(album);
+  let loading = null;
+
+  async function load() {
+    if (loading) return loading;
+    loading = (async () => {
+      try {
+        const all = await Charts.getDescriptions(year);
+        const d = all[album.id];
+        desc.classList.toggle("muted", !d?.text);
+        desc.textContent = d?.text || "No description yet.";
+        const url = safeUrl(d?.source) || safeUrl(album.wikipedia);
+        if (url) {
+          source.replaceChildren(h("a", { href: url, target: "_blank", rel: "noopener" }, d?.text ? "Source: Wikipedia" : "Read on Wikipedia"));
+          source.hidden = false;
+        }
+      } catch {
+        desc.textContent = "Couldn't load the description. Try again later.";
+        loading = null; // let the next flip retry
+      }
+    })();
+    return loading;
+  }
+
+  const el = h("div", { class: "about" },
+    desc, source,
+    honorsList(album),
+    h("section", { class: "about-score" },
+      h("h4", null, album.score != null ? `Chart score ${album.score.toFixed(1)}` : "Chart score"),
+      parts.length ? h("ul", null, parts.map(p => h("li", null, p))) : h("p", { class: "muted" }, "No ranking details.")));
+  return { el, load };
+}
+
+// ---------- Shared bits ----------
 
 function decadeLabel(decade) {
   return decade === "all" ? "All decades" : `${decade}s`;
@@ -62,6 +180,12 @@ function spotifyCover(album, size = 250) {
   return h("a", { href: spotifyUrl(album), target: "_blank", rel: "noopener", class: "spotify-cover", title: `Find “${album.title}” on Spotify` },
     cover(album.id, album.title, size),
     h("span", { class: "spotify-tag" }, "▶ Spotify"));
+}
+
+function artistLink(album) {
+  return album.artistId
+    ? h("a", { href: `#/artist/${album.artistId}`, class: "album-artist" }, album.artist)
+    : h("span", { class: "album-artist" }, album.artist);
 }
 
 function chartFilters(tl, { decade, year, genre }) {
@@ -81,15 +205,14 @@ function chartFilters(tl, { decade, year, genre }) {
   return h("div", { class: "controls" }, decadeSel, genreSel);
 }
 
-function chartNote(tl, years) {
+function chartNote(tl) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
-  const listening = years.some(y => isListenYear(tl, y));
-  const community = years.some(y => !isListenYear(tl, y));
-  const parts = [];
-  if (listening) parts.push(`${tl.listenYears[0]}s albums are ranked by how many people listen on ListenBrainz and how often they replay them, nudged up or down by critic and MusicBrainz ratings where those exist. Christmas albums are left out. Hover a score for the details.`);
-  if (community) parts.push(`${listening ? "Other years are" : "Ranked"} by MusicBrainz community ratings: albums need at least ${tl.minVotes} votes and a genre tag, and albums with few votes are weighted toward the average.`);
-  return h("p", { class: "muted chart-note" }, `${parts.join(" ")} Click a cover to find the album on Spotify. Updated ${updated}.`);
+  return h("p", { class: "muted chart-note" },
+    "Ranked by a combined score from listening (ListenBrainz), how many Wikipedias cover the album, critic reviews, MusicBrainz ratings, awards and honours (Grammys, Hall of Fame, National Recording Registry, best-of lists) and sales where known. Albums appear in every genre they belong to. Click a cover to find it on Spotify; flip a card to read about it. ",
+    `Updated ${updated}.`);
 }
+
+// ---------- Decade timeline ----------
 
 async function chartsPage(decadeParam, genreParam, t) {
   showLoading("Loading charts…");
@@ -104,16 +227,48 @@ async function chartsPage(decadeParam, genreParam, t) {
     .sort((a, b) => a - b);
   document.getElementById("decade-select").value = decade;
 
-  const title = decade === "all"
-    ? `Best albums of every year${years.length ? `, ${years[0]}–${years[years.length - 1]}` : ""}`
-    : `Best albums of the ${decade}s`;
+  const span = decade === "all" ? (years.length ? `${years[0]}–${years[years.length - 1]}` : "") : `${decade}s`;
+  const title = genre === "all"
+    ? (decade === "all" ? `Best albums of every year${span ? `, ${span}` : ""}` : `Best albums of the ${span}`)
+    : `How ${genreLabel(genre)} developed${span ? `, ${span}` : ""}`;
 
   app.replaceChildren(
-    h("h1", null, genre === "all" ? title : `${title}: ${genreLabel(genre)}`),
-    chartNote(tl, years),
+    h("h1", null, title),
+    chartNote(tl),
     chartFilters(tl, { decade, genre }),
     years.length ? timelineView(tl, years, genre) : h("p", { class: "empty" }, "No rated albums for this decade yet."),
   );
+}
+
+// A card on the timeline that flips (3D) between the album and its "About" side.
+// Both faces share a fixed-size box, so flipping never moves the layout.
+function flipCard(album, year, front) {
+  const about = aboutPanel(album, year);
+  const card = h("div", { class: "tl-card flip-card" });
+  const frontFace = h("div", { class: "flip-face flip-front" }, front);
+  const backFace = h("div", { class: "flip-face flip-back", role: "region", inert: true, tabindex: "0", "aria-label": `About “${album.title}”` },
+    h("p", { class: "about-head" },
+      h("strong", null, album.title), h("br"),
+      h("span", { class: "muted" }, `${album.artist} · ${year}`)),
+    about.el);
+  const btn = h("button", { type: "button", class: "flip-btn", "aria-pressed": "false", "aria-label": `About “${album.title}”`, title: "About this album" }, "ⓘ About");
+
+  function flip(on = !card.classList.contains("flipped")) {
+    card.classList.toggle("flipped", on);
+    frontFace.inert = on;
+    backFace.inert = !on;
+    btn.setAttribute("aria-pressed", String(on));
+    btn.textContent = on ? "↻" : "ⓘ About";
+    btn.setAttribute("aria-label", on ? `Back to “${album.title}”` : `About “${album.title}”`);
+    btn.title = on ? "Flip back" : "About this album";
+    if (on) { backFace.scrollTop = 0; about.load(); }
+  }
+  btn.addEventListener("click", () => flip());
+  card.addEventListener("keydown", e => {
+    if (e.key === "Escape" && card.classList.contains("flipped")) { flip(false); btn.focus(); }
+  });
+  card.append(btn, h("div", { class: "flip-inner" }, frontFace, backFace));
+  return card;
 }
 
 // A timeline: left to right on wide screens, top to bottom on phones (CSS decides).
@@ -130,17 +285,18 @@ function timelineView(tl, years, genre) {
         h("div", { class: "tl-card" }, h("span", { class: "tl-card-year" }, year), h("p", { class: "muted" }, `No rated ${genreLabel(genre)} albums`)));
     }
     const logAlbum = { id: album.id, title: album.title, artist: album.artist, artistId: album.artistId, year: String(year) };
-    return h("li", { class: `tl-item ${side}` }, marker,
-      h("div", { class: "tl-card" },
-        h("span", { class: "tl-card-year" }, year),
-        spotifyCover(album),
-        h("div", { class: "tl-info" },
-          h("a", { href: `#/album/${album.id}`, class: "album-title" }, album.title),
-          album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-artist" }, album.artist) : h("span", { class: "album-artist" }, album.artist),
-          scoreBadge(album),
-          h("div", { class: "tl-actions" },
-            h("a", { href: `#/year/${year}/${encodeURIComponent(genre)}`, class: "zoom-link" }, `Top 10 →`),
-            Store.has(album.id) ? ratingBadge(Store.get(album.id)) : h("button", { class: "btn small secondary", onclick: () => openLog(logAlbum) }, "+ Log")))));
+    const front = [
+      h("span", { class: "tl-card-year" }, year),
+      spotifyCover(album),
+      h("div", { class: "tl-info" },
+        h("a", { href: `#/album/${album.id}`, class: "album-title", title: album.title }, album.title),
+        artistLink(album),
+        (({ shown, more }) => h("div", { class: "tl-badges" }, scoreBadge(album), more, shown))(frontHonors(album)),
+        h("div", { class: "tl-actions" },
+          h("a", { href: `#/year/${year}/${encodeURIComponent(genre)}`, class: "zoom-link" }, `Top ${topNFor(tl, year)} →`),
+          Store.has(album.id) ? ratingBadge(Store.get(album.id)) : h("button", { class: "btn small secondary", onclick: () => openLog(logAlbum) }, "+ Log"))),
+    ];
+    return h("li", { class: `tl-item ${side}` }, marker, flipCard(album, year, front));
   });
 
   const track = h("ol", { class: "timeline", tabindex: "0", "aria-label": "Timeline of best albums by year" }, items);
@@ -149,8 +305,14 @@ function timelineView(tl, years, genre) {
 
   // On desktop, let an ordinary mouse wheel move the timeline sideways,
   // until it reaches either end (then the page scrolls as usual).
+  // A flipped card's text scrolls first if it is long.
   track.addEventListener("wheel", e => {
     if (!isHorizontal() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const back = e.target.closest?.(".flip-back");
+    if (back && back.scrollHeight > back.clientHeight + 1) {
+      const top = back.scrollTop <= 0, bottom = back.scrollTop + back.clientHeight >= back.scrollHeight - 1;
+      if (!((e.deltaY < 0 && top) || (e.deltaY > 0 && bottom))) return;
+    }
     const atStart = track.scrollLeft <= 0, atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
     if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;
     e.preventDefault();
@@ -166,6 +328,8 @@ function timelineView(tl, years, genre) {
   return wrap;
 }
 
+// ---------- Year page ----------
+
 async function yearPage(yearParam, genreParam, t) {
   const year = Number(yearParam);
   showLoading(`Loading ${year}…`);
@@ -174,11 +338,13 @@ async function yearPage(yearParam, genreParam, t) {
   if (!tl) return chartsNotBuilt();
 
   const genre = tl.genres.includes(genreParam) ? genreParam : "all";
-  const ids = data?.lists[genre] || [];
-  // Rank within the year, then show in release order as asked.
-  const ranked = ids.map((id, i) => ({ ...data.albums[id], rank: i + 1 }));
+  const ids = data?.lists?.[genre] || [];
+  // Rank within the year, then show in release order.
+  const ranked = ids.filter(id => data.albums[id]).map((id, i) => ({ ...data.albums[id], rank: i + 1 }));
   const chronological = ranked.slice().sort((a, b) => (a.date || "").localeCompare(b.date || "") || a.rank - b.rank);
-  document.getElementById("decade-select").value = String(Math.floor(year / 10) * 10);
+  const topN = data?.topN || topNFor(tl, year);
+  const decade = Math.floor(year / 10) * 10;
+  document.getElementById("decade-select").value = String(decade);
 
   const allYears = Object.keys(tl.years).map(Number).sort((a, b) => a - b);
   const prev = allYears.filter(y => y < year).pop();
@@ -187,30 +353,52 @@ async function yearPage(yearParam, genreParam, t) {
 
   app.replaceChildren(
     h("p", { class: "crumbs" },
-      h("a", { href: `#/charts/${Math.floor(year / 10) * 10}/${g}` }, `← The ${Math.floor(year / 10) * 10}s`),
+      h("a", { href: `#/charts/${decade}/${g}` }, `← The ${decade}s`),
       h("span", { class: "year-nav" },
         prev ? h("a", { href: `#/year/${prev}/${g}` }, `‹ ${prev}`) : null,
         next ? h("a", { href: `#/year/${next}/${g}` }, `${next} ›`) : null)),
-    h("h1", null, `Top 10 albums of ${year}${genre === "all" ? "" : `: ${genreLabel(genre)}`}`),
-    chartNote(tl, [year]),
+    h("h1", null, `Top ${topN} ${genre === "all" ? "" : `${genreLabel(genre)} `}albums of ${year}`),
+    chartNote(tl),
     chartFilters(tl, { year, genre }),
-    h("p", { class: "muted" }, "Shown in release order. The # is each album's rank for the year."),
+    h("p", { class: "muted" }, `Shown in release order. The # is each album's rank for the year${ranked.length && ranked.length < topN ? ` (only ${ranked.length} qualified)` : ""}.`),
     chronological.length
-      ? h("ol", { class: "year-list" }, chronological.map(album => {
-          const logAlbum = { id: album.id, title: album.title, artist: album.artist, artistId: album.artistId, year: String(year) };
-          const mine = Store.get(album.id);
-          return h("li", { class: "year-row" },
-            h("span", { class: "rank", title: `Ranked #${album.rank} for ${year}` }, `#${album.rank}`),
-            spotifyCover(album),
-            h("div", { class: "year-row-info" },
-              h("a", { href: `#/album/${album.id}`, class: "album-title" }, album.title),
-              album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-artist" }, album.artist) : h("span", { class: "album-artist" }, album.artist),
-              h("span", { class: "album-meta" }, [formatDate(album.date.length === 10 ? album.date : "") || album.date, album.genres.join(", ")].filter(Boolean).join(" · ")),
-              h("div", { class: "album-actions" },
-                scoreBadge(album),
-                mine ? ratingBadge(mine) : null,
-                h("button", { class: "btn small" + (mine ? " secondary" : ""), onclick: () => openLog(logAlbum) }, mine ? "Edit" : "+ Log"))));
-        }))
+      ? h("ol", { class: "year-list" }, chronological.map(album => yearRow(album, year)))
       : h("p", { class: "empty" }, `No rated ${genre === "all" ? "" : genreLabel(genre) + " "}albums for ${year}.`),
   );
+}
+
+// One compact row; "About" expands a panel in place (built on first open).
+function yearRow(album, year) {
+  const logAlbum = { id: album.id, title: album.title, artist: album.artist, artistId: album.artistId, year: String(year) };
+  const mine = Store.get(album.id);
+  const date = album.date || "";
+  const panelId = `about-${album.id}`;
+  let about = null;
+  const panel = h("div", { class: "year-about", id: panelId, role: "region", "aria-label": `About “${album.title}”` });
+  panel.hidden = true;
+  const btn = h("button", { type: "button", class: "btn small secondary about-btn", "aria-expanded": "false", "aria-controls": panelId }, "ⓘ About");
+  btn.addEventListener("click", () => {
+    const open = panel.hidden;
+    if (open && !about) { about = aboutPanel(album, year); panel.append(about.el); }
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "↻ Hide" : "ⓘ About";
+    row.classList.toggle("open", open);
+    if (open) about.load();
+  });
+
+  const row = h("li", { class: "year-row" },
+    h("span", { class: "rank", title: `Ranked #${album.rank} for ${year}` }, `#${album.rank}`),
+    spotifyCover(album),
+    h("div", { class: "year-row-info" },
+      h("a", { href: `#/album/${album.id}`, class: "album-title" }, album.title),
+      artistLink(album),
+      h("span", { class: "album-meta" }, [formatDate(date.length === 10 ? date : "") || date, (album.genres || []).slice(0, 4).join(", ")].filter(Boolean).join(" · ")),
+      (({ shown, more }) => h("div", { class: "row-badges" }, scoreBadge(album), shown, more))(frontHonors(album))),
+    h("div", { class: "year-row-actions" },
+      mine ? ratingBadge(mine) : null,
+      h("button", { class: "btn small" + (mine ? " secondary" : ""), onclick: () => openLog(logAlbum) }, mine ? "Edit" : "+ Log"),
+      btn),
+    panel);
+  return row;
 }
