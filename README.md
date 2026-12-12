@@ -39,14 +39,22 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab �
    every studio album someone has tagged or rated (no live albums, compilations, soundtracks or
    Christmas albums).
 2. [ListenBrainz](https://listenbrainz.org) says how many people listen to each one.
-3. The strongest candidates of each year are looked up on [Wikidata](https://www.wikidata.org):
-   how many Wikipedias cover the album, awards and nominations (Grammys, Mercury Prize…), the
-   National Recording Registry and Grammy Hall of Fame, best-of lists (Rolling Stone 500, 1001
-   Albums…), certifications and sales, and critic review scores.
-4. Each signal becomes a percentile within the year and they are combined into a 0–100 score:
-   listeners 30%, Wikipedia coverage 25%, honours 17%, critics 13%, MusicBrainz ratings 10%,
-   sales 5%. One artist can take at most 2–3 places per list. An album appears in every genre it
-   belongs to.
+3. The strongest candidates of each year are looked up on [Wikidata](https://www.wikidata.org)
+   (how many Wikipedias cover the album, awards and nominations, certifications and sales) and in
+   their English Wikipedia article: critic scores from the "Professional ratings" box (AllMusic,
+   Rolling Stone, Pitchfork, Christgau, Metacritic…) and the best-of lists and honours it mentions
+   (Rolling Stone's 500 Greatest Albums, 1001 Albums You Must Hear, Grammy Hall of Fame, National
+   Recording Registry…).
+4. The signals are combined into a 0–100 score: listeners 25%, Wikipedia coverage 20%, honours 18%,
+   MusicBrainz ratings 18%, critics 17%, sales 2%. Listeners and Wikipedia coverage are on a log
+   scale from the year's median album to its best, and review scores based on few reviews are
+   pulled toward a typical value. One artist can take at most 2–3 places per list. An album appears
+   in every genre it belongs to. Compilations, live albums, soundtracks and Christmas albums are
+   left out.
+
+The numbers collected for each year's strongest albums are saved in `sources/metrics/`, so the
+weighting can be changed and the charts re-ranked in seconds without downloading anything:
+`node scripts/build-charts.js --from-metrics` (set `YEARS=1965,1975` to preview only those years).
 
 Each run writes `reports/chart-build.md` with coverage numbers and the top of every year. To try
 changes on a few years first, fill in **years** when you run the workflow (e.g. `1965,1985,2005`):
