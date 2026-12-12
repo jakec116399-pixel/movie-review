@@ -15,8 +15,12 @@ on:
         description: "Years, e.g. 1960-1969 or 1965,1975 (empty = all)"
         required: false
         default: ""
+      top:
+        description: "Describe the top N albums of each year"
+        required: false
+        default: "10"
       scope:
-        description: "main = albums in the main lists; all = also genre-only albums"
+        description: "main = the main list only; all = also the top N of each genre"
         required: false
         default: "main"
         type: choice
@@ -56,6 +60,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YEARS: ${{ inputs.years }}
+          TOP: ${{ inputs.top }}
           SCOPE: ${{ inputs.scope }}
           LIMIT: ${{ inputs.limit }}
           MODEL: ${{ inputs.model }}

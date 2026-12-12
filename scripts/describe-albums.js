@@ -8,8 +8,9 @@
 //
 // Environment (all optional):
 //   MODEL     Claude model id (default claude-opus-5-5)
-//   SCOPE     "main" = albums in the main (all-genre) lists (default),
-//             "all"  = also albums that only appear in genre lists
+//   TOP       describe the top N albums of each year's main list (default 10)
+//   SCOPE     "main" = only the main (all-genre) list (default),
+//             "all"  = also the top N of every genre list
 //   YEARS     e.g. "1960-1969" or "1965,1975"; default every year
 //   LIMIT     describe at most this many albums in this run
 //
@@ -25,6 +26,7 @@ const Anthropic = require("@anthropic-ai/sdk").default;
 
 const MODEL = process.env.MODEL || "claude-opus-5-5";
 const SCOPE = process.env.SCOPE || "main";
+const TOP = Number(process.env.TOP) || 10;
 const LIMIT = Number(process.env.LIMIT) || Infinity;
 const MAX_WAIT_MS = (Number(process.env.MAX_WAIT_MINUTES) || 300) * 60000;
 const UA = "listenography-descriptions/0.1 (personal music site; GitHub Actions)";
@@ -65,7 +67,8 @@ function albumsToDescribe() {
     const chart = readJson(path.join(chartsDir, file));
     if (!wanted(chart.year)) continue;
     const done = readJson(descFile(chart.year), {});
-    const ids = SCOPE === "all" ? Object.keys(chart.albums) : chart.lists.all;
+    const lists = SCOPE === "all" ? Object.values(chart.lists) : [chart.lists.all];
+    const ids = lists.flatMap(list => list.slice(0, TOP));
     for (const id of ids) {
       const a = chart.albums[id];
       if (!a || !a.wikipedia || done[id] || seen.has(id)) continue;
@@ -156,7 +159,7 @@ async function main() {
   }
 
   const todo = albumsToDescribe().slice(0, LIMIT);
-  console.log(`${todo.length} albums need a description (scope: ${SCOPE}, model: ${MODEL}).`);
+  console.log(`${todo.length} albums need a description (top ${TOP}, scope: ${SCOPE}, model: ${MODEL}).`);
   if (!todo.length) return;
 
   const requests = [];
