@@ -1,0 +1,53 @@
+# Saves the useful parts of each top album's Wikipedia article to
+# sources/wikipedia/, so the card descriptions can be written from them.
+# Free: no API key needed. Run it after the charts are rebuilt:
+# Actions tab -> "Fetch Wikipedia articles" -> "Run workflow".
+name: Fetch Wikipedia articles
+
+on:
+  workflow_dispatch:
+    inputs:
+      top:
+        description: "Top N albums of each year"
+        required: false
+        default: "10"
+      years:
+        description: "Years, e.g. 1960-1969 (empty = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-articles
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: node scripts/fetch-articles.js
+        env:
+          TOP: ${{ inputs.top }}
+          YEARS: ${{ inputs.years }}
+
+      - name: Commit articles
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add sources
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "Save Wikipedia text for top albums"
+            git pull --rebase
+            git push
+          fi
