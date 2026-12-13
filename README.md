@@ -45,10 +45,10 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab �
    Rolling Stone, Pitchfork, Christgau, Metacritic…) and the best-of lists and honours it mentions
    (Rolling Stone's 500 Greatest Albums, 1001 Albums You Must Hear, Grammy Hall of Fame, National
    Recording Registry…).
-4. The signals are combined into a 0–100 score: listeners 25%, Wikipedia coverage 20%, honours 18%,
-   MusicBrainz ratings 18%, critics 17%, sales 2%. Listeners and Wikipedia coverage are on a log
-   scale from the year's median album to its best, and review scores based on few reviews are
-   pulled toward a typical value. One artist can take at most 2–3 places per list. An album appears
+4. The signals are combined into a 0–100 score: listeners 40%, honours 30%, critics 27%, sales 3%.
+   Wikipedia coverage and MusicBrainz ratings are collected and shown but don't count. Listeners
+   are on a log scale from the year's median album to its best, and review scores based on few
+   reviews are pulled toward a typical value. One artist can take at most 2–3 places per list. An album appears
    in every genre it belongs to. Compilations, live albums, soundtracks and Christmas albums are
    left out.
 

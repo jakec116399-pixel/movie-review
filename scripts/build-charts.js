@@ -46,7 +46,7 @@ const topNFor = y => TOP_N[Math.max(...Object.keys(TOP_N).map(Number).filter(k =
 const artistCapFor = n => (n <= 40 ? 2 : 3);
 
 // How much each signal counts (sums to 1).
-const WEIGHTS = { listeners: 0.25, wikipedias: 0.20, honors: 0.18, critics: 0.17, community: 0.18, sales: 0.02,
+const WEIGHTS = { listeners: 0.40, honors: 0.30, critics: 0.27, sales: 0.03, wikipedias: 0, community: 0,
   ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.2}' to experiment
 
 const SAMPLE_YEARS = process.env.YEARS ? new Set(process.env.YEARS.split(",").map(s => Number(s.trim()))) : null;
