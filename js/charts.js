@@ -219,10 +219,9 @@ function chartsNotBuilt() {
   ));
 }
 
-// Album art that opens the album's information (the card's About side, or
-// the row's About panel: the caller listens for clicks on .cover-art).
-function coverArt(album, size = 250) {
-  return h("button", { type: "button", class: "cover-art", title: `About “${album.title}”`, "aria-label": `About “${album.title}”` },
+// Album art that opens the album's own page (tracklist, ranking, scores, honours).
+function coverArt(album, year, size = 250) {
+  return h("a", { href: `#/album/${album.id}/${year}`, class: "cover-art", title: `Open “${album.title}”`, "aria-label": `Open “${album.title}”` },
     cover(album.id, album.title, size));
 }
 
@@ -231,8 +230,8 @@ function spotifyButton(album) {
 }
 
 // Timeline cards: the art with the preview and Spotify buttons on top of it.
-function coverWithButtons(album) {
-  return h("div", { class: "cover-block" }, coverArt(album),
+function coverWithButtons(album, year) {
+  return h("div", { class: "cover-block" }, coverArt(album, year),
     h("div", { class: "cover-actions" }, Preview.button(album), spotifyButton(album)));
 }
 
@@ -323,7 +322,7 @@ function genrePicker(tl, filter, apply) {
 function chartNote(tl) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
   return h("p", { class: "muted chart-note" },
-    "Ranked by chart peaks, critic reviews, best-of lists (with the Hall of Fame and National Recording Registry) and certified sales, plus a bonus for awards. Lists and sales count less for recent years, which haven't had time to earn them. Albums appear in every genre they belong to. Tap an album's art to read about it, ▶ to hear 10 seconds of its best-known track, or Spotify to open it there. ",
+    "Ranked by chart peaks, critic reviews, best-of lists (with the Hall of Fame and National Recording Registry) and certified sales, plus a bonus for awards. Lists and sales count less for recent years, which haven't had time to earn them. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 10 seconds of its best-known track, or Spotify to open it there. ",
     `Updated ${updated}.`);
 }
 
@@ -379,7 +378,6 @@ function flipCard(album, year, front) {
     if (on) { backFace.scrollTop = 0; about.load(); }
   }
   btn.addEventListener("click", () => flip());
-  frontFace.addEventListener("click", e => { if (e.target.closest(".cover-art")) flip(true); });
   card.addEventListener("keydown", e => {
     if (e.key === "Escape" && card.classList.contains("flipped")) { flip(false); btn.focus(); }
   });
@@ -427,7 +425,7 @@ function timelineView(tl, years, filter) {
     const logAlbum = { id: album.id, title: album.title, artist: album.artist, artistId: album.artistId, year: String(year) };
     const front = [
       h("span", { class: "tl-card-year" }, year),
-      coverWithButtons(album),
+      coverWithButtons(album, year),
       h("div", { class: "tl-info" },
         h("a", { href: `#/album/${album.id}/${year}`, class: "album-title", title: album.title }, album.title),
         artistLink(album),
@@ -558,7 +556,7 @@ function yearRow(album, year) {
 
   const row = h("li", { class: "year-row" },
     h("span", { class: "rank", title: `Ranked #${album.rank} for ${year}` }, `#${album.rank}`),
-    coverArt(album),
+    coverArt(album, year),
     h("div", { class: "year-row-info" },
       h("a", { href: `#/album/${album.id}/${year}`, class: "album-title" }, album.title),
       artistLink(album),
@@ -571,7 +569,6 @@ function yearRow(album, year) {
       h("button", { class: "btn small" + (mine ? " secondary" : ""), onclick: () => openLog(logAlbum) }, mine ? "Edit" : "+ Log"),
       btn),
     panel);
-  row.querySelector(".cover-art").addEventListener("click", () => { if (panel.hidden) btn.click(); });
   return row;
 }
 
