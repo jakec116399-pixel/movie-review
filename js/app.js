@@ -164,7 +164,7 @@ function homePage() {
 
   app.replaceChildren(
     h("section", { class: "hero home-hero" },
-      h("h1", null, "Browse, discover, learn about music."),
+      h("h1", null, "Browse and discover new music."),
       h("p", { class: "lede" }, "The best albums of every year, decade by decade and genre by genre, with a preview and one tap to listen. Keep track of everything you've listened to along the way."),
       h("div", { class: "hero-actions" },
         h("a", { class: "btn", href: "#/charts/1950/all" }, "Start from the 1950s →"),
@@ -172,7 +172,7 @@ function homePage() {
     ),
     h("section", { class: "home-pillars" },
       h("div", { class: "pillar" },
-        h("h2", null, "Browse"),
+        h("h2", null, "Browse by decade"),
         h("p", { class: "muted" }, "Pick a decade and walk through it year by year."),
         h("div", { class: "chip-row" }, decades.map(d => h("a", { class: "chip", href: `#/charts/${d}/all` }, `${String(d).slice(2)}s`)))),
       h("div", { class: "pillar" },

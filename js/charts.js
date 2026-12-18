@@ -543,13 +543,14 @@ function yearRow(album, year) {
   let about = null;
   const panel = h("div", { class: "year-about", id: panelId, role: "region", "aria-label": `About “${album.title}”` });
   panel.hidden = true;
-  const btn = h("button", { type: "button", class: "btn small secondary about-btn", "aria-expanded": "false", "aria-controls": panelId }, "ⓘ About");
+  const btn = h("button", { type: "button", class: "about-btn", title: "About this album", "aria-label": `About “${album.title}”`, "aria-expanded": "false", "aria-controls": panelId }, "i");
   btn.addEventListener("click", () => {
     const open = panel.hidden;
     if (open && !about) { about = aboutPanel(album, year); panel.append(about.el); }
     panel.hidden = !open;
     btn.setAttribute("aria-expanded", String(open));
-    btn.textContent = open ? "↻ Hide" : "ⓘ About";
+    btn.textContent = open ? "✕" : "i";
+    btn.title = open ? "Close" : "About this album";
     row.classList.toggle("open", open);
     if (open) about.load();
   });
@@ -562,12 +563,12 @@ function yearRow(album, year) {
       artistLink(album),
       h("span", { class: "album-meta" }, [formatDate(date.length === 10 ? date : "") || date, (album.genres || []).slice(0, 4).join(", ")].filter(Boolean).join(" · ")),
       (({ shown, more }) => h("div", { class: "row-badges" }, scoreBadge(album), shown, more))(frontHonors(album))),
-    h("div", { class: "year-row-actions" },
-      Preview.button(album),
-      spotifyButton(album),
-      mine ? ratingBadge(mine) : null,
-      h("button", { class: "btn small" + (mine ? " secondary" : ""), onclick: () => openLog(logAlbum) }, mine ? "Edit" : "+ Log"),
-      btn),
+    btn,
+    h("div", { class: "year-row-foot" },
+      h("div", { class: "listen" }, Preview.button(album), spotifyButton(album)),
+      h("div", { class: "mine" },
+        mine ? ratingBadge(mine) : null,
+        h("button", { class: "btn small" + (mine ? " secondary" : ""), onclick: () => openLog(logAlbum) }, mine ? "Edit" : "+ Log"))),
     panel);
   return row;
 }
