@@ -653,8 +653,16 @@ function scoreYear(list, year) {
   rankBy(list, "critics", a => (a.criticCount ? critVal(a) : null));
   rankBy(list, "lists", a => listPoints(a) || null);
   rankBy(list, "sales", a => salesUnits(a) || null);
-  const w = weightsFor(year);
+  const base = weightsFor(year);
   for (const a of list) {
+    // No certifications found usually means the article doesn't list them,
+    // not that nothing sold, so missing sales is "unknown": its weight is
+    // shared out over the other dimensions instead of scoring 0.
+    let w = base;
+    if (!salesUnits(a) && base.sales) {
+      const rest = 1 - base.sales;
+      w = { popularity: base.popularity / rest, critics: base.critics / rest, lists: base.lists / rest, sales: 0 };
+    }
     a.parts = {
       popularity: pct.popularity(popularity(a)),
       critics: pct.critics(critVal(a), false),
@@ -823,7 +831,9 @@ async function main() {
   const report = [];
 
   for (const year of years) {
-    const list = byYear.get(year);
+    // Tribute and various-artists albums sometimes borrow the Wikipedia article
+    // of the album they cover, and with it that album's charts and reviews.
+    const list = byYear.get(year).filter(a => !/^various artists$/i.test(a.artist) && !/\btribute\b/i.test(a.title));
     scoreYear(list, year);
     const n = topNFor(year);
     const lists = { all: pick(list, n) };
