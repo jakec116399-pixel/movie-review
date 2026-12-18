@@ -457,3 +457,15 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
   .tl-info .album-title { font-size: .9rem; }
   .tl-actions { flex-wrap: wrap; }
 }
+
+/* Year page: release order / ranking switch */
+.sort-toggle { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; }
+.sort-toggle .muted { font-size: .9rem; margin-right: .1rem; }
+.sort-toggle button {
+  font: inherit; font-size: .9rem; padding: .35rem .8rem; cursor: pointer;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+}
+.sort-toggle button:first-of-type { border-radius: var(--radius) 0 0 var(--radius); }
+.sort-toggle button:last-of-type { border-radius: 0 var(--radius) var(--radius) 0; margin-left: -1px; }
+.sort-toggle button[aria-pressed="true"] { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.sort-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

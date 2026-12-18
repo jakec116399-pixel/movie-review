@@ -208,7 +208,7 @@ function chartFilters(tl, { decade, year, genre }) {
 function chartNote(tl) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
   return h("p", { class: "muted chart-note" },
-    "Ranked by a combined score from listening (ListenBrainz), how many Wikipedias cover the album, critic reviews, MusicBrainz ratings, awards and honours (Grammys, Hall of Fame, National Recording Registry, best-of lists) and sales where known. Albums appear in every genre they belong to. Click a cover to find it on Spotify; flip a card to read about it. ",
+    "Ranked by a combined score from listening (ListenBrainz), critic reviews, awards and honours (Grammys, Hall of Fame, National Recording Registry, best-of lists) and sales where known. Albums appear in every genre they belong to. Click a cover to find it on Spotify; flip a card to read about it. ",
     `Updated ${updated}.`);
 }
 
@@ -350,6 +350,9 @@ async function yearPage(yearParam, genreParam, t) {
   const prev = allYears.filter(y => y < year).pop();
   const next = allYears.find(y => y > year);
   const g = encodeURIComponent(genre);
+  const list = h("ol", { class: "year-list" });
+  const orderNote = h("p", { class: "muted" });
+  let toggleBtns = [];
 
   app.replaceChildren(
     h("p", { class: "crumbs" },
@@ -360,11 +363,36 @@ async function yearPage(yearParam, genreParam, t) {
     h("h1", null, `Top ${topN} ${genre === "all" ? "" : `${genreLabel(genre)} `}albums of ${year}`),
     chartNote(tl),
     chartFilters(tl, { year, genre }),
-    h("p", { class: "muted" }, `Shown in release order. The # is each album's rank for the year${ranked.length && ranked.length < topN ? ` (only ${ranked.length} qualified)` : ""}.`),
-    chronological.length
-      ? h("ol", { class: "year-list" }, chronological.map(album => yearRow(album, year)))
+    ranked.length ? sortToggle() : null,
+    orderNote,
+    ranked.length
+      ? list
       : h("p", { class: "empty" }, `No rated ${genre === "all" ? "" : genreLabel(genre) + " "}albums for ${year}.`),
   );
+  showOrder(yearOrder());
+
+  // "Release order" / "Ranking" switch; the choice is remembered across years and visits.
+  function sortToggle() {
+    const opts = [["date", "Release order"], ["rank", "Ranking"]];
+    const btns = opts.map(([key, label]) => h("button", { type: "button", "data-order": key, "aria-pressed": "false",
+      onclick: () => { setYearOrder(key); showOrder(key); } }, label));
+    toggleBtns = btns;
+    return h("div", { class: "sort-toggle", role: "group", "aria-label": "Sort albums by" }, h("span", { class: "muted" }, "Sort by"), btns);
+  }
+  function showOrder(order) {
+    const albums = order === "rank" ? ranked : chronological;
+    list.replaceChildren(...albums.map(album => yearRow(album, year)));
+    for (const b of toggleBtns) b.setAttribute("aria-pressed", String(b.dataset.order === order));
+    orderNote.textContent = (order === "rank" ? "Shown by ranking, best first." : "Shown in release order. The # is each album's rank for the year.")
+      + (ranked.length && ranked.length < topN ? ` Only ${ranked.length} qualified.` : "");
+  }
+}
+
+function yearOrder() {
+  try { return localStorage.getItem("yearOrder") === "rank" ? "rank" : "date"; } catch { return "date"; }
+}
+function setYearOrder(order) {
+  try { localStorage.setItem("yearOrder", order); } catch {}
 }
 
 // One compact row; "About" expands a panel in place (built on first open).
