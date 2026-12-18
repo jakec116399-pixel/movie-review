@@ -638,3 +638,7 @@ body.is-home .site-header { margin-bottom: 0; border-bottom-color: transparent; 
   .howto-steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
   .howto-step { scroll-snap-align: start; }
 }
+
+.logo .heart { color: #f43f5e; font-size: 1.1em; line-height: 1; }
+.search-section { margin-top: 1.5rem; }
+.search-section h2 { margin: 0 0 .75rem; }

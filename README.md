@@ -1,4 +1,4 @@
-# Listenography
+# I ♥ Music
 
 A personal music log. Search for an artist to see their discography, log the albums you've listened to, and rate each one out of 10.
 

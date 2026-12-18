@@ -147,12 +147,11 @@ document.getElementById("decade-select").addEventListener("change", e => {
 
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
-const searchType = document.getElementById("search-type");
 
 searchForm.addEventListener("submit", e => {
   e.preventDefault();
   const q = searchInput.value.trim();
-  if (q) location.hash = `#/search/${searchType.value}/${encodeURIComponent(q)}`;
+  if (q) location.hash = `#/search/all/${encodeURIComponent(q)}`;
 });
 
 // ---------- Pages ----------
@@ -265,42 +264,40 @@ function howToSection() {
 
 async function searchPage(type, q, t) {
   searchInput.value = q;
-  searchType.value = type === "albums" ? "albums" : "artists";
   if (!q) return homePage();
 
   showLoading(`Searching for “${q}”…`);
-
-  if (type === "albums") {
-    const results = await API.searchAlbums(q);
-    if (t !== token) return;
-    app.replaceChildren(
-      h("h1", null, `Albums matching “${q}”`),
-      results.length
-        ? h("div", { class: "album-grid" }, results.map(rg => albumCard(toAlbum(rg))))
-        : h("p", { class: "empty" }, "No albums found."),
-    );
-    return;
-  }
-
-  const artists = await API.searchArtists(q);
+  const [artists, albums] = await Promise.all([
+    API.searchArtists(q).catch(() => []),
+    API.searchAlbums(q).catch(() => []),
+  ]);
   if (t !== token) return;
   const logged = Store.all();
-  app.replaceChildren(
-    h("h1", null, `Artists matching “${q}”`),
-    artists.length
-      ? h("ul", { class: "artist-list" }, artists.map(ar => {
-          const count = logged.filter(e => e.artistId === ar.id).length;
-          const details = [ar.type, ar.country, ar.disambiguation].filter(Boolean).join(" · ");
-          return h("li", null,
-            h("a", { href: `#/artist/${ar.id}`, class: "artist-row" },
-              h("span", { class: "artist-avatar", "aria-hidden": "true" }, initials(ar.name)),
-              h("span", { class: "artist-text" },
-                h("strong", null, ar.name),
-                details ? h("span", { class: "muted" }, details) : null),
-              count ? h("span", { class: "badge" }, `${count} logged`) : null));
-        }))
-      : h("p", { class: "empty" }, "No artists found."),
-  );
+  const artistList = artists.slice(0, 6);
+  app.replaceChildren(...[
+    h("h1", null, `Results for “${q}”`),
+    artistList.length || albums.length ? null : h("p", { class: "empty" }, "Nothing found. Check the spelling, or try just the artist or album name."),
+    artistList.length
+      ? h("section", { class: "search-section" },
+          h("h2", null, "Artists"),
+          h("ul", { class: "artist-list" }, artistList.map(ar => {
+            const count = logged.filter(e => e.artistId === ar.id).length;
+            const details = [ar.type, ar.country, ar.disambiguation].filter(Boolean).join(" · ");
+            return h("li", null,
+              h("a", { href: `#/artist/${ar.id}`, class: "artist-row" },
+                h("span", { class: "artist-avatar", "aria-hidden": "true" }, initials(ar.name)),
+                h("span", { class: "artist-text" },
+                  h("strong", null, ar.name),
+                  details ? h("span", { class: "muted" }, details) : null),
+                count ? h("span", { class: "badge" }, `${count} logged`) : null));
+          })))
+      : null,
+    albums.length
+      ? h("section", { class: "search-section" },
+          h("h2", null, "Albums"),
+          h("div", { class: "album-grid" }, albums.map(rg => albumCard(toAlbum(rg)))))
+      : null,
+  ].filter(Boolean));
 }
 
 async function artistPage(id, t) {
