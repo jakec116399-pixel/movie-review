@@ -258,7 +258,7 @@ function howToSection() {
 
   return h("section", { class: "howto" },
     h("div", { class: "section-head" },
-      h("div", null, h("h2", null, "Learn how it works"), h("p", { class: "muted" }, "Pick an example and follow it through.")),
+      h("div", null, h("h2", null, "Where to start"), h("p", { class: "muted" }, "Three ways in. Pick one and follow it from decade to album.")),
       h("div", { class: "chip-row", role: "tablist", "aria-label": "Examples" }, tabs)),
     body);
 }
