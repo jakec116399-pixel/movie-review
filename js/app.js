@@ -182,8 +182,12 @@ function homePage() {
       h("h1", null, "Browse and discover new music."),
       h("p", { class: "lede" }, "The best albums of every year, decade by decade and genre by genre, with a preview and one tap to listen. Keep track of everything you've listened to along the way."),
       h("div", { class: "hero-actions" },
-        h("a", { class: "btn", href: "#/charts/1950/all" }, "Start from the 1950s →"),
-        h("a", { class: "btn secondary", href: "#/charts/all/all" }, "See every decade"))),
+        h("button", { type: "button", class: "btn", onclick: () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          searchInput.focus({ preventScroll: true });
+          searchInput.placeholder = "Search for an album to log…";
+        } }, "+ Log an album"),
+        yearPicker())),
     ),
     h("section", { class: "home-pillars" },
       h("div", { class: "pillar" },
@@ -207,9 +211,23 @@ function homePage() {
   );
 }
 
-// Every few seconds one cover in the collage lifts out, as if it's being pulled
-// from the crate: a bright copy rises above the dark fade, holds, then drops back.
-// Only spots clear of the headline and buttons are used. Stops when you leave.
+// A year dropdown styled as a button: choose a year, land on its chart.
+function yearPicker() {
+  const now = new Date().getFullYear();
+  const sel = h("select", { class: "btn secondary year-pick", "aria-label": "Pick a year",
+    onchange: e => { if (e.target.value) location.hash = `#/year/${e.target.value}/all`; } },
+    h("option", { value: "" }, "Pick a year ▾"));
+  for (let d = Math.floor(now / 10) * 10; d >= 1950; d -= 10) {
+    const g = h("optgroup", { label: `${String(d).slice(2)}s` });
+    for (let y = Math.min(d + 9, now); y >= d; y--) g.append(h("option", { value: y }, String(y)));
+    sel.append(g);
+  }
+  return sel;
+}
+
+// Every few seconds one cover in the collage nudges up a little from the row,
+// like a finger lifting a record in a crate, then settles back. It stays under
+// the dark fade, so you only see it if you're looking. Stops when you leave.
 function pickLoop(collage) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const hero = collage.parentElement;
@@ -218,28 +236,17 @@ function pickLoop(collage) {
     if (!collage.isConnected) return clearInterval(timer);
     if (document.hidden) return;
     const box = hero.getBoundingClientRect();
-    const narrow = box.width < 700;
-    const minX = box.left + box.width * (narrow ? 0.5 : 0.56);
-    const minY = box.top + (narrow ? box.height * 0.6 : 10);
-    const maxY = box.bottom - (narrow ? 8 : 30);
     const choices = [...collage.querySelectorAll(".cover.loaded")].filter(c => {
       const r = c.getBoundingClientRect();
-      return c !== last && r.left > minX && r.right < box.right + (narrow ? 60 : 20) && r.top > minY && r.bottom < maxY;
+      return c !== last && r.left > box.left + box.width * 0.4 && r.right < box.right && r.top > box.top && r.bottom < box.bottom;
     });
     if (!choices.length) return;
     last = choices[Math.floor(Math.random() * choices.length)];
-    const r = last.getBoundingClientRect(), img = last.querySelector("img");
-    const size = last.offsetWidth;
-    const lift = h("img", { class: "cover-lift", src: img.src, alt: "", "aria-hidden": "true" });
-    const pad = size * 0.2 + 8; // room for the lift's growth
-    const x = Math.min(Math.max(r.left + r.width / 2 - box.left - size / 2, pad), box.width - size - pad);
-    const y = Math.min(Math.max(r.top + r.height / 2 - box.top - size / 2, pad + 16), box.height - size - pad);
-    lift.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px`;
-    hero.append(lift);
-    lift.addEventListener("animationend", () => lift.remove());
+    last.classList.add("nudge");
+    setTimeout(() => last && last.classList.remove("nudge"), 2600);
   };
-  const timer = setInterval(pick, 3400);
-  setTimeout(pick, 900);
+  const timer = setInterval(pick, 4200);
+  setTimeout(pick, 1200);
 }
 
 // "Learn how it works": a four-step walkthrough you can flick between examples.
