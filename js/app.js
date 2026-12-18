@@ -211,18 +211,42 @@ function homePage() {
   );
 }
 
-// A year dropdown styled as a button: choose a year, land on its chart.
+// "Pick a year": a small popover with a row of decades and that decade's years.
+// It lives on <body> so the hero's overflow doesn't clip it.
 function yearPicker() {
   const now = new Date().getFullYear();
-  const sel = h("select", { class: "btn secondary year-pick", "aria-label": "Pick a year",
-    onchange: e => { if (e.target.value) location.hash = `#/year/${e.target.value}/all`; } },
-    h("option", { value: "" }, "Pick a year ▾"));
-  for (let d = Math.floor(now / 10) * 10; d >= 1950; d -= 10) {
-    const g = h("optgroup", { label: `${String(d).slice(2)}s` });
-    for (let y = Math.min(d + 9, now); y >= d; y--) g.append(h("option", { value: y }, String(y)));
-    sel.append(g);
+  const decades = []; for (let d = 1950; d <= now; d += 10) decades.push(d);
+  let pop = null;
+  const btn = h("button", { type: "button", class: "btn secondary", "aria-haspopup": "dialog", "aria-expanded": "false",
+    onclick: e => { e.stopPropagation(); pop ? close() : open(); } }, "Pick a year ▾");
+  const close = () => {
+    pop?.remove(); pop = null; btn.setAttribute("aria-expanded", "false");
+    document.removeEventListener("click", outside); document.removeEventListener("keydown", esc); window.removeEventListener("resize", close);
+  };
+  const outside = e => { if (pop && !pop.contains(e.target)) close(); };
+  const esc = e => { if (e.key === "Escape") { close(); btn.focus(); } };
+  function open() {
+    const tabs = h("div", { class: "yp-decades" });
+    const grid = h("div", { class: "yp-years" });
+    const show = d => {
+      [...tabs.children].forEach(t => t.classList.toggle("on", +t.dataset.d === d));
+      grid.replaceChildren(...Array.from({ length: 10 }, (_, i) => d + i).map(y => y > now
+        ? h("span", { class: "yp-year off" }, String(y))
+        : h("a", { class: "yp-year", href: `#/year/${y}/all`, onclick: close }, String(y))));
+    };
+    decades.forEach(d => tabs.append(h("button", { type: "button", "data-d": d, onclick: e => { e.stopPropagation(); show(d); } }, `${String(d).slice(2)}s`)));
+    pop = h("div", { class: "year-pop", role: "dialog", "aria-label": "Pick a year" }, tabs, grid);
+    document.body.append(pop);
+    show(1970);
+    const r = btn.getBoundingClientRect();
+    const left = Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - pop.offsetWidth - 12);
+    pop.style.left = `${Math.max(12, left)}px`;
+    pop.style.top = `${r.bottom + scrollY + 8}px`;
+    btn.setAttribute("aria-expanded", "true");
+    setTimeout(() => { document.addEventListener("click", outside); document.addEventListener("keydown", esc); window.addEventListener("resize", close); });
+    addEventListener("hashchange", close, { once: true });
   }
-  return sel;
+  return btn;
 }
 
 // Every few seconds one cover in the collage nudges up a little from the row,
@@ -231,21 +255,25 @@ function yearPicker() {
 function pickLoop(collage) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const hero = collage.parentElement;
-  let last = null;
+  const recent = [];
   const pick = () => {
     if (!collage.isConnected) return clearInterval(timer);
     if (document.hidden) return;
     const box = hero.getBoundingClientRect();
+    const narrow = box.width < 700;
     const choices = [...collage.querySelectorAll(".cover.loaded")].filter(c => {
       const r = c.getBoundingClientRect();
-      return c !== last && r.left > box.left + box.width * 0.4 && r.right < box.right && r.top > box.top && r.bottom < box.bottom;
+      return !recent.includes(c) && r.left > box.left + box.width * (narrow ? 0.1 : 0.38) && r.right < box.right + r.width * 0.3
+        && r.top > box.top - r.height * 0.2 && r.bottom < box.bottom + r.height * 0.2;
     });
     if (!choices.length) return;
-    last = choices[Math.floor(Math.random() * choices.length)];
-    last.classList.add("nudge");
-    setTimeout(() => last && last.classList.remove("nudge"), 2600);
+    const c = choices[Math.floor(Math.random() * choices.length)];
+    recent.push(c); if (recent.length > 8) recent.shift();
+    c.style.setProperty("--tilt", `${(Math.random() < 0.5 ? -1 : 1) * (1.5 + Math.random() * 1.5)}deg`);
+    c.classList.add("nudge");
+    setTimeout(() => c.classList.remove("nudge"), 2600);
   };
-  const timer = setInterval(pick, 4200);
+  const timer = setInterval(pick, 3800);
   setTimeout(pick, 1200);
 }
 
