@@ -365,14 +365,14 @@ function flipCard(album, year, front) {
       h("strong", null, album.title), h("br"),
       h("span", { class: "muted" }, `${album.artist} · ${year}`)),
     about.el);
-  const btn = h("button", { type: "button", class: "flip-btn", "aria-pressed": "false", "aria-label": `About “${album.title}”`, title: "About this album" }, "ⓘ About");
+  const btn = h("button", { type: "button", class: "flip-btn", "aria-pressed": "false", "aria-label": `About “${album.title}”`, title: "About this album" }, "i");
 
   function flip(on = !card.classList.contains("flipped")) {
     card.classList.toggle("flipped", on);
     frontFace.inert = on;
     backFace.inert = !on;
     btn.setAttribute("aria-pressed", String(on));
-    btn.textContent = on ? "↻" : "ⓘ About";
+    btn.textContent = on ? "✕" : "i";
     btn.setAttribute("aria-label", on ? `Back to “${album.title}”` : `About “${album.title}”`);
     btn.title = on ? "Flip back" : "About this album";
     if (on) { backFace.scrollTop = 0; about.load(); }
