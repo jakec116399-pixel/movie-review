@@ -244,36 +244,67 @@ function chartFilters(tl, { decade, year, filter }) {
 }
 
 // "Genres" button with a panel of chips. Tap a chip to include it, again to
-// exclude it, again to clear it. Changes apply straight away; the panel stays
-// open across the re-render so several genres can be picked in a row.
-let genrePanelOpen = false;
+// exclude it, again to clear it. Taps only change the chips; the list updates
+// when the panel closes (Done, tapping outside it, or Escape).
 function genrePicker(tl, filter, apply) {
-  const stateOf = g => (filter.inc.includes(g) ? "inc" : filter.exc.includes(g) ? "exc" : "");
-  const next = g => {
-    const f = { inc: filter.inc.filter(x => x !== g), exc: filter.exc.filter(x => x !== g) };
-    const st = stateOf(g);
-    if (st === "") f.inc.push(g); else if (st === "inc") f.exc.push(g);
-    return f;
-  };
+  let pending = { inc: [...filter.inc], exc: [...filter.exc] };
+  const stateOf = g => (pending.inc.includes(g) ? "inc" : pending.exc.includes(g) ? "exc" : "");
   const words = { inc: "included", exc: "excluded", "": "not used" };
+  const marks = { inc: "✓", exc: "✕", "": "+" };
+
   const chips = tl.genres.map(g => {
-    const st = stateOf(g);
-    return h("button", { type: "button", class: `genre-chip ${st}`, "aria-label": `${genreLabel(g)}: ${words[st]}. Tap to change.`,
-      onclick: () => { genrePanelOpen = true; apply(next(g)); } },
-      h("span", { class: "chip-mark", "aria-hidden": "true" }, st === "inc" ? "✓" : st === "exc" ? "✕" : "+"), genreLabel(g));
+    const mark = h("span", { class: "chip-mark", "aria-hidden": "true" });
+    const chip = h("button", { type: "button", class: "genre-chip" }, mark, genreLabel(g));
+    const paint = () => {
+      const st = stateOf(g);
+      chip.className = `genre-chip ${st}`.trim();
+      mark.textContent = marks[st];
+      chip.setAttribute("aria-label", `${genreLabel(g)}: ${words[st]}. Tap to change.`);
+    };
+    chip.addEventListener("click", () => {
+      const st = stateOf(g);
+      pending = { inc: pending.inc.filter(x => x !== g), exc: pending.exc.filter(x => x !== g) };
+      if (st === "") pending.inc.push(g); else if (st === "inc") pending.exc.push(g);
+      paint();
+      update();
+    });
+    chip.paint = paint;
+    paint();
+    return chip;
   });
-  const summary = isAllGenres(filter) ? "All genres" : genreTitle(filter);
+
+  const summaryText = h("span");
+  const clearBtn = h("button", { type: "button", class: "btn small secondary", onclick: () => {
+    pending = { inc: [], exc: [] };
+    chips.forEach(c => c.paint());
+    update();
+  } }, "Clear all");
+  const doneBtn = h("button", { type: "button", class: "btn small", onclick: () => { panel.open = false; } }, "Done");
+  const update = () => {
+    summaryText.textContent = isAllGenres(pending) ? "All genres" : genreTitle(pending);
+    clearBtn.hidden = isAllGenres(pending);
+  };
+
   const panel = h("details", { class: "genre-picker" },
-    h("summary", null, h("span", { class: "muted" }, "Genres: "), summary),
+    h("summary", null, h("span", { class: "muted" }, "Genres: "), summaryText),
     h("div", { class: "genre-panel" },
-      h("p", { class: "muted genre-help" }, "Tap once to include (✓), twice to exclude (✕), three times to clear. Albums need any included genre and no excluded one."),
+      h("p", { class: "muted genre-help" }, "Tap once to include (✓), twice to exclude (✕), three times to clear. Albums need any included genre and no excluded one. Press Done to update the list."),
       h("div", { class: "genre-chips" }, chips),
-      h("div", { class: "genre-panel-actions" },
-        isAllGenres(filter) ? null : h("button", { type: "button", class: "btn small secondary", onclick: () => { genrePanelOpen = true; apply({ inc: [], exc: [] }); } }, "Clear all"),
-        h("button", { type: "button", class: "btn small", onclick: () => { panel.open = false; } }, "Done"))));
-  panel.open = genrePanelOpen;
-  genrePanelOpen = false;
-  panel.addEventListener("toggle", () => { if (!panel.open) genrePanelOpen = false; });
+      h("div", { class: "genre-panel-actions" }, clearBtn, doneBtn)));
+  update();
+
+  const onOutside = e => { if (panel.open && !panel.contains(e.target)) panel.open = false; };
+  const onKey = e => { if (panel.open && e.key === "Escape") panel.open = false; };
+  panel.addEventListener("toggle", () => {
+    if (panel.open) {
+      document.addEventListener("click", onOutside, true);
+      document.addEventListener("keydown", onKey);
+      return;
+    }
+    document.removeEventListener("click", onOutside, true);
+    document.removeEventListener("keydown", onKey);
+    if (genreKey(pending) !== genreKey(filter)) apply(pending);
+  });
   return panel;
 }
 
