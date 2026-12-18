@@ -784,13 +784,15 @@ const logForm = document.getElementById("log-form");
 const ratingOptions = document.getElementById("rating-options");
 let logTarget = null;
 
+// A soft, rounded heart (the font's ♥ is too pointy).
+const ROUND_HEART = '<svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="M12 20.6c-.45 0-.9-.16-1.25-.46C6.1 16.3 2.8 13.4 2.8 9.4 2.8 6.6 5 4.4 7.7 4.4c1.75 0 3.3.9 4.3 2.3 1-1.4 2.55-2.3 4.3-2.3 2.7 0 4.9 2.2 4.9 5 0 4-3.3 6.9-7.95 10.74-.35.3-.8.46-1.25.46z"/></svg>';
 // Five hearts. Tapping the heart that's already chosen clears it.
 ratingOptions.append(
   h("input", { type: "radio", name: "rating", value: "", hidden: true }),
   ...[1, 2, 3, 4, 5].map(n =>
     h("label", { class: "rating-option", title: `${n} of 5` },
       h("input", { type: "radio", name: "rating", value: String(n) }),
-      h("span", { "aria-hidden": "true" }, "♥"))),
+      Object.assign(h("span", { "aria-hidden": "true" }), { innerHTML: ROUND_HEART }))),
 );
 const paintHearts = upTo => ratingOptions.querySelectorAll(".rating-option").forEach((l, i) => l.classList.toggle("on", i < upTo));
 const chosenHearts = () => Number(logForm.querySelector("input[name=rating]:checked")?.value || 0);
