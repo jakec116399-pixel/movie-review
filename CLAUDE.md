@@ -27,8 +27,10 @@ it's *I love music*, not *I rate music*. The site exists to help people:
   but the page should feel like a guided crate-dig, not a league table.
 - **Learning is part of loving.** The About panels, honours and best-of lists are there so people
   understand why an album mattered. Write those to spark curiosity, not to show off.
-- **Show, don't tell.** Don't instruct people ("Try it", "How it works", "Step 1"). The design
-  should make what to do obvious; people should work it out from what they see.
+- **Show, don't tell.** Never write instructions on the page: no "Try it", "How it works",
+  "Where to start", "Step 1", "Click here". A button on a wall doesn't say "push this button";
+  it's obviously a button. Layout, shape and motion should make what to do obvious, and
+  demonstrations are purely visual, with no captions.
 - **Warm, crafted, original.** It should feel like flicking through records in a shop, not like a
   generic app or something that looks AI-made.
 
