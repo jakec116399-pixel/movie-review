@@ -51,10 +51,17 @@ function toAlbum(rg, artist) {
 
 function cover(id, title, size = 250) {
   const wrap = h("div", { class: "cover" }, h("div", { class: "cover-ph", "aria-hidden": "true" }, initials(title)));
-  const img = h("img", { src: API.coverUrl(id, size), alt: `Cover of ${title}`, loading: "lazy" });
+  // Big covers start from the 250px image (usually already cached from the charts),
+  // then swap to the sharper one once it has downloaded.
+  const img = h("img", { src: API.coverUrl(id, Math.min(size, 250)), alt: `Cover of ${title}`, loading: size > 250 ? "eager" : "lazy" });
   img.addEventListener("load", () => wrap.classList.add("loaded"));
-  img.addEventListener("error", () => img.remove());
+  img.addEventListener("error", () => { if (!wrap.classList.contains("loaded")) img.remove(); });
   wrap.append(img);
+  if (size > 250) {
+    const hi = new Image();
+    hi.onload = () => { img.src = hi.src; wrap.classList.add("loaded"); };
+    hi.src = API.coverUrl(id, size);
+  }
   return wrap;
 }
 
@@ -126,7 +133,7 @@ async function render({ keepScroll = false } = {}) {
 
   document.body.classList.toggle("is-home", !page || (page === "search" && !b));
   document.querySelectorAll(".nav-link").forEach(l => l.classList.toggle("active", page === "me"));
-  if (page !== "charts" && page !== "year") document.getElementById("decade-select").value = "";
+  if (page !== "charts" && page !== "year") setHeaderDecade("");
 
   try {
     if (page === "search") await searchPage(a, b || "", t);
@@ -149,9 +156,45 @@ async function render({ keepScroll = false } = {}) {
 
 window.addEventListener("hashchange", () => render());
 
-document.getElementById("decade-select").addEventListener("change", e => {
-  if (e.target.value) location.hash = `#/charts/${e.target.value}/all`;
-});
+// Header "Decades" button: a small popover of decades instead of a native dropdown.
+const headerDecadeBtn = document.getElementById("decade-select");
+function setHeaderDecade(d) {
+  headerDecadeBtn.textContent = d && d !== "all" ? `${d}s ▾` : d === "all" ? "All decades ▾" : "Decades ▾";
+  headerDecadeBtn.dataset.current = d || "";
+}
+attachDecadePopover(headerDecadeBtn, () => headerDecadeBtn.dataset.current, d => { location.hash = `#/charts/${d}/all`; });
+
+// A small popover listing the decades, attached to any button. Lives on <body>
+// so nothing clips it; closes on outside click, Escape, resize or navigation.
+function attachDecadePopover(btn, getCurrent, onPick) {
+  let pop = null;
+  const close = () => {
+    pop?.remove(); pop = null; btn.setAttribute("aria-expanded", "false");
+    document.removeEventListener("click", outside); document.removeEventListener("keydown", esc); window.removeEventListener("resize", close);
+  };
+  const outside = e => { if (pop && !pop.contains(e.target) && e.target !== btn) close(); };
+  const esc = e => { if (e.key === "Escape") { close(); btn.focus(); } };
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    if (pop) return close();
+    const cur = getCurrent();
+    const item = (value, label) => h("button", { type: "button", class: "dp-item" + (cur === value ? " on" : ""),
+      onclick: () => { close(); onPick(value); } }, label);
+    const decades = Charts.DECADES.slice().sort((a, b) => a - b);
+    pop = h("div", { class: "year-pop decade-pop", role: "dialog", "aria-label": "Decades" },
+      h("div", { class: "dp-grid" }, decades.map(d => item(String(d), `${String(d).slice(2)}s`))),
+      item("all", "All decades"));
+    pop.lastChild.classList.add("dp-all");
+    document.body.append(pop);
+    const r = btn.getBoundingClientRect();
+    const left = Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - pop.offsetWidth - 12);
+    pop.style.left = `${Math.max(12, left)}px`;
+    pop.style.top = `${r.bottom + scrollY + 8}px`;
+    btn.setAttribute("aria-expanded", "true");
+    setTimeout(() => { document.addEventListener("click", outside); document.addEventListener("keydown", esc); window.addEventListener("resize", close); });
+    addEventListener("hashchange", close, { once: true });
+  });
+}
 
 // ---------- Search form ----------
 

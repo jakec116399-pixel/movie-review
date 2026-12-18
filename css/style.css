@@ -211,9 +211,11 @@ textarea { resize: vertical; }
 .tracklist h3 { font-size: 1rem; color: var(--muted); margin: 1rem 0 .25rem; }
 .tracklist ol { padding-left: 1.75rem; margin: .5rem 0; }
 .tracklist li { padding: .35rem 0; border-bottom: 1px solid var(--border); }
-.tracklist li { display: list-item; }
-.tracklist li > span:first-child { margin-right: .75rem; }
-.tracklist .track-end { float: right; display: inline-flex; align-items: center; gap: .6rem; }
+.tracklist ol { list-style: none; padding-left: 0; counter-reset: trk; }
+.tracklist li { display: flex; align-items: center; gap: .75rem; counter-increment: trk; }
+.tracklist li::before { content: counter(trk) "."; flex: 0 0 1.6rem; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tracklist .track-title { flex: 1 1 auto; min-width: 0; line-height: 1.35; padding: .3rem 0; overflow-wrap: anywhere; }
+.tracklist .track-end { flex: 0 0 auto; display: inline-flex; align-items: center; gap: .6rem; }
 .tracklist .track-end .muted { font-variant-numeric: tabular-nums; }
 
 /* Listenography controls */
@@ -252,7 +254,15 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 
 /* Charts */
 .site-nav { display: flex; align-items: center; gap: 1rem; }
-#decade-select { padding: .45rem .6rem; }
+#decade-select { padding: .45rem .8rem; }
+.decade-btn { font-weight: 500; white-space: nowrap; }
+.decade-pop { width: 15rem; }
+.dp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .25rem; }
+.dp-item { background: none; border: 0; border-radius: 6px; padding: .5rem 0; color: var(--text); font: inherit; font-size: .92rem; cursor: pointer; font-variant-numeric: tabular-nums; }
+.dp-item:hover { background: var(--surface-2); }
+.dp-item.on { background: var(--accent); color: #0b0b0f; font-weight: 600; }
+.dp-all { display: block; width: 100%; margin-top: .45rem; padding-top: .55rem; border-top: 1px solid var(--border); border-radius: 0 0 6px 6px; color: var(--muted); font-size: .85rem; }
+.dp-all:hover { color: var(--text); }
 .chart-note { font-size: .85rem; max-width: 760px; }
 /* Timeline: horizontal on desktop, vertical on phones.
    Albums alternate sides of the line (side-a / side-b) and overlap their
@@ -354,20 +364,41 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 .about-source a { font-weight: 600; }
 .about h4 { margin: 0 0 .2rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
 .about ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
-.about-honors li { display: flex; gap: .4rem; }
-.about-honors .honor-icon { flex: none; width: 1.1em; text-align: center; color: var(--accent); }
-.about-honors li.nomination, .about-honors li.certification { color: var(--muted); }
+/* Honours: a liner-note credits list. Letterspaced kind on the left, hairline rules between. */
+.about-honors h4 { margin: 0 0 .45rem; font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); }
+.about-honors ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.about-honors li { display: grid; grid-template-columns: 7.2em 1fr; gap: .75rem; align-items: baseline;
+  padding: .38rem 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+.about-honors li:last-child { border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.about-honors .honor-kind { font-size: .64rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: #cdb98a; }
+.about-honors li.nomination .honor-kind, .about-honors li.certification .honor-kind { color: var(--muted); }
+.about-honors li.nomination .honor-label, .about-honors li.certification .honor-label { color: var(--muted); }
+.about-lists li { grid-template-columns: 1fr; }
+.about-lists .honor-kind { display: none; }
 .about-score li::before { content: "·"; margin-right: .4rem; color: var(--accent); }
 
 /* Badges on cards */
-.badge.score { color: var(--text); border-color: var(--accent-strong); background: rgba(139, 92, 246, .14); }
-.tl-badges, .row-badges { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; min-width: 0; max-width: 100%; }
-.badge.honor { color: #f5d38a; border-color: rgba(245, 211, 138, .35); background: rgba(245, 211, 138, .07);
-  max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-.badge.honor.registry, .badge.honor.hall-of-fame { color: #9fd8c6; border-color: rgba(159, 216, 198, .35); background: rgba(159, 216, 198, .07); }
-.badge.honor.list { color: #b9c3ff; border-color: rgba(185, 195, 255, .3); background: rgba(185, 195, 255, .06); }
-.badge.more { font-weight: 500; }
-.tl-badges .badge { font-size: .7rem; padding: .05rem .4rem; }
+/* Score + honours read like a catalogue annotation: letterspaced caps, no pills, hairline rules between. */
+.badge.score, .badge.honor, .badge.more {
+  border: 0; border-radius: 0; background: none; padding: 0;
+  font-size: .64rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; line-height: 1.5;
+}
+.badge.score { color: var(--muted); padding-right: .55rem; }
+.badge.score .score-num { color: var(--accent); font-size: .8rem; letter-spacing: 0; font-variant-numeric: tabular-nums; margin-left: .1rem; }
+.badge.honor, .badge.more { padding-left: .55rem; padding-right: .55rem; border-left: 1px solid rgba(255, 255, 255, .16); }
+.tl-badges, .row-badges { display: flex; flex-wrap: wrap; gap: .2rem 0; align-items: center; min-width: 0; max-width: 100%; }
+.badge.honor { color: #cdb98a; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.badge.honor.list { color: #b6b2c8; }
+.badge.more { color: var(--muted); letter-spacing: .08em; font-weight: 500; }
+.album-rank .badge.score { font-size: .7rem; }
+.album-rank .badge.score .score-num { font-size: .95rem; }
+.album-rank .badge.score + .badge.score { padding-left: .6rem; border-left: 1px solid rgba(255, 255, 255, .16); }
+.tl-badges .badge:not(.score):not(.honor):not(.more) { font-size: .7rem; padding: .05rem .4rem; }
+/* Narrow timeline cards: each honour on its own line, like stacked credits against a margin rule. */
+.tl-badges .badge.honor { flex-basis: 100%; white-space: normal; letter-spacing: .07em; line-height: 1.35; margin-top: .15rem; padding-right: 0; }
+@media (max-width: 640px) {
+  .row-badges .badge.honor { white-space: normal; letter-spacing: .07em; line-height: 1.35; }
+}
 .tl-info .album-title { font-size: .95rem; }
 .tl-info .album-title, .tl-info .album-artist { max-width: 100%; overflow-wrap: anywhere;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -435,7 +466,7 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 .year-row-info { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
 .year-row-info .album-title { font-size: 1rem; }
 .row-badges { margin-top: .2rem; }
-.row-badges .badge { font-size: .72rem; padding: .05rem .45rem; }
+.row-badges .badge:not(.score):not(.honor):not(.more) { font-size: .72rem; padding: .05rem .45rem; }
 .year-about {
   grid-area: about; margin-right: -2rem; padding: .75rem .9rem; font-size: .9rem; max-width: 760px;
   background: var(--surface-2); border-radius: 8px;
@@ -750,3 +781,25 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
 .shelf-slot:nth-child(5) { opacity: .4; } .shelf-slot:nth-child(6) { opacity: .25; }
 .shelf-slot:hover { border-color: var(--accent); color: var(--accent); background: rgba(167, 139, 250, .06); transform: translateY(-3px); opacity: 1; }
 @media (max-width: 640px) { .shelf-empty { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; } }
+
+/* ---------- Preview playing: the record mark spins ---------- */
+.spin-record {
+  position: relative; display: inline-block; flex: none; vertical-align: middle;
+  width: 1.1em; height: 1.1em; border-radius: 50%; box-sizing: border-box;
+  border: 1px solid rgba(139,133,168,.6);
+  background: radial-gradient(circle, #a78bfa 0 18%, #111115 19% 30%, rgba(139,133,168,.6) 31% 34%, #111115 35% 55%, rgba(139,133,168,.45) 56% 59%, #111115 60%);
+  animation: spin 1.8s linear infinite;
+}
+/* A light glint, so the turning shows on a round disc. */
+.spin-record::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.22) 12%, transparent 18% 58%, rgba(255,255,255,.12) 62%, transparent 68%);
+}
+.preview-btn.playing .spin-record { margin-right: .15em; }
+/* The round tracklist button becomes the record itself, same size. */
+.track-play.playing { background: transparent; border-color: transparent; padding: 0; }
+.track-play.playing > span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.track-play.playing .spin-record { width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .spin-record { animation: none; }
+}

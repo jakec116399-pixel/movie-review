@@ -105,48 +105,77 @@ const Preview = (() => {
   }
 
   // ---- Playing ----
+  // One shared <audio> element. Phones (Safari especially) only let a page
+  // start sound straight from a tap, and the tracklist's lookup takes two
+  // requests, so by the time the clip's address arrives the tap no longer
+  // counts and play() is refused. Starting this element on a silent clip
+  // during the tap unlocks it, so the real clip can then play on it.
+  const SILENT = "data:audio/wav;base64,UklGRlEBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YS0BAACA" + "gICA".repeat(100); // a few ms of silence
+  let audioEl = null;
+  let taps = 0; // the latest tap wins
+  function unlockAudio() {
+    if (!audioEl) audioEl = new Audio();
+    if (!audioEl.src || audioEl.src === SILENT) {
+      audioEl.src = SILENT;
+      audioEl.play().catch(() => {});
+    }
+    return audioEl;
+  }
+
+  // The spinning record shown while a clip plays.
+  const record = () => h("span", { class: "spin-record", "aria-hidden": "true" });
+
   // A button that plays SECONDS of what getTrack() finds; tap again to stop.
   function player(btn, label, idleText, getTrack, { showTitle, noneTitle }) {
-    const reset = text => { label.textContent = text || idleText; btn.classList.remove("playing"); btn.disabled = false; };
+    const idleTitle = btn.title;
+    const reset = text => { label.textContent = text || idleText; btn.classList.remove("playing"); btn.disabled = false; btn.title = idleTitle; };
     btn.addEventListener("click", async e => {
       e.preventDefault();
       e.stopPropagation();
       if (playing?.button === btn) { stopCurrent(); return; }
       stopCurrent();
+      const tap = ++taps;
+      const audio = unlockAudio(); // must happen during the tap, before any waiting
       label.textContent = "…";
       btn.disabled = true;
       const track = await getTrack();
+      if (tap !== taps) { reset(); return; } // another tap (or leaving the page) came since
       if (!track) { reset(showTitle ? "No preview" : "–"); btn.disabled = true; btn.title = noneTitle; return; }
 
-      const audio = new Audio(track.preview);
       let left = SECONDS;
       const session = {
         audio, button: btn, timer: null,
         stop() {
           clearInterval(session.timer);
+          audio.removeEventListener("ended", onEnded);
           audio.pause();
-          audio.removeAttribute("src");
           if (playing === session) playing = null;
           reset();
         },
       };
+      const onEnded = () => session.stop();
       playing = session;
       btn.disabled = false;
       btn.classList.add("playing");
       btn.title = `Playing “${track.title}”. Tap to stop.`;
-      label.textContent = showTitle ? `■ ${track.title}` : "■";
+      label.replaceChildren(record(), ...(showTitle ? [" ", track.title] : []));
+      audio.src = track.preview;
+      audio.addEventListener("ended", onEnded);
       try {
         await audio.play();
-      } catch {
+      } catch (err) {
+        if (playing !== session) return; // stopped while starting
         session.stop();
-        reset(showTitle ? "Can't play" : "–");
+        reset(showTitle ? "Can't play" : "▶");
+        btn.title = "Couldn't play this preview. Tap to try again.";
+        console.warn("Preview couldn't play:", err);
         return;
       }
+      if (playing !== session) return;
       session.timer = setInterval(() => {
         left -= 1;
         if (left <= 0 || audio.ended) session.stop();
       }, 1000);
-      audio.addEventListener("ended", () => session.stop());
     });
     return btn;
   }
@@ -162,11 +191,14 @@ const Preview = (() => {
   function trackButton(album, title, disc, pos) {
     const label = h("span", null, "▶");
     const btn = h("button", { type: "button", class: "track-play", title: `Play ${SECONDS} seconds of “${title}”`, "aria-label": `Play ${SECONDS} seconds of “${title}”` }, label);
+    // Look the album up as soon as the tracklist shows (once per album), so a
+    // tap usually plays straight away.
+    albumTracks(album);
     return player(btn, label, "▶", () => findTrack(album, title, disc, pos), { showTitle: false, noneTitle: "No preview found for this track" });
   }
 
   // Leaving the page stops the music.
-  window.addEventListener("hashchange", stopCurrent);
+  window.addEventListener("hashchange", () => { taps++; stopCurrent(); });
 
   return { button, trackButton, stop: stopCurrent };
 })();

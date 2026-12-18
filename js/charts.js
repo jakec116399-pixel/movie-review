@@ -106,8 +106,8 @@ function scoreBreakdown(album) {
   const parts = [];
   if (m.charts?.peaks) parts.push(`Peaked ${Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).slice(0, 4).map(([k, v]) => `#${v} ${k}`).join(", ")}${rank(m.charts)}`);
   if (m.critics?.value != null) parts.push(`Critics ${m.critics.value.toFixed(1)}/10${m.critics.count ? ` from ${plural(m.critics.count, "review")}` : ""}${rank(m.critics)}`);
-  if (m.lists?.value != null) parts.push(`Best-of lists${rank(m.lists)}`);
   if (m.sales?.value != null) parts.push(`Certified sales ~${compact(m.sales.value)}${rank(m.sales)}`);
+  if (m.lists?.value != null) parts.push(`Awards & recognition${rank(m.lists)}`);
   if (m.awards?.bonus) parts.push(`Awards +${m.awards.bonus}`);
   return parts;
 }
@@ -116,13 +116,14 @@ function scoreBadge(album) {
   if (album.score == null) return null;
   const parts = scoreBreakdown(album);
   return h("span", { class: "badge score", title: [`Chart score ${album.score.toFixed(1)} of 100`, parts.join(" · ")].filter(Boolean).join("\n") },
-    `Score ${Math.round(album.score)}`);
+    h("span", { class: "score-label" }, "Score"), " ", h("span", { class: "score-num" }, String(Math.round(album.score))));
 }
 
 // ---------- Honors ----------
 
 const HONOR_PRIORITY = ["registry", "hall-of-fame", "award", "list"];
-const HONOR_ICON = { award: "🏆", registry: "🏛", "hall-of-fame": "★", list: "☰", nomination: "◎", certification: "◆" };
+// Short catalogue-style kind labels for the album page's honours list (no emoji).
+const HONOR_KIND = { award: "Won", registry: "Registry", "hall-of-fame": "Hall of Fame", list: "List", nomination: "Nominated", certification: "Certified" };
 
 function shortHonor(honor) {
   const label = honor.label || "";
@@ -135,7 +136,7 @@ function shortHonor(honor) {
 }
 
 function honorBadge(honor) {
-  return h("span", { class: `badge honor ${honor.kind}`, title: honor.label }, `${HONOR_ICON[honor.kind] || ""} ${shortHonor(honor)}`.trim());
+  return h("span", { class: `badge honor ${honor.kind}`, title: honor.label }, shortHonor(honor));
 }
 
 // Front of a card: at most two notable honors (registry, hall of fame, award, list),
@@ -156,11 +157,10 @@ function honorsList(album) {
   const all = album.honors || [];
   if (!all.length) return null;
   const order = [...HONOR_PRIORITY, "nomination", "certification"];
-  const words = { nomination: "Nominated: ", certification: "Certified " };
   const sorted = all.slice().sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
   const item = x => h("li", { class: x.kind },
-    h("span", { class: "honor-icon", "aria-hidden": "true" }, HONOR_ICON[x.kind] || "•"),
-    `${words[x.kind] || ""}${x.label}`);
+    h("span", { class: "honor-kind" }, HONOR_KIND[x.kind] || ""),
+    h("span", { class: "honor-label" }, x.label));
   const honours = sorted.filter(x => x.kind !== "list"), lists = sorted.filter(x => x.kind === "list");
   return h("div", { class: "honors-wrap" },
     honours.length ? h("section", { class: "about-honors" }, h("h4", null, "Honours"), h("ul", null, honours.map(item))) : null,
@@ -245,10 +245,10 @@ function artistLink(album) {
 
 function chartFilters(tl, { decade, year, filter }) {
   const key = encodeURIComponent(genreKey(filter));
-  const decadeSel = h("select", { "aria-label": "Decade", onchange: e => { location.hash = `#/charts/${e.target.value}/${key}`; } },
-    h("option", { value: "all" }, "All decades"),
-    Charts.DECADES.map(d => h("option", { value: String(d) }, `${d}s`)));
-  decadeSel.value = decade ?? String(Math.floor(year / 10) * 10);
+  const current = decade ?? String(Math.floor(year / 10) * 10);
+  const decadeSel = h("button", { type: "button", class: "btn secondary decade-btn", "aria-haspopup": "dialog", "aria-expanded": "false" },
+    current === "all" ? "All decades ▾" : `${current}s ▾`);
+  attachDecadePopover(decadeSel, () => current, d => { location.hash = `#/charts/${d}/${key}`; });
   return h("div", { class: "controls" }, decadeSel, genrePicker(tl, filter, f => {
     const k = encodeURIComponent(genreKey(f));
     keepScrollOnce = true; // changing genres shouldn't jump to the top of the page
@@ -341,7 +341,7 @@ async function chartsPage(decadeParam, genreParam, t) {
   const years = Object.keys(tl.years).map(Number)
     .filter(y => decade === "all" || Math.floor(y / 10) * 10 === Number(decade))
     .sort((a, b) => a - b);
-  document.getElementById("decade-select").value = decade;
+  setHeaderDecade(decade);
 
   const span = decade === "all" ? (years.length ? `${years[0]}–${years[years.length - 1]}` : "") : `${decade}s`;
   const title = isAllGenres(filter)
@@ -484,7 +484,7 @@ async function yearPage(yearParam, genreParam, t) {
   const chronological = ranked.slice().sort((a, b) => (a.date || "").localeCompare(b.date || "") || a.rank - b.rank);
   const topN = data?.topN || topNFor(tl, year);
   const decade = Math.floor(year / 10) * 10;
-  document.getElementById("decade-select").value = String(decade);
+  setHeaderDecade(String(decade));
 
   const allYears = Object.keys(tl.years).map(Number).sort((a, b) => a - b);
   const prev = allYears.filter(y => y < year).pop();
@@ -585,8 +585,8 @@ function albumChartSection(album, year, rank, topN) {
   const dims = [
     ["Popularity", parts.popularity, peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets"],
     ["Critics", parts.critics, m.critics ? `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}` : "No reviews found (counted as average)"],
-    ["Best-of lists", parts.lists, m.lists ? "On best-of lists, in a Hall of Fame or the Registry" : "On no best-of lists yet"],
     ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : "No certifications found (not counted)"],
+    ["Awards & recognition", parts.lists, m.lists ? "Best-of lists, Halls of Fame and the National Recording Registry" : "Not on any best-of lists or honour rolls yet"],
   ];
   const bar = (label, pct, note) => h("div", { class: "dim" },
     h("div", { class: "dim-top" }, h("span", null, label), h("strong", null, pct != null ? pct : "–")),
@@ -597,8 +597,8 @@ function albumChartSection(album, year, rank, topN) {
     h("h2", null, "In the charts"),
     h("p", { class: "album-rank" },
       h("a", { href: `#/year/${year}` }, rankText),
-      album.score != null ? h("span", { class: "badge score" }, `Score ${Math.round(album.score)}`) : null,
-      m.awards?.bonus ? h("span", { class: "badge" }, `🏆 Awards +${m.awards.bonus}`) : null),
+      album.score != null ? h("span", { class: "badge score" }, h("span", { class: "score-label" }, "Score"), " ", h("span", { class: "score-num" }, String(Math.round(album.score)))) : null,
+      m.awards?.bonus ? h("span", { class: "badge score awards" }, h("span", { class: "score-label" }, "Awards"), " ", h("span", { class: "score-num" }, `+${m.awards.bonus}`)) : null),
     parts.popularity != null || parts.critics != null
       ? h("div", { class: "dims" }, dims.map(d => bar(...d)))
       : h("p", { class: "muted" }, "Dimension scores appear after the next chart update."),
