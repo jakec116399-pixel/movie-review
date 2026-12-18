@@ -158,22 +158,43 @@ searchForm.addEventListener("submit", e => {
 
 function homePage() {
   const entries = Store.all().sort((x, y) => (y.listenedOn + y.updatedAt).localeCompare(x.listenedOn + x.updatedAt));
-  const suggestions = ["Radiohead", "Kendrick Lamar", "Fleetwood Mac", "Björk", "Daft Punk"];
+  const decades = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
+  const genres = ["rock", "jazz", "hip hop", "electronic", "soul", "folk", "metal", "pop", "punk", "country"];
+  const cap = s => s.replace(/\b\w/g, c => c.toUpperCase());
 
   app.replaceChildren(
-    h("section", { class: "hero" },
-      h("h1", null, "Your listenography"),
-      h("p", { class: "muted" }, "Search for an artist to see their discography, log the albums you've heard, and rate them out of 10."),
-      h("p", { class: "suggestions" }, "Try: ",
-        suggestions.map((s, i) => [i ? ", " : "", h("a", { href: `#/search/artists/${encodeURIComponent(s)}` }, s)])),
+    h("section", { class: "hero home-hero" },
+      h("h1", null, "Browse, discover, learn about music."),
+      h("p", { class: "lede" }, "The best albums of every year, decade by decade and genre by genre, with a preview and one tap to listen. Keep track of everything you've listened to along the way."),
+      h("div", { class: "hero-actions" },
+        h("a", { class: "btn", href: "#/charts/1950/all" }, "Start from the 1950s →"),
+        h("a", { class: "btn secondary", href: "#/charts/all/all" }, "See every decade")),
     ),
-    entries.length
-      ? h("section", null,
-          h("div", { class: "section-head" },
-            h("h2", null, "Recently logged"),
-            h("a", { href: "#/me" }, `See all ${entries.length} →`)),
-          h("div", { class: "album-grid" }, entries.slice(0, 12).map(e => albumCard(e))))
-      : h("p", { class: "empty" }, "Nothing logged yet. Find an album and hit “+ Log”."),
+    h("section", { class: "home-pillars" },
+      h("div", { class: "pillar" },
+        h("h2", null, "Browse"),
+        h("p", { class: "muted" }, "Pick a decade and walk through it year by year."),
+        h("div", { class: "chip-row" }, decades.map(d => h("a", { class: "chip", href: `#/charts/${d}/all` }, `${String(d).slice(2)}s`)))),
+      h("div", { class: "pillar" },
+        h("h2", null, "Discover"),
+        h("p", { class: "muted" }, "Follow one genre from its beginnings to now."),
+        h("div", { class: "chip-row" }, genres.map(g => h("a", { class: "chip", href: `#/charts/all/${encodeURIComponent(g)}` }, cap(g))))),
+      h("div", { class: "pillar" },
+        h("h2", null, "Learn"),
+        h("p", { class: "muted" }, "Every album page shows its honours, chart peaks and critic scores, plus 15-second previews of each track."),
+        h("div", { class: "chip-row" },
+          h("a", { class: "chip", href: "#/charts/1960/jazz" }, "60s jazz"),
+          h("a", { class: "chip", href: "#/charts/1990/hip%20hop" }, "90s hip hop"),
+          h("a", { class: "chip", href: "#/charts/1970/punk" }, "70s punk"))),
+    ),
+    h("section", { class: "home-log" },
+      h("div", { class: "section-head" },
+        h("h2", null, "Your listening"),
+        entries.length ? h("a", { href: "#/me" }, `See all ${entries.length} →`) : null),
+      entries.length
+        ? h("div", { class: "album-grid" }, entries.slice(0, 12).map(e => albumCard(e)))
+        : h("p", { class: "empty" }, "Nothing logged yet. Hit “+ Log” on any album to start keeping track."),
+    ),
   );
 }
 

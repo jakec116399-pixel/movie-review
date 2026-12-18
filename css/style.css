@@ -534,3 +534,24 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 .track-play.playing { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
 .track-play:disabled { opacity: .45; cursor: default; }
 .tracklist li > .muted { line-height: 1.9rem; }
+
+/* ---------- Home page ---------- */
+.home-hero { padding: 2.5rem 0 2rem; max-width: 46rem; }
+.home-hero h1 { font-size: 2.8rem; line-height: 1.1; margin-bottom: .75rem; }
+.home-hero .lede { color: var(--muted); font-size: 1.1rem; line-height: 1.55; margin: 0 0 1.5rem; }
+.hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.home-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 2.5rem; }
+.pillar { background: var(--surface, #17171e); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.2rem 1.25rem; }
+.pillar h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
+.pillar p { margin: 0 0 .9rem; line-height: 1.45; }
+.chip-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip-row .chip {
+  display: inline-block; padding: .3rem .7rem; border-radius: 999px; font-size: .85rem;
+  border: 1px solid var(--border); color: var(--text); background: transparent;
+}
+.chip-row .chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+@media (max-width: 760px) {
+  .home-hero { padding-top: 1.25rem; }
+  .home-hero h1 { font-size: 2rem; }
+  .home-pillars { grid-template-columns: 1fr; }
+}
