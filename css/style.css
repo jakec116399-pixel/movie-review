@@ -469,3 +469,32 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 .sort-toggle button:last-of-type { border-radius: 0 var(--radius) var(--radius) 0; margin-left: -1px; }
 .sort-toggle button[aria-pressed="true"] { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
 .sort-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Genre picker: include / exclude chips */
+.genre-picker { position: relative; }
+.genre-picker > summary {
+  list-style: none; cursor: pointer; padding: .55rem .9rem; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border); color: var(--text); max-width: 80vw;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.genre-picker > summary::-webkit-details-marker { display: none; }
+.genre-picker > summary::after { content: " ▾"; color: var(--muted); }
+.genre-picker[open] > summary { border-color: var(--accent-strong); }
+.genre-panel {
+  position: absolute; z-index: 20; top: calc(100% + .4rem); left: 0; width: min(560px, 92vw);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: .8rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+.genre-help { font-size: .85rem; margin: 0 0 .6rem; }
+.genre-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.genre-chip {
+  font: inherit; font-size: .9rem; cursor: pointer; padding: .3rem .7rem; border-radius: 999px;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+}
+.genre-chip .chip-mark { display: inline-block; width: 1em; margin-right: .25rem; color: var(--muted); }
+.genre-chip.inc { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.genre-chip.inc .chip-mark { color: #fff; }
+.genre-chip.exc { background: transparent; border-color: var(--danger); color: var(--danger); text-decoration: line-through; }
+.genre-chip.exc .chip-mark { color: var(--danger); }
+.genre-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.genre-panel-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .7rem; }

@@ -42,6 +42,50 @@ const Charts = (() => {
 
 const spotifyUrl = album => `https://open.spotify.com/search/${encodeURIComponent(`${album.title} ${album.artist}`)}`;
 const genreLabel = g => g === "all" ? "All genres" : g.replace(/(^|[\s-])([a-z])/g, (m, p, c) => p + c.toUpperCase()).replace("R&b", "R&B");
+// ---------- Genre filter ----------
+// A filter is a set of included genres (an album needs any one of them) and
+// excluded genres (an album must have none). In the URL: "rock,jazz,-pop";
+// "all" means no filter.
+function parseGenres(param, tl) {
+  const f = { inc: [], exc: [] };
+  for (const raw of String(param || "all").split(",")) {
+    const g = raw.trim().replace(/^-/, "");
+    if (!tl.genres.includes(g)) continue;
+    const list = raw.trim().startsWith("-") ? f.exc : f.inc;
+    if (!list.includes(g)) list.push(g);
+  }
+  return f;
+}
+const genreKey = f => [...f.inc, ...f.exc.map(g => `-${g}`)].join(",") || "all";
+const isAllGenres = f => !f.inc.length && !f.exc.length;
+// A filter the build already made a list for: everything, or one genre.
+const simpleGenre = f => (isAllGenres(f) ? "all" : f.inc.length === 1 && !f.exc.length ? f.inc[0] : null);
+const genreMatches = (album, f) => (!f.inc.length || f.inc.some(g => album.broad?.includes(g))) && !f.exc.some(g => album.broad?.includes(g));
+function genreTitle(f) {
+  const inc = f.inc.map(genreLabel);
+  const incText = inc.length <= 2 ? inc.join(" & ") : `${inc.slice(0, -1).join(", ")} & ${inc[inc.length - 1]}`;
+  const excText = f.exc.length ? `${incText ? " " : ""}(not ${f.exc.map(genreLabel).join(" or ")})` : "";
+  return incText + excText;
+}
+
+// The year's top n for a filter: the build's own list when there is one,
+// otherwise every charted album of the year that matches, best score first,
+// with at most 2 (lists of 40) or 3 albums per artist, as in the build.
+function filteredList(data, f, n) {
+  const simple = simpleGenre(f);
+  if (simple) return (data?.lists?.[simple] || []).map(id => data.albums[id]).filter(Boolean);
+  const cap = n <= 40 ? 2 : 3, perArtist = new Map(), out = [];
+  const albums = Object.values(data?.albums || {}).filter(a => genreMatches(a, f)).sort((a, b) => b.score - a.score);
+  for (const a of albums) {
+    const key = a.artistId || a.artist;
+    if ((perArtist.get(key) || 0) >= cap) continue;
+    perArtist.set(key, (perArtist.get(key) || 0) + 1);
+    out.push(a);
+    if (out.length === n) break;
+  }
+  return out;
+}
+
 const trim0 = s => s.replace(/\.0$/, "");
 const compact = n => n >= 1e6 ? `${trim0((n / 1e6).toFixed(1))}M` : n >= 1e4 ? `${Math.round(n / 1e3)}k` : n >= 1e3 ? `${trim0((n / 1e3).toFixed(1))}k` : String(n);
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -187,21 +231,50 @@ function artistLink(album) {
     : h("span", { class: "album-artist" }, album.artist);
 }
 
-function chartFilters(tl, { decade, year, genre }) {
-  const decadeSel = h("select", { "aria-label": "Decade", onchange: e => { location.hash = `#/charts/${e.target.value}/${encodeURIComponent(genre)}`; } },
+function chartFilters(tl, { decade, year, filter }) {
+  const key = encodeURIComponent(genreKey(filter));
+  const decadeSel = h("select", { "aria-label": "Decade", onchange: e => { location.hash = `#/charts/${e.target.value}/${key}`; } },
     h("option", { value: "all" }, "All decades"),
     Charts.DECADES.map(d => h("option", { value: String(d) }, `${d}s`)));
   decadeSel.value = decade ?? String(Math.floor(year / 10) * 10);
+  return h("div", { class: "controls" }, decadeSel, genrePicker(tl, filter, f => {
+    const k = encodeURIComponent(genreKey(f));
+    location.hash = year ? `#/year/${year}/${k}` : `#/charts/${decade}/${k}`;
+  }));
+}
 
-  const genreSel = h("select", { "aria-label": "Genre", onchange: e => {
-    const g = encodeURIComponent(e.target.value);
-    location.hash = year ? `#/year/${year}/${g}` : `#/charts/${decade}/${g}`;
-  } },
-    h("option", { value: "all" }, "All genres"),
-    tl.genres.map(g => h("option", { value: g }, genreLabel(g))));
-  genreSel.value = tl.genres.includes(genre) ? genre : "all";
-
-  return h("div", { class: "controls" }, decadeSel, genreSel);
+// "Genres" button with a panel of chips. Tap a chip to include it, again to
+// exclude it, again to clear it. Changes apply straight away; the panel stays
+// open across the re-render so several genres can be picked in a row.
+let genrePanelOpen = false;
+function genrePicker(tl, filter, apply) {
+  const stateOf = g => (filter.inc.includes(g) ? "inc" : filter.exc.includes(g) ? "exc" : "");
+  const next = g => {
+    const f = { inc: filter.inc.filter(x => x !== g), exc: filter.exc.filter(x => x !== g) };
+    const st = stateOf(g);
+    if (st === "") f.inc.push(g); else if (st === "inc") f.exc.push(g);
+    return f;
+  };
+  const words = { inc: "included", exc: "excluded", "": "not used" };
+  const chips = tl.genres.map(g => {
+    const st = stateOf(g);
+    return h("button", { type: "button", class: `genre-chip ${st}`, "aria-label": `${genreLabel(g)}: ${words[st]}. Tap to change.`,
+      onclick: () => { genrePanelOpen = true; apply(next(g)); } },
+      h("span", { class: "chip-mark", "aria-hidden": "true" }, st === "inc" ? "✓" : st === "exc" ? "✕" : "+"), genreLabel(g));
+  });
+  const summary = isAllGenres(filter) ? "All genres" : genreTitle(filter);
+  const panel = h("details", { class: "genre-picker" },
+    h("summary", null, h("span", { class: "muted" }, "Genres: "), summary),
+    h("div", { class: "genre-panel" },
+      h("p", { class: "muted genre-help" }, "Tap once to include (✓), twice to exclude (✕), three times to clear. Albums need any included genre and no excluded one."),
+      h("div", { class: "genre-chips" }, chips),
+      h("div", { class: "genre-panel-actions" },
+        isAllGenres(filter) ? null : h("button", { type: "button", class: "btn small secondary", onclick: () => { genrePanelOpen = true; apply({ inc: [], exc: [] }); } }, "Clear all"),
+        h("button", { type: "button", class: "btn small", onclick: () => { panel.open = false; } }, "Done"))));
+  panel.open = genrePanelOpen;
+  genrePanelOpen = false;
+  panel.addEventListener("toggle", () => { if (!panel.open) genrePanelOpen = false; });
+  return panel;
 }
 
 function chartNote(tl) {
@@ -219,7 +292,7 @@ async function chartsPage(decadeParam, genreParam, t) {
   if (t !== token) return;
   if (!tl) return chartsNotBuilt();
 
-  const genre = tl.genres.includes(genreParam) ? genreParam : "all";
+  const filter = parseGenres(genreParam, tl);
   const decade = /^\d{4}$/.test(decadeParam) ? decadeParam : "all";
   const years = Object.keys(tl.years).map(Number)
     .filter(y => decade === "all" || Math.floor(y / 10) * 10 === Number(decade))
@@ -227,15 +300,15 @@ async function chartsPage(decadeParam, genreParam, t) {
   document.getElementById("decade-select").value = decade;
 
   const span = decade === "all" ? (years.length ? `${years[0]}–${years[years.length - 1]}` : "") : `${decade}s`;
-  const title = genre === "all"
+  const title = isAllGenres(filter)
     ? (decade === "all" ? `Best albums of every year${span ? `, ${span}` : ""}` : `Best albums of the ${span}`)
-    : `How ${genreLabel(genre)} developed${span ? `, ${span}` : ""}`;
+    : `How ${genreTitle(filter)} developed${span ? `, ${span}` : ""}`;
 
   app.replaceChildren(
     h("h1", null, title),
     chartNote(tl),
-    chartFilters(tl, { decade, genre }),
-    years.length ? timelineView(tl, years, genre) : h("p", { class: "empty" }, "No rated albums for this decade yet."),
+    chartFilters(tl, { decade, filter }),
+    years.length ? timelineView(tl, years, filter) : h("p", { class: "empty" }, "No rated albums for this decade yet."),
   );
 }
 
@@ -271,17 +344,41 @@ function flipCard(album, year, front) {
 }
 
 // A timeline: left to right on wide screens, top to bottom on phones (CSS decides).
-function timelineView(tl, years, genre) {
+// The year's best album for a filter. For combinations the candidates are the
+// year's top 10 and each genre's #1 (all in timeline.json); if none of those
+// match, the year file is loaded (returns a promise then).
+function bestForYear(tl, year, filter) {
+  const simple = simpleGenre(filter);
+  if (simple) return tl.albums[tl.years[year]?.[simple]] || null;
+  const ids = new Set([...(tl.pool?.[year] || []), ...Object.values(tl.years[year] || {})]);
+  const best = [...ids].map(id => tl.albums[id]).filter(a => a && genreMatches(a, filter)).sort((a, b) => b.score - a.score)[0];
+  if (best) return best;
+  return Charts.getYear(year).then(data => filteredList(data, filter, 1)[0] || null);
+}
+
+function timelineView(tl, years, filter) {
+  const genreText = isAllGenres(filter) ? "" : `${genreTitle(filter)} `;
+  const key = encodeURIComponent(genreKey(filter));
   const items = years.map((year, i) => {
     const side = i % 2 ? "side-b" : "side-a"; // alternate above/below (left/right on phones)
-    const id = tl.years[year][genre];
-    const album = id && tl.albums[id];
+    const found = bestForYear(tl, year, filter);
+    if (found instanceof Promise) {
+      const placeholder = h("li", { class: `tl-item ${side} empty-year` },
+        h("div", { class: "tl-marker" }, h("span", { class: "tl-year" }, year), h("span", { class: "tl-dot", "aria-hidden": "true" })),
+        h("div", { class: "tl-card" }, h("span", { class: "tl-card-year" }, year), h("p", { class: "muted" }, "Loading…")));
+      found.then(album => placeholder.replaceWith(item(year, side, album))).catch(() => placeholder.replaceWith(item(year, side, null)));
+      return placeholder;
+    }
+    return item(year, side, found);
+  });
+
+  function item(year, side, album) {
     const marker = h("div", { class: "tl-marker" },
       h("span", { class: "tl-year" }, year),
       h("span", { class: "tl-dot", "aria-hidden": "true" }));
     if (!album) {
       return h("li", { class: `tl-item ${side} empty-year` }, marker,
-        h("div", { class: "tl-card" }, h("span", { class: "tl-card-year" }, year), h("p", { class: "muted" }, `No rated ${genreLabel(genre)} albums`)));
+        h("div", { class: "tl-card" }, h("span", { class: "tl-card-year" }, year), h("p", { class: "muted" }, `No rated ${genreText}albums`)));
     }
     const logAlbum = { id: album.id, title: album.title, artist: album.artist, artistId: album.artistId, year: String(year) };
     const front = [
@@ -292,11 +389,11 @@ function timelineView(tl, years, genre) {
         artistLink(album),
         (({ shown, more }) => h("div", { class: "tl-badges" }, scoreBadge(album), more, shown))(frontHonors(album)),
         h("div", { class: "tl-actions" },
-          h("a", { href: `#/year/${year}/${encodeURIComponent(genre)}`, class: "zoom-link" }, `Top ${topNFor(tl, year)} →`),
+          h("a", { href: `#/year/${year}/${key}`, class: "zoom-link" }, `Top ${topNFor(tl, year)} →`),
           Store.has(album.id) ? ratingBadge(Store.get(album.id)) : h("button", { class: "btn small secondary", onclick: () => openLog(logAlbum) }, "+ Log"))),
     ];
     return h("li", { class: `tl-item ${side}` }, marker, flipCard(album, year, front));
-  });
+  }
 
   const track = h("ol", { class: "timeline", tabindex: "0", "aria-label": "Timeline of best albums by year" }, items);
   const isHorizontal = () => track.scrollWidth > track.clientWidth + 1;
@@ -336,10 +433,10 @@ async function yearPage(yearParam, genreParam, t) {
   if (t !== token) return;
   if (!tl) return chartsNotBuilt();
 
-  const genre = tl.genres.includes(genreParam) ? genreParam : "all";
-  const ids = data?.lists?.[genre] || [];
+  const filter = parseGenres(genreParam, tl);
+  const topNYear = data?.topN || topNFor(tl, year);
   // Rank within the year, then show in release order.
-  const ranked = ids.filter(id => data.albums[id]).map((id, i) => ({ ...data.albums[id], rank: i + 1 }));
+  const ranked = filteredList(data, filter, topNYear).map((a, i) => ({ ...a, rank: i + 1 }));
   const chronological = ranked.slice().sort((a, b) => (a.date || "").localeCompare(b.date || "") || a.rank - b.rank);
   const topN = data?.topN || topNFor(tl, year);
   const decade = Math.floor(year / 10) * 10;
@@ -348,7 +445,8 @@ async function yearPage(yearParam, genreParam, t) {
   const allYears = Object.keys(tl.years).map(Number).sort((a, b) => a - b);
   const prev = allYears.filter(y => y < year).pop();
   const next = allYears.find(y => y > year);
-  const g = encodeURIComponent(genre);
+  const g = encodeURIComponent(genreKey(filter));
+  const genreText = isAllGenres(filter) ? "" : `${genreTitle(filter)} `;
   const list = h("ol", { class: "year-list" });
   const orderNote = h("p", { class: "muted" });
   let toggleBtns = [];
@@ -359,14 +457,14 @@ async function yearPage(yearParam, genreParam, t) {
       h("span", { class: "year-nav" },
         prev ? h("a", { href: `#/year/${prev}/${g}` }, `‹ ${prev}`) : null,
         next ? h("a", { href: `#/year/${next}/${g}` }, `${next} ›`) : null)),
-    h("h1", null, `Top ${topN} ${genre === "all" ? "" : `${genreLabel(genre)} `}albums of ${year}`),
+    h("h1", null, `Top ${topN} ${genreText}albums of ${year}`),
     chartNote(tl),
-    chartFilters(tl, { year, genre }),
+    chartFilters(tl, { year, filter }),
     ranked.length ? sortToggle() : null,
     orderNote,
     ranked.length
       ? list
-      : h("p", { class: "empty" }, `No rated ${genre === "all" ? "" : genreLabel(genre) + " "}albums for ${year}.`),
+      : h("p", { class: "empty" }, `No rated ${genreText}albums for ${year}.`),
   );
   showOrder(yearOrder());
 

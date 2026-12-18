@@ -825,7 +825,7 @@ async function main() {
   }
   const years = [...byYear.keys()].sort((a, b) => a - b);
 
-  const timeline = { generatedAt: new Date().toISOString(), dump: dumpName, method: "fusion", topN: TOP_N, genres: [], years: {}, albums: {} };
+  const timeline = { generatedAt: new Date().toISOString(), dump: dumpName, method: "fusion", topN: TOP_N, genres: [], years: {}, pool: {}, albums: {} };
   const genreYears = Object.fromEntries(GENRES.map(g => [g, 0]));
   const yearFiles = {};
   const report = [];
@@ -849,6 +849,10 @@ async function main() {
       timeline.years[year][key] = items[0].id;
       timeline.albums[items[0].id] = yearFile.albums[items[0].id];
     }
+    // The year's top 10 too, so the site can pick a year's best album for
+    // genre combinations ("rock or jazz, not pop") without loading the year file.
+    timeline.pool[year] = lists.all.slice(0, 10).map(a => a.id);
+    for (const id of timeline.pool[year]) timeline.albums[id] = yearFile.albums[id];
     yearFiles[year] = yearFile;
     report.push(yearReport(year, list, lists.all));
   }
