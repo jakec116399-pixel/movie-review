@@ -452,6 +452,10 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
   .year-about .about { grid-template-columns: 1fr; }
   .rank { font-size: 1rem; }
   .site-nav { width: 100%; justify-content: space-between; gap: .75rem; }
+  body.is-home #decade-select { display: none; }
+  body.is-home .header-inner { display: grid; grid-template-columns: 1fr auto; }
+  body.is-home .site-nav { width: auto; grid-row: 1; grid-column: 2; }
+  body.is-home .search-form { grid-column: 1 / -1; }
   .search-form { flex-basis: 100%; }
   .search-form input { width: 0; }
   .search-form .btn { padding-left: .75rem; padding-right: .75rem; }
@@ -556,11 +560,37 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 .tracklist li > .muted { line-height: 1.9rem; }
 
 /* ---------- Home page ---------- */
-.home-hero { padding: 2.5rem 0 2rem; max-width: 46rem; }
+html { overflow-x: clip; }
+.home-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin: 0 calc(50% - 50vw) 2rem; padding: 4.5rem max(1rem, calc(50vw - 600px + 1rem)) 4rem;
+}
+.hero-content { position: relative; max-width: 40rem; }
+.hero-collage {
+  position: absolute; inset: -12% -6%; z-index: -2;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px;
+  align-content: start; transform: rotate(-6deg); opacity: .55;
+}
+.hero-collage .cover { border-radius: 4px; aspect-ratio: 1; }
+.hero-collage .cover:not(.loaded) { opacity: 0; }
+.hero-collage .cover { transition: opacity .6s; }
+.hero-shade {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(14,14,18,.97) 0%, rgba(14,14,18,.88) 38%, rgba(14,14,18,.55) 70%, rgba(14,14,18,.7) 100%),
+    linear-gradient(180deg, rgba(14,14,18,.6) 0%, transparent 25%, transparent 70%, var(--bg) 100%);
+}
+body.is-home .site-header { margin-bottom: 0; border-bottom-color: transparent; }
+.logo { display: inline-flex; align-items: center; gap: .5rem; }
+.logo::before {
+  content: ""; width: 1.15rem; height: 1.15rem; border-radius: 50%; flex: none;
+  background: radial-gradient(circle, var(--accent) 0 18%, #111 19% 30%, #2a2a33 31% 34%, #111 35% 55%, #2a2a33 56% 59%, #111 60%);
+  box-shadow: 0 0 0 1px var(--border);
+}
 .home-hero h1 { font-size: 2.8rem; line-height: 1.1; margin-bottom: .75rem; }
 .home-hero .lede { color: var(--muted); font-size: 1.1rem; line-height: 1.55; margin: 0 0 1.5rem; }
 .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
-.home-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 2.5rem; }
+.home-pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 2.5rem; }
 .pillar { background: var(--surface, #17171e); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.2rem 1.25rem; }
 .pillar h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
 .pillar p { margin: 0 0 .9rem; line-height: 1.45; }
@@ -571,7 +601,37 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 }
 .chip-row .chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 @media (max-width: 760px) {
-  .home-hero { padding-top: 1.25rem; }
+  .home-hero { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .hero-collage { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+  .hero-shade { background: linear-gradient(180deg, rgba(14,14,18,.75) 0%, rgba(14,14,18,.82) 50%, var(--bg) 100%); }
   .home-hero h1 { font-size: 2rem; }
   .home-pillars { grid-template-columns: 1fr; }
+}
+
+/* "Learn how it works" walkthrough */
+.howto { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.2rem 1.4rem; margin: 0 0 2.5rem; }
+.howto .section-head { margin: 0 0 1rem; }
+.howto .section-head h2 { margin: 0 0 .2rem; }
+.howto .section-head p { margin: 0; }
+.howto [role=tab] { cursor: pointer; font: inherit; font-size: .85rem; }
+.chip-row .chip[aria-selected=true], .chip-row .chip.on { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.howto-steps { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+.howto-step h3 { font-size: .98rem; margin: .7rem 0 .25rem; display: flex; align-items: center; gap: .45rem; }
+.howto-step p { margin: 0; font-size: .88rem; line-height: 1.45; }
+.step-n { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--accent-strong); color: #fff; font-size: .75rem; flex: none; }
+.howto-mock { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: .75rem; height: 128px; display: flex; flex-direction: column; justify-content: center; gap: .4rem; overflow: hidden; pointer-events: none; }
+.howto-mock .chip-row .chip { font-size: .8rem; }
+.mock-tl { display: flex; flex-direction: column; gap: .35rem; }
+.mock-year { font-weight: 800; color: var(--accent); }
+.mock-album { display: flex; gap: .6rem; align-items: center; }
+.mock-album .cover { width: 56px; height: 56px; flex: none; border-radius: 6px; font-size: 1rem; }
+.mock-album div { display: flex; flex-direction: column; min-width: 0; font-size: .85rem; }
+.mock-about { align-items: flex-start; }
+.mock-about .badge { font-size: .7rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mock-about-head { display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: .85rem; }
+.mock-i { width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center; font: italic 700 .8rem Georgia, serif; border: 1px solid var(--accent); color: var(--text); box-shadow: 0 0 0 3px rgba(139, 92, 246, .35); }
+.mock-buttons { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; }
+@media (max-width: 900px) {
+  .howto-steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+  .howto-step { scroll-snap-align: start; }
 }

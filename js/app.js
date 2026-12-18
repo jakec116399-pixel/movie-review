@@ -114,6 +114,7 @@ async function render({ keepScroll = false } = {}) {
   const keep = keepScroll || keepScrollOnce;
   keepScrollOnce = false;
 
+  document.body.classList.toggle("is-home", !page || (page === "search" && !b));
   document.querySelectorAll(".nav-link").forEach(l => l.classList.toggle("active", page === "me"));
   if (page !== "charts" && page !== "year") document.getElementById("decade-select").value = "";
 
@@ -162,13 +163,27 @@ function homePage() {
   const genres = ["rock", "jazz", "hip hop", "electronic", "soul", "folk", "metal", "pop", "punk", "country"];
   const cap = s => s.replace(/\b\w/g, c => c.toUpperCase());
 
+  const collage = h("div", { class: "hero-collage", "aria-hidden": "true" });
+  Charts.getTimeline().then(tl => {
+    if (!tl || !collage.isConnected) return;
+    const ids = [...new Set(Object.values(tl.years).map(y => y.all).filter(Boolean))]
+      .map(id => tl.albums[id]).filter(Boolean)
+      .sort((a, b) => (b.honors?.length || 0) - (a.honors?.length || 0) || (b.score || 0) - (a.score || 0))
+      .slice(0, 48);
+    for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+    collage.replaceChildren(...ids.map(a => cover(a.id, a.title, 250)));
+  }).catch(() => {});
+
   app.replaceChildren(
     h("section", { class: "hero home-hero" },
+      collage,
+      h("div", { class: "hero-shade", "aria-hidden": "true" }),
+      h("div", { class: "hero-content" },
       h("h1", null, "Browse and discover new music."),
       h("p", { class: "lede" }, "The best albums of every year, decade by decade and genre by genre, with a preview and one tap to listen. Keep track of everything you've listened to along the way."),
       h("div", { class: "hero-actions" },
         h("a", { class: "btn", href: "#/charts/1950/all" }, "Start from the 1950s →"),
-        h("a", { class: "btn secondary", href: "#/charts/all/all" }, "See every decade")),
+        h("a", { class: "btn secondary", href: "#/charts/all/all" }, "See every decade"))),
     ),
     h("section", { class: "home-pillars" },
       h("div", { class: "pillar" },
@@ -179,14 +194,8 @@ function homePage() {
         h("h2", null, "Discover by genre"),
         h("p", { class: "muted" }, "Follow one genre from its beginnings to now."),
         h("div", { class: "chip-row" }, genres.map(g => h("a", { class: "chip", href: `#/charts/all/${encodeURIComponent(g)}` }, cap(g))))),
-      h("div", { class: "pillar" },
-        h("h2", null, "Learn"),
-        h("p", { class: "muted" }, "Every album page shows its honours, chart peaks and critic scores, plus 15-second previews of each track."),
-        h("div", { class: "chip-row" },
-          h("a", { class: "chip", href: "#/charts/1960/jazz" }, "60s jazz"),
-          h("a", { class: "chip", href: "#/charts/1990/hip%20hop" }, "90s hip hop"),
-          h("a", { class: "chip", href: "#/charts/1970/punk" }, "70s punk"))),
     ),
+    howToSection(),
     h("section", { class: "home-log" },
       h("div", { class: "section-head" },
         h("h2", null, "Your listening"),
@@ -196,6 +205,62 @@ function homePage() {
         : h("p", { class: "empty" }, "Nothing logged yet. Hit “+ Log” on any album to start keeping track."),
     ),
   );
+}
+
+// "Learn how it works": a four-step walkthrough you can flick between examples.
+const HOWTO_EXAMPLES = [
+  { tab: "60s jazz", decade: 1960, genre: "jazz", genreLabel: "Jazz", year: 1965, id: "77cf47ba-58cd-3f3d-a5f9-79bf89860421",
+    title: "A Love Supreme", artist: "John Coltrane", score: 83, honors: ["National Recording Registry", "Grammy Hall of Fame"] },
+  { tab: "90s hip hop", decade: 1990, genre: "hip hop", genreLabel: "Hip Hop", year: 1994, id: "28298e2c-4d70-3eed-a0f5-a3280c662b3d",
+    title: "Illmatic", artist: "Nas", score: 90, honors: ["National Recording Registry", "Rolling Stone's 500 Greatest Albums"] },
+  { tab: "70s punk", decade: 1970, genre: "punk", genreLabel: "Punk", year: 1976, id: "7de1e321-4a53-3feb-b83e-f1dab88bf952",
+    title: "Ramones", artist: "Ramones", score: 90, honors: ["National Recording Registry", "1001 Albums You Must Hear Before You Die"] },
+];
+
+function howToSection() {
+  const body = h("div", { class: "howto-body", role: "tabpanel" });
+  const tabs = HOWTO_EXAMPLES.map((ex, i) => h("button", { type: "button", role: "tab", class: "chip", "aria-selected": String(i === 0),
+    onclick: () => show(i) }, ex.tab));
+
+  function show(i) {
+    const ex = HOWTO_EXAMPLES[i];
+    tabs.forEach((t, j) => t.setAttribute("aria-selected", String(i === j)));
+    const decadeLabel = `${String(ex.decade).slice(2)}s`;
+    const step = (n, title, text, mock) => h("li", { class: "howto-step" },
+      h("div", { class: "howto-mock", "aria-hidden": "true" }, mock),
+      h("h3", null, h("span", { class: "step-n" }, n), title),
+      h("p", { class: "muted" }, text));
+    body.replaceChildren(
+      h("ol", { class: "howto-steps" },
+        step(1, "Pick a decade and a genre", `Choose the ${decadeLabel} and ${ex.genreLabel} to see the best ${ex.genre} album of every year.`,
+          h("div", { class: "chip-row" },
+            h("span", { class: "chip on" }, decadeLabel), h("span", { class: "chip on" }, ex.genreLabel), h("span", { class: "chip" }, "Rock"))),
+        step(2, "Choose a year", `Flick along the timeline and stop at ${ex.year}.`,
+          h("div", { class: "mock-tl" }, h("span", { class: "mock-year" }, ex.year),
+            h("div", { class: "mock-album" }, cover(ex.id, ex.title, 250),
+              h("div", null, h("strong", null, ex.title), h("span", { class: "muted" }, ex.artist))))),
+        step(3, "Tap ⓘ to learn about it", "See its honours, critic and chart scores, and where it ranks. The story behind each album is coming soon.",
+          h("div", { class: "mock-about" },
+            h("div", { class: "mock-about-head" }, h("strong", null, ex.title), h("span", { class: "mock-i" }, "i")),
+            h("span", { class: "badge score" }, `Score ${ex.score}`),
+            ex.honors.map(x => h("span", { class: "badge honor" }, x)))),
+        step(4, "Listen, then log it", "Play a 15-second preview, open it in Spotify, and log it once you've listened.",
+          h("div", { class: "mock-buttons" },
+            h("span", { class: "btn small secondary" }, "▶ 15s"), h("span", { class: "btn small spotify-btn" }, "Spotify ↗"),
+            h("span", { class: "btn small" }, "+ Log"))),
+      ),
+      h("div", { class: "hero-actions" },
+        h("a", { class: "btn", href: `#/charts/${ex.decade}/${encodeURIComponent(ex.genre)}` }, `Try it: ${ex.tab} →`),
+        h("a", { class: "btn secondary", href: `#/album/${ex.id}/${ex.year}` }, `Open ${ex.title}`)),
+    );
+  }
+  show(0);
+
+  return h("section", { class: "howto" },
+    h("div", { class: "section-head" },
+      h("div", null, h("h2", null, "Learn how it works"), h("p", { class: "muted" }, "Pick an example and follow it through.")),
+      h("div", { class: "chip-row", role: "tablist", "aria-label": "Examples" }, tabs)),
+    body);
 }
 
 async function searchPage(type, q, t) {
