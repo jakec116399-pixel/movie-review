@@ -49,7 +49,7 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab â
    peaks in the US, UK and six other big markets, from the Wikipedia article's chart table),
    **critics** (review scores, pulled toward a typical value when there are few), **best-of lists**
    (plus Grammy Hall of Fame and National Recording Registry) and **long-term sales** (units the
-   album's certifications stand for). For albums 18+ years old they count 35/35/20/10; lists and
+   album's certifications stand for). For albums 18+ years old they count 25/40/25/10; lists and
    sales fade out for newer albums (none at 3 years old), their share going to popularity and
    critics. Awards add up to 5 bonus points. Percentiles are taken against everyone near the top of
    any dimension that year. One artist can take at most 2â€“3 places per list. An album appears in

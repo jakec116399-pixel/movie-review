@@ -47,7 +47,7 @@ const artistCapFor = n => (n <= 40 ? 2 : 3);
 
 // How much each dimension counts for albums old enough to have built up
 // best-of lists and long-term sales (sums to 1). Awards are a bonus on top.
-const WEIGHTS = { popularity: 0.35, critics: 0.35, lists: 0.20, sales: 0.10,
+const WEIGHTS = { popularity: 0.25, critics: 0.40, lists: 0.25, sales: 0.10,
   ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.4}' to experiment
 const AWARD_BONUS = 5;          // points on top of the 0–100 score, at most
 // Longevity (lists + sales) fades in with age: none for albums up to 3 years
