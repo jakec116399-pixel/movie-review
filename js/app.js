@@ -176,7 +176,7 @@ function homePage() {
         h("p", { class: "muted" }, "Pick a decade and walk through it year by year."),
         h("div", { class: "chip-row" }, decades.map(d => h("a", { class: "chip", href: `#/charts/${d}/all` }, `${String(d).slice(2)}s`)))),
       h("div", { class: "pillar" },
-        h("h2", null, "Discover"),
+        h("h2", null, "Discover by genre"),
         h("p", { class: "muted" }, "Follow one genre from its beginnings to now."),
         h("div", { class: "chip-row" }, genres.map(g => h("a", { class: "chip", href: `#/charts/all/${encodeURIComponent(g)}` }, cap(g))))),
       h("div", { class: "pillar" },
