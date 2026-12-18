@@ -1,6 +1,6 @@
 # I ♥ Music
 
-A personal music log. Search for an artist to see their discography, log the albums you've listened to, and rate each one out of 10.
+A personal music log. Search for an artist to see their discography, log the albums you've listened to, give each one up to five hearts, and star your favourite albums and tracks.
 
 Plain HTML, CSS and JavaScript — no build step, no accounts, no API keys.
 
@@ -8,7 +8,8 @@ Plain HTML, CSS and JavaScript — no build step, no accounts, no API keys.
 
 - **Search** artists or albums (data from [MusicBrainz](https://musicbrainz.org), covers from [Cover Art Archive](https://coverartarchive.org))
 - **Artist pages** with the full discography, a progress bar showing how many of their albums you've heard, and your average rating for them. Toggle between studio albums and everything (live, compilations, EPs…)
-- **Log an album** with a rating from 1–10 (or no rating), the date you listened, and an optional review
+- **Log an album** with 1 to 5 hearts (or none), the date you listened, a favourite star, and your thoughts on it
+- **Star favourite tracks** on any album page, and star favourite albums
 - **Album pages** with cover, release date, tracklist and your rating/review
 - **My listenography**: everything you've logged, with filter and sort (recent, highest/lowest rated, artist, year), plus album/artist counts and your average rating
 - **Export / Import** your log as a JSON file

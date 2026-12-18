@@ -18,10 +18,10 @@ it's *I love music*, not *I rate music*. The site exists to help people:
 
 - **Appreciation over judgement.** Copy celebrates albums rather than tearing them down. No
   "overrated", no snark, no gatekeeping. Low numbers are never the point of a page.
-- **Logging is remembering, not reviewing.** Logging an album is closer to keeping a diary of
-  what you've enjoyed than to writing a critic's score. When we revisit how logging works, lean
-  towards love and personal meaning (what it meant to you, a favourite track, a heart) rather
-  than a harsh score out of 10.
+- **Logging is remembering, not reviewing.** Logging an album is like keeping a diary of what you've
+  loved, not writing a critic's score. You give an album 1 to 5 hearts (never a number out of 10),
+  star your favourite albums and your favourite tracks, and write what it meant to you. Think of
+  it as the inverse of Letterboxd: celebrating, not grading.
 - **The charts are a way in, not a ranking to argue with.** "Best albums of the year" is there to
   point people at great music and its story. Rankings use popularity, critics, lists and sales,
   but the page should feel like a guided crate-dig, not a league table.

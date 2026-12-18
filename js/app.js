@@ -58,11 +58,21 @@ function cover(id, title, size = 250) {
   return wrap;
 }
 
+const hearts = n => "♥".repeat(n) + "♡".repeat(5 - n);
+
 function ratingBadge(entry) {
   if (!entry) return null;
+  const star = entry.starred ? h("span", { class: "fav-star", title: "Favourite" }, "★") : null;
   return entry.rating != null
-    ? h("span", { class: "badge rating", title: "Your rating" }, `${entry.rating}/10`)
-    : h("span", { class: "badge", title: "Listened, not rated" }, "✓ Listened");
+    ? h("span", { class: "badge hearts", title: `${entry.rating} of 5 hearts` }, star, h("span", { class: "heart-row" }, hearts(entry.rating)))
+    : h("span", { class: "badge", title: "Listened" }, star, star ? "Favourite" : "✓ Listened");
+}
+
+function starButton(album, onChange) {
+  const on = !!Store.get(album.id)?.starred;
+  return h("button", { type: "button", class: "star-btn" + (on ? " on" : ""), "aria-pressed": String(on), title: "Favourite album",
+    onclick: e => { const now = Store.toggleStar(album); e.currentTarget.classList.toggle("on", now); e.currentTarget.setAttribute("aria-pressed", String(now)); e.currentTarget.textContent = now ? "★" : "☆"; onChange?.(); } },
+    on ? "★" : "☆");
 }
 
 function albumCard(album, { showArtist = true, showReview = false } = {}) {
@@ -156,6 +166,12 @@ searchForm.addEventListener("submit", e => {
 
 // ---------- Pages ----------
 
+function focusSearchToLog() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  searchInput.focus({ preventScroll: true });
+  searchInput.placeholder = "Search for an album to log…";
+}
+
 function homePage() {
   const entries = Store.all().sort((x, y) => (y.listenedOn + y.updatedAt).localeCompare(x.listenedOn + x.updatedAt));
   const decades = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
@@ -182,11 +198,7 @@ function homePage() {
       h("h1", null, "Browse and discover new music."),
       h("p", { class: "lede" }, "The best albums of every year, decade by decade and genre by genre, with a preview and one tap to listen. Keep track of everything you've listened to along the way."),
       h("div", { class: "hero-actions" },
-        h("button", { type: "button", class: "btn", onclick: () => {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          searchInput.focus({ preventScroll: true });
-          searchInput.placeholder = "Search for an album to log…";
-        } }, "+ Log an album"),
+        h("button", { type: "button", class: "btn", onclick: focusSearchToLog }, "+ Log an album"),
         yearPicker())),
     ),
     h("section", { class: "home-pillars" },
@@ -206,7 +218,8 @@ function homePage() {
         entries.length ? h("a", { href: "#/me" }, `See all ${entries.length} →`) : null),
       entries.length
         ? h("div", { class: "album-grid" }, entries.slice(0, 12).map(e => albumCard(e)))
-        : h("p", { class: "empty" }, "Nothing logged yet."),
+        : h("div", { class: "shelf-empty" }, Array.from({ length: 6 }, () =>
+            h("button", { type: "button", class: "shelf-slot", "aria-label": "Log an album", onclick: focusSearchToLog }, h("span", { "aria-hidden": "true" }, "+")))),
     ),
   );
 }
@@ -349,23 +362,24 @@ function howToSection() {
     const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
     return [r.left - s.left + r.width / 2, r.top - s.top + r.height / 2];
   };
-  const moveTo = async ([x, y], ms = 800) => {
-    cursor.style.transitionDuration = `${ms}ms`;
-    cursor.style.transform = `translate(${x}px, ${y}px)`;
-    await wait(ms);
-  };
+  // The record doesn't travel like a mouse pointer: it appears on the control,
+  // presses it like a button (squash and a ripple), then fades away.
   async function tap(el, ms) {
-    await moveTo(at(el), ms);
-    await wait(120);
+    await wait(Math.max(250, ms * 0.6));
+    const [x, y] = at(el);
+    cursor.style.transform = `translate(${x}px, ${y}px)`;
+    cursor.classList.add("show");
+    await wait(260);
     cursor.classList.add("press");
     el.classList.add("pressed");
-    const [x, y] = at(el);
     const ring = h("span", { class: "demo-ripple", style: `left:${x}px;top:${y}px` });
     stage.append(ring);
     setTimeout(() => ring.remove(), 700);
-    await wait(150);
+    await wait(160);
     cursor.classList.remove("press");
     el.classList.remove("pressed");
+    await wait(200);
+    cursor.classList.remove("show");
   }
   const swapList = async (fn) => {
     const rows = [...list.children];
@@ -380,7 +394,7 @@ function howToSection() {
   function endState() {
     render(1969, "Rock");
     const log = rowOf("zep2").querySelector(".demo-log");
-    log.textContent = "9/10"; log.classList.add("done");
+    log.textContent = "♥♥♥♥♥"; log.classList.add("done", "hearts");
     rowOf("zep2").classList.add("logged");
     cursor.style.transform = `translate(${stage.clientWidth - 40}px, ${stage.clientHeight - 30}px)`;
   }
@@ -388,10 +402,7 @@ function howToSection() {
   async function loop() {
     for (;;) {
       render(1969, "All");
-      cursor.style.transitionDuration = "0ms";
-      cursor.style.transform = `translate(${stage.clientWidth + 30}px, ${stage.clientHeight * 0.8}px)`;
       page.style.opacity = 1;
-      cursor.style.opacity = 1;
       await wait(700);
 
       // 1. ⓘ opens the story, it gets read a little, ✕ closes it.
@@ -414,22 +425,22 @@ function howToSection() {
       await swapList(() => list.replaceChildren(...DEMO_LISTS[1969].Rock.map(row)));
       await wait(1100);
 
-      // 3. Log Led Zeppelin II with a 9.
+      // 3. Log Led Zeppelin II with five hearts.
       const zep = rowOf("zep2"), log = zep.querySelector(".demo-log");
       await tap(log, 850);
-      const pop = h("div", { class: "demo-rate" }, Array.from({ length: 10 }, (_, n) => h("span", null, n + 1)));
+      const pop = h("div", { class: "demo-rate" }, Array.from({ length: 5 }, () => h("span", null, "♥")));
       stage.append(pop);
       const s = stage.getBoundingClientRect(), r = log.getBoundingClientRect();
       pop.style.left = `${Math.max(8, Math.min(r.right - s.left - pop.offsetWidth, stage.clientWidth - pop.offsetWidth - 8))}px`;
       pop.style.top = `${r.top - s.top - pop.offsetHeight - 8}px`;
       pop.animate([{ opacity: 0, transform: "translateY(6px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "ease-out" });
       await wait(450);
-      const nine = pop.children[8];
-      await tap(nine, 550);
-      [...pop.children].slice(0, 9).forEach(c => c.classList.add("on"));
+      const five = pop.children[4];
+      await tap(five, 550);
+      for (const c of pop.children) { c.classList.add("on"); await wait(70); }
       await wait(380);
       pop.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(4px)" }], { duration: 180, fill: "forwards" }).finished.then(() => pop.remove());
-      log.textContent = "9/10"; log.classList.add("done"); zep.classList.add("logged");
+      log.textContent = "♥♥♥♥♥"; log.classList.add("done", "hearts"); zep.classList.add("logged");
       await wait(1300);
 
       // 4. On to 1970.
@@ -439,11 +450,10 @@ function howToSection() {
       render(1970, "All");
       await page.animate([{ opacity: 0, transform: "translateX(40px)" }, { opacity: 1, transform: "none" }],
         { duration: 420, easing: "cubic-bezier(.2,.8,.3,1)", fill: "forwards" }).finished;
-      await moveTo([stage.clientWidth * 0.58, stage.clientHeight - 26], 1100);
+      await wait(1100);
       await wait(1500);
 
       // 5. Fade and go again.
-      cursor.style.opacity = 0;
       page.style.opacity = 0;
       await wait(700);
     }
@@ -534,7 +544,7 @@ async function artistPage(id, t) {
         h("div", { class: "progress-text" },
           h("strong", null, `You've heard ${heard} of ${shown.length} ${noun}`),
           h("span", { class: "muted" }, ` (${pct}%)`),
-          avg != null ? h("span", { class: "muted" }, ` · your average ${avg.toFixed(1)}/10`) : null),
+          avg != null ? h("span", { class: "muted" }, ` · `, h("span", { class: "heart-ink" }, "♥"), ` ${avg.toFixed(1)} on average`) : null),
         h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct) },
           h("div", { class: "progress-fill", style: `width:${pct}%` }))),
     ),
@@ -589,7 +599,7 @@ async function albumPage(id, t, yearParam) {
       cover(id, album.title, 500),
       h("div", { class: "album-header-info" },
         h("p", { class: "muted eyebrow" }, album.type || "Album"),
-        h("h1", null, album.title),
+        h("h1", { class: "album-title-row" }, album.title, starButton(album, () => render({ keepScroll: true }))),
         album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-header-artist" }, album.artist) : h("p", null, album.artist),
         h("p", { class: "muted" }, album.date ? formatDate(album.date.length === 10 ? album.date : null) || album.year : "Release date unknown"),
         h("div", { class: "album-header-actions" },
@@ -599,7 +609,7 @@ async function albumPage(id, t, yearParam) {
         entry
           ? h("div", { class: "my-log" },
               h("div", { class: "my-log-top" },
-                entry.rating != null ? h("span", { class: "big-rating" }, entry.rating, h("small", null, "/10")) : h("span", { class: "badge" }, "✓ Listened"),
+                entry.rating != null ? h("span", { class: "big-hearts", title: `${entry.rating} of 5 hearts` }, hearts(entry.rating)) : h("span", { class: "badge" }, "✓ Listened"),
                 h("span", { class: "muted" }, `Listened ${formatDate(entry.listenedOn)}`)),
               entry.review ? h("p", { class: "my-review" }, entry.review) : null,
               h("button", { class: "btn secondary", onclick: () => openLog(album) }, "Edit log"))
@@ -629,7 +639,7 @@ async function albumPage(id, t, yearParam) {
         ...media.flatMap((m, i) => [
           multi ? h("h3", null, `${m.format || "Disc"} ${i + 1}`) : null,
           h("ol", null, (m.tracks || []).map((tr, j) =>
-            h("li", null, h("span", { class: "track-title" }, tr.title), h("span", { class: "track-end" }, h("span", { class: "muted" }, fmt(tr.length)), Preview.trackButton(album, tr.title, i + 1, j + 1))))),
+            h("li", null, h("span", { class: "track-title" }, tr.title), h("span", { class: "track-end" }, trackStar(album, tr.title), h("span", { class: "muted" }, fmt(tr.length)), Preview.trackButton(album, tr.title, i + 1, j + 1))))),
         ]).filter(Boolean));
     } catch {
       if (t !== token) return;
@@ -642,13 +652,19 @@ async function albumPage(id, t, yearParam) {
   showTracks();
 }
 
+function trackStar(album, title) {
+  const on = !!Store.get(album.id)?.favTracks?.includes(title);
+  return h("button", { type: "button", class: "track-star" + (on ? " on" : ""), "aria-pressed": String(on), title: "Favourite track",
+    onclick: e => { const now = Store.toggleTrack(album, title); const b = e.currentTarget; b.classList.toggle("on", now); b.setAttribute("aria-pressed", String(now)); b.textContent = now ? "★" : "☆"; } },
+    on ? "★" : "☆");
+}
+
 let meFilter = "";
 let meSort = "recent";
 
 function mePage() {
   const entries = Store.all();
-  const rated = entries.filter(e => e.rating != null).map(e => e.rating);
-  const avg = average(rated);
+  const favCount = entries.filter(e => e.starred).length;
   const artistCount = new Set(entries.map(e => e.artistId || e.artist)).size;
 
   const grid = h("div", { class: "album-grid" });
@@ -659,7 +675,7 @@ function mePage() {
     const sorters = {
       recent: (x, y) => (y.listenedOn + y.updatedAt).localeCompare(x.listenedOn + x.updatedAt),
       high: (x, y) => (y.rating ?? -1) - (x.rating ?? -1),
-      low: (x, y) => (x.rating ?? 11) - (y.rating ?? 11),
+      fav: (x, y) => (y.starred - x.starred) || (y.rating ?? -1) - (x.rating ?? -1),
       artist: (x, y) => x.artist.localeCompare(y.artist) || (x.year || "").localeCompare(y.year || ""),
       year: (x, y) => (y.year || "").localeCompare(x.year || ""),
     };
@@ -696,7 +712,7 @@ function mePage() {
         h("h1", null, "My listenography"),
         h("p", { class: "muted" },
           `${entries.length} album${entries.length === 1 ? "" : "s"} · ${artistCount} artist${artistCount === 1 ? "" : "s"}`,
-          avg != null ? ` · average rating ${avg.toFixed(1)}/10` : "")),
+          favCount ? ` · ${favCount} favourite${favCount === 1 ? "" : "s"}` : "")),
       h("div", { class: "row-actions" },
         h("button", { class: "btn secondary small", onclick: exportLog, disabled: !entries.length }, "Export"),
         h("button", { class: "btn secondary small", onclick: () => fileInput.click() }, "Import"),
@@ -706,7 +722,7 @@ function mePage() {
           h("input", { type: "search", placeholder: "Filter by album or artist…", value: meFilter, "aria-label": "Filter", oninput: e => { meFilter = e.target.value; fill(); } }),
           (() => {
             const sel = h("select", { "aria-label": "Sort", onchange: e => { meSort = e.target.value; fill(); } },
-              [["recent", "Recently listened"], ["high", "Highest rated"], ["low", "Lowest rated"], ["artist", "Artist A–Z"], ["year", "Release year (newest)"]]
+              [["recent", "Recently listened"], ["high", "Most loved"], ["fav", "Favourites first"], ["artist", "Artist A–Z"], ["year", "Release year (newest)"]]
                 .map(([v, label]) => h("option", { value: v }, label)));
             sel.value = meSort;
             return sel;
@@ -725,12 +741,25 @@ const logForm = document.getElementById("log-form");
 const ratingOptions = document.getElementById("rating-options");
 let logTarget = null;
 
+// Five hearts. Tapping the heart that's already chosen clears it.
 ratingOptions.append(
-  ...[["", "–"], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)])].map(([value, label]) =>
-    h("label", { class: "rating-option", title: value ? `${value}/10` : "No rating" },
-      h("input", { type: "radio", name: "rating", value }),
-      h("span", null, label))),
+  h("input", { type: "radio", name: "rating", value: "", hidden: true }),
+  ...[1, 2, 3, 4, 5].map(n =>
+    h("label", { class: "rating-option", title: `${n} of 5` },
+      h("input", { type: "radio", name: "rating", value: String(n) }),
+      h("span", { "aria-hidden": "true" }, "♥"))),
 );
+const paintHearts = upTo => ratingOptions.querySelectorAll(".rating-option").forEach((l, i) => l.classList.toggle("on", i < upTo));
+const chosenHearts = () => Number(logForm.querySelector("input[name=rating]:checked")?.value || 0);
+ratingOptions.addEventListener("mouseover", e => { const l = e.target.closest(".rating-option"); if (l) paintHearts([...ratingOptions.querySelectorAll(".rating-option")].indexOf(l) + 1); });
+ratingOptions.addEventListener("mouseleave", () => paintHearts(chosenHearts()));
+ratingOptions.addEventListener("click", e => {
+  const input = e.target.closest(".rating-option")?.querySelector("input");
+  if (!input) return;
+  e.preventDefault();
+  (input.checked ? ratingOptions.querySelector("input[value='']") : input).checked = true;
+  paintHearts(chosenHearts());
+});
 
 function openLog(album) {
   logTarget = album;
@@ -740,6 +769,8 @@ function openLog(album) {
   document.getElementById("log-cover").replaceChildren(cover(album.id, album.title));
   const rating = entry?.rating != null ? String(entry.rating) : "";
   logForm.querySelector(`input[name=rating][value="${rating}"]`).checked = true;
+  paintHearts(chosenHearts());
+  logForm.starred.checked = !!entry?.starred;
   logForm.listenedOn.value = entry?.listenedOn || today();
   logForm.review.value = entry?.review || "";
   document.getElementById("log-remove").hidden = !entry;
@@ -749,7 +780,7 @@ function openLog(album) {
 logForm.addEventListener("submit", () => {
   const fd = new FormData(logForm);
   const { id, title, artist, artistId, year } = logTarget;
-  Store.save({ id, title, artist, artistId, year, rating: fd.get("rating"), listenedOn: fd.get("listenedOn"), review: fd.get("review").trim() });
+  Store.save({ id, title, artist, artistId, year, rating: fd.get("rating"), starred: fd.get("starred") === "on", listenedOn: fd.get("listenedOn"), review: fd.get("review").trim() });
   render({ keepScroll: true });
 });
 
