@@ -158,11 +158,13 @@ function honorsList(album) {
   const order = [...HONOR_PRIORITY, "nomination", "certification"];
   const words = { nomination: "Nominated: ", certification: "Certified " };
   const sorted = all.slice().sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
-  return h("section", { class: "about-honors" },
-    h("h4", null, "Honors"),
-    h("ul", null, sorted.map(x => h("li", { class: x.kind },
-      h("span", { class: "honor-icon", "aria-hidden": "true" }, HONOR_ICON[x.kind] || "•"),
-      `${words[x.kind] || ""}${x.label}`))));
+  const item = x => h("li", { class: x.kind },
+    h("span", { class: "honor-icon", "aria-hidden": "true" }, HONOR_ICON[x.kind] || "•"),
+    `${words[x.kind] || ""}${x.label}`);
+  const honours = sorted.filter(x => x.kind !== "list"), lists = sorted.filter(x => x.kind === "list");
+  return h("div", { class: "honors-wrap" },
+    honours.length ? h("section", { class: "about-honors" }, h("h4", null, "Honours"), h("ul", null, honours.map(item))) : null,
+    lists.length ? h("section", { class: "about-honors about-lists" }, h("h4", null, "Best-of lists"), h("ul", null, lists.map(item))) : null);
 }
 
 // ---------- The "About" side of a card ----------

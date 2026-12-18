@@ -198,7 +198,8 @@ textarea { resize: vertical; }
 .tracklist li { padding: .35rem 0; border-bottom: 1px solid var(--border); }
 .tracklist li { display: list-item; }
 .tracklist li > span:first-child { margin-right: .75rem; }
-.tracklist li > .muted { float: right; font-variant-numeric: tabular-nums; }
+.tracklist .track-end { float: right; display: inline-flex; align-items: center; gap: .6rem; }
+.tracklist .track-end .muted { font-variant-numeric: tabular-nums; }
 
 /* Listenography controls */
 .controls { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
@@ -550,14 +551,15 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 /* Tracklist ▶ buttons */
 .track-play {
   -webkit-tap-highlight-color: transparent;
-  width: 1.9rem; height: 1.9rem; margin-right: .6rem; vertical-align: middle; cursor: pointer;
+  width: 1.9rem; height: 1.9rem; vertical-align: middle; cursor: pointer;
   border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text);
   font-size: .75rem; line-height: 1; padding: 0;
 }
 .track-play:hover { border-color: var(--accent); }
 .track-play.playing { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
 .track-play:disabled { opacity: .45; cursor: default; }
-.tracklist li > .muted { line-height: 1.9rem; }
+.tracklist li { line-height: 1.9rem; }
+.honors-wrap .about-honors + .about-honors { margin-top: .9rem; }
 
 /* ---------- Home page ---------- */
 html { overflow-x: clip; }
