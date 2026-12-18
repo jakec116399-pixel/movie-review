@@ -171,6 +171,7 @@ function homePage() {
       .slice(0, 48);
     for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
     collage.replaceChildren(...ids.map(a => cover(a.id, a.title, 250)));
+    pickLoop(collage);
   }).catch(() => {});
 
   app.replaceChildren(
@@ -204,6 +205,41 @@ function homePage() {
         : h("p", { class: "empty" }, "Nothing logged yet. Hit “+ Log” on any album to start keeping track."),
     ),
   );
+}
+
+// Every few seconds one cover in the collage lifts out, as if it's being pulled
+// from the crate: a bright copy rises above the dark fade, holds, then drops back.
+// Only spots clear of the headline and buttons are used. Stops when you leave.
+function pickLoop(collage) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const hero = collage.parentElement;
+  let last = null;
+  const pick = () => {
+    if (!collage.isConnected) return clearInterval(timer);
+    if (document.hidden) return;
+    const box = hero.getBoundingClientRect();
+    const narrow = box.width < 700;
+    const minX = box.left + box.width * (narrow ? 0.5 : 0.56);
+    const minY = box.top + (narrow ? box.height * 0.6 : 10);
+    const maxY = box.bottom - (narrow ? 8 : 30);
+    const choices = [...collage.querySelectorAll(".cover.loaded")].filter(c => {
+      const r = c.getBoundingClientRect();
+      return c !== last && r.left > minX && r.right < box.right + (narrow ? 60 : 20) && r.top > minY && r.bottom < maxY;
+    });
+    if (!choices.length) return;
+    last = choices[Math.floor(Math.random() * choices.length)];
+    const r = last.getBoundingClientRect(), img = last.querySelector("img");
+    const size = last.offsetWidth;
+    const lift = h("img", { class: "cover-lift", src: img.src, alt: "", "aria-hidden": "true" });
+    const pad = size * 0.2 + 8; // room for the lift's growth
+    const x = Math.min(Math.max(r.left + r.width / 2 - box.left - size / 2, pad), box.width - size - pad);
+    const y = Math.min(Math.max(r.top + r.height / 2 - box.top - size / 2, pad + 16), box.height - size - pad);
+    lift.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px`;
+    hero.append(lift);
+    lift.addEventListener("animationend", () => lift.remove());
+  };
+  const timer = setInterval(pick, 3400);
+  setTimeout(pick, 900);
 }
 
 // "Learn how it works": a four-step walkthrough you can flick between examples.
