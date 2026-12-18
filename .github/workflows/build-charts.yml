@@ -13,6 +13,11 @@ on:
         description: "Preview only these years, e.g. 1965,1975,1985 (leave empty for a full rebuild)"
         required: false
         default: ""
+      mode:
+        description: "full = new MusicBrainz dump and every lookup (~2.5 h); wikipedia = re-read Wikipedia for the saved albums (reviews, lists, chart peaks, certifications) and re-rank; rerank = re-rank the saved numbers only"
+        type: choice
+        options: [full, wikipedia, rerank]
+        default: full
 
 permissions:
   contents: write
@@ -35,6 +40,7 @@ jobs:
 
       - name: Find the latest MusicBrainz JSON dump
         id: dump
+        if: inputs.mode == 'full' || inputs.mode == ''
         run: |
           base=https://data.metabrainz.org/pub/musicbrainz/data/json-dumps
           name=$(curl -fsSL "$base/LATEST" | tr -d '[:space:]' || true)
@@ -46,7 +52,14 @@ jobs:
           echo "name=$name" >> "$GITHUB_OUTPUT"
           echo "url=$base/$name/release-group.tar.xz" >> "$GITHUB_OUTPUT"
 
+      - name: Re-read Wikipedia for the saved albums and re-rank
+        if: inputs.mode == 'wikipedia' || inputs.mode == 'rerank'
+        run: node scripts/build-charts.js ${{ inputs.mode == 'wikipedia' && '--refresh-wikipedia' || '--from-metrics' }}
+        env:
+          YEARS: ${{ inputs.years }}
+
       - name: Download and build charts
+        if: inputs.mode == 'full' || inputs.mode == ''
         run: |
           set -o pipefail
           curl -fsSL --retry 3 "${{ steps.dump.outputs.url }}" \
@@ -63,7 +76,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Charts unchanged."
           else
-            if [ -n "$YEARS" ]; then msg="Chart preview for $YEARS"; else msg="Update album charts from MusicBrainz dump ${{ steps.dump.outputs.name }}"; fi
+            if [ -n "$YEARS" ]; then msg="Chart preview for $YEARS ($MODE)"; elif [ "$MODE" != full ]; then msg="Update album charts ($MODE)"; else msg="Update album charts from MusicBrainz dump ${{ steps.dump.outputs.name }}"; fi
             git commit -m "$msg"
             git pull --rebase
             git push
@@ -75,3 +88,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           YEARS: ${{ inputs.years }}
+          MODE: ${{ inputs.mode || 'full' }}

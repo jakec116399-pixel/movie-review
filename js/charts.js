@@ -60,12 +60,11 @@ function scoreBreakdown(album) {
   const m = album.metrics || {};
   const rank = x => x.rank != null ? ` (#${x.rank})` : "";
   const parts = [];
-  if (m.listeners?.value != null) parts.push(`Listeners ${compact(m.listeners.value)}${rank(m.listeners)}`);
-  if (m.wikipedias?.value != null) parts.push(`In ${plural(m.wikipedias.value, "Wikipedia")}${rank(m.wikipedias)}`);
+  if (m.charts?.peaks) parts.push(`Peaked ${Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).slice(0, 4).map(([k, v]) => `#${v} ${k}`).join(", ")}${rank(m.charts)}`);
   if (m.critics?.value != null) parts.push(`Critics ${m.critics.value.toFixed(1)}/10${m.critics.count ? ` from ${plural(m.critics.count, "review")}` : ""}${rank(m.critics)}`);
-  if (m.community?.value != null) parts.push(`MusicBrainz ${m.community.value.toFixed(1)}/10${m.community.votes ? ` from ${plural(m.community.votes, "vote")}` : ""}`);
-  if (m.honors?.value != null) parts.push(`Honors${rank(m.honors)}`);
-  if (m.sales?.value != null) parts.push(`Sales ${compact(m.sales.value)}${rank(m.sales)}`);
+  if (m.lists?.value != null) parts.push(`Best-of lists${rank(m.lists)}`);
+  if (m.sales?.value != null) parts.push(`Certified sales ~${compact(m.sales.value)}${rank(m.sales)}`);
+  if (m.awards?.bonus) parts.push(`Awards +${m.awards.bonus}`);
   return parts;
 }
 
@@ -208,7 +207,7 @@ function chartFilters(tl, { decade, year, genre }) {
 function chartNote(tl) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
   return h("p", { class: "muted chart-note" },
-    "Ranked by a combined score from listening (ListenBrainz), critic reviews, awards and honours (Grammys, Hall of Fame, National Recording Registry, best-of lists) and sales where known. Albums appear in every genre they belong to. Click a cover to find it on Spotify; flip a card to read about it. ",
+    "Ranked by chart peaks, critic reviews, best-of lists (with the Hall of Fame and National Recording Registry) and certified sales, plus a bonus for awards. Lists and sales count less for recent years, which haven't had time to earn them. Albums appear in every genre they belong to. Click a cover to find it on Spotify; flip a card to read about it. ",
     `Updated ${updated}.`);
 }
 

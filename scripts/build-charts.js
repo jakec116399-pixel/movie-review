@@ -45,9 +45,15 @@ const TOP_N = { 1950: 40, 1970: 60, 1980: 80, 1990: 100 };
 const topNFor = y => TOP_N[Math.max(...Object.keys(TOP_N).map(Number).filter(k => k <= y))];
 const artistCapFor = n => (n <= 40 ? 2 : 3);
 
-// How much each signal counts (sums to 1).
-const WEIGHTS = { listeners: 0.40, honors: 0.30, critics: 0.27, sales: 0.03, wikipedias: 0, community: 0,
-  ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.2}' to experiment
+// How much each dimension counts for albums old enough to have built up
+// best-of lists and long-term sales (sums to 1). Awards are a bonus on top.
+const WEIGHTS = { popularity: 0.35, critics: 0.35, lists: 0.20, sales: 0.10,
+  ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.4}' to experiment
+const AWARD_BONUS = 5;          // points on top of the 0–100 score, at most
+// Longevity (lists + sales) fades in with age: none for albums up to 3 years
+// old, full weight from 18 years. The weight it gives up is split between
+// popularity and critics.
+const longevityShare = age => Math.max(0, Math.min(1, (age - 3) / 15));
 
 const SAMPLE_YEARS = process.env.YEARS ? new Set(process.env.YEARS.split(",").map(s => Number(s.trim()))) : null;
 const UA = "listenography-charts/0.3 (personal music site; GitHub Actions)";
@@ -69,8 +75,9 @@ const GENRES = [
 const args = process.argv.slice(2);
 const dumpIdx = args.indexOf("--dump");
 let dumpName = dumpIdx >= 0 ? args.splice(dumpIdx, 2)[1] : null;
-const metricsIdx = args.indexOf("--from-metrics");
-const FROM_METRICS = metricsIdx >= 0 && args.splice(metricsIdx, 1).length > 0;
+const flag = name => { const i = args.indexOf(name); return i >= 0 && args.splice(i, 1).length > 0; };
+const FROM_METRICS = flag("--from-metrics");
+const REFRESH_WIKIPEDIA = flag("--refresh-wikipedia");
 const zlib = require("zlib");
 const metricsDir = path.join(__dirname, "..", "sources", "metrics");
 const inputPath = args[0];
@@ -422,6 +429,105 @@ function honorsFromWikitext(text) {
   return ARTICLE_HONORS.filter(([re]) => re.test(prose)).map(([, label, kind]) => ({ label, kind }));
 }
 
+// ---------- 4c. Wikipedia: chart peaks and sales certifications ----------
+// Album articles have a "Charts" section ({{Album chart|Billboard200|1}} or a
+// plain table row "US Billboard 200 | 1") and a "Certifications" table
+// ({{Certification Table Entry|region=United States|award=Platinum|number=4}}).
+// Only the big markets count, so an article that lists 30 countries doesn't
+// beat one that lists the US and UK.
+
+const MARKETS = { US: 3, UK: 2, Canada: 1, Australia: 1, Germany: 1, France: 1, Japan: 1, Netherlands: 1 };
+const NOT_MAIN_CHART = /single|hot 100|songs|r ?& ?b|randb|soul|country|jazz|catalog|independent|indie|heatseeker|latin|rock|rap|hip.?hop|dance|vinyl|digital|download|stream|compilation|year|christian|gospel|soundtrack|holiday|tastemaker|alternative|americana|folk|blues|classical|new ?age|reggae|world|comedy|cast|kids|physical|budget|mid.?price|regional|club|tropical|electronic|metal/i;
+function marketOf(label) {
+  const s = label.toLowerCase();
+  if (NOT_MAIN_CHART.test(s)) return null;
+  if (/japan|oricon/.test(s)) return "Japan";
+  if (/canad|\brpm\b/.test(s)) return "Canada";
+  if (/austral|kent music|\baria\b|go-set/.test(s)) return "Australia";
+  if (/german|media control|\bgfk\b|offizielle/.test(s)) return "Germany";
+  if (/france|french|\bsnep\b/.test(s)) return "France";
+  if (/dutch|netherlands|mega ?album/.test(s)) return "Netherlands";
+  if (/^uk\d?\b|\buk albums|official albums chart|united kingdom|record retailer|melody maker|\buk\b/.test(s)) return "UK";
+  if (/billboard ?200|top ?lps|top pop albums|billboard (pop )?albums|cash ?box|^us\b|\bus billboard|united states/.test(s)) return "US";
+  return null;
+}
+
+// Splits wikitext into [heading, body] sections, keeping the heading path
+// ("Charts > Weekly charts") so year-end tables can be skipped.
+function sections(text) {
+  const out = [], path = [];
+  const re = /^(={2,5})\s*(.+?)\s*\1\s*$/gm;
+  let last = 0, m, current = "";
+  while ((m = re.exec(text))) {
+    out.push([current, text.slice(last, m.index)]);
+    const level = m[1].length - 2;
+    path.length = level;
+    path[level] = cleanWiki(m[2]);
+    current = path.filter(Boolean).join(" > ");
+    last = re.lastIndex;
+  }
+  out.push([current, text.slice(last)]);
+  return out;
+}
+
+const peakNumber = raw => {
+  const s = cleanWiki(String(raw).replace(/\{\{[^{}]*\}\}/g, "")).replace(/^[^|]*=\s*"[^"]*"\s*\|/, "").trim();
+  const m = s.match(/^(\d{1,3})\b/);
+  const n = m && Number(m[1]);
+  return n >= 1 && n <= 200 ? n : null;
+};
+
+function chartsFromWikitext(text) {
+  const peaks = {};
+  const add = (label, peak) => {
+    const market = marketOf(label);
+    if (market && peak && (!peaks[market] || peak < peaks[market])) peaks[market] = peak;
+  };
+  for (const [heading, body] of sections(text)) {
+    if (!/chart|peak|commercial performance/i.test(heading) || /year|decade|all.?time|certification|sales|single|song/i.test(heading)) continue;
+    for (const t of templates(body, "album ?chart")) {
+      const p = templateParams(t);
+      add(p["1"] || "", peakNumber(p["2"] || ""));
+    }
+    // Plain table rows: a label cell, then the peak.
+    const plain = body.replace(/\{\{\s*album ?chart[\s\S]*?\}\}/gi, "");
+    for (const row of plain.split(/\n\|-[^\n]*/)) {
+      const cells = row.split(/\n[|!]|\|\||!!/).map(c => c.trim()).filter(Boolean);
+      if (cells.length < 2) continue;
+      const label = cleanWiki(cells[0].replace(/^[^|\[{]*=\s*"[^"]*"\s*\|/, "").replace(/\{\{[^{}]*\}\}/g, " "));
+      if (!/[a-z]/i.test(label)) continue;
+      const peak = cells.slice(1).map(peakNumber).find(n => n != null);
+      add(label, peak);
+    }
+  }
+  return peaks;
+}
+
+// Rough units per certification level (album, platinum), by country.
+const PLATINUM_UNITS = [
+  [/united states|^us$|usa/, 1e6], [/united kingdom|^uk$|britain/, 3e5], [/canada/, 8e4], [/australia/, 7e4],
+  [/germany/, 2e5], [/france/, 1e5], [/japan/, 2.5e5], [/netherlands/, 4e4], [/italy/, 5e4], [/spain/, 4e4],
+  [/mexico/, 6e4], [/brazil/, 4e4], [/argentina/, 4e4], [/sweden|norway|denmark|finland|belgium|switzerland|austria|poland|portugal/, 2e4],
+  [/new zealand|ireland/, 1.5e4],
+];
+function certUnitsFromWikitext(text) {
+  const best = {};
+  for (const t of templates(text, "certification table entry")) {
+    const p = templateParams(t);
+    if (p.type && !/album/i.test(cleanWiki(p.type))) continue;
+    const region = cleanWiki(p.region || "").toLowerCase();
+    if (!region || /world|europe|ifpi/.test(region)) continue;
+    const plat = (PLATINUM_UNITS.find(([re]) => re.test(region)) || [null, 3e4])[1];
+    const award = cleanWiki(p.award || "").toLowerCase();
+    const level = /diamond/.test(award) ? (/united states|united kingdom|canada/.test(region) ? 10 : 5)
+      : /platinum/.test(award) ? 1 : /gold/.test(award) ? 0.5 : /silver/.test(award) ? 0.2 : /million/.test(award) ? 1 : 0;
+    const number = Number(cleanWiki(p.number || "1").replace(/[^\d.]/g, "")) || 1;
+    const units = plat * level * number;
+    if (units > (best[region] || 0)) best[region] = units;
+  }
+  return Math.round(Object.values(best).reduce((t, x) => t + x, 0));
+}
+
 async function addWikipediaAcclaim(list) {
   const byTitle = new Map();
   for (const a of list) {
@@ -430,7 +536,7 @@ async function addWikipediaAcclaim(list) {
     if (title) byTitle.set(title, a);
   }
   const titles = [...byTitle.keys()];
-  let withReviews = 0, withLists = 0;
+  let withReviews = 0, withLists = 0, withCharts = 0, withCerts = 0;
   for (let i = 0; i < titles.length; i += 50) {
     const chunk = titles.slice(i, i + 50);
     const res = await request("https://en.wikipedia.org/w/api.php?" + new URLSearchParams({
@@ -448,6 +554,10 @@ async function addWikipediaAcclaim(list) {
       if (!a || !text) continue;
       const reviews = reviewsFromWikitext(text);
       if (reviews.length) { withReviews++; addReviews(a, reviews); }
+      const peaks = chartsFromWikitext(text);
+      if (Object.keys(peaks).length) { withCharts++; a.charts = peaks; }
+      const certUnits = certUnitsFromWikitext(text);
+      if (certUnits) { withCerts++; a.certUnits = certUnits; }
       const honors = honorsFromWikitext(text);
       if (honors.length) withLists++;
       a.honors = a.honors || [];
@@ -456,21 +566,33 @@ async function addWikipediaAcclaim(list) {
     await sleep(200);
     if ((i / 50) % 100 === 99) console.error(`…Wikipedia: ${i + 50} of ${titles.length} articles`);
   }
-  console.error(`Wikipedia: ${titles.length} articles read, ${withReviews} with review scores, ${withLists} naming best-of lists or honours`);
+  console.error(`Wikipedia: ${titles.length} articles read, ${withReviews} with review scores, ${withLists} naming best-of lists or honours, ` +
+    `${withCharts} with chart peaks, ${withCerts} with certifications`);
 }
 
 // ---------- 5. Score ----------
 
 const round1 = x => Math.round(x * 10) / 10;
 
-function honorPoints(a) {
-  let pts = 0;
-  for (const h of a.honors || []) {
-    if (h.kind === "certification") pts += certPoints(h.label);
-    else pts += HONOR_POINTS[h.kind] + (h.kind === "award" && MAJOR_AWARD.test(h.label) ? 5 : 0);
-  }
-  return pts;
-}
+// Best-of lists, Hall of Fame and the National Recording Registry: longevity.
+const LIST_POINTS = { registry: 10, "hall-of-fame": 7, list: 4 };
+const listPoints = a => (a.honors || []).reduce((t, h) => t + (LIST_POINTS[h.kind] || 0), 0);
+
+// Awards (won 3, a major one like Album of the Year 5, nominated 1), capped: a bonus.
+const awardBonus = a => Math.min(AWARD_BONUS, (a.honors || []).reduce((t, h) =>
+  t + (h.kind === "award" ? (MAJOR_AWARD.test(h.label) ? 5 : 3) : h.kind === "nomination" ? 1 : 0), 0));
+
+// Chart success: each big market's peak counts 1/sqrt(peak) (#1 = 1, #4 = 0.5,
+// #25 = 0.2), weighted by market size.
+const popularity = a => Object.entries(a.charts || {}).reduce((t, [m, peak]) => t + (MARKETS[m] || 0) / Math.sqrt(peak), 0);
+
+// Long-term sales: certified units from Wikipedia, else Wikidata's figures.
+const salesUnits = a => Math.max(a.certUnits || 0, a.sales || 0,
+  (a.honors || []).filter(h => h.kind === "certification").reduce((t, h) => t + certPoints(h.label) * 1e5, 0));
+
+// Critic score pulled toward 7.5 when based on few reviews, so one 10/10
+// doesn't beat twenty 9/10s. Albums with no reviews get 7.5: unknown, not bad.
+const critVal = a => (a.criticCount ? (a.critics * a.criticCount + 7.5 * 2) / (a.criticCount + 2) : 7.5);
 
 // Rank (1 = best) of each album for one signal within the year; ties share a rank.
 function rankBy(list, name, valueOf) {
@@ -481,53 +603,78 @@ function rankBy(list, name, valueOf) {
 }
 
 const clip = x => Math.max(0, Math.min(1, x));
-const median = xs => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : 0; };
 
-// 0 at the year's median (or below), 1 for the year's best, on a log scale.
-function logScale(list, valueOf) {
-  const vals = list.map(valueOf).filter(v => v > 0);
-  const lo = Math.log10(Math.max(1, median(vals))), hi = Math.log10(Math.max(2, ...vals));
-  return a => (valueOf(a) > 0 && hi > lo ? clip((Math.log10(valueOf(a)) - lo) / (hi - lo)) : 0);
+// Percentile (0–1) of a value among the reference albums; ties share the
+// middle. Albums with nothing (0) for a dimension get 0.
+function percentile(refValues) {
+  const sorted = [...refValues].sort((a, b) => a - b), n = sorted.length;
+  const lower = v => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (sorted[m] < v) lo = m + 1; else hi = m; } return lo; };
+  const upper = v => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (sorted[m] <= v) lo = m + 1; else hi = m; } return lo; };
+  return (v, zeroIsNothing = true) => {
+    if (!n || (zeroIsNothing && !(v > 0))) return 0;
+    const less = lower(v), equal = upper(v) - less;
+    return clip((less + equal / 2 + 0.5) / n);
+  };
 }
 
-function scoreYear(list) {
-  for (const a of list) a._rank = {};
-  // Critic and community scores are pulled toward a typical value when based
-  // on few reviews/votes, so one 10/10 doesn't beat twenty 9/10s. Albums with
-  // no score at all get that typical value.
-  const critVal = a => (a.criticCount ? (a.critics * a.criticCount + 7.5 * 2) / (a.criticCount + 2) : null);
-  const commVal = a => (a.votes >= 3 && a.rating != null ? (a.rating * 2 * a.votes + 7 * 10) / (a.votes + 10) : null);
-  const listeners = logScale(list, a => a.listeners);
-  const wikipedias = logScale(list, a => a.wikipedias || 0);
-  rankBy(list, "listeners", a => (a.listeners > 0 ? a.listeners : null));
-  rankBy(list, "wikipedias", a => (a.wikipedias > 0 ? a.wikipedias : null));
-  rankBy(list, "critics", critVal);
-  rankBy(list, "community", commVal);
-  rankBy(list, "honors", a => (honorPoints(a) > 0 ? honorPoints(a) : null));
-  rankBy(list, "sales", a => a.sales || null);
-  for (const a of list) {
-    const parts = {
-      listeners: listeners(a),
-      wikipedias: wikipedias(a),
-      critics: clip(((critVal(a) ?? 7.5) - 6) / 4),
-      community: clip(((commVal(a) ?? 7) - 5) / 4.5),
-      honors: Math.min(1, Math.sqrt(honorPoints(a) / 12)),
-      sales: a.sales ? clip(Math.log10(a.sales / 1e5) / 2) : 0,
-    };
-    a.score = round1(100 * Object.entries(WEIGHTS).reduce((t, [k, w]) => t + w * parts[k], 0));
-    a.commVal = commVal(a);
+// Each year's albums are ranked against a reference group: everyone near the
+// top of any one dimension (top 100 for charts, top 100 for critics, every
+// album on a best-of list or with an award), padded to 3× the list size.
+function referenceGroup(list, n) {
+  const top = (f, k) => list.filter(a => f(a) > 0).sort((x, y) => f(y) - f(x)).slice(0, k);
+  const ref = new Set([
+    ...top(popularity, 100),
+    ...top(a => (a.criticCount ? critVal(a) : 0), 100),
+    ...list.filter(a => listPoints(a) > 0 || awardBonus(a) > 0),
+  ]);
+  for (const a of [...list].sort((x, y) => (y.listeners || 0) - (x.listeners || 0))) {
+    if (ref.size >= 3 * n) break;
+    ref.add(a);
   }
-  list.sort((x, y) => y.score - x.score || y.listeners - x.listeners);
+  return [...ref];
+}
+
+function weightsFor(year) {
+  const f = longevityShare(LAST_YEAR - year);
+  const spare = (WEIGHTS.lists + WEIGHTS.sales) * (1 - f) / 2;
+  return { popularity: WEIGHTS.popularity + spare, critics: WEIGHTS.critics + spare, lists: WEIGHTS.lists * f, sales: WEIGHTS.sales * f };
+}
+
+function scoreYear(list, year) {
+  for (const a of list) a._rank = {};
+  const ref = referenceGroup(list, topNFor(year));
+  const pct = {
+    popularity: percentile(ref.map(popularity)),
+    critics: percentile(ref.map(critVal)),
+    lists: percentile(ref.map(listPoints)),
+    sales: percentile(ref.map(salesUnits)),
+  };
+  rankBy(list, "popularity", a => popularity(a) || null);
+  rankBy(list, "critics", a => (a.criticCount ? critVal(a) : null));
+  rankBy(list, "lists", a => listPoints(a) || null);
+  rankBy(list, "sales", a => salesUnits(a) || null);
+  const w = weightsFor(year);
+  for (const a of list) {
+    a.parts = {
+      popularity: pct.popularity(popularity(a)),
+      critics: pct.critics(critVal(a), false),
+      lists: pct.lists(listPoints(a)),
+      sales: pct.sales(salesUnits(a)),
+    };
+    a.bonus = awardBonus(a);
+    a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * a.parts[k], 0) + a.bonus);
+  }
+  list.sort((x, y) => y.score - x.score || popularity(y) - popularity(x) || (y.listeners || 0) - (x.listeners || 0));
 }
 
 function publicAlbum(a) {
   const m = {};
-  if (a.listeners) m.listeners = { value: a.listeners, plays: a.plays, rank: a._rank.listeners };
-  if (a.wikipedias) m.wikipedias = { value: a.wikipedias, rank: a._rank.wikipedias };
+  if (a.charts && Object.keys(a.charts).length) m.charts = { peaks: a.charts, rank: a._rank.popularity };
   if (a.criticCount) m.critics = { value: round1(a.critics), count: a.criticCount, rank: a._rank.critics };
-  if (a.commVal != null) m.community = { value: round1(a.rating * 2), votes: a.votes, rank: a._rank.community };
-  if (a._rank.honors) m.honors = { value: round1(honorPoints(a)), rank: a._rank.honors };
-  if (a.sales) m.sales = { value: a.sales, rank: a._rank.sales };
+  if (a._rank.lists) m.lists = { value: listPoints(a), rank: a._rank.lists };
+  if (salesUnits(a)) m.sales = { value: salesUnits(a), rank: a._rank.sales };
+  if (a.bonus) m.awards = { bonus: a.bonus };
+  m.parts = Object.fromEntries(Object.entries(a.parts).map(([k, v]) => [k, Math.round(v * 100)]));
   const order = { registry: 0, "hall-of-fame": 1, award: 2, list: 3, nomination: 4, certification: 5 };
   return {
     id: a.id, title: a.title, artist: a.artist, artistId: a.artistId, date: a.date,
@@ -561,17 +708,21 @@ function yearReport(year, candidates, top) {
   const out = [
     `## ${year}`,
     "",
-    `${candidates.length} candidates. Of the top ${top.length}: listeners ${pctOf(count(a => a.listeners), top.length)}, ` +
-      `Wikipedia ${pctOf(count(a => a.wikipedias), top.length)}, critic scores ${pctOf(count(a => a.criticCount), top.length)}, ` +
-      `MusicBrainz ratings ${pctOf(count(a => a.commVal != null), top.length)}, honors ${pctOf(count(a => a._rank.honors), top.length)}, ` +
-      `sales ${pctOf(count(a => a.sales), top.length)}, English Wikipedia article ${pctOf(count(a => a.wikipedia), top.length)}.`,
+    `${candidates.length} candidates. Of the top ${top.length}: chart peaks ${pctOf(count(a => popularity(a) > 0), top.length)}, ` +
+      `critic scores ${pctOf(count(a => a.criticCount), top.length)}, best-of lists ${pctOf(count(a => listPoints(a) > 0), top.length)}, ` +
+      `certifications/sales ${pctOf(count(a => salesUnits(a) > 0), top.length)}, awards ${pctOf(count(a => a.bonus > 0), top.length)}, ` +
+      `English Wikipedia article ${pctOf(count(a => a.wikipedia), top.length)}. ` +
+      `Weights: ${Object.entries(weightsFor(year)).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}, awards bonus up to ${AWARD_BONUS}.`,
     "",
-    "| # | Album | Score | Listeners | Wikipedias | Critics | Honors |",
-    "|---|---|---|---|---|---|---|",
+    "| # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/lists/sales) |",
+    "|---|---|---|---|---|---|---|---|---|",
   ];
+  const fmtUnits = u => (u >= 1e6 ? `${round1(u / 1e6)}M` : u ? `${Math.round(u / 1e3)}k` : "");
   top.slice(0, 25).forEach((a, i) => out.push(
-    `| ${i + 1} | ${a.artist.replace(/\|/g, "/")} — ${a.title.replace(/\|/g, "/")} | ${a.score} | ${a.listeners || ""} | ${a.wikipedias || ""} | ` +
-    `${a.criticCount ? `${round1(a.critics)} (${a.criticCount})` : ""} | ${(a.honors || []).filter(h => h.kind !== "nomination").map(h => h.label).slice(0, 3).join("; ").replace(/\|/g, "/")} |`));
+    `| ${i + 1} | ${a.artist.replace(/\|/g, "/")} — ${a.title.replace(/\|/g, "/")} | ${a.score} | ` +
+    `${Object.entries(a.charts || {}).map(([m, p]) => `${m} ${p}`).join(", ")} | ` +
+    `${a.criticCount ? `${round1(a.critics)} (${a.criticCount})` : ""} | ${listPoints(a) || ""} | ${fmtUnits(salesUnits(a))} | ${a.bonus || ""} | ` +
+    `${["popularity", "critics", "lists", "sales"].map(k => Math.round(a.parts[k] * 100)).join(" / ")} |`));
   out.push("");
   return out.join("\n");
 }
@@ -579,7 +730,7 @@ function yearReport(year, candidates, top) {
 // Saves each year's strongest candidates with everything collected about them,
 // and returns just those, so a normal build and --from-metrics rank the same pool.
 const SAVED_FIELDS = ["id", "title", "artist", "artistId", "year", "date", "genres", "broad", "rating", "votes", "listeners", "plays",
-  "wikipedias", "wikipedia", "honors", "sales", "criticCount", "critics", "reviews"];
+  "wikipedias", "wikipedia", "honors", "sales", "criticCount", "critics", "reviews", "charts", "certUnits"];
 
 // Each year's strongest candidates: the pool that gets ranked and saved.
 function choosePool(byYear) {
@@ -594,6 +745,7 @@ function choosePool(byYear) {
 }
 
 function saveMetrics(pool, meta) {
+  if (SAMPLE_YEARS && !REFRESH_WIKIPEDIA) return; // previews of a full build keep the saved metrics as they are
   fs.mkdirSync(metricsDir, { recursive: true });
   for (const [year, list] of pool) {
     const rows = list.map(a => Object.fromEntries(SAVED_FIELDS.filter(k => a[k] != null).map(k => [k, a[k]])));
@@ -651,9 +803,18 @@ async function collect(started) {
 
 async function main() {
   const started = Date.now();
-  const { byYear, summary } = FROM_METRICS
-    ? { byYear: loadMetrics(), summary: "Re-ranked from saved metrics (sources/metrics)." }
-    : await collect(started);
+  let byYear, summary;
+  if (REFRESH_WIKIPEDIA) {
+    byYear = loadMetrics();
+    await addWikipediaAcclaim([...byYear.values()].flat());
+    saveMetrics(byYear, { dump: dumpName, collectedAt: new Date().toISOString() });
+    summary = `Saved metrics with Wikipedia reviews, lists, chart peaks and certifications re-read (${mins(started)} min).`;
+  } else if (FROM_METRICS) {
+    byYear = loadMetrics();
+    summary = "Re-ranked from saved metrics (sources/metrics).";
+  } else {
+    ({ byYear, summary } = await collect(started));
+  }
   const years = [...byYear.keys()].sort((a, b) => a - b);
 
   const timeline = { generatedAt: new Date().toISOString(), dump: dumpName, method: "fusion", topN: TOP_N, genres: [], years: {}, albums: {} };
@@ -663,7 +824,7 @@ async function main() {
 
   for (const year of years) {
     const list = byYear.get(year);
-    scoreYear(list);
+    scoreYear(list, year);
     const n = topNFor(year);
     const lists = { all: pick(list, n) };
     for (const g of GENRES) {
@@ -692,7 +853,8 @@ async function main() {
     "",
     `Charted albums: ${inMain.size.toLocaleString()} in the main lists, ${unique.size.toLocaleString()} including genre lists.`,
     "",
-    `Weights: ${Object.entries(WEIGHTS).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}.`,
+    `Weights for albums ${18}+ years old: ${Object.entries(WEIGHTS).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; ` +
+      `lists and sales fade out for newer albums, their share going to popularity and critics. Awards add up to ${AWARD_BONUS} points.`,
     "",
   ];
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });

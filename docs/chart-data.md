@@ -68,19 +68,21 @@ the rank as a badge.
     { "label": "Diamond (RIAA)", "kind": "certification" }
   ],
   "metrics": {
-    "listeners":  { "value": 11433, "plays": 140000, "rank": 3 },
-    "wikipedias": { "value": 74, "rank": 1 },
-    "critics":    { "value": 9.4, "count": 6, "rank": 2 },
-    "community":  { "value": 9.1, "votes": 73, "rank": 1 },
-    "honors":     { "value": 23, "rank": 1 },
-    "sales":      { "value": 32000000, "rank": 1 }
+    "charts":   { "peaks": { "US": 1, "UK": 1, "Australia": 2 }, "rank": 1 },
+    "critics":  { "value": 9.4, "count": 6, "rank": 2 },
+    "lists":    { "value": 21, "rank": 1 },
+    "sales":    { "value": 32000000, "rank": 1 },
+    "awards":   { "bonus": 5 },
+    "parts":    { "popularity": 100, "critics": 97, "lists": 100, "sales": 100 }
   }
 }
 ```
 
 - `score` is 0–100, the album's combined chart score; lists are sorted by it.
 - Every `metrics` entry is optional (missing = no data). `rank` is the album's rank for that metric
-  among that year's candidates. `critics` and `community` values are out of 10.
+  among that year's candidates. `critics` is out of 10. `charts.peaks` are peak positions in the
+  big markets; `sales` is roughly how many units the album's certifications stand for. `parts` are
+  the album's percentiles (0–100) in each dimension, which the score is built from.
 - `honors` may be empty. `kind` is one of `award`, `nomination`, `registry`, `hall-of-fame`, `list`,
   `certification`.
 
