@@ -31,6 +31,7 @@ it's *I love music*, not *I rate music*. The site exists to help people:
   "Where to start", "Step 1", "Click here". A button on a wall doesn't say "push this button";
   it's obviously a button. Layout, shape and motion should make what to do obvious, and
   demonstrations are purely visual, with no captions.
+- **Album covers are square.** Records are square: no rounded corners on covers anywhere.
 - **Warm, crafted, original.** It should feel like flicking through records in a shop, not like a
   generic app or something that looks AI-made.
 

@@ -206,7 +206,7 @@ function homePage() {
         entries.length ? h("a", { href: "#/me" }, `See all ${entries.length} →`) : null),
       entries.length
         ? h("div", { class: "album-grid" }, entries.slice(0, 12).map(e => albumCard(e)))
-        : h("p", { class: "empty" }, "Nothing logged yet. Hit “+ Log” on any album to start keeping track."),
+        : h("p", { class: "empty" }, "Nothing logged yet."),
     ),
   );
 }
@@ -271,66 +271,201 @@ function pickLoop(collage) {
     recent.push(c); if (recent.length > 8) recent.shift();
     c.style.setProperty("--tilt", `${(Math.random() < 0.5 ? -1 : 1) * (1.5 + Math.random() * 1.5)}deg`);
     c.classList.add("nudge");
-    setTimeout(() => c.classList.remove("nudge"), 2600);
+    setTimeout(() => c.classList.remove("nudge"), 3400);
   };
   const timer = setInterval(pick, 3800);
   setTimeout(pick, 1200);
 }
 
-// "Learn how it works": a four-step walkthrough you can flick between examples.
-const HOWTO_EXAMPLES = [
-  { tab: "60s jazz", decade: 1960, genre: "jazz", genreLabel: "Jazz", year: 1965, id: "77cf47ba-58cd-3f3d-a5f9-79bf89860421",
-    title: "A Love Supreme", artist: "John Coltrane", score: 83, honors: ["National Recording Registry", "Grammy Hall of Fame"] },
-  { tab: "90s hip hop", decade: 1990, genre: "hip hop", genreLabel: "Hip Hop", year: 1994, id: "28298e2c-4d70-3eed-a0f5-a3280c662b3d",
-    title: "Illmatic", artist: "Nas", score: 90, honors: ["National Recording Registry", "Rolling Stone's 500 Greatest Albums"] },
-  { tab: "70s punk", decade: 1970, genre: "punk", genreLabel: "Punk", year: 1976, id: "7de1e321-4a53-3feb-b83e-f1dab88bf952",
-    title: "Ramones", artist: "Ramones", score: 90, honors: ["National Recording Registry", "1001 Albums You Must Hear Before You Die"] },
-];
+// A tiny, looping demo of the year page. The site's record
+// logo plays the cursor: it taps ⓘ, reads, picks Rock, logs an album and
+// moves on to the next year. Purely visual, nothing in it is clickable.
+const DEMO_ALBUMS = {
+  abbey: { id: "9162580e-5df4-32de-80cc-f45a8d8a9b1d", title: "Abbey Road", artist: "The Beatles", score: 94 },
+  bleed: { id: "784c0edd-0f37-33a2-9ca5-dff87b4f999c", title: "Let It Bleed", artist: "The Rolling Stones", score: 87 },
+  zep2: { id: "33b4653d-006e-3cc1-8afb-386b15a6cd6e", title: "Led Zeppelin II", artist: "Led Zeppelin", score: 83 },
+  silent: { id: "7d0a9612-7636-34fe-84d9-445c8df9c0f3", title: "In a Silent Way", artist: "Miles Davis", score: 71 },
+  crimson: { id: "a50636b5-5233-3329-a7f3-dba3d0e00ef7", title: "In the Court of the Crimson King", artist: "King Crimson", score: 68 },
+  hbs: { id: "e76d4f75-f09b-3f5b-aca9-44ac4489e58d", title: "Hot Buttered Soul", artist: "Isaac Hayes", score: 56 },
+  moon: { id: "16506432-d133-3b2f-a504-dc88966dad2a", title: "Moondance", artist: "Van Morrison", score: 83 },
+  brew: { id: "a9e30282-5b37-3f92-b897-b9659a1a312b", title: "Bitches Brew", artist: "Miles Davis", score: 80 },
+  bridge: { id: "c39f7f80-d42f-3669-9653-230f8e922083", title: "Bridge Over Troubled Water", artist: "Simon and Garfunkel", score: 76 },
+  paranoid: { id: "cc053745-c447-3566-8f27-bed5438c9133", title: "Paranoid", artist: "Black Sabbath", score: 73 },
+};
+const DEMO_LISTS = {
+  1969: { All: ["abbey", "bleed", "silent", "hbs"], Rock: ["abbey", "bleed", "zep2", "crimson"] },
+  1970: { All: ["moon", "brew", "bridge", "paranoid"] },
+};
+const DEMO_ABOUT = {
+  text: "Recorded over the summer of 1969 at EMI Studios, the last album the four of them made together. " +
+    "Side two runs as one long medley, stitched from half-finished songs. " +
+    "The cover was shot in ten minutes on the zebra crossing outside the studio.",
+  honors: ["Grammy, Best Engineered Recording", "Grammy Hall of Fame", "Rolling Stone's 500 Greatest Albums"],
+};
 
 function howToSection() {
-  const body = h("div", { class: "howto-body", role: "tabpanel" });
-  const tabs = HOWTO_EXAMPLES.map((ex, i) => h("button", { type: "button", role: "tab", class: "chip", "aria-selected": String(i === 0),
-    onclick: () => show(i) }, ex.tab));
+  const stage = h("div", { class: "demo", "aria-hidden": "true" });
+  const section = h("section", { class: "howto" }, stage);
+  const cursor = h("div", { class: "demo-cursor" });
+  const page = h("div", { class: "demo-page" });
+  stage.append(h("div", { class: "demo-bar" }, h("span", { class: "demo-logo" }), h("span", { class: "demo-search" })), page, cursor);
 
-  function show(i) {
-    const ex = HOWTO_EXAMPLES[i];
-    tabs.forEach((t, j) => t.setAttribute("aria-selected", String(i === j)));
-    const decadeLabel = `${String(ex.decade).slice(2)}s`;
-    const step = (n, title, text, mock) => h("li", { class: "howto-step" },
-      h("div", { class: "howto-mock", "aria-hidden": "true" }, mock),
-      h("h3", null, h("span", { class: "step-n" }, n), title),
-      h("p", { class: "muted" }, text));
-    body.replaceChildren(
-      h("ol", { class: "howto-steps" },
-        step(1, "Pick a decade and a genre", `Choose the ${decadeLabel} and ${ex.genreLabel} to see the best ${ex.genre} album of every year.`,
-          h("div", { class: "chip-row" },
-            h("span", { class: "chip on" }, decadeLabel), h("span", { class: "chip on" }, ex.genreLabel), h("span", { class: "chip" }, "Rock"))),
-        step(2, "Choose a year", `Flick along the timeline and stop at ${ex.year}.`,
-          h("div", { class: "mock-tl" }, h("span", { class: "mock-year" }, ex.year),
-            h("div", { class: "mock-album" }, cover(ex.id, ex.title, 250),
-              h("div", null, h("strong", null, ex.title), h("span", { class: "muted" }, ex.artist))))),
-        step(3, "Tap ⓘ to learn about it", "See its honours, critic and chart scores, and where it ranks. The story behind each album is coming soon.",
-          h("div", { class: "mock-about" },
-            h("div", { class: "mock-about-head" }, h("strong", null, ex.title), h("span", { class: "mock-i" }, "i")),
-            h("span", { class: "badge score" }, `Score ${ex.score}`),
-            ex.honors.map(x => h("span", { class: "badge honor" }, x)))),
-        step(4, "Listen, then log it", "Play a 15-second preview, open it in Spotify, and log it once you've listened.",
-          h("div", { class: "mock-buttons" },
-            h("span", { class: "btn small secondary" }, "▶ 15s"), h("span", { class: "btn small spotify-btn" }, "Spotify ↗"),
-            h("span", { class: "btn small" }, "+ Log"))),
-      ),
-      h("div", { class: "hero-actions" },
-        h("a", { class: "btn", href: `#/charts/${ex.decade}/${encodeURIComponent(ex.genre)}` }, `Try it: ${ex.tab} →`),
-        h("a", { class: "btn secondary", href: `#/album/${ex.id}/${ex.year}` }, `Open ${ex.title}`)),
-    );
+  const coverFor = key => cover(DEMO_ALBUMS[key].id, DEMO_ALBUMS[key].title, 120);
+  const row = (key, i) => {
+    const a = DEMO_ALBUMS[key];
+    return h("div", { class: "demo-row", "data-key": key },
+      h("span", { class: "demo-rank" }, i + 1),
+      coverFor(key),
+      h("div", { class: "demo-info" },
+        h("b", null, a.title), h("span", null, a.artist),
+        h("div", { class: "demo-foot" }, h("span", { class: "demo-score" }, a.score), h("span", { class: "demo-log" }, "+ Log"))),
+      h("span", { class: "demo-i" }, "i"),
+      h("div", { class: "demo-about" }, h("div", { class: "demo-about-in" },
+        h("p", null, DEMO_ABOUT.text),
+        h("small", null, "Honours"),
+        DEMO_ABOUT.honors.map(x => h("span", { class: "demo-honor" }, "★ ", x)))));
+  };
+  const list = h("div", { class: "demo-list" });
+  const chips = h("div", { class: "demo-chips" });
+  const yearEl = h("b", { class: "demo-year" });
+  const next = h("span", { class: "demo-next" });
+  page.append(h("div", { class: "demo-head" }, yearEl, next), chips, list);
+
+  function render(year, genre) {
+    yearEl.textContent = year;
+    next.textContent = `${year + 1} →`;
+    chips.replaceChildren(...["All", "Rock", "Jazz", "Soul", "Folk"].map(g => h("span", { class: "demo-chip" + (g === genre ? " on" : "") }, g)));
+    list.replaceChildren(...DEMO_LISTS[year][genre].map(row));
   }
-  show(0);
 
-  return h("section", { class: "howto" },
-    h("div", { class: "section-head" },
-      h("div", null, h("h2", null, "Where to start"), h("p", { class: "muted" }, "Three ways in. Pick one and follow it from decade to album.")),
-      h("div", { class: "chip-row", role: "tablist", "aria-label": "Examples" }, tabs)),
-    body);
+  // Timeline plumbing: pauses while off screen, stops for good once the page is gone.
+  let visible = false, wake = null, running = false;
+  const STOP = Symbol("stop");
+  const wait = ms => new Promise(r => setTimeout(r, ms)).then(async () => {
+    while (!visible && stage.isConnected) await new Promise(r => (wake = r));
+    if (!stage.isConnected) throw STOP;
+  });
+  const at = el => {
+    const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return [r.left - s.left + r.width / 2, r.top - s.top + r.height / 2];
+  };
+  const moveTo = async ([x, y], ms = 800) => {
+    cursor.style.transitionDuration = `${ms}ms`;
+    cursor.style.transform = `translate(${x}px, ${y}px)`;
+    await wait(ms);
+  };
+  async function tap(el, ms) {
+    await moveTo(at(el), ms);
+    await wait(120);
+    cursor.classList.add("press");
+    el.classList.add("pressed");
+    const [x, y] = at(el);
+    const ring = h("span", { class: "demo-ripple", style: `left:${x}px;top:${y}px` });
+    stage.append(ring);
+    setTimeout(() => ring.remove(), 700);
+    await wait(150);
+    cursor.classList.remove("press");
+    el.classList.remove("pressed");
+  }
+  const swapList = async (fn) => {
+    const rows = [...list.children];
+    await Promise.all(rows.map((r, i) => r.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(6px)" }],
+      { duration: 220, delay: i * 40, easing: "ease-in", fill: "forwards" }).finished));
+    fn();
+    [...list.children].forEach((r, i) => r.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }],
+      { duration: 360, delay: i * 70, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" }));
+  };
+  const rowOf = key => list.querySelector(`[data-key="${key}"]`);
+
+  function endState() {
+    render(1969, "Rock");
+    const log = rowOf("zep2").querySelector(".demo-log");
+    log.textContent = "9/10"; log.classList.add("done");
+    rowOf("zep2").classList.add("logged");
+    cursor.style.transform = `translate(${stage.clientWidth - 40}px, ${stage.clientHeight - 30}px)`;
+  }
+
+  async function loop() {
+    for (;;) {
+      render(1969, "All");
+      cursor.style.transitionDuration = "0ms";
+      cursor.style.transform = `translate(${stage.clientWidth + 30}px, ${stage.clientHeight * 0.8}px)`;
+      page.style.opacity = 1;
+      cursor.style.opacity = 1;
+      await wait(700);
+
+      // 1. ⓘ opens the story, it gets read a little, ✕ closes it.
+      const first = rowOf("abbey"), i = first.querySelector(".demo-i");
+      await tap(i, 1000);
+      first.classList.add("open"); i.textContent = "✕";
+      await wait(900);
+      const panel = first.querySelector(".demo-about"), inner = panel.firstChild;
+      inner.style.transform = `translateY(${-Math.max(0, inner.offsetHeight - panel.clientHeight)}px)`;
+      await wait(2900);
+      await tap(i, 400);
+      first.classList.remove("open"); i.textContent = "i";
+      inner.style.transform = "";
+      await wait(700);
+
+      // 2. Rock.
+      const rock = chips.children[1];
+      await tap(rock, 850);
+      chips.children[0].classList.remove("on"); rock.classList.add("on");
+      await swapList(() => list.replaceChildren(...DEMO_LISTS[1969].Rock.map(row)));
+      await wait(1100);
+
+      // 3. Log Led Zeppelin II with a 9.
+      const zep = rowOf("zep2"), log = zep.querySelector(".demo-log");
+      await tap(log, 850);
+      const pop = h("div", { class: "demo-rate" }, Array.from({ length: 10 }, (_, n) => h("span", null, n + 1)));
+      stage.append(pop);
+      const s = stage.getBoundingClientRect(), r = log.getBoundingClientRect();
+      pop.style.left = `${Math.max(8, Math.min(r.right - s.left - pop.offsetWidth, stage.clientWidth - pop.offsetWidth - 8))}px`;
+      pop.style.top = `${r.top - s.top - pop.offsetHeight - 8}px`;
+      pop.animate([{ opacity: 0, transform: "translateY(6px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "ease-out" });
+      await wait(450);
+      const nine = pop.children[8];
+      await tap(nine, 550);
+      [...pop.children].slice(0, 9).forEach(c => c.classList.add("on"));
+      await wait(380);
+      pop.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(4px)" }], { duration: 180, fill: "forwards" }).finished.then(() => pop.remove());
+      log.textContent = "9/10"; log.classList.add("done"); zep.classList.add("logged");
+      await wait(1300);
+
+      // 4. On to 1970.
+      await tap(next, 900);
+      await page.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(-40px)" }],
+        { duration: 280, easing: "ease-in", fill: "forwards" }).finished;
+      render(1970, "All");
+      await page.animate([{ opacity: 0, transform: "translateX(40px)" }, { opacity: 1, transform: "none" }],
+        { duration: 420, easing: "cubic-bezier(.2,.8,.3,1)", fill: "forwards" }).finished;
+      await moveTo([stage.clientWidth * 0.58, stage.clientHeight - 26], 1100);
+      await wait(1500);
+
+      // 5. Fade and go again.
+      cursor.style.opacity = 0;
+      page.style.opacity = 0;
+      await wait(700);
+    }
+  }
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    requestAnimationFrame(endState);
+    return section;
+  }
+  render(1969, "All");
+  const io = new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) { wake?.(); wake = null; }
+    if (visible && !running) {
+      running = true;
+      loop().catch(err => { if (err !== STOP) throw err; });
+    }
+  }, { threshold: 0.35 });
+  io.observe(stage);
+  // When the page is left the stage is detached; release any paused step.
+  addEventListener("hashchange", () => setTimeout(() => { if (!stage.isConnected) { io.disconnect(); wake?.(); } }), { once: true });
+  return section;
 }
 
 async function searchPage(type, q, t) {
