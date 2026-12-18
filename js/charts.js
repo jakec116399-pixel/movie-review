@@ -239,6 +239,7 @@ function chartFilters(tl, { decade, year, filter }) {
   decadeSel.value = decade ?? String(Math.floor(year / 10) * 10);
   return h("div", { class: "controls" }, decadeSel, genrePicker(tl, filter, f => {
     const k = encodeURIComponent(genreKey(f));
+    keepScrollOnce = true; // changing genres shouldn't jump to the top of the page
     location.hash = year ? `#/year/${year}/${k}` : `#/charts/${decade}/${k}`;
   }));
 }

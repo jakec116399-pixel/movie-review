@@ -103,6 +103,7 @@ function showError(err) {
 let token = 0;
 let showAllReleases = false;
 let lastRoute = "";
+let keepScrollOnce = false; // set just before a route change that should keep the scroll position
 
 async function render({ keepScroll = false } = {}) {
   const t = ++token;
@@ -110,6 +111,8 @@ async function render({ keepScroll = false } = {}) {
   const [page, a, b] = parts;
   const routeKey = location.hash;
   const y = window.scrollY;
+  const keep = keepScroll || keepScrollOnce;
+  keepScrollOnce = false;
 
   document.querySelectorAll(".nav-link").forEach(l => l.classList.toggle("active", page === "me"));
   if (page !== "charts" && page !== "year") document.getElementById("decade-select").value = "";
@@ -128,7 +131,7 @@ async function render({ keepScroll = false } = {}) {
   }
 
   if (t !== token) return;
-  if (keepScroll && routeKey === lastRoute) window.scrollTo(0, y);
+  if (keep) window.scrollTo(0, y);
   else if (routeKey !== lastRoute) window.scrollTo(0, 0);
   lastRoute = routeKey;
 }
