@@ -56,13 +56,58 @@ const Preview = (() => {
     if (playing) playing.stop();
   }
 
-  // A small "▶ 10s" button. Tap to play the album's best-known track for 15
-  // seconds; tap again to stop.
-  function button(album) {
-    const label = h("span", null, `▶ ${SECONDS}s`);
-    const btn = h("button", { type: "button", class: "btn small secondary preview-btn", title: `Play ${SECONDS} seconds of “${album.title}”` }, label);
-    const reset = text => { label.textContent = text || `▶ ${SECONDS}s`; btn.classList.remove("playing"); btn.disabled = false; };
+  // ---- Every track of an album (for the tracklist's ▶ buttons) ----
+  // One lookup per album brings back all its clips, so later taps on the same
+  // album play at once.
+  const albumTracksCache = new Map(); // album id -> Promise<[{ title, preview, disc, pos }] | null>
 
+  async function deezerAlbumTracks(album) {
+    const q = `artist:"${album.artist}" album:"${album.title}"`;
+    const res = await jsonp(`https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=50&output=jsonp`);
+    const hit = (res?.data || []).find(t => t.album?.id && sameAlbum(t.album.title, album.title) && sameArtist(t.artist?.name, album.artist));
+    if (!hit) return null;
+    const list = await jsonp(`https://api.deezer.com/album/${hit.album.id}/tracks?limit=200&output=jsonp`);
+    const tracks = (list?.data || []).filter(t => t.preview)
+      .map(t => ({ title: t.title, preview: t.preview, disc: t.disk_number || 1, pos: t.track_position }));
+    return tracks.length ? tracks : null;
+  }
+
+  async function itunesAlbumTracks(album) {
+    const term = `${album.artist} ${album.title}`;
+    const res = await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=album&limit=25`);
+    const hit = (res?.results || []).find(r => r.collectionId && sameAlbum(r.collectionName, album.title) && sameArtist(r.artistName, album.artist));
+    if (!hit) return null;
+    const list = await jsonp(`https://itunes.apple.com/lookup?id=${hit.collectionId}&entity=song&limit=200`);
+    const tracks = (list?.results || []).filter(t => t.wrapperType === "track" && t.previewUrl)
+      .map(t => ({ title: t.trackName, preview: t.previewUrl, disc: t.discNumber || 1, pos: t.trackNumber }));
+    return tracks.length ? tracks : null;
+  }
+
+  function albumTracks(album) {
+    if (!albumTracksCache.has(album.id)) {
+      const p = deezerAlbumTracks(album).catch(() => null).then(t => t || itunesAlbumTracks(album).catch(() => null));
+      albumTracksCache.set(album.id, p);
+      p.then(t => { if (!t) albumTracksCache.delete(album.id); }); // let a later tap try again
+    }
+    return albumTracksCache.get(album.id);
+  }
+
+  // Matches a tracklist song to the service's version: same title (ignoring
+  // "(Remastered 2009)" and the like), else the same disc and position.
+  async function findTrack(album, title, disc, pos) {
+    const tracks = await albumTracks(album);
+    if (!tracks) return null;
+    const want = norm(title);
+    return tracks.find(t => norm(t.title) === want)
+      || tracks.find(t => want && (norm(t.title).startsWith(want) || want.startsWith(norm(t.title))))
+      || tracks.find(t => t.disc === disc && t.pos === pos && want.split(" ")[0] === norm(t.title).split(" ")[0])
+      || null;
+  }
+
+  // ---- Playing ----
+  // A button that plays SECONDS of what getTrack() finds; tap again to stop.
+  function player(btn, label, idleText, getTrack, { showTitle, noneTitle }) {
+    const reset = text => { label.textContent = text || idleText; btn.classList.remove("playing"); btn.disabled = false; };
     btn.addEventListener("click", async e => {
       e.preventDefault();
       e.stopPropagation();
@@ -70,8 +115,8 @@ const Preview = (() => {
       stopCurrent();
       label.textContent = "…";
       btn.disabled = true;
-      const track = await find(album);
-      if (!track) { reset("No preview"); btn.disabled = true; btn.title = "No preview found for this album"; return; }
+      const track = await getTrack();
+      if (!track) { reset(showTitle ? "No preview" : "–"); btn.disabled = true; btn.title = noneTitle; return; }
 
       const audio = new Audio(track.preview);
       let left = SECONDS;
@@ -89,12 +134,12 @@ const Preview = (() => {
       btn.disabled = false;
       btn.classList.add("playing");
       btn.title = `Playing “${track.title}”. Tap to stop.`;
-      label.textContent = `■ ${track.title}`;
+      label.textContent = showTitle ? `■ ${track.title}` : "■";
       try {
         await audio.play();
       } catch {
         session.stop();
-        reset("Can't play");
+        reset(showTitle ? "Can't play" : "–");
         return;
       }
       session.timer = setInterval(() => {
@@ -106,8 +151,22 @@ const Preview = (() => {
     return btn;
   }
 
+  // "▶ 15s": the album's best-known track.
+  function button(album) {
+    const label = h("span", null, `▶ ${SECONDS}s`);
+    const btn = h("button", { type: "button", class: "btn small secondary preview-btn", title: `Play ${SECONDS} seconds of “${album.title}”` }, label);
+    return player(btn, label, `▶ ${SECONDS}s`, () => find(album), { showTitle: true, noneTitle: "No preview found for this album" });
+  }
+
+  // A small ▶ for one song in the tracklist.
+  function trackButton(album, title, disc, pos) {
+    const label = h("span", null, "▶");
+    const btn = h("button", { type: "button", class: "track-play", title: `Play ${SECONDS} seconds of “${title}”`, "aria-label": `Play ${SECONDS} seconds of “${title}”` }, label);
+    return player(btn, label, "▶", () => findTrack(album, title, disc, pos), { showTitle: false, noneTitle: "No preview found for this track" });
+  }
+
   // Leaving the page stops the music.
   window.addEventListener("hashchange", stopCurrent);
 
-  return { button, stop: stopCurrent };
+  return { button, trackButton, stop: stopCurrent };
 })();

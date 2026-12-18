@@ -339,8 +339,8 @@ async function albumPage(id, t, yearParam) {
       tracks.replaceChildren(h("h2", null, "Tracklist"),
         ...media.flatMap((m, i) => [
           multi ? h("h3", null, `${m.format || "Disc"} ${i + 1}`) : null,
-          h("ol", null, (m.tracks || []).map(tr =>
-            h("li", null, h("span", null, tr.title), h("span", { class: "muted" }, fmt(tr.length))))),
+          h("ol", null, (m.tracks || []).map((tr, j) =>
+            h("li", null, Preview.trackButton(album, tr.title, i + 1, j + 1), h("span", { class: "track-title" }, tr.title), h("span", { class: "muted" }, fmt(tr.length))))),
         ]).filter(Boolean));
     } catch {
       if (t !== token) return;

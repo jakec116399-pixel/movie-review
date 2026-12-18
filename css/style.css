@@ -522,3 +522,15 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 .dim-note { font-size: .85rem; margin: .35rem 0 0; }
 .dim-help { font-size: .85rem; }
 .album-chart .about-honors { margin-top: 1rem; }
+
+/* Tracklist ▶ buttons */
+.track-play {
+  -webkit-tap-highlight-color: transparent;
+  width: 1.9rem; height: 1.9rem; margin-right: .6rem; vertical-align: middle; cursor: pointer;
+  border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: .75rem; line-height: 1; padding: 0;
+}
+.track-play:hover { border-color: var(--accent); }
+.track-play.playing { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.track-play:disabled { opacity: .45; cursor: default; }
+.tracklist li > .muted { line-height: 1.9rem; }
