@@ -120,7 +120,7 @@ async function render({ keepScroll = false } = {}) {
   try {
     if (page === "search") await searchPage(a, b || "", t);
     else if (page === "artist" && a) await artistPage(a, t);
-    else if (page === "album" && a) await albumPage(a, t);
+    else if (page === "album" && a) await albumPage(a, t, b);
     else if (page === "charts") await chartsPage(a || "all", b || "all", t);
     else if (page === "year" && a) await yearPage(a, b || "all", t);
     else if (page === "me") mePage();
@@ -262,14 +262,38 @@ async function artistPage(id, t) {
   );
 }
 
-async function albumPage(id, t) {
+async function albumPage(id, t, yearParam) {
   showLoading("Loading album…");
-  const rg = await API.getAlbum(id);
-  if (t !== token) return;
-  const album = toAlbum(rg);
+  // Albums opened from the charts carry their year, so the page can show
+  // straight away from our own chart data; only the tracklist comes from
+  // MusicBrainz, which can be slow (about one request a second).
+  const year = /^\d{4}$/.test(yearParam || "") ? Number(yearParam) : null;
+  let chart = null, rank = null, topN = null;
+  if (year) {
+    const data = await Charts.getYear(year).catch(() => null);
+    if (t !== token) return;
+    chart = data?.albums?.[id] || null;
+    if (chart) { rank = data.lists.all.indexOf(id) + 1 || null; topN = data.topN; }
+  }
+
+  let rg = null, firstRelease = null;
+  const loadMb = async () => {
+    try {
+      ({ rg, release: firstRelease } = await API.getAlbumWithTracks(id));
+    } catch {
+      rg = await API.getAlbum(id);
+    }
+  };
+  if (!chart) {
+    await loadMb();
+    if (t !== token) return;
+  }
+  const album = chart
+    ? { id, title: chart.title, artist: chart.artist, artistId: chart.artistId, year: String(year), date: chart.date || "", type: "Album", isStudio: true }
+    : toAlbum(rg);
   const entry = Store.get(id);
 
-  const tracks = h("section", { class: "tracklist" }, h("h2", null, "Tracklist"), h("p", { class: "muted" }, "Loading tracks…"));
+  const tracks = h("section", { class: "tracklist" }, h("h2", null, "Tracklist"), h("p", { class: "muted" }, "Loading tracks from MusicBrainz…"));
 
   app.replaceChildren(
     h("section", { class: "album-header" },
@@ -278,7 +302,11 @@ async function albumPage(id, t) {
         h("p", { class: "muted eyebrow" }, album.type || "Album"),
         h("h1", null, album.title),
         album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-header-artist" }, album.artist) : h("p", null, album.artist),
-        h("p", { class: "muted" }, rg["first-release-date"] ? formatDate(rg["first-release-date"].length === 10 ? rg["first-release-date"] : null) || album.year : "Release date unknown"),
+        h("p", { class: "muted" }, album.date ? formatDate(album.date.length === 10 ? album.date : null) || album.year : "Release date unknown"),
+        h("div", { class: "album-header-actions" },
+          Preview.button(album),
+          spotifyButton(album),
+          entry ? null : h("button", { class: "btn small", onclick: () => openLog(album) }, "+ Log this album")),
         entry
           ? h("div", { class: "my-log" },
               h("div", { class: "my-log-top" },
@@ -286,31 +314,43 @@ async function albumPage(id, t) {
                 h("span", { class: "muted" }, `Listened ${formatDate(entry.listenedOn)}`)),
               entry.review ? h("p", { class: "my-review" }, entry.review) : null,
               h("button", { class: "btn secondary", onclick: () => openLog(album) }, "Edit log"))
-          : h("button", { class: "btn", onclick: () => openLog(album) }, "+ Log this album"),
+          : null,
       ),
     ),
     tracks,
+    chart ? albumChartSection(chart, year, rank, topN) : null,
   );
 
-  // Tracklist: use the earliest official release in this release group.
-  try {
-    const releases = (rg.releases || []).slice().sort((x, y) =>
-      ((x.status === "Official" ? "0" : "1") + (x.date || "9999")).localeCompare((y.status === "Official" ? "0" : "1") + (y.date || "9999")));
-    if (!releases.length) throw new Error("no releases");
-    const release = await API.getRelease(releases[0].id);
-    if (t !== token) return;
-    const media = release.media || [];
-    const multi = media.length > 1;
-    const fmt = ms => ms ? `${Math.floor(ms / 60000)}:${String(Math.round(ms / 1000) % 60).padStart(2, "0")}` : "";
-    tracks.replaceChildren(h("h2", null, "Tracklist"),
-      ...media.flatMap((m, i) => [
-        multi ? h("h3", null, `${m.format || "Disc"} ${i + 1}`) : null,
-        h("ol", null, (m.tracks || []).map(tr =>
-          h("li", null, h("span", null, tr.title), h("span", { class: "muted" }, fmt(tr.length))))),
-      ]).filter(Boolean));
-  } catch {
-    if (t === token) tracks.replaceChildren(h("h2", null, "Tracklist"), h("p", { class: "muted" }, "Tracklist unavailable."));
-  }
+  // Tracklist: the earliest official release in this release group.
+  const showTracks = async () => {
+    tracks.replaceChildren(h("h2", null, "Tracklist"), h("p", { class: "muted" }, "Loading tracks from MusicBrainz…"));
+    try {
+      // One request, no slower fallback: if MusicBrainz is busy, say so and offer a retry.
+      if (!rg) ({ rg, release: firstRelease } = await API.getAlbumWithTracks(id, { tries: 1 }));
+      if (t !== token) return;
+      const releases = (rg.releases || []).slice().sort((x, y) =>
+        ((x.status === "Official" ? "0" : "1") + (x.date || "9999")).localeCompare((y.status === "Official" ? "0" : "1") + (y.date || "9999")));
+      if (!releases.length) throw new Error("no releases");
+      const release = firstRelease || await API.getRelease(releases[0].id);
+      if (t !== token) return;
+      const media = release.media || [];
+      const multi = media.length > 1;
+      const fmt = ms => ms ? `${Math.floor(ms / 60000)}:${String(Math.round(ms / 1000) % 60).padStart(2, "0")}` : "";
+      tracks.replaceChildren(h("h2", null, "Tracklist"),
+        ...media.flatMap((m, i) => [
+          multi ? h("h3", null, `${m.format || "Disc"} ${i + 1}`) : null,
+          h("ol", null, (m.tracks || []).map(tr =>
+            h("li", null, h("span", null, tr.title), h("span", { class: "muted" }, fmt(tr.length))))),
+        ]).filter(Boolean));
+    } catch {
+      if (t !== token) return;
+      rg = null; firstRelease = null;
+      tracks.replaceChildren(h("h2", null, "Tracklist"),
+        h("p", { class: "muted" }, "Couldn't load the tracklist: MusicBrainz is busy or unreachable. ",
+          h("button", { type: "button", class: "btn small secondary", onclick: showTracks }, "Try again")));
+    }
+  };
+  showTracks();
 }
 
 let meFilter = "";

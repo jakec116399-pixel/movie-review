@@ -219,10 +219,21 @@ function chartsNotBuilt() {
   ));
 }
 
-function spotifyCover(album, size = 250) {
-  return h("a", { href: spotifyUrl(album), target: "_blank", rel: "noopener", class: "spotify-cover", title: `Find “${album.title}” on Spotify` },
-    cover(album.id, album.title, size),
-    h("span", { class: "spotify-tag" }, "▶ Spotify"));
+// Album art that opens the album's information (the card's About side, or
+// the row's About panel: the caller listens for clicks on .cover-art).
+function coverArt(album, size = 250) {
+  return h("button", { type: "button", class: "cover-art", title: `About “${album.title}”`, "aria-label": `About “${album.title}”` },
+    cover(album.id, album.title, size));
+}
+
+function spotifyButton(album) {
+  return h("a", { href: spotifyUrl(album), target: "_blank", rel: "noopener", class: "btn small spotify-btn", title: `Open “${album.title}” in Spotify` }, "Spotify ↗");
+}
+
+// Timeline cards: the art with the preview and Spotify buttons on top of it.
+function coverWithButtons(album) {
+  return h("div", { class: "cover-block" }, coverArt(album),
+    h("div", { class: "cover-actions" }, Preview.button(album), spotifyButton(album)));
 }
 
 function artistLink(album) {
@@ -312,7 +323,7 @@ function genrePicker(tl, filter, apply) {
 function chartNote(tl) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
   return h("p", { class: "muted chart-note" },
-    "Ranked by chart peaks, critic reviews, best-of lists (with the Hall of Fame and National Recording Registry) and certified sales, plus a bonus for awards. Lists and sales count less for recent years, which haven't had time to earn them. Albums appear in every genre they belong to. Click a cover to find it on Spotify; flip a card to read about it. ",
+    "Ranked by chart peaks, critic reviews, best-of lists (with the Hall of Fame and National Recording Registry) and certified sales, plus a bonus for awards. Lists and sales count less for recent years, which haven't had time to earn them. Albums appear in every genre they belong to. Tap an album's art to read about it, ▶ to hear 10 seconds of its best-known track, or Spotify to open it there. ",
     `Updated ${updated}.`);
 }
 
@@ -368,6 +379,7 @@ function flipCard(album, year, front) {
     if (on) { backFace.scrollTop = 0; about.load(); }
   }
   btn.addEventListener("click", () => flip());
+  frontFace.addEventListener("click", e => { if (e.target.closest(".cover-art")) flip(true); });
   card.addEventListener("keydown", e => {
     if (e.key === "Escape" && card.classList.contains("flipped")) { flip(false); btn.focus(); }
   });
@@ -415,9 +427,9 @@ function timelineView(tl, years, filter) {
     const logAlbum = { id: album.id, title: album.title, artist: album.artist, artistId: album.artistId, year: String(year) };
     const front = [
       h("span", { class: "tl-card-year" }, year),
-      spotifyCover(album),
+      coverWithButtons(album),
       h("div", { class: "tl-info" },
-        h("a", { href: `#/album/${album.id}`, class: "album-title", title: album.title }, album.title),
+        h("a", { href: `#/album/${album.id}/${year}`, class: "album-title", title: album.title }, album.title),
         artistLink(album),
         (({ shown, more }) => h("div", { class: "tl-badges" }, scoreBadge(album), more, shown))(frontHonors(album)),
         h("div", { class: "tl-actions" },
@@ -546,16 +558,50 @@ function yearRow(album, year) {
 
   const row = h("li", { class: "year-row" },
     h("span", { class: "rank", title: `Ranked #${album.rank} for ${year}` }, `#${album.rank}`),
-    spotifyCover(album),
+    coverArt(album),
     h("div", { class: "year-row-info" },
-      h("a", { href: `#/album/${album.id}`, class: "album-title" }, album.title),
+      h("a", { href: `#/album/${album.id}/${year}`, class: "album-title" }, album.title),
       artistLink(album),
       h("span", { class: "album-meta" }, [formatDate(date.length === 10 ? date : "") || date, (album.genres || []).slice(0, 4).join(", ")].filter(Boolean).join(" · ")),
       (({ shown, more }) => h("div", { class: "row-badges" }, scoreBadge(album), shown, more))(frontHonors(album))),
     h("div", { class: "year-row-actions" },
+      Preview.button(album),
+      spotifyButton(album),
       mine ? ratingBadge(mine) : null,
       h("button", { class: "btn small" + (mine ? " secondary" : ""), onclick: () => openLog(logAlbum) }, mine ? "Edit" : "+ Log"),
       btn),
     panel);
+  row.querySelector(".cover-art").addEventListener("click", () => { if (panel.hidden) btn.click(); });
   return row;
+}
+
+// ---------- Album page: "In the charts" section ----------
+
+// The album's place in its year's chart, its percentile in each dimension
+// (0–100: the share of that year's albums it beat) and its honours.
+function albumChartSection(album, year, rank, topN) {
+  const m = album.metrics || {}, parts = m.parts || {};
+  const peaks = m.charts?.peaks ? Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).map(([k, v]) => `#${v} ${k}`).join(", ") : null;
+  const dims = [
+    ["Popularity", parts.popularity, peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets"],
+    ["Critics", parts.critics, m.critics ? `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}` : "No reviews found (counted as average)"],
+    ["Best-of lists", parts.lists, m.lists ? "On best-of lists, in a Hall of Fame or the Registry" : "On no best-of lists yet"],
+    ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : "No certifications found (not counted)"],
+  ];
+  const bar = (label, pct, note) => h("div", { class: "dim" },
+    h("div", { class: "dim-top" }, h("span", null, label), h("strong", null, pct != null ? pct : "–")),
+    h("div", { class: "dim-bar", "aria-hidden": "true" }, h("span", { style: `width:${Math.max(0, Math.min(100, pct || 0))}%` })),
+    h("p", { class: "muted dim-note" }, note));
+  const rankText = rank ? `#${rank} of the Top ${topN} albums of ${year}` : `In ${year}'s genre charts (outside the main Top ${topN})`;
+  return h("section", { class: "album-chart" },
+    h("h2", null, "In the charts"),
+    h("p", { class: "album-rank" },
+      h("a", { href: `#/year/${year}` }, rankText),
+      album.score != null ? h("span", { class: "badge score" }, `Score ${Math.round(album.score)}`) : null,
+      m.awards?.bonus ? h("span", { class: "badge" }, `🏆 Awards +${m.awards.bonus}`) : null),
+    parts.popularity != null || parts.critics != null
+      ? h("div", { class: "dims" }, dims.map(d => bar(...d)))
+      : h("p", { class: "muted" }, "Dimension scores appear after the next chart update."),
+    h("p", { class: "muted dim-help" }, "Each number is the share of that year's albums it beat, from 0 to 100."),
+    honorsList(album) || h("p", { class: "muted" }, "No awards or honours recorded."));
 }

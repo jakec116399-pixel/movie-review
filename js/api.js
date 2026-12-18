@@ -54,7 +54,7 @@ const API = (() => {
     }
   }
 
-  async function get(path, params = {}) {
+  async function get(path, params = {}, { tries = 3 } = {}) {
     const url = new URL(MB + path);
     for (const [k, v] of Object.entries({ ...params, fmt: "json" })) url.searchParams.set(k, v);
     const key = url.toString();
@@ -67,7 +67,7 @@ const API = (() => {
     }
 
     // Share one in-flight request between callers asking for the same URL.
-    const promise = fetchWithRetry(key).then(data => {
+    const promise = fetchWithRetry(key, tries).then(data => {
       writeCache(key, data);
       return data;
     });
@@ -148,6 +148,28 @@ const API = (() => {
     return get(`/release-group/${id}`, { inc: "artist-credits+releases" });
   }
 
+  // The album and its tracklist in one request (one rate-limit slot instead of
+  // two): the album's releases, each with its release group and tracks. The
+  // earliest official release gives the tracklist. Returns { rg, release } in
+  // the same shapes getAlbum and getRelease give.
+  async function getAlbumWithTracks(id, opts) {
+    const data = await get("/release", { "release-group": id, inc: "artist-credits+release-groups+recordings", limit: 25 }, opts);
+    const releases = (data.releases || []).slice().sort((x, y) =>
+      ((x.status === "Official" ? "0" : "1") + (x.date || "9999")).localeCompare((y.status === "Official" ? "0" : "1") + (y.date || "9999")));
+    if (!releases.length) throw new Error("no releases");
+    const first = releases[0], group = first["release-group"] || {};
+    const rg = {
+      id,
+      title: group.title || first.title,
+      "primary-type": group["primary-type"],
+      "secondary-types": group["secondary-types"] || [],
+      "first-release-date": group["first-release-date"] || first.date || "",
+      "artist-credit": group["artist-credit"] || first["artist-credit"],
+      releases: releases.map(r => ({ id: r.id, title: r.title, status: r.status, date: r.date })),
+    };
+    return { rg, release: first };
+  }
+
   function getRelease(id) {
     return get(`/release/${id}`, { inc: "recordings" });
   }
@@ -156,5 +178,5 @@ const API = (() => {
     return `${CAA}/release-group/${releaseGroupId}/front-${size}`;
   }
 
-  return { searchArtists, searchAlbums, getArtist, getDiscography, getAlbum, getRelease, coverUrl };
+  return { searchArtists, searchAlbums, getArtist, getDiscography, getAlbum, getAlbumWithTracks, getRelease, coverUrl };
 })();
