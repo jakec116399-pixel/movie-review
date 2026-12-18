@@ -1,11 +1,11 @@
-// 10-second song previews. Finds the album's most popular track on Deezer
-// (free, no key; 30-second clips) and plays its first 10 seconds. Falls back
+// 15-second song previews. Finds the album's most popular track on Deezer
+// (free, no key; 30-second clips) and plays its first 15 seconds. Falls back
 // to Apple's iTunes search when Deezer has nothing. Both are read with JSONP
 // (a <script> tag), because neither allows ordinary cross-site requests.
 // Only one preview plays at a time. Uses h() from app.js at call time.
 
 const Preview = (() => {
-  const SECONDS = 10;
+  const SECONDS = 15;
   const cache = new Map(); // album id -> Promise<{ title, preview } | null>
   let seq = 0;
   let playing = null;      // { audio, button, timer, stop }
@@ -56,7 +56,7 @@ const Preview = (() => {
     if (playing) playing.stop();
   }
 
-  // A small "▶ 10s" button. Tap to play the album's best-known track for 10
+  // A small "▶ 10s" button. Tap to play the album's best-known track for 15
   // seconds; tap again to stop.
   function button(album) {
     const label = h("span", null, `▶ ${SECONDS}s`);
