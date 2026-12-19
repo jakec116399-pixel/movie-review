@@ -46,7 +46,7 @@ const topNFor = y => TOP_N[Math.max(...Object.keys(TOP_N).map(Number).filter(k =
 const artistCapFor = n => (n <= 40 ? 2 : 3);
 
 // How much each dimension counts for albums old enough to have built up
-// best-of lists and long-term sales (sums to 1). Awards are a bonus on top.
+// best-of lists and long-term sales (sums to 1). Grammys are a bonus on top.
 const WEIGHTS = { popularity: 0.25, critics: 0.40, lists: 0.25, sales: 0.10,
   ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.4}' to experiment
 const AWARD_BONUS = 5;          // points on top of the 0–100 score, at most
@@ -578,8 +578,12 @@ const round1 = x => Math.round(x * 10) / 10;
 const LIST_POINTS = { registry: 10, "hall-of-fame": 7, list: 4 };
 const listPoints = a => (a.honors || []).reduce((t, h) => t + (LIST_POINTS[h.kind] || 0), 0);
 
-// Awards (won 3, a major one like Album of the Year 5, nominated 1), capped: a bonus.
-const awardBonus = a => Math.min(AWARD_BONUS, (a.honors || []).reduce((t, h) =>
+// Grammys only (won 3, Album of the Year 5, nominated 1), capped: a bonus.
+// Every other award (Mercury, Junos, Victoires…) is shown on the album page
+// for reference but adds nothing: national prizes would favour their own
+// country's albums.
+const SCORING_AWARD = /^grammy award\b/i; // not the Latin Grammys
+const awardBonus = a => Math.min(AWARD_BONUS, (a.honors || []).filter(h => SCORING_AWARD.test(h.label || "")).reduce((t, h) =>
   t + (h.kind === "award" ? (MAJOR_AWARD.test(h.label) ? 5 : 3) : h.kind === "nomination" ? 1 : 0), 0));
 
 // Chart success: each big market's peak counts 1/sqrt(peak) (#1 = 1, #4 = 0.5,
@@ -868,7 +872,7 @@ async function main() {
     `Charted albums: ${inMain.size.toLocaleString()} in the main lists, ${unique.size.toLocaleString()} including genre lists.`,
     "",
     `Weights for albums ${18}+ years old: ${Object.entries(WEIGHTS).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; ` +
-      `lists and sales fade out for newer albums, their share going to popularity and critics. Awards add up to ${AWARD_BONUS} points.`,
+      `lists and sales fade out for newer albums, their share going to popularity and critics. Grammys add up to ${AWARD_BONUS} points; other awards are shown but not scored.`,
     "",
   ];
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
