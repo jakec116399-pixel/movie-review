@@ -77,7 +77,7 @@ function ratingBadge(entry) {
   const star = entry.starred ? h("span", { class: "fav-star", title: "Favourite" }, "★") : null;
   return entry.rating != null
     ? h("span", { class: "badge hearts", title: `${entry.rating} of 5 hearts` }, star, h("span", { class: "heart-row" }, hearts(entry.rating)))
-    : h("span", { class: "badge", title: "Listened" }, star, star ? "Favourite" : "✓ Listened");
+    : h("span", { class: "badge listened", title: "Listened" }, star, star ? "Favourite" : [h("span", { class: "mini-record", "aria-hidden": "true" }), "Listened"]);
 }
 
 function starButton(album, onChange) {
@@ -657,7 +657,7 @@ async function albumPage(id, t, yearParam) {
         entry
           ? h("div", { class: "my-log" },
               h("div", { class: "my-log-top" },
-                entry.rating != null ? h("span", { class: "big-hearts", title: `${entry.rating} of 5 hearts` }, hearts(entry.rating)) : h("span", { class: "badge" }, "✓ Listened"),
+                entry.rating != null ? h("span", { class: "big-hearts", title: `${entry.rating} of 5 hearts` }, hearts(entry.rating)) : h("span", { class: "badge listened" }, h("span", { class: "mini-record", "aria-hidden": "true" }), "Listened"),
                 h("span", { class: "muted" }, `Listened ${formatDate(entry.listenedOn)}`)),
               entry.review ? h("p", { class: "my-review" }, entry.review) : null,
               h("button", { class: "btn secondary", onclick: () => openLog(album) }, "Edit log"))

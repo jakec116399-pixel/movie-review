@@ -44,9 +44,11 @@ const Preview = (() => {
     return track ? { title: track.trackName, preview: track.previewUrl } : null;
   }
 
+  const albumKnown = new Map(); // album id -> { title, preview } once found
   function find(album) {
     if (!cache.has(album.id)) {
       const p = fromDeezer(album).catch(() => null).then(t => t || fromItunes(album).catch(() => null));
+      p.then(t => { if (t) albumKnown.set(album.id, t); });
       cache.set(album.id, p);
     }
     return cache.get(album.id);
@@ -63,13 +65,30 @@ const Preview = (() => {
 
   async function deezerAlbumTracks(album) {
     const q = `artist:"${album.artist}" album:"${album.title}"`;
-    const res = await jsonp(`https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=50&output=jsonp`);
-    const hit = (res?.data || []).find(t => t.album?.id && sameAlbum(t.album.title, album.title) && sameArtist(t.artist?.name, album.artist));
-    if (!hit) return null;
-    const list = await jsonp(`https://api.deezer.com/album/${hit.album.id}/tracks?limit=200&output=jsonp`);
-    const tracks = (list?.data || []).filter(t => t.preview)
-      .map(t => ({ title: t.title, preview: t.preview, disc: t.disk_number || 1, pos: t.track_position }));
+    const res = await jsonp(`https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=100&output=jsonp`);
+    const hits = (res?.data || []).filter(t => sameAlbum(t.album?.title, album.title) && sameArtist(t.artist?.name, album.artist));
+    // The search already returns the album's songs with their clips.
+    const fromSearch = hits.filter(t => t.preview).map(t => ({ title: t.title, preview: t.preview, disc: null, pos: null }));
+    // The album's own track list fills any gaps (and gives disc/position).
+    let full = [];
+    const albumId = hits.find(t => t.album?.id)?.album.id;
+    if (albumId) {
+      const list = await jsonp(`https://api.deezer.com/album/${albumId}/tracks?limit=200&output=jsonp`).catch(() => null);
+      full = (list?.data || []).filter(t => t.preview)
+        .map(t => ({ title: t.title, preview: t.preview, disc: t.disk_number || 1, pos: t.track_position }));
+    }
+    const tracks = [...full, ...fromSearch];
     return tracks.length ? tracks : null;
+  }
+
+  // Last resort for one song: search for it directly.
+  async function deezerSong(album, title) {
+    const q = `artist:"${album.artist}" track:"${title}"`;
+    const res = await jsonp(`https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=25&output=jsonp`);
+    const want = norm(title);
+    const ok = (res?.data || []).filter(t => t.preview && sameArtist(t.artist?.name, album.artist) && norm(t.title).startsWith(want));
+    const best = ok.find(t => sameAlbum(t.album?.title, album.title)) || ok[0];
+    return best ? { title: best.title, preview: best.preview } : null;
   }
 
   async function itunesAlbumTracks(album) {
@@ -94,14 +113,22 @@ const Preview = (() => {
 
   // Matches a tracklist song to the service's version: same title (ignoring
   // "(Remastered 2009)" and the like), else the same disc and position.
-  async function findTrack(album, title, disc, pos) {
+  const known = new Map(); // "album id|title" -> { title, preview } once found
+  async function findTrack(album, title, disc, pos, search = true) {
+    const key = `${album.id}|${title}`;
+    if (known.has(key)) return known.get(key);
     const tracks = await albumTracks(album);
-    if (!tracks) return null;
     const want = norm(title);
-    return tracks.find(t => norm(t.title) === want)
+    let hit = tracks && (tracks.find(t => norm(t.title) === want)
       || tracks.find(t => want && (norm(t.title).startsWith(want) || want.startsWith(norm(t.title))))
-      || tracks.find(t => t.disc === disc && t.pos === pos && want.split(" ")[0] === norm(t.title).split(" ")[0])
-      || null;
+      || tracks.find(t => t.disc === disc && t.pos === pos && want.split(" ")[0] === norm(t.title).split(" ")[0]));
+    if (!hit && search) hit = await deezerSong(album, title).catch(() => null);
+    if (hit) known.set(key, hit);
+    return hit || null;
+  }
+  // Warm the answer for one song so its tap can start the sound at once.
+  function warmTrack(album, title, disc, pos) {
+    findTrack(album, title, disc, pos, false).catch(() => {});
   }
 
   // ---- Playing ----
@@ -126,7 +153,7 @@ const Preview = (() => {
   const record = () => h("span", { class: "spin-record", "aria-hidden": "true" });
 
   // A button that plays SECONDS of what getTrack() finds; tap again to stop.
-  function player(btn, label, idleText, getTrack, { showTitle, noneTitle }) {
+  function player(btn, label, idleText, getTrack, { showTitle, noneTitle, getReady }) {
     const idleTitle = btn.title;
     const reset = text => { label.textContent = text || idleText; btn.classList.remove("playing"); btn.disabled = false; btn.title = idleTitle; };
     btn.addEventListener("click", async e => {
@@ -135,10 +162,15 @@ const Preview = (() => {
       if (playing?.button === btn) { stopCurrent(); return; }
       stopCurrent();
       const tap = ++taps;
-      const audio = unlockAudio(); // must happen during the tap, before any waiting
+      // If the clip is already known, play it straight away inside the tap:
+      // phones only allow sound that starts directly from a tap. Otherwise
+      // unlock the player with silence now, then load the clip once found.
+      const ready = getReady?.();
+      const audio = ready ? (audioEl ||= new Audio()) : unlockAudio();
+      if (ready) { audio.src = ready.preview; audio.play().catch(() => {}); }
       label.textContent = "…";
       btn.disabled = true;
-      const track = await getTrack();
+      const track = ready || await getTrack();
       if (tap !== taps) { reset(); return; } // another tap (or leaving the page) came since
       if (!track) { reset(showTitle ? "No preview" : "–"); btn.disabled = true; btn.title = noneTitle; return; }
 
@@ -159,7 +191,7 @@ const Preview = (() => {
       btn.classList.add("playing");
       btn.title = `Playing “${track.title}”. Tap to stop.`;
       label.replaceChildren(record(), ...(showTitle ? [" ", track.title] : []));
-      audio.src = track.preview;
+      if (!ready) audio.src = track.preview;
       audio.addEventListener("ended", onEnded);
       try {
         await audio.play();
@@ -184,7 +216,7 @@ const Preview = (() => {
   function button(album) {
     const label = h("span", null, `▶ ${SECONDS}s`);
     const btn = h("button", { type: "button", class: "btn small secondary preview-btn", title: `Play ${SECONDS} seconds of “${album.title}”` }, label);
-    return player(btn, label, `▶ ${SECONDS}s`, () => find(album), { showTitle: true, noneTitle: "No preview found for this album" });
+    return player(btn, label, `▶ ${SECONDS}s`, () => find(album), { showTitle: true, noneTitle: "No preview found for this album", getReady: () => albumKnown.get(album.id) });
   }
 
   // A small ▶ for one song in the tracklist.
@@ -193,8 +225,8 @@ const Preview = (() => {
     const btn = h("button", { type: "button", class: "track-play", title: `Play ${SECONDS} seconds of “${title}”`, "aria-label": `Play ${SECONDS} seconds of “${title}”` }, label);
     // Look the album up as soon as the tracklist shows (once per album), so a
     // tap usually plays straight away.
-    albumTracks(album);
-    return player(btn, label, "▶", () => findTrack(album, title, disc, pos), { showTitle: false, noneTitle: "No preview found for this track" });
+    albumTracks(album).then(t => { if (t) warmTrack(album, title, disc, pos); });
+    return player(btn, label, "▶", () => findTrack(album, title, disc, pos), { showTitle: false, noneTitle: "No preview found for this track", getReady: () => known.get(`${album.id}|${title}`) });
   }
 
   // Leaving the page stops the music.

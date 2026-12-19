@@ -148,9 +148,12 @@ textarea { resize: vertical; }
 .fav-star { color: #fbbf24; }
 .heart-ink { color: #f43f5e; }
 .big-hearts { font-size: 1.9rem; color: #f43f5e; letter-spacing: .08em; line-height: 1; }
-.album-title-row { display: flex; align-items: center; gap: .6rem; }
+.album-title-row { display: flex; align-items: center; gap: 1.1rem; }
 .star-btn, .track-star { background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted); line-height: 1; transition: color .2s, transform .2s; }
-.star-btn { font-size: 1.6rem; }
+.star-btn { font-size: 1.55rem; flex: none; margin-left: auto; width: 2.9rem; height: 2.9rem; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--border); background: var(--surface); }
+.star-btn:hover { border-color: rgba(251, 191, 36, .55); }
+.star-btn.on { border-color: rgba(251, 191, 36, .55); background: rgba(251, 191, 36, .08); }
 .track-star { font-size: 1rem; }
 .star-btn:hover, .track-star:hover { color: #fbbf24; transform: scale(1.15); }
 .star-btn.on, .track-star.on { color: #fbbf24; }
@@ -788,7 +791,7 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
   width: 1.1em; height: 1.1em; border-radius: 50%; box-sizing: border-box;
   border: 1px solid rgba(139,133,168,.6);
   background: radial-gradient(circle, #a78bfa 0 18%, #111115 19% 30%, rgba(139,133,168,.6) 31% 34%, #111115 35% 55%, rgba(139,133,168,.45) 56% 59%, #111115 60%);
-  animation: spin 1.8s linear infinite;
+  animation: spin 2.05s linear infinite;
 }
 /* A light glint, so the turning shows on a round disc. */
 .spin-record::after {
@@ -808,3 +811,9 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
 .rh { display: inline-flex; vertical-align: -0.12em; }
 .rh svg { display: block; }
 .heart-row, .big-hearts, .demo-log.hearts { display: inline-flex; align-items: center; gap: .12em; letter-spacing: 0; }
+
+/* "Listened": a tiny record in the site's style instead of a tick. */
+.listened { display: inline-flex; align-items: center; gap: .4em; }
+.mini-record { width: .95em; height: .95em; border-radius: 50%; flex: none;
+  background: radial-gradient(circle, #a78bfa 0 22%, #111115 23% 40%, rgba(139,133,168,.55) 41% 46%, #111115 47% 68%, rgba(139,133,168,.4) 69% 74%, #111115 75%);
+  box-shadow: 0 0 0 1px rgba(139,133,168,.45); }
