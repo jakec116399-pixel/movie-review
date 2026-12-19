@@ -74,7 +74,9 @@ It's a place where people come to:
 - Log: localStorage `listenography:v1`, `{ version: 2, albums: { id: entry } }`; entry has rating 1–5
   (or null = just "Listened"), `starred`, `favTracks[]`, `review`, `listenedOn`. `upgrade()` migrates v1 (scores out of 10).
 - Previews: Deezer search via JSONP (iTunes as fallback). Album titles must match exactly or differ only by
-  edition words, never a bare prefix (compilations crept in). Phones only allow sound that starts straight from a tap, so
+  edition words, never a bare prefix (compilations crept in). When the exact searches miss, a fallback finds the album itself
+  (Deezer album search, then Apple album search, whole title then main title) and accepts a reworded
+  subtitle unless it sounds like a compilation, live album or soundtrack. Phones only allow sound that starts straight from a tap, so
   known clips play inside the click handler; unknown ones unlock the player with a silent clip first.
 
 ## Open threads

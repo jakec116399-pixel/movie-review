@@ -39,6 +39,21 @@ const Preview = (() => {
   };
   const sameArtist = (a, b) => { const x = norm(a), y = norm(b); return !!x && !!y && (x.includes(y) || y.includes(x)); };
 
+  // Looser match for the fallback searches: the same title, or the same main
+  // title when one side drops or rewords its subtitle ("Apocalypse 91…" for
+  // "Apocalypse 91… The Enemy Strikes Black"). Never when the extra words
+  // sound like a compilation, live record or soundtrack.
+  const NOT_THE_ALBUM = /\b(hits|best|greatest|collection|anthology|essential|essentials|gold|platinum|singles|live|concert|tour|unplugged|sessions|demos|rarities|b sides|soundtrack|karaoke|tribute|covers|instrumentals?|vol|volume|box|set|story|years|introducing)\b/;
+  const mainTitle = s => norm(String(s || "").split(/\s*(?::|\s[-–—]\s|\.\.\.|…|\/)\s*/)[0]);
+  const looseAlbum = (a, b) => {
+    if (sameAlbum(a, b)) return true;
+    const ma = mainTitle(a), mb = mainTitle(b);
+    if (!ma || ma !== mb || ma.length < 4) return false; // too short to trust alone
+    return !NOT_THE_ALBUM.test(norm(a)) && !NOT_THE_ALBUM.test(norm(b));
+  };
+  // Plain words for a free-text search: no brackets or punctuation.
+  const plain = s => String(s || "").replace(/[([].*?[)\]]/g, " ").replace(/[^\p{L}\p{N}&'’ ]+/gu, " ").replace(/\s+/g, " ").trim();
+
   async function fromDeezer(album) {
     const q = `artist:"${album.artist}" album:"${album.title}"`;
     const res = await jsonp(`https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=50&output=jsonp`);
@@ -54,10 +69,66 @@ const Preview = (() => {
     return track ? { title: track.trackName, preview: track.previewUrl } : null;
   }
 
+  // ---- Fallback: find the album itself, then its tracks ----
+  // The searches above need the title written exactly as the store writes it.
+  // When they miss, look for the album by plain words (whole title, then main
+  // title) on Deezer's album search and Apple's album search, and take its
+  // track list. Most popular track first where the service says.
+  const looseCache = new Map(); // album id -> Promise<[{ title, preview, disc, pos }] | null>
+
+  async function deezerAlbumSearch(album) {
+    const queries = [...new Set([`${plain(album.artist)} ${plain(album.title)}`, `${plain(album.artist)} ${plain(album.title.split(/\s*(?::|\s[-–—]\s|\.\.\.|…)\s*/)[0])}`])];
+    for (const q of queries) {
+      const res = await jsonp(`https://api.deezer.com/search/album?q=${encodeURIComponent(q)}&limit=25&output=jsonp`);
+      const hits = (res?.data || []).filter(a => looseAlbum(a.title, album.title) && sameArtist(a.artist?.name, album.artist));
+      // Prefer the exact title, then the album with the most tracks (the full edition).
+      hits.sort((x, y) => (sameAlbum(y.title, album.title) - sameAlbum(x.title, album.title)) || ((y.nb_tracks || 0) - (x.nb_tracks || 0)));
+      for (const hit of hits.slice(0, 2)) {
+        const list = await jsonp(`https://api.deezer.com/album/${hit.id}/tracks?limit=200&output=jsonp`).catch(() => null);
+        const tracks = (list?.data || []).filter(t => t.preview)
+          .map(t => ({ title: t.title, preview: t.preview, disc: t.disk_number || 1, pos: t.track_position, rank: t.rank || 0 }));
+        if (tracks.length) return tracks;
+      }
+    }
+    return null;
+  }
+
+  async function itunesAlbumSearch(album) {
+    const terms = [...new Set([`${plain(album.artist)} ${plain(album.title)}`, `${plain(album.artist)} ${plain(album.title.split(/\s*(?::|\s[-–—]\s|\.\.\.|…)\s*/)[0])}`])];
+    for (const term of terms) {
+      const res = await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=album&limit=50`);
+      const hits = (res?.results || []).filter(r => r.collectionId && looseAlbum(r.collectionName, album.title) && sameArtist(r.artistName, album.artist));
+      hits.sort((x, y) => (sameAlbum(y.collectionName, album.title) - sameAlbum(x.collectionName, album.title)) || ((y.trackCount || 0) - (x.trackCount || 0)));
+      for (const hit of hits.slice(0, 2)) {
+        const list = await jsonp(`https://itunes.apple.com/lookup?id=${hit.collectionId}&entity=song&limit=200`).catch(() => null);
+        const tracks = (list?.results || []).filter(t => t.wrapperType === "track" && t.previewUrl)
+          .map(t => ({ title: t.trackName, preview: t.previewUrl, disc: t.discNumber || 1, pos: t.trackNumber, rank: 0 }));
+        if (tracks.length) return tracks;
+      }
+    }
+    return null;
+  }
+
+  function looseTracks(album) {
+    if (!looseCache.has(album.id)) {
+      const p = deezerAlbumSearch(album).catch(() => null).then(t => t || itunesAlbumSearch(album).catch(() => null));
+      looseCache.set(album.id, p);
+      p.then(t => { if (!t) looseCache.delete(album.id); });
+    }
+    return looseCache.get(album.id);
+  }
+  const bestOf = tracks => {
+    if (!tracks?.length) return null;
+    const top = tracks.reduce((b, t) => (t.rank > b.rank ? t : b), tracks[0]);
+    return { title: top.title, preview: top.preview };
+  };
+
   const albumKnown = new Map(); // album id -> { title, preview } once found
   function find(album) {
     if (!cache.has(album.id)) {
-      const p = fromDeezer(album).catch(() => null).then(t => t || fromItunes(album).catch(() => null));
+      const p = fromDeezer(album).catch(() => null)
+        .then(t => t || fromItunes(album).catch(() => null))
+        .then(t => t || looseTracks(album).then(bestOf));
       p.then(t => { if (t) albumKnown.set(album.id, t); });
       cache.set(album.id, p);
     }
@@ -114,7 +185,9 @@ const Preview = (() => {
 
   function albumTracks(album) {
     if (!albumTracksCache.has(album.id)) {
-      const p = deezerAlbumTracks(album).catch(() => null).then(t => t || itunesAlbumTracks(album).catch(() => null));
+      const p = deezerAlbumTracks(album).catch(() => null)
+        .then(t => t || itunesAlbumTracks(album).catch(() => null))
+        .then(t => t || looseTracks(album));
       albumTracksCache.set(album.id, p);
       p.then(t => { if (!t) albumTracksCache.delete(album.id); }); // let a later tap try again
     }
