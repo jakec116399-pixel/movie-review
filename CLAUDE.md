@@ -1,49 +1,61 @@
 # I ♥ Music: what this site is for
 
-Read this before changing anything. It's the site's purpose, and every design, copy and
-feature decision should come back to it.
+Read this before changing anything. Every design, copy and feature decision should come back to it.
 
-## The idea
+## The heart of the site
 
-**We love music, and we're here to learn about it. We're not here to critique it.**
+**I love music, not I rate music.** Sites like Letterboxd, RateYourMusic and Album of the Year are built
+around rating and critiquing. This site is their friendly competitor and their inverse: it's for people
+who *love* music and want to learn about it, not judge it. No snobbery, no gatekeeping.
 
-This isn't a place for music snobs to rank, score and look down on things. The name says it:
-it's *I love music*, not *I rate music*. The site exists to help people:
-
+It exists to help people:
 - **discover** music they haven't heard, year by year and genre by genre
-- **learn** where an album came from: its history, its influence, how it fits the culture of its time
-- **keep track** of what they've listened to and loved, as a personal record, not a verdict
+- **learn** where an album came from: its history, its influence, how it fits its time
+- **keep track** of what they've listened to and loved, as a personal diary, not a verdict
 
 ## What that means in practice
 
-- **Appreciation over judgement.** Copy celebrates albums rather than tearing them down. No
-  "overrated", no snark, no gatekeeping. Low numbers are never the point of a page.
-- **Logging is remembering, not reviewing.** Logging an album is like keeping a diary of what you've
-  loved, not writing a critic's score. You give an album 1 to 5 hearts (never a number out of 10),
-  star your favourite albums and your favourite tracks, and write what it meant to you. Think of
-  it as the inverse of Letterboxd: celebrating, not grading.
-- **The charts are a way in, not a ranking to argue with.** "Best albums of the year" is there to
-  point people at great music and its story. Rankings use popularity, critics, lists and sales,
-  but the page should feel like a guided crate-dig, not a league table.
-- **Learning is part of loving.** The About panels, honours and best-of lists are there so people
-  understand why an album mattered. Write those to spark curiosity, not to show off.
-- **Show, don't tell.** Never write instructions on the page: no "Try it", "How it works",
-  "Where to start", "Step 1", "Click here". A button on a wall doesn't say "push this button";
-  it's obviously a button. Layout, shape and motion should make what to do obvious, and
-  demonstrations are purely visual, with no captions.
-- **Album covers are square.** Records are square: no rounded corners on covers anywhere.
-- **Warm, crafted, original.** It should feel like flicking through records in a shop, not like a
-  generic app or something that looks AI-made.
+- **Appreciation over judgement.** Copy celebrates albums. No "overrated", no snark.
+- **Logging is remembering.** 1 to 5 hearts (never a score out of 10), a star for favourite albums and
+  favourite tracks, and a few words on what it meant to you.
+- **Charts are a way in**, a guided crate-dig rather than a league table. Rankings weigh popularity 25,
+  critics 40, awards & recognition 25, sales 10.
+- **Learning is part of loving.** About panels and honours spark curiosity, not show off.
+- **Show, don't tell.** No instructions on the page: no "Try it", "How it works", "Step 1", "Click
+  here", no explainer lines under charts. A button on a wall doesn't say "push this button". Demos are
+  purely visual, with no captions.
+
+## Design rules
+
+- **Must not look "Claudy" or AI-made.** No emoji as icons, no generic coloured pills, no stock app
+  look. It should feel like flicking through records in a shop: warm, crafted, original. Honours are
+  set like small print on a record sleeve (spaced capitals, soft gold, thin rules).
+- **Album covers are square.** No rounded corners on covers, ever.
+- **Hearts are drawn and rounded** (the `heart()`/`hearts()` SVG helpers in app.js), never the pointy ♥ glyph.
+- **Logo** ("Midnight", assets/logo.svg): black sleeve, white stacked "I / MU / SIC" in Bowlby One
+  (as paths), a red heart tilted right behind the letters, and a record half out of the sleeve.
+  **The vinyl is always black**, with a purple dot and close thin/thick rings. The search bar sits beside it.
+- **The record motif** comes back in the UI: a playing preview turns into the spinning logo record
+  (about 2s a turn), and "Listened" is marked with a tiny record.
+- Pickers are small popovers, never full-screen native dropdowns.
+- Motion is subtle (a hero cover lifts gently with a slight tilt). If you'd notice it straight away, it's too much.
 
 ## Brand
 
-- Name: **I ♥ Music**. The heart is red (`#f43f5e`); the site accent is purple (`#a78bfa`).
-- The mark is a purple dot with rings around it. It deliberately sits between a vinyl record and
-  the ripple from a tap: half music, half clicking around and logging.
-- "My listenography" stays as the name for your personal log.
+- Name **I ♥ Music**. Heart red `#f43f5e`, accent purple `#a78bfa`.
+- "My listenography" is the name of your personal log.
 
 ## Practical constraints
 
-- **No money.** No paid APIs, no keys, no hosting costs. GitHub Pages and free data sources only.
-- Chart-building workflows run only when started by hand (no schedules).
-- Plain HTML/CSS/JS, no build step. Bump the `?v=` cache tag in `index.html` on every change.
+- **No money.** No paid APIs, keys or hosting. GitHub Pages and free, keyless sources only
+  (MusicBrainz, Cover Art Archive, Deezer/iTunes previews via JSONP).
+- Chart-building workflows run only by hand (workflow_dispatch), never on a schedule.
+- Plain HTML/CSS/JS, no build step. **Bump the `?v=` cache tag in index.html (6 places) on every change.**
+
+## Working routine
+
+- Test with Playwright against `python3 -m http.server` on desktop (1280×900) and phone (iPhone 13)
+  before pushing. Outside services are blocked in the dev sandbox, so mock them with `page.route`.
+- Push straight to `main`: `git pull --rebase origin main && git push origin main`.
+- **After every update, send the live link**: https://jakec116399-pixel.github.io/movie-review/
+- Up to 3 subagents for separate changes, never more.
