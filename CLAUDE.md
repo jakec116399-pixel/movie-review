@@ -5,13 +5,15 @@ Read this before changing anything. Every design, copy and feature decision shou
 ## The heart of the site
 
 **I love music, not I rate music.** Sites like Letterboxd, RateYourMusic and Album of the Year are built
-around rating and critiquing. This site is their friendly competitor and their inverse: it's for people
-who *love* music and want to learn about it, not judge it. No snobbery, no gatekeeping.
+around rating and critiquing. This site is their friendly competitor: a place to **appreciate** music
+rather than pick it apart. People still have opinions (hearts, favourites, notes), and that's fine;
+judging just isn't the point. No snobbery, no gatekeeping.
 
-It exists to help people:
-- **discover** music they haven't heard, year by year and genre by genre
-- **learn** where an album came from: its history, its influence, how it fits its time
-- **keep track** of what they've listened to and loved, as a personal diary, not a verdict
+It's a place where people come to:
+- **appreciate** music, the albums they love and the ones they're just meeting
+- **discover** new music, year by year and genre by genre
+- **learn** about music and its history: where an album came from, its influence, how it fits its time
+- **catalogue** what they've listened to, as a personal record of their listening
 
 ## What that means in practice
 
