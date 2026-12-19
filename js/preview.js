@@ -26,7 +26,17 @@ const Preview = (() => {
   // "OK Computer (Remastered)" ~ "OK Computer": lower case, no accents, brackets or punctuation.
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[([].*?[)\]]/g, " ").replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
-  const sameAlbum = (a, b) => { const x = norm(a), y = norm(b); return !!x && !!y && (x === y || x.startsWith(y) || y.startsWith(x)); };
+  // Same album: the same title, or the title plus only edition words
+  // ("Abbey Road Remastered", "Rumours Deluxe Edition"). A bare prefix isn't
+  // enough: "Elvis Presley's 50 Greatest Hits" is not the album "Elvis Presley".
+  const EDITION = /^(?:(?:\d+(?:th|st|nd|rd)?|super|deluxe|expanded|remaster(?:ed)?|anniversary|edition|version|legacy|special|collector s|bonus|tracks?|mono|stereo|mix|remix(?:ed)?|original|album|lp|reissue|and|the|of|from|year|years|\d{4}|s|de|luxe)\s*)+$/;
+  const sameAlbum = (a, b) => {
+    const x = norm(a), y = norm(b);
+    if (!x || !y) return false;
+    if (x === y) return true;
+    const [long, short] = x.length > y.length ? [x, y] : [y, x];
+    return long.startsWith(short + " ") && EDITION.test(long.slice(short.length + 1));
+  };
   const sameArtist = (a, b) => { const x = norm(a), y = norm(b); return !!x && !!y && (x.includes(y) || y.includes(x)); };
 
   async function fromDeezer(album) {
