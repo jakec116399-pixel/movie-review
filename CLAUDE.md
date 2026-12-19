@@ -61,3 +61,26 @@ It's a place where people come to:
 - Push straight to `main`: `git pull --rebase origin main && git push origin main`.
 - **After every update, send the live link**: https://jakec116399-pixel.github.io/movie-review/
 - Up to 3 subagents for separate changes, never more.
+
+## How the code fits together
+
+- `index.html` (shell, header, log dialog) · `js/api.js` (MusicBrainz, Cover Art Archive) ·
+  `js/store.js` (your log) · `js/preview.js` (15s clips) · `js/charts.js` (decade/year charts,
+  honours, album "In the charts") · `js/app.js` (router, pages, helpers) · `css/style.css` · `data/charts/` (built by workflows).
+- Hash routes: `#/`, `#/charts/<decade|all>/<genre>`, `#/year/<y>/<filter>`, `#/album/<id>/<year>`,
+  `#/artist/<id>`, `#/search/all/<q>`, `#/me`, `#/people`.
+- DOM helper `h(tag, props, ...kids)` skips null kids, but `replaceChildren(null)` prints "null":
+  pass `""` there.
+- Log: localStorage `listenography:v1`, `{ version: 2, albums: { id: entry } }`; entry has rating 1–5
+  (or null = just "Listened"), `starred`, `favTracks[]`, `review`, `listenedOn`. `upgrade()` migrates v1 (scores out of 10).
+- Previews: Deezer search via JSONP (iTunes as fallback). Album titles must match exactly or differ only by
+  edition words, never a bare prefix (compilations crept in). Phones only allow sound that starts straight from a tap, so
+  known clips play inside the click handler; unknown ones unlock the player with a silent clip first.
+
+## Open threads
+
+- **Notes (shared reviews) + Top contributors** exist as look only ("Opening soon"), with no fake
+  content. They need a free backend; the choice between Supabase free tier and GitHub sign-in is still open. Plan: hearts as
+  upvotes, "Most loved" order, but 1 in 5 visits shuffled so the top note doesn't snowball;
+  leaderboard by hearts received.
+- Track ▶ previews and the album-match fix haven't been confirmed on a real iPhone yet.
