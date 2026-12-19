@@ -65,7 +65,12 @@ function cover(id, title, size = 250) {
   return wrap;
 }
 
-const hearts = n => "♥".repeat(n) + "♡".repeat(5 - n);
+// A soft, rounded heart (the font's ♥ is too pointy). Filled, or outlined when empty.
+const HEART_D = "M12 20.6c-.45 0-.9-.16-1.25-.46C6.1 16.3 2.8 13.4 2.8 9.4 2.8 6.6 5 4.4 7.7 4.4c1.75 0 3.3.9 4.3 2.3 1-1.4 2.55-2.3 4.3-2.3 2.7 0 4.9 2.2 4.9 5 0 4-3.3 6.9-7.95 10.74-.35.3-.8.46-1.25.46z";
+const ROUND_HEART = `<svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="${HEART_D}"/></svg>`;
+const EMPTY_HEART = `<svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="none" stroke="currentColor" stroke-width="1.8" d="${HEART_D}"/></svg>`;
+const heart = (filled = true) => Object.assign(h("span", { class: "rh" }), { innerHTML: filled ? ROUND_HEART : EMPTY_HEART });
+const hearts = n => Array.from({ length: 5 }, (_, i) => heart(i < n));
 
 function ratingBadge(entry) {
   if (!entry) return null;
@@ -437,7 +442,7 @@ function howToSection() {
   function endState() {
     render(1969, "Rock");
     const log = rowOf("zep2").querySelector(".demo-log");
-    log.textContent = "♥♥♥♥♥"; log.classList.add("done", "hearts");
+    log.replaceChildren(...hearts(5)); log.classList.add("done", "hearts");
     rowOf("zep2").classList.add("logged");
     cursor.style.transform = `translate(${stage.clientWidth - 40}px, ${stage.clientHeight - 30}px)`;
   }
@@ -471,7 +476,7 @@ function howToSection() {
       // 3. Log Led Zeppelin II with five hearts.
       const zep = rowOf("zep2"), log = zep.querySelector(".demo-log");
       await tap(log, 850);
-      const pop = h("div", { class: "demo-rate" }, Array.from({ length: 5 }, () => h("span", null, "♥")));
+      const pop = h("div", { class: "demo-rate" }, Array.from({ length: 5 }, () => h("span", null, heart())));
       stage.append(pop);
       const s = stage.getBoundingClientRect(), r = log.getBoundingClientRect();
       pop.style.left = `${Math.max(8, Math.min(r.right - s.left - pop.offsetWidth, stage.clientWidth - pop.offsetWidth - 8))}px`;
@@ -483,7 +488,7 @@ function howToSection() {
       for (const c of pop.children) { c.classList.add("on"); await wait(70); }
       await wait(380);
       pop.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(4px)" }], { duration: 180, fill: "forwards" }).finished.then(() => pop.remove());
-      log.textContent = "♥♥♥♥♥"; log.classList.add("done", "hearts"); zep.classList.add("logged");
+      log.replaceChildren(...hearts(5)); log.classList.add("done", "hearts"); zep.classList.add("logged");
       await wait(1300);
 
       // 4. On to 1970.
@@ -587,7 +592,7 @@ async function artistPage(id, t) {
         h("div", { class: "progress-text" },
           h("strong", null, `You've heard ${heard} of ${shown.length} ${noun}`),
           h("span", { class: "muted" }, ` (${pct}%)`),
-          avg != null ? h("span", { class: "muted" }, ` · `, h("span", { class: "heart-ink" }, "♥"), ` ${avg.toFixed(1)} on average`) : null),
+          avg != null ? h("span", { class: "muted" }, ` · `, h("span", { class: "heart-ink" }, heart()), ` ${avg.toFixed(1)} on average`) : null),
         h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct) },
           h("div", { class: "progress-fill", style: `width:${pct}%` }))),
     ),
@@ -660,7 +665,7 @@ async function albumPage(id, t, yearParam) {
       ),
     ),
     tracks,
-    chart ? albumChartSection(chart, year, rank, topN) : null,
+    chart ? albumChartSection(chart, year, rank, topN) : "",
   );
 
   // Tracklist: the earliest official release in this release group.
@@ -680,7 +685,7 @@ async function albumPage(id, t, yearParam) {
       const fmt = ms => ms ? `${Math.floor(ms / 60000)}:${String(Math.round(ms / 1000) % 60).padStart(2, "0")}` : "";
       tracks.replaceChildren(h("h2", null, "Tracklist"),
         ...media.flatMap((m, i) => [
-          multi ? h("h3", null, `${m.format || "Disc"} ${i + 1}`) : null,
+          multi ? h("h3", null, `${m.format || "Disc"} ${i + 1}`) : "",
           h("ol", null, (m.tracks || []).map((tr, j) =>
             h("li", null, h("span", { class: "track-title" }, tr.title), h("span", { class: "track-end" }, trackStar(album, tr.title), h("span", { class: "muted" }, fmt(tr.length)), Preview.trackButton(album, tr.title, i + 1, j + 1))))),
         ]).filter(Boolean));
@@ -770,7 +775,7 @@ function mePage() {
             sel.value = meSort;
             return sel;
           })())
-      : null,
+      : "",
     grid,
     empty,
   );
@@ -784,8 +789,6 @@ const logForm = document.getElementById("log-form");
 const ratingOptions = document.getElementById("rating-options");
 let logTarget = null;
 
-// A soft, rounded heart (the font's ♥ is too pointy).
-const ROUND_HEART = '<svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="M12 20.6c-.45 0-.9-.16-1.25-.46C6.1 16.3 2.8 13.4 2.8 9.4 2.8 6.6 5 4.4 7.7 4.4c1.75 0 3.3.9 4.3 2.3 1-1.4 2.55-2.3 4.3-2.3 2.7 0 4.9 2.2 4.9 5 0 4-3.3 6.9-7.95 10.74-.35.3-.8.46-1.25.46z"/></svg>';
 // Five hearts. Tapping the heart that's already chosen clears it.
 ratingOptions.append(
   h("input", { type: "radio", name: "rating", value: "", hidden: true }),

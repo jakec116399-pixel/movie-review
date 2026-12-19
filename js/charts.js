@@ -602,6 +602,5 @@ function albumChartSection(album, year, rank, topN) {
     parts.popularity != null || parts.critics != null
       ? h("div", { class: "dims" }, dims.map(d => bar(...d)))
       : h("p", { class: "muted" }, "Dimension scores appear after the next chart update."),
-    h("p", { class: "muted dim-help" }, "Each number is the share of that year's albums it beat, from 0 to 100."),
     honorsList(album) || h("p", { class: "muted" }, "No awards or honours recorded."));
 }

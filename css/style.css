@@ -803,3 +803,8 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   .spin-record { animation: none; }
 }
+
+/* Drawn round hearts, used wherever hearts are shown. */
+.rh { display: inline-flex; vertical-align: -0.12em; }
+.rh svg { display: block; }
+.heart-row, .big-hearts, .demo-log.hearts { display: inline-flex; align-items: center; gap: .12em; letter-spacing: 0; }
