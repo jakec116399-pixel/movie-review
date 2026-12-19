@@ -147,6 +147,7 @@ async function render({ keepScroll = false } = {}) {
     else if (page === "charts") await chartsPage(a || "all", b || "all", t);
     else if (page === "year" && a) await yearPage(a, b || "all", t);
     else if (page === "me") mePage();
+    else if (page === "people") peoplePage();
     else homePage();
   } catch (err) {
     if (t === token) showError(err);
@@ -666,6 +667,7 @@ async function albumPage(id, t, yearParam) {
     ),
     tracks,
     chart ? albumChartSection(chart, year, rank, topN) : "",
+    notesSection(album, entry),
   );
 
   // Tracklist: the earliest official release in this release group.
@@ -780,6 +782,57 @@ function mePage() {
     empty,
   );
   fill();
+}
+
+// ---------- Notes (shared reviews): the look is here, posting opens later ----------
+
+// What an album means to people. For now only your own logged note shows;
+// the rest are empty sleeves waiting to be filled.
+function notesSection(album, entry) {
+  const sort = h("div", { class: "notes-sort", role: "group", "aria-label": "Order" },
+    h("button", { type: "button", class: "on", "aria-pressed": "true" }, "Most loved"),
+    h("button", { type: "button", "aria-pressed": "false" }, "Shuffle"));
+  sort.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    sort.querySelectorAll("button").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
+  });
+  const mine = entry?.review
+    ? h("article", { class: "note-card mine" },
+        h("div", { class: "note-head" },
+          h("span", { class: "note-who" }, "You"),
+          entry.rating ? h("span", { class: "note-hearts" }, hearts(entry.rating)) : ""),
+        h("p", null, entry.review),
+        h("div", { class: "note-foot" }, h("span", { class: "note-love", "aria-label": "Loves" }, heart(false), "0")))
+    : "";
+  return h("section", { class: "notes" },
+    h("div", { class: "notes-head" },
+      h("h2", null, "Notes"),
+      sort,
+      h("a", { href: "#/people", class: "notes-board" }, "Top contributors →")),
+    h("form", { class: "note-compose", onsubmit: e => e.preventDefault() },
+      h("textarea", { rows: 3, placeholder: `What does ${album.title} mean to you?`, "aria-label": "Your note", disabled: true }),
+      h("div", { class: "note-compose-foot" },
+        h("span", { class: "soon-stamp" }, "Opening soon"),
+        h("button", { type: "submit", class: "btn small", disabled: true }, "Post"))),
+    h("div", { class: "notes-list" }, mine,
+      Array.from({ length: mine ? 2 : 3 }, () => h("div", { class: "note-card empty", "aria-hidden": "true" },
+        h("span", { class: "ghost-line w40" }), h("span", { class: "ghost-line" }), h("span", { class: "ghost-line w70" })))));
+}
+
+// The people whose notes others love most.
+function peoplePage() {
+  app.replaceChildren(
+    h("div", { class: "section-head" },
+      h("div", null,
+        h("h1", null, "Top contributors"),
+        h("p", { class: "muted" }, "The people whose notes are loved most."))),
+    h("ol", { class: "board" },
+      Array.from({ length: 8 }, (_, i) => h("li", { class: "board-row empty" },
+        h("span", { class: "board-rank" }, String(i + 1)),
+        h("span", { class: "board-avatar", "aria-hidden": "true" }),
+        h("span", { class: "ghost-line" }),
+        h("span", { class: "board-loves" }, heart(false), "–")))),
+    h("p", { class: "soon-stamp board-soon" }, "Opening soon"));
 }
 
 // ---------- Log dialog ----------
