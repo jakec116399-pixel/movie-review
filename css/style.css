@@ -240,17 +240,22 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 
 .rating-picker { border: none; padding: 0; margin: 0 0 1rem; }
 .rating-picker legend { font-size: .9rem; color: var(--muted); margin-bottom: .4rem; padding: 0; }
-#rating-options { display: flex; gap: .35rem; }
-.rating-option { margin: 0; display: block; }
-.rating-option input { position: absolute; opacity: 0; pointer-events: none; }
-.rating-option span {
-  display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
-  font-size: 1.9rem; line-height: 1; cursor: pointer; color: var(--border);
-  transition: color .15s, transform .2s cubic-bezier(.3, 1.6, .5, 1);
-}
-.rating-option.on span { color: #f43f5e; }
-.rating-option:hover span { transform: scale(1.15); }
-.rating-option input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+#rating-options { display: flex; gap: .1rem; }
+/* Bigger hearts, easy to tap; each heart is two tap targets (half, whole). */
+.rating-option { position: relative; display: block; width: 3.4rem; height: 3.4rem; }
+.rating-heart { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.8rem; line-height: 1;
+  color: var(--border); pointer-events: none; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+.rating-heart > svg, .rating-fill { grid-area: 1 / 1; }
+.rating-fill { display: grid; color: #f43f5e; clip-path: inset(0 100% 0 0); transition: clip-path .12s; }
+.rating-fill svg { display: block; }
+.rating-option.on .rating-fill { clip-path: inset(0 0 0 0); }
+.rating-option.half .rating-fill { clip-path: inset(0 50% 0 0); }
+.rating-option:hover .rating-heart { transform: scale(1.12); }
+.rating-half { position: absolute; top: 0; bottom: 0; width: 50%; margin: 0; cursor: pointer; }
+.rating-half.left { left: 0; }
+.rating-half.right { right: 0; }
+.rating-half input { position: absolute; opacity: 0; pointer-events: none; }
+.rating-half:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
 
 .form-actions { display: flex; align-items: center; gap: .5rem; }
 .spacer { flex: 1; }
@@ -810,6 +815,9 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
 /* Drawn round hearts, used wherever hearts are shown. */
 .rh { display: inline-flex; vertical-align: -0.12em; }
 .rh svg { display: block; }
+.rh-half { display: inline-grid; }
+.rh-half > svg, .rh-half .rh-fill { grid-area: 1 / 1; }
+.rh-half .rh-fill { display: block; clip-path: inset(0 50% 0 0); }
 .heart-row, .big-hearts, .demo-log.hearts { display: inline-flex; align-items: center; gap: .12em; letter-spacing: 0; }
 
 /* "Listened": a tiny record in the site's style instead of a tick. */

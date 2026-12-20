@@ -31,14 +31,14 @@ const Store = (() => {
   }
 
   function clean(e) {
-    const rating = e.rating == null || e.rating === "" ? null : Math.round(Number(e.rating));
+    const rating = e.rating == null || e.rating === "" ? null : Math.round(Number(e.rating) * 2) / 2; // half hearts allowed
     return {
       id: String(e.id),
       title: String(e.title || "Untitled"),
       artist: String(e.artist || "Unknown artist"),
       artistId: e.artistId ? String(e.artistId) : null,
       year: e.year ? String(e.year) : null,
-      rating: rating >= 1 && rating <= 5 ? rating : null,
+      rating: rating >= 0.5 && rating <= 5 ? rating : null,
       starred: !!e.starred,
       favTracks: Array.isArray(e.favTracks) ? [...new Set(e.favTracks.map(String))] : [],
       review: String(e.review || ""),

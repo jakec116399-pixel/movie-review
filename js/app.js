@@ -69,14 +69,20 @@ function cover(id, title, size = 250) {
 const HEART_D = "M12 20.6c-.45 0-.9-.16-1.25-.46C6.1 16.3 2.8 13.4 2.8 9.4 2.8 6.6 5 4.4 7.7 4.4c1.75 0 3.3.9 4.3 2.3 1-1.4 2.55-2.3 4.3-2.3 2.7 0 4.9 2.2 4.9 5 0 4-3.3 6.9-7.95 10.74-.35.3-.8.46-1.25.46z";
 const ROUND_HEART = `<svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="${HEART_D}"/></svg>`;
 const EMPTY_HEART = `<svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="none" stroke="currentColor" stroke-width="1.8" d="${HEART_D}"/></svg>`;
-const heart = (filled = true) => Object.assign(h("span", { class: "rh" }), { innerHTML: filled ? ROUND_HEART : EMPTY_HEART });
-const hearts = n => Array.from({ length: 5 }, (_, i) => heart(i < n));
+// fill: 1 (or true) whole, 0.5 half (outline with its left half filled), 0 (or false) empty.
+const heart = (fill = true) => {
+  const f = fill === true ? 1 : fill === false ? 0 : fill;
+  if (f === 0.5) return Object.assign(h("span", { class: "rh rh-half" }), { innerHTML: EMPTY_HEART + `<span class="rh-fill">${ROUND_HEART}</span>` });
+  return Object.assign(h("span", { class: "rh" }), { innerHTML: f >= 1 ? ROUND_HEART : EMPTY_HEART });
+};
+const hearts = n => Array.from({ length: 5 }, (_, i) => heart(n >= i + 1 ? 1 : n >= i + 0.5 ? 0.5 : 0));
+const heartText = n => `${n} of 5 hearts`;
 
 function ratingBadge(entry) {
   if (!entry) return null;
   const star = entry.starred ? h("span", { class: "fav-star", title: "Favourite" }, "★") : null;
   return entry.rating != null
-    ? h("span", { class: "badge hearts", title: `${entry.rating} of 5 hearts` }, star, h("span", { class: "heart-row" }, hearts(entry.rating)))
+    ? h("span", { class: "badge hearts", title: heartText(entry.rating) }, star, h("span", { class: "heart-row" }, hearts(entry.rating)))
     : h("span", { class: "badge listened", title: "Listened" }, star, star ? "Favourite" : [h("span", { class: "mini-record", "aria-hidden": "true" }), "Listened"]);
 }
 
@@ -658,8 +664,8 @@ async function albumPage(id, t, yearParam) {
         entry
           ? h("div", { class: "my-log" },
               h("div", { class: "my-log-top" },
-                entry.rating != null ? h("span", { class: "big-hearts", title: `${entry.rating} of 5 hearts` }, hearts(entry.rating)) : h("span", { class: "badge listened" }, h("span", { class: "mini-record", "aria-hidden": "true" }), "Listened"),
-                h("span", { class: "muted" }, `Listened ${formatDate(entry.listenedOn)}`)),
+                entry.rating != null ? h("span", { class: "big-hearts", title: heartText(entry.rating) }, hearts(entry.rating)) : h("span", { class: "badge listened" }, h("span", { class: "mini-record", "aria-hidden": "true" }), "Listened"),
+                h("span", { class: "muted" }, `Logged ${formatDate(entry.listenedOn)}`)),
               entry.review ? h("p", { class: "my-review" }, entry.review) : null,
               h("button", { class: "btn secondary", onclick: () => openLog(album) }, "Edit log"))
           : null,
@@ -772,7 +778,7 @@ function mePage() {
           h("input", { type: "search", placeholder: "Filter by album or artist…", value: meFilter, "aria-label": "Filter", oninput: e => { meFilter = e.target.value; fill(); } }),
           (() => {
             const sel = h("select", { "aria-label": "Sort", onchange: e => { meSort = e.target.value; fill(); } },
-              [["recent", "Recently listened"], ["high", "Most loved"], ["fav", "Favourites first"], ["artist", "Artist A–Z"], ["year", "Release year (newest)"]]
+              [["recent", "Recently logged"], ["high", "Most loved"], ["fav", "Favourites first"], ["artist", "Artist A–Z"], ["year", "Release year (newest)"]]
                 .map(([v, label]) => h("option", { value: v }, label)));
             sel.value = meSort;
             return sel;
@@ -842,20 +848,26 @@ const logForm = document.getElementById("log-form");
 const ratingOptions = document.getElementById("rating-options");
 let logTarget = null;
 
-// Five hearts. Tapping the heart that's already chosen clears it.
+// Five hearts, each in two halves: the left half of a heart gives half a heart.
+// Tapping the amount that's already chosen clears it.
 ratingOptions.append(
   h("input", { type: "radio", name: "rating", value: "", hidden: true }),
   ...[1, 2, 3, 4, 5].map(n =>
-    h("label", { class: "rating-option", title: `${n} of 5` },
-      h("input", { type: "radio", name: "rating", value: String(n) }),
-      Object.assign(h("span", { "aria-hidden": "true" }), { innerHTML: ROUND_HEART }))),
+    h("span", { class: "rating-option" },
+      Object.assign(h("span", { class: "rating-heart", "aria-hidden": "true" }), { innerHTML: ROUND_HEART + `<span class="rating-fill">${ROUND_HEART}</span>` }),
+      ...[n - 0.5, n].map((v, i) =>
+        h("label", { class: "rating-half " + (i ? "right" : "left"), title: heartText(v) },
+          h("input", { type: "radio", name: "rating", value: String(v), "aria-label": heartText(v) }))))),
 );
-const paintHearts = upTo => ratingOptions.querySelectorAll(".rating-option").forEach((l, i) => l.classList.toggle("on", i < upTo));
+const paintHearts = upTo => ratingOptions.querySelectorAll(".rating-option").forEach((o, i) => {
+  o.classList.toggle("on", upTo >= i + 1);
+  o.classList.toggle("half", upTo === i + 0.5);
+});
 const chosenHearts = () => Number(logForm.querySelector("input[name=rating]:checked")?.value || 0);
-ratingOptions.addEventListener("mouseover", e => { const l = e.target.closest(".rating-option"); if (l) paintHearts([...ratingOptions.querySelectorAll(".rating-option")].indexOf(l) + 1); });
+ratingOptions.addEventListener("mouseover", e => { const l = e.target.closest(".rating-half"); if (l) paintHearts(Number(l.querySelector("input").value)); });
 ratingOptions.addEventListener("mouseleave", () => paintHearts(chosenHearts()));
 ratingOptions.addEventListener("click", e => {
-  const input = e.target.closest(".rating-option")?.querySelector("input");
+  const input = e.target.closest(".rating-half")?.querySelector("input");
   if (!input) return;
   e.preventDefault();
   (input.checked ? ratingOptions.querySelector("input[value='']") : input).checked = true;
@@ -872,7 +884,6 @@ function openLog(album) {
   logForm.querySelector(`input[name=rating][value="${rating}"]`).checked = true;
   paintHearts(chosenHearts());
   logForm.starred.checked = !!entry?.starred;
-  logForm.listenedOn.value = entry?.listenedOn || today();
   logForm.review.value = entry?.review || "";
   document.getElementById("log-remove").hidden = !entry;
   dialog.showModal();
@@ -881,7 +892,7 @@ function openLog(album) {
 logForm.addEventListener("submit", () => {
   const fd = new FormData(logForm);
   const { id, title, artist, artistId, year } = logTarget;
-  Store.save({ id, title, artist, artistId, year, rating: fd.get("rating"), starred: fd.get("starred") === "on", listenedOn: fd.get("listenedOn"), review: fd.get("review").trim() });
+  Store.save({ id, title, artist, artistId, year, rating: fd.get("rating"), starred: fd.get("starred") === "on", listenedOn: Store.get(id)?.listenedOn || today(), review: fd.get("review").trim() });
   render({ keepScroll: true });
 });
 
