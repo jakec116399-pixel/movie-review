@@ -162,6 +162,8 @@ async function render({ keepScroll = false } = {}) {
     else if (page === "year" && a) await yearPage(a, b || "all", t);
     else if (page === "me") mePage();
     else if (page === "people") peoplePage();
+    else if (page === "activity") await activityPage(a, t);
+    else if (page === "friends") await friendsPage(t);
     else homePage();
   } catch (err) {
     if (t === token) showError(err);
@@ -904,6 +906,188 @@ function peoplePage() {
         h("span", { class: "board-loves" }, heart(false), "–")))),
     h("p", { class: "soon-stamp board-soon" }, "Opening soon"));
 }
+
+// ---------- Activity ----------
+// What you (and, once accounts open, your friends) have been listening to.
+
+const ACT_VERB = { logged: "listened to", rated: "updated hearts for", favourited: "favourited", thoughts: "wrote about" };
+
+function timeAgo(iso) {
+  const mins = Math.round((Date.now() - Date.parse(iso)) / 60e3);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins}m`;
+  if (mins < 60 * 24) return `${Math.round(mins / 60)}h`;
+  const days = Math.round(mins / 1440);
+  return days < 7 ? `${days}d` : formatDate(iso.slice(0, 10));
+}
+function dayLabel(iso) {
+  const d = new Date(iso), now = new Date();
+  const key = x => x.toLocaleDateString("en-CA");
+  if (key(d) === key(now)) return "Today";
+  if (key(d) === key(new Date(now - 864e5))) return "Yesterday";
+  return d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: d.getFullYear() === now.getFullYear() ? undefined : "numeric" });
+}
+
+function initials(name) { return (name || "?").trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase(); }
+const avatar = person => h("span", { class: "avatar", "aria-hidden": "true" }, person ? initials(person.name) : h("span", { class: "avatar-you" }));
+
+function activityItem(a, person) {
+  const al = a.album;
+  const title = al.id ? h("a", { href: `#/album/${al.id}${al.year ? "/" + al.year : ""}`, class: "act-title" }, al.title) : h("span", { class: "act-title" }, al.title);
+  return h("li", { class: "act-item" },
+    avatar(person),
+    h("div", { class: "act-body" },
+      h("p", { class: "act-line" },
+        h("strong", null, person ? person.name : (Social.profile().name || "You")), " ", ACT_VERB[a.type] || "listened to", " ", title,
+        h("span", { class: "muted" }, ` · ${al.artist}`)),
+      a.rating != null || a.starred
+        ? h("div", { class: "act-meta" },
+            a.starred ? h("span", { class: "fav-chip", title: "Favourite album" }, starIcon()) : null,
+            a.rating != null ? h("span", { class: "heart-row act-hearts", title: heartText(a.rating) }, hearts(a.rating)) : null)
+        : null,
+      a.text && a.type === "thoughts" ? h("blockquote", { class: "act-quote" }, a.text) : null),
+    al.id ? h("a", { href: `#/album/${al.id}${al.year ? "/" + al.year : ""}`, class: "act-cover", tabindex: "-1", "aria-hidden": "true" }, cover(al.id, al.title, 250)) : h("span"),
+    h("time", { class: "act-time", datetime: a.at }, timeAgo(a.at)));
+}
+
+async function activityPage(tab, t) {
+  tab = tab === "friends" ? "friends" : "you";
+  const tabs = h("div", { class: "toggle" },
+    h("button", { class: tab === "friends" ? "active" : "", onclick: () => { location.hash = "#/activity/friends"; } }, "Friends"),
+    h("button", { class: tab === "you" ? "active" : "", onclick: () => { location.hash = "#/activity/you"; } }, "You"));
+  const head = h("div", { class: "section-head" }, h("h1", null, "Activity"), tabs);
+
+  if (tab === "you") {
+    const items = Store.activity();
+    if (!items.length) {
+      app.replaceChildren(head, h("div", { class: "shelf-empty" }, Array.from({ length: 6 }, () =>
+        h("button", { type: "button", class: "shelf-slot", "aria-label": "Log an album", onclick: focusSearchToLog }, h("span", { "aria-hidden": "true" }, "+")))));
+      return;
+    }
+    app.replaceChildren(head, h("div", { class: "act-feed" },
+      groupBy(items, a => dayLabel(a.at)).map(([day, list]) =>
+        h("section", { class: "act-day" }, h("h3", null, day), h("ol", { class: "act-list" }, list.map(a => activityItem(a)))))));
+    return;
+  }
+
+  const feed = await Social.friendsActivity();
+  if (t !== token) return;
+  app.replaceChildren(head,
+    feed.length
+      ? h("div", { class: "act-feed" }, groupBy(feed, a => dayLabel(a.at)).map(([day, list]) =>
+          h("section", { class: "act-day" }, h("h3", null, day), h("ol", { class: "act-list" }, list.map(a => activityItem(a, a.person))))))
+      : h("div", { class: "act-ghosts" },
+          h("ol", { class: "act-list ghost" }, Array.from({ length: 5 }, () => h("li", { class: "act-item empty", "aria-hidden": "true" },
+            h("span", { class: "avatar" }), h("div", { class: "act-body" }, h("span", { class: "ghost-line w70" }), h("span", { class: "ghost-line w40" })),
+            h("span", { class: "act-cover ghost-cover" }), h("span")))),
+          h("div", { class: "act-ghost-foot" },
+            Social.live ? null : h("p", { class: "soon-stamp" }, "Opening soon"),
+            h("a", { href: "#/friends", class: "btn secondary" }, "Find friends"))));
+}
+
+// ---------- Friends ----------
+
+async function friendsPage(t) {
+  const me = Social.profile();
+  const nameInput = h("input", { type: "text", value: me.name, placeholder: "Your name", maxlength: "40", "aria-label": "Your name",
+    onchange: e => Social.setName(e.target.value) });
+  const results = h("ol", { class: "people-list" });
+  const search = h("input", { type: "search", placeholder: "Find people", "aria-label": "Find people", autocomplete: "off" });
+  let q = 0;
+  search.addEventListener("input", async () => {
+    const mine = ++q, term = search.value.trim();
+    const found = term ? await Social.searchUsers(term) : [];
+    if (mine !== q) return;
+    results.replaceChildren(...found.map(personRow));
+    results.hidden = !found.length;
+    searchSoon.hidden = !(term && !found.length && !Social.live);
+  });
+  results.hidden = true;
+  const searchSoon = h("p", { class: "soon-stamp" }, "Opening soon");
+  searchSoon.hidden = true;
+
+  const friends = await Social.friends();
+  if (t !== token) return;
+  app.replaceChildren(
+    h("div", { class: "section-head" }, h("h1", null, "Friends")),
+    h("div", { class: "me-card" },
+      h("span", { class: "avatar big" }, me.name ? initials(me.name) : h("span", { class: "avatar-you" })),
+      h("div", { class: "me-card-body" },
+        nameInput,
+        h("p", { class: "muted" }, `${Store.all().length} albums in your listenography`))),
+    h("div", { class: "people-search" }, search, results, searchSoon),
+    h("section", { class: "people-section" },
+      h("h2", null, "Your friends"),
+      friends.length
+        ? h("ol", { class: "people-list" }, friends.map(personRow))
+        : h("div", null,
+            h("ol", { class: "board" }, Array.from({ length: 4 }, () => h("li", { class: "board-row empty friend-ghost", "aria-hidden": "true" },
+              h("span", { class: "board-avatar" }), h("span", { class: "ghost-line" }), h("span", { class: "ghost-line w40" })))),
+            Social.live ? null : h("p", { class: "soon-stamp board-soon" }, "Opening soon"))));
+}
+
+function personRow(p) {
+  const btn = h("button", { type: "button", class: "btn small" + (Social.isFriend(p.id) ? " secondary" : ""),
+    onclick: async () => {
+      const now = !Social.isFriend(p.id);
+      await (now ? Social.addFriend(p.id) : Social.removeFriend(p.id));
+      btn.textContent = now ? "Friends" : "Add friend";
+      btn.classList.toggle("secondary", now);
+    } }, Social.isFriend(p.id) ? "Friends" : "Add friend");
+  return h("li", { class: "person-row" }, h("span", { class: "avatar" }, initials(p.name)),
+    h("div", null, h("strong", null, p.name), h("span", { class: "muted" }, ` @${p.handle}`)), btn);
+}
+
+// ---------- Waffle: every section, one tap away ----------
+const WAFFLE_ICONS = {
+  home: '<path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z"/>',
+  discover: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M12 4a8 8 0 0 1 8 8" opacity=".5"/>',
+  log: '<rect x="4" y="4" width="11" height="16"/><circle cx="16" cy="12" r="5"/>',
+  activity: '<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>',
+  friends: '<circle cx="9" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.6"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.6-.3 1.3-.5 2-.5 2.2 0 3.7 1.5 4.1 4.4"/>',
+  people: '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v4M8.5 20h7M17 5h3v1.5a3 3 0 0 1-3 3M7 5H4v1.5a3 3 0 0 0 3 3"/>',
+};
+const WAFFLE_ITEMS = [
+  ["#/", "Home", "home"],
+  ["#/charts/all/all", "Discover", "discover"],
+  ["#/me", "My listenography", "log"],
+  ["#/activity/you", "Activity", "activity"],
+  ["#/friends", "Friends", "friends"],
+  ["#/people", "Top contributors", "people"],
+];
+(function waffle() {
+  const nav = document.querySelector(".site-nav");
+  const btn = h("button", { type: "button", class: "waffle-btn", "aria-label": "All sections", "aria-haspopup": "menu", "aria-expanded": "false" });
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' +
+    [5, 12, 19].flatMap(y => [5, 12, 19].map(x => `<circle cx="${x}" cy="${y}" r="2" fill="currentColor"/>`)).join("") + "</svg>";
+  nav.append(btn);
+  let pop = null;
+  const close = () => {
+    pop?.remove(); pop = null; btn.setAttribute("aria-expanded", "false");
+    document.removeEventListener("click", outside); document.removeEventListener("keydown", esc); window.removeEventListener("resize", close);
+  };
+  const outside = e => { if (pop && !pop.contains(e.target)) close(); };
+  const esc = e => { if (e.key === "Escape") { close(); btn.focus(); } };
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    if (pop) return close();
+    const here = location.hash || "#/";
+    pop = h("nav", { class: "waffle-pop", "aria-label": "All sections" },
+      WAFFLE_ITEMS.map(([href, label, icon]) => {
+        const a = h("a", { href, class: "waffle-item" + (here.startsWith(href.split("/").slice(0, 2).join("/")) && (href !== "#/" || here === "#/" || here === "") ? " on" : ""), onclick: close },
+          Object.assign(h("span", { class: "waffle-ico", "aria-hidden": "true" }), { innerHTML: `<svg viewBox="0 0 24 24" width="24" height="24">${WAFFLE_ICONS[icon]}</svg>` }),
+          h("span", null, label));
+        return a;
+      }));
+    document.body.append(pop);
+    const r = btn.getBoundingClientRect();
+    pop.style.top = `${r.bottom + scrollY + 8}px`;
+    pop.style.left = `${Math.max(12, Math.min(r.right + scrollX - pop.offsetWidth, scrollX + document.documentElement.clientWidth - pop.offsetWidth - 12))}px`;
+    btn.setAttribute("aria-expanded", "true");
+    setTimeout(() => { document.addEventListener("click", outside); document.addEventListener("keydown", esc); window.addEventListener("resize", close); });
+    addEventListener("hashchange", close, { once: true });
+  });
+})();
 
 // ---------- Log dialog ----------
 

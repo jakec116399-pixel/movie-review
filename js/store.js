@@ -8,7 +8,7 @@ const Store = (() => {
       const data = JSON.parse(localStorage.getItem(KEY));
       if (data && typeof data.albums === "object") return upgrade(data);
     } catch { /* fall through */ }
-    return { version: 2, albums: {} };
+    return { version: 2, albums: {}, activity: [] };
   }
 
   // Version 1 rated out of 10; version 2 uses 1 to 5 hearts (9/10 becomes 5, 6/10 becomes 3).
@@ -20,6 +20,7 @@ const Store = (() => {
     for (const [id, e] of Object.entries(d.albums)) {
       if (e && (e.id || id)) d.albums[id] = clean({ id, ...e }); else delete d.albums[id];
     }
+    if (!Array.isArray(d.activity)) d.activity = [];
     return d;
   }
 
@@ -48,6 +49,26 @@ const Store = (() => {
     };
   }
 
+  // One activity entry per thing worth telling friends: first logging an album
+  // (with its hearts), changing the hearts, favouriting it, writing thoughts.
+  // Kept to the latest 300. When accounts arrive these go to the server.
+  function record(before, after) {
+    const album = pick(after), at = after.updatedAt;
+    const rated = after.rating != null && after.rating !== before?.rating;
+    const faved = after.starred && !before?.starred;
+    const wrote = after.review && after.review !== (before?.review || "");
+    if (before && !rated && !faved && !wrote) return;
+    const type = !before ? "logged" : rated ? "rated" : faved ? "favourited" : "thoughts";
+    const entry = { type, at, album, rating: after.rating, starred: after.starred, text: after.review ? after.review.slice(0, 280) : "" };
+    // Changes to the same album within a few minutes fold into one entry
+    // ("logged it, then added thoughts" is one thing to see, not two).
+    const last = data.activity[0];
+    if (last && last.album.id === album.id && Date.parse(at) - Date.parse(last.at) < 10 * 60e3) {
+      data.activity[0] = { ...entry, type: last.type === "logged" ? "logged" : type };
+    } else data.activity.unshift(entry);
+    data.activity.length = Math.min(data.activity.length, 300);
+  }
+
   const pick = a => ({ id: a.id, title: a.title, artist: a.artist, artistId: a.artistId, year: a.year });
 
   return {
@@ -57,14 +78,19 @@ const Store = (() => {
 
     save(entry) {
       const existing = data.albums[entry.id];
-      data.albums[entry.id] = clean({
+      const next = clean({
         ...existing,
         ...entry,
         loggedAt: existing?.loggedAt,
         updatedAt: new Date().toISOString(),
       });
+      data.albums[entry.id] = next;
+      record(existing, next);
       persist();
     },
+
+    // Your activity, newest first: [{ type, at, album: {id,title,artist,artistId,year}, rating, starred, text }].
+    activity: () => data.activity.slice(),
 
     // Stars can be given without logging first: starring logs the album as listened.
     toggleStar(album) {
@@ -83,6 +109,7 @@ const Store = (() => {
 
     remove(id) {
       delete data.albums[id];
+      data.activity = data.activity.filter(a => a.album.id !== id);
       persist();
     },
 

@@ -72,7 +72,8 @@ It's a place where people come to:
   `js/store.js` (your log) · `js/preview.js` (15s clips) · `js/charts.js` (decade/year charts,
   honours, album "In the charts") · `js/app.js` (router, pages, helpers) · `css/style.css` · `data/charts/` (built by workflows).
 - Hash routes: `#/`, `#/charts/<decade|all>/<genre>`, `#/year/<y>/<filter>`, `#/album/<id>/<year>`,
-  `#/artist/<id>`, `#/search/all/<q>`, `#/me`, `#/people`.
+  `#/artist/<id>`, `#/search/all/<q>`, `#/me`, `#/people`, `#/activity/<you|friends>`, `#/friends`.
+- Header waffle (app.js `waffle()`) links every section; add new sections to `WAFFLE_ITEMS`.
 - DOM helper `h(tag, props, ...kids)` skips null kids, but `replaceChildren(null)` prints "null":
   pass `""` there.
 - Log: localStorage `listenography:v1`, `{ version: 2, albums: { id: entry } }`; entry has rating 1–5
@@ -85,6 +86,10 @@ It's a place where people come to:
 
 ## Open threads
 
+- **Activity + Friends**: your own activity is real (Store records an entry when you log, change hearts,
+  favourite or write thoughts; quick edits fold into one; `data.activity`, latest 300). Friends, finding
+  people and friends' activity go through `js/social.js`, which returns Promises and finds no one until
+  accounts exist (`Social.live = false` shows "Opening soon"). Swap that file for server calls; pages stay.
 - **Notes (shared reviews) + Top contributors** exist as look only ("Opening soon"), with no fake
   content. They need a free backend; the choice between Supabase free tier and GitHub sign-in is still open. Plan: hearts as
   upvotes, "Most loved" order, but 1 in 5 visits shuffled so the top note doesn't snowball;
