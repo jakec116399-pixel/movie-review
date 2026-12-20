@@ -348,6 +348,7 @@ function addReviews(a, list) {
 // Finds "{{Name ...}}" templates in wikitext, handling nested templates.
 function templates(text, nameRe) {
   const out = [];
+  text = text.replace(/<!--[\s\S]*?-->/g, ""); // "{{Music ratings <!-- Reviewers --> |rev1=…" hid the box
   const re = new RegExp(`\\{\\{\\s*(${nameRe})\\s*[|}]`, "gi");
   let m;
   while ((m = re.exec(text))) {
@@ -482,7 +483,7 @@ function sections(text) {
 
 const peakNumber = raw => {
   const s = cleanWiki(String(raw).replace(/\{\{[^{}]*\}\}/g, "")).replace(/^[^|]*=\s*"[^"]*"\s*\|/, "").trim();
-  const m = s.match(/^(\d{1,3})\b/);
+  const m = s.match(/^(\d{1,3})(?![\d,.])/); // not "1,000,000" from a sales table
   const n = m && Number(m[1]);
   return n >= 1 && n <= 200 ? n : null;
 };
@@ -493,8 +494,13 @@ function chartsFromWikitext(text) {
     const market = marketOf(label);
     if (market && peak && (!peaks[market] || peak < peaks[market])) peaks[market] = peak;
   };
-  for (const [heading, body] of sections(text)) {
-    if (!/chart|peak|commercial performance/i.test(heading) || /year|decade|all.?time|certification|sales|single|song/i.test(heading)) continue;
+  for (let [heading, body] of sections(text)) {
+    // Skip year-end, single and certification tables. Only the last heading
+    // counts, so "Charts and certifications > Weekly charts" is read.
+    const last = heading.split(" > ").pop();
+    if (!/chart|peak|commercial performance/i.test(heading) || /year|decade|all.?time|single|song/i.test(last)
+      || /^(certifications?|sales|sales and certifications|certifications and sales)$/i.test(last)) continue;
+    body = body.split(/\{\{\s*certification table top|\n[^\n]*'{0,3}certifications?'{0,3}\s*\n/i)[0]; // a shared section: stop where certifications start
     for (const t of templates(body, "album ?chart")) {
       const p = templateParams(t);
       add(p["1"] || "", peakNumber(p["2"] || ""));
@@ -1020,4 +1026,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(err => { console.error(err.stack || err.message); process.exit(1); });
-module.exports = { chartsFromWikitext, yearEndFromWikitext, marketOf, addDeezerFans, scoreYear, listPoints };
+module.exports = { sections, templates, templateParams, cleanWiki, reviewsFromWikitext, certUnitsFromWikitext, chartsFromWikitext, yearEndFromWikitext, marketOf, addDeezerFans, scoreYear, listPoints };
