@@ -14,7 +14,7 @@ on:
         required: false
         default: ""
       mode:
-        description: "full = new MusicBrainz dump and every lookup (~2.5 h); wikipedia = re-read Wikipedia for the saved albums (reviews, lists, chart peaks, certifications), fetch Last.fm, and re-rank; rerank = re-rank the saved numbers only"
+        description: "full = new MusicBrainz dump and every lookup (~2.5 h); wikipedia = re-read Wikipedia for the saved albums (reviews, lists, chart peaks, certifications), fetch Deezer fans, and re-rank; rerank = re-rank the saved numbers only"
         type: choice
         options: [full, wikipedia, rerank]
         default: full
@@ -57,7 +57,6 @@ jobs:
         run: node scripts/build-charts.js ${{ inputs.mode == 'wikipedia' && '--refresh-wikipedia' || '--from-metrics' }}
         env:
           YEARS: ${{ inputs.years }}
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
 
       - name: Download and build charts
         if: inputs.mode == 'full' || inputs.mode == ''
@@ -68,7 +67,6 @@ jobs:
             | node scripts/build-charts.js --dump "${{ steps.dump.outputs.name }}"
         env:
           YEARS: ${{ inputs.years }}
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
 
       - name: Commit updated charts
         run: |

@@ -48,7 +48,7 @@ const artistCapFor = n => (n <= 40 ? 2 : 3);
 // How much each dimension counts for albums old enough to have built up
 // best-of lists and long-term sales (sums to 1). Grammys are a bonus on top.
 // Three parts: critics, popularity at the time (chart peaks) and longevity
-// (Last.fm listeners since 2002 and long-term certified sales, averaged).
+// (Deezer fans, ListenBrainz listeners and long-term certified sales, averaged).
 // Best-of lists don't count in the score: they only settle near-ties (TIEBREAK).
 const WEIGHTS = { critics: 0.40, popularity: 0.20, longevity: 0.40,
   ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.4}' to experiment
@@ -57,7 +57,7 @@ const AWARD_BONUS = 5;          // points on top of the 0–100 score, at most
 // best-of lists, Hall of Fame and Registry entries instead.
 const TIEBREAK = 0.02;
 // Within longevity, sales fade in with age: none for albums up to 3 years old,
-// full weight (equal to Last.fm) from 18 years.
+// full weight (equal to the others) from 18 years.
 const longevityShare = age => Math.max(0, Math.min(1, (age - 3) / 15));
 
 const SAMPLE_YEARS = process.env.YEARS ? new Set(process.env.YEARS.split(",").map(s => Number(s.trim()))) : null;
@@ -608,36 +608,63 @@ async function addWikipediaAcclaim(list) {
     `${withCharts} with chart peaks, ${withCerts} with certifications`);
 }
 
-// ---------- 4d. Longevity: Last.fm ----------
+// ---------- 4d. Longevity: Deezer fans ----------
+// How many Deezer users have saved the album as a favourite (since 2007). Deezer
+// lists remasters and deluxe editions as separate albums, so their fans are
+// added up. Free and keyless; Deezer allows about 50 requests per 5 seconds.
+// Values are kept for 180 days, and a run stops looking after DEEZER_MINUTES
+// so a long first pass can finish over two runs.
+const DEEZER_MINUTES = Number(process.env.DEEZER_MINUTES || 200);
+const normTitle = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/[([].*?[)\]]/g, " ").replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
+const EDITION_WORDS = /^(?:(?:\d+(?:th|st|nd|rd)?|super|deluxe|expanded|remaster(?:ed)?|anniversary|edition|version|legacy|special|collector s|bonus|tracks?|mono|stereo|mix|remix(?:ed)?|original|album|lp|reissue|and|the|of|from|year|years|\d{4}|s|de|luxe)\s*)+$/;
+const sameAlbumTitle = (a, b) => {
+  const x = normTitle(a), y = normTitle(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const [long, short] = x.length > y.length ? [x, y] : [y, x];
+  return long.startsWith(short + " ") && EDITION_WORDS.test(long.slice(short.length + 1));
+};
+const sameArtistName = (a, b) => { const x = normTitle(a), y = normTitle(b); return !!x && !!y && (x.includes(y) || y.includes(x)); };
+const plainWords = s => String(s || "").replace(/[([].*?[)\]]/g, " ").replace(/[^\p{L}\p{N}&'’ ]+/gu, " ").replace(/\s+/g, " ").trim();
 
-// Last.fm listeners and plays (needs LASTFM_API_KEY; skipped without one).
-// Last.fm asks for at most 5 requests a second. Values are kept for 180 days.
-async function addLastfm(byYear) {
-  const key = process.env.LASTFM_API_KEY;
-  if (!key) { console.error("Last.fm: no LASTFM_API_KEY, skipped"); return; }
-  const fresh = a => a.lastfmAt && Date.now() - Date.parse(a.lastfmAt) < 180 * 864e5;
+async function deezerGet(url) {
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const data = await (await request(url, { headers: {} }, "Deezer")).json();
+    if (!data?.error) return data;
+    if (data.error.code !== 4) return null; // 4 = too many requests; anything else = not found
+    await sleep(5000 * (attempt + 1));
+  }
+  return null;
+}
+
+async function addDeezerFans(byYear) {
+  const started = Date.now();
+  const fresh = a => a.deezerAt && Date.now() - Date.parse(a.deezerAt) < 180 * 864e5;
   const items = [];
   for (const list of byYear.values()) {
-    const top = new Set([...list].sort((x, y) => prelim(y) - prelim(x)).slice(0, 200));
-    items.push(...list.filter(a => (a.wikipedia || top.has(a)) && !fresh(a)));
+    const top = new Set([...list].sort((x, y) => (y.listeners || 0) - (x.listeners || 0)).slice(0, 250));
+    items.push(...list.filter(a => (top.has(a) || a.charts || a.criticCount || a.certUnits || a.sales) && !fresh(a)));
   }
-  let done = 0, found = 0;
-  for (const a of items) {
-    const started = Date.now();
-    try {
-      const res = await request("https://ws.audioscrobbler.com/2.0/?" + new URLSearchParams({
-        method: "album.getinfo", artist: a.artist, album: a.title, autocorrect: "1", api_key: key, format: "json",
-      }), { headers: {} }, "Last.fm");
-      const info = (await res.json()).album;
-      a.lastfmListeners = Number(info?.listeners) || 0;
-      a.lastfmPlays = Number(info?.playcount) || 0;
-      if (a.lastfmListeners) found++;
-    } catch { a.lastfmListeners = a.lastfmListeners || 0; }
-    a.lastfmAt = new Date().toISOString();
-    if (++done % 5000 === 0) console.error(`…Last.fm: ${done} of ${items.length}`);
-    await sleep(Math.max(0, 220 - (Date.now() - started)));
-  }
-  console.error(`Last.fm: ${found} of ${items.length} albums found`);
+  let done = 0, found = 0, stopped = false;
+  await pool(items, 4, async a => {
+    if (stopped || Date.now() - started > DEEZER_MINUTES * 60000) { stopped = true; return; }
+    const res = await deezerGet("https://api.deezer.com/search/album?" + new URLSearchParams({ q: `${plainWords(a.artist)} ${plainWords(a.title)}`, limit: "25" })).catch(() => null);
+    if (!res) return; // try again next run
+    const editions = (res.data || []).filter(x => x.record_type === "album" && sameArtistName(x.artist?.name, a.artist) && sameAlbumTitle(x.title, a.title)).slice(0, 4);
+    let fans = 0;
+    for (const e of editions) {
+      const album = await deezerGet(`https://api.deezer.com/album/${e.id}`).catch(() => null);
+      fans += album?.fans || 0;
+      await sleep(250);
+    }
+    a.deezerFans = fans;
+    a.deezerAt = new Date().toISOString();
+    if (fans) found++;
+    if (++done % 2000 === 0) console.error(`…Deezer: ${done} of ${items.length}`);
+    await sleep(250);
+  });
+  console.error(`Deezer: ${found} of ${done} albums found${stopped ? `; stopped after ${DEEZER_MINUTES} min, ${items.length - done} left for the next run` : ""}`);
 }
 
 // ---------- 5. Score ----------
@@ -694,7 +721,8 @@ function percentile(refValues) {
 // Each year's albums are ranked against a reference group: everyone near the
 // top of any one dimension (top 100 for charts, top 100 for critics, every
 // album on a best-of list or with an award), padded to 3× the list size.
-const lastfm = a => a.lastfmListeners || 0;
+const deezer = a => a.deezerFans || 0;
+const listenbrainz = a => a.listeners || 0;
 
 function referenceGroup(list, n) {
   const top = (f, k) => list.filter(a => f(a) > 0).sort((x, y) => f(y) - f(x)).slice(0, k);
@@ -728,15 +756,17 @@ function scoreYear(list, year) {
     critics: percentile(ref.map(critVal)),
     lists: percentile(ref.map(listPoints)),
     sales: percentile(ref.map(salesUnits)),
-    lastfm: percentile(ref.map(lastfm)),
+    deezer: percentile(ref.map(deezer)),
+    listenbrainz: percentile(ref.map(listenbrainz)),
   };
-  const hasLastfm = list.some(a => lastfm(a) > 0); // false until a Last.fm key is set
+  const hasDeezer = list.some(a => deezer(a) > 0), hasListenbrainz = list.some(a => listenbrainz(a) > 0);
   const salesShare = longevityShare(LAST_YEAR - year);
-  // Longevity: the average of what's known. Missing certifications mean
-  // "unknown", not "sold nothing", so they're left out rather than scored 0.
+  // Longevity: the average of what's known. Missing certifications, or an
+  // album Deezer doesn't have, mean "unknown", so they're left out, not scored 0.
   const longevity = a => {
     const xs = [];
-    if (hasLastfm) xs.push([1, pct.lastfm(lastfm(a))]);
+    if (hasDeezer && deezer(a)) xs.push([1, pct.deezer(deezer(a))]);
+    if (hasListenbrainz) xs.push([1, pct.listenbrainz(listenbrainz(a))]);
     if (salesUnits(a) && salesShare) xs.push([salesShare, pct.sales(salesUnits(a))]);
     const w = xs.reduce((t, [x]) => t + x, 0);
     return w ? xs.reduce((t, [x, v]) => t + x * v, 0) / w : null;
@@ -745,7 +775,8 @@ function scoreYear(list, year) {
   rankBy(list, "critics", a => (a.criticCount ? critVal(a) : null));
   rankBy(list, "lists", a => listPoints(a) || null);
   rankBy(list, "sales", a => salesUnits(a) || null);
-  rankBy(list, "lastfm", a => lastfm(a) || null);
+  rankBy(list, "deezer", a => deezer(a) || null);
+  rankBy(list, "listenbrainz", a => listenbrainz(a) || null);
   const base = weightsFor(year);
   for (const a of list) {
     const lon = longevity(a);
@@ -777,7 +808,8 @@ function publicAlbum(a) {
   if (a.criticCount) m.critics = { value: round1(a.critics), count: a.criticCount, rank: a._rank.critics };
   if (a._rank.lists) m.lists = { value: listPoints(a), rank: a._rank.lists };
   if (salesUnits(a)) m.sales = { value: salesUnits(a), rank: a._rank.sales };
-  if (lastfm(a)) m.lastfm = { listeners: lastfm(a), plays: a.lastfmPlays || 0, rank: a._rank.lastfm };
+  if (deezer(a)) m.deezer = { fans: deezer(a), rank: a._rank.deezer };
+  if (listenbrainz(a)) m.listenbrainz = { listeners: listenbrainz(a), rank: a._rank.listenbrainz };
   if (a.yearEnd) m.charts = { ...(m.charts || {}), yearEnd: a.yearEnd };
   if (a.bonus) m.awards = { bonus: a.bonus };
   m.parts = Object.fromEntries(Object.entries(a.parts).map(([k, v]) => [k, Math.round(v * 100)]));
@@ -837,7 +869,7 @@ function yearReport(year, candidates, top) {
 // and returns just those, so a normal build and --from-metrics rank the same pool.
 const SAVED_FIELDS = ["id", "title", "artist", "artistId", "year", "date", "genres", "broad", "rating", "votes", "listeners", "plays",
   "wikipedias", "wikipedia", "honors", "sales", "criticCount", "critics", "reviews", "charts", "certUnits", "yearEnd",
-  "lastfmListeners", "lastfmPlays", "lastfmAt"];
+  "deezerFans", "deezerAt"];
 
 // Each year's strongest candidates: the pool that gets ranked and saved.
 function choosePool(byYear) {
@@ -900,8 +932,8 @@ async function collect(started) {
   const byYear = groupByYear([...albums.values()].filter(a => shortSet.has(a.id) && !a.notStudio));
   const pool = choosePool(byYear);
   await addWikipediaAcclaim([...pool.values()].flat());
-  await addLastfm(pool);
-  console.error(`Wikipedia and Last.fm done (${mins(started)} min so far)`);
+  await addDeezerFans(pool);
+  console.error(`Wikipedia and Deezer done (${mins(started)} min so far)`);
   saveMetrics(pool, { dump: dumpName, collectedAt: new Date().toISOString() });
   const summary = `Dump ${dumpName || "(local file)"}: ${lines.toLocaleString()} release groups, ${studio.toLocaleString()} studio albums, ` +
     `${albums.size.toLocaleString()} tagged or rated candidates, ${withListeners.toLocaleString()} with ListenBrainz listeners, ` +
@@ -915,9 +947,9 @@ async function main() {
   if (REFRESH_WIKIPEDIA) {
     byYear = loadMetrics();
     await addWikipediaAcclaim([...byYear.values()].flat());
-    await addLastfm(byYear);
+    await addDeezerFans(byYear);
     saveMetrics(byYear, { dump: dumpName, collectedAt: new Date().toISOString() });
-    summary = `Saved metrics with Wikipedia reviews, lists, chart peaks and certifications re-read, Last.fm added (${mins(started)} min).`;
+    summary = `Saved metrics with Wikipedia reviews, lists, chart peaks and certifications re-read, Deezer fans added (${mins(started)} min).`;
   } else if (FROM_METRICS) {
     byYear = loadMetrics();
     summary = "Re-ranked from saved metrics (sources/metrics).";
@@ -969,7 +1001,7 @@ async function main() {
     `Charted albums: ${inMain.size.toLocaleString()} in the main lists, ${unique.size.toLocaleString()} including genre lists.`,
     "",
     `Weights for albums ${18}+ years old: ${Object.entries(WEIGHTS).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; ` +
-      `longevity is Last.fm listeners and certified sales averaged (sales count less for albums under 18 years old). Best-of lists only order albums within ${TIEBREAK * 100}% of each other. ` +
+      `longevity is Deezer fans, ListenBrainz listeners and certified sales averaged (sales count less for albums under 18 years old). Best-of lists only order albums within ${TIEBREAK * 100}% of each other. ` +
       `Grammys add up to ${AWARD_BONUS} points; other awards are shown but not scored.`,
     "",
   ];
@@ -988,4 +1020,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(err => { console.error(err.stack || err.message); process.exit(1); });
-module.exports = { chartsFromWikitext, yearEndFromWikitext, marketOf, addLastfm, scoreYear, listPoints };
+module.exports = { chartsFromWikitext, yearEndFromWikitext, marketOf, addDeezerFans, scoreYear, listPoints };

@@ -73,7 +73,8 @@ the rank as a badge.
     "lists":    { "value": 21, "rank": 1 },
     "sales":    { "value": 32000000, "rank": 1 },
     "awards":   { "bonus": 5 },
-    "lastfm":   { "listeners": 3500000, "plays": 120000000, "rank": 1 },
+    "deezer":   { "fans": 56381, "rank": 4 },
+    "listenbrainz": { "listeners": 41000, "rank": 1 },
     "parts":    { "popularity": 100, "critics": 97, "longevity": 100, "lists": 100 }
   }
 }
@@ -84,7 +85,7 @@ the rank as a badge.
   among that year's candidates. `critics` is out of 10. `charts.peaks` are peak positions in the
   big markets; `sales` is roughly how many units the album's certifications stand for. `parts` are
   the album's percentiles (0–100) in each dimension; the score is built from all but `lists`, which
-  only breaks near-ties. `longevity` combines Last.fm listeners (`lastfm`) and certified `sales`; it is missing when
+  only breaks near-ties. `longevity` combines Deezer fans, ListenBrainz listeners and certified `sales`; it is missing when
   neither is known. `charts.yearEnd` (when present) is `{ market: { year: position } }` from year-end charts.
 - `honors` may be empty. `kind` is one of `award`, `nomination`, `registry`, `hall-of-fame`, `list`,
   `certification`.
