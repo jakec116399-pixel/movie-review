@@ -920,9 +920,28 @@ function publicAlbum(a) {
     id: a.id, title: a.title, artist: a.artist, artistId: a.artistId, date: a.date,
     genres: a.genres, broad: a.broad, score: a.score,
     wikipedia: a.wikipedia || null,
-    honors: (a.honors || []).sort((x, y) => order[x.kind] - order[y.kind]),
+    honors: withListRanks(a).sort((x, y) => order[x.kind] - order[y.kind]),
     metrics: m,
   };
+}
+
+// The album's best-of list honours, with the places it reached on the main
+// lists: { label, kind: "list", ranks: [{ year, rank }] } (newest first; no
+// ranks for unranked lists such as 1001 Albums).
+const LIST_KEY = /rolling stone|nme|1001|time|apple|pitchfork/i;
+const listKey = s => (String(s).match(LIST_KEY)?.[0] || String(s)).toLowerCase();
+function withListRanks(a) {
+  const groups = new Map();
+  for (const e of a.listEntries || []) {
+    if (!e.major) continue;
+    const g = groups.get(e.name) || { label: e.name, kind: "list", ranks: [] };
+    if (e.rank && !g.ranks.some(r => r.year === e.year)) g.ranks.push({ year: e.year, rank: e.rank });
+    groups.set(e.name, g);
+  }
+  for (const g of groups.values()) g.ranks.sort((x, y) => y.year - x.year);
+  const keys = new Set([...groups.values()].map(g => listKey(g.label)));
+  const kept = (a.honors || []).filter(x => x.kind !== "list" || !keys.has(listKey(x.label)));
+  return [...kept, ...[...groups.values()].map(g => g.ranks.length ? g : { label: g.label, kind: "list" })];
 }
 
 // Top n of a ranked list, with at most a few albums per artist.
@@ -1119,4 +1138,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(err => { console.error(err.stack || err.message); process.exit(1); });
-module.exports = { wikiTableRows, listsFromWikitext, listEntryPoints, listLongevity, listSpan, sections, templates, templateParams, cleanWiki, reviewsFromWikitext, certUnitsFromWikitext, chartsFromWikitext, yearEndFromWikitext, marketOf, scoreYear, listPoints };
+module.exports = { withListRanks, wikiTableRows, listsFromWikitext, listEntryPoints, listLongevity, listSpan, sections, templates, templateParams, cleanWiki, reviewsFromWikitext, certUnitsFromWikitext, chartsFromWikitext, yearEndFromWikitext, marketOf, scoreYear, listPoints };

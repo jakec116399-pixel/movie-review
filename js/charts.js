@@ -131,10 +131,14 @@ function shortHonor(honor) {
   if (honor.kind === "registry") return "National Recording Registry";
   let m = label.match(/^Grammy Award for (.+)$/i);
   if (m) return `Grammy: ${m[1]}`;
+  const best = honor.ranks?.length ? ` · #${Math.min(...honor.ranks.map(r => r.rank))}` : "";
   m = label.match(/^(.+?)['’]s?\s+(\d+)\s+(Greatest|Best)\b/i);
-  if (m) return `${m[1]} ${m[2]}`;
-  return label;
+  if (m) return `${m[1]} ${m[2]}${best}`;
+  return label + best;
 }
+
+// "#6 (2020) · #17 (2012) · #17 (2003)": where it placed in each edition.
+const listPlaces = honor => (honor.ranks || []).map(r => `#${r.rank} (${r.year})`).join(" · ");
 
 function honorBadge(honor) {
   return h("span", { class: `badge honor ${honor.kind}`, title: honor.label }, shortHonor(honor));
@@ -161,7 +165,7 @@ function honorsList(album) {
   const sorted = all.slice().sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
   const item = x => h("li", { class: x.kind },
     h("span", { class: "honor-kind" }, HONOR_KIND[x.kind] || ""),
-    h("span", { class: "honor-label" }, x.label));
+    h("span", { class: "honor-label" }, x.label, x.ranks?.length ? h("span", { class: "honor-places" }, listPlaces(x)) : null));
   const honours = sorted.filter(x => x.kind !== "list"), lists = sorted.filter(x => x.kind === "list");
   return h("div", { class: "honors-wrap" },
     honours.length ? h("section", { class: "about-honors" }, h("h4", null, "Honours"), h("ul", null, honours.map(item))) : null,
