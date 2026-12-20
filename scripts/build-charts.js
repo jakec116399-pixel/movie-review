@@ -47,16 +47,17 @@ const artistCapFor = n => (n <= 40 ? 2 : 3);
 
 // How much each dimension counts for albums old enough to have built up
 // best-of lists and long-term sales (sums to 1). Grammys are a bonus on top.
-// "today" is how many people play it on Last.fm (listeners since 2002).
+// Three parts: critics, popularity at the time (chart peaks) and longevity
+// (Last.fm listeners since 2002 and long-term certified sales, averaged).
 // Best-of lists don't count in the score: they only settle near-ties (TIEBREAK).
-const WEIGHTS = { critics: 0.40, popularity: 0.20, today: 0.25, sales: 0.15,
+const WEIGHTS = { critics: 0.40, popularity: 0.20, longevity: 0.40,
   ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.4}' to experiment
 const AWARD_BONUS = 5;          // points on top of the 0–100 score, at most
 // Albums within this share of each other's score are ordered by their
 // best-of lists, Hall of Fame and Registry entries instead.
 const TIEBREAK = 0.02;
-// Long-term sales fade in with age: none for albums up to 3 years old, full
-// weight from 18 years. The weight it gives up is shared by the other parts.
+// Within longevity, sales fade in with age: none for albums up to 3 years old,
+// full weight (equal to Last.fm) from 18 years.
 const longevityShare = age => Math.max(0, Math.min(1, (age - 3) / 15));
 
 const SAMPLE_YEARS = process.env.YEARS ? new Set(process.env.YEARS.split(",").map(s => Number(s.trim()))) : null;
@@ -607,7 +608,7 @@ async function addWikipediaAcclaim(list) {
     `${withCharts} with chart peaks, ${withCerts} with certifications`);
 }
 
-// ---------- 4d. Still loved today: Last.fm ----------
+// ---------- 4d. Longevity: Last.fm ----------
 
 // Last.fm listeners and plays (needs LASTFM_API_KEY; skipped without one).
 // Last.fm asks for at most 5 requests a second. Values are kept for 180 days.
@@ -715,13 +716,8 @@ const without = (w, key) => {
   return Object.fromEntries(Object.entries(w).map(([k, x]) => [k, k === key ? 0 : x / rest]));
 };
 
-function weightsFor(year, hasToday = true) {
-  const f = longevityShare(LAST_YEAR - year);
-  let w = { ...WEIGHTS, sales: WEIGHTS.sales * f };
-  const spare = WEIGHTS.sales * (1 - f), others = 1 - WEIGHTS.sales;
-  for (const k of ["critics", "popularity", "today"]) w[k] += spare * WEIGHTS[k] / others;
-  if (!hasToday) w = without(w, "today"); // no Last.fm data (no key yet)
-  return w;
+function weightsFor() {
+  return { ...WEIGHTS };
 }
 
 function scoreYear(list, year) {
@@ -734,25 +730,30 @@ function scoreYear(list, year) {
     sales: percentile(ref.map(salesUnits)),
     lastfm: percentile(ref.map(lastfm)),
   };
-  const hasLastfm = list.some(a => lastfm(a) > 0);
-  const today = a => pct.lastfm(lastfm(a));
+  const hasLastfm = list.some(a => lastfm(a) > 0); // false until a Last.fm key is set
+  const salesShare = longevityShare(LAST_YEAR - year);
+  // Longevity: the average of what's known. Missing certifications mean
+  // "unknown", not "sold nothing", so they're left out rather than scored 0.
+  const longevity = a => {
+    const xs = [];
+    if (hasLastfm) xs.push([1, pct.lastfm(lastfm(a))]);
+    if (salesUnits(a) && salesShare) xs.push([salesShare, pct.sales(salesUnits(a))]);
+    const w = xs.reduce((t, [x]) => t + x, 0);
+    return w ? xs.reduce((t, [x, v]) => t + x * v, 0) / w : null;
+  };
   rankBy(list, "popularity", a => popularity(a) || null);
   rankBy(list, "critics", a => (a.criticCount ? critVal(a) : null));
   rankBy(list, "lists", a => listPoints(a) || null);
   rankBy(list, "sales", a => salesUnits(a) || null);
   rankBy(list, "lastfm", a => lastfm(a) || null);
-  const base = weightsFor(year, hasLastfm);
+  const base = weightsFor(year);
   for (const a of list) {
-    // No certifications found usually means the article doesn't list them,
-    // not that nothing sold, so missing sales is "unknown": its weight is
-    // shared out over the other dimensions instead of scoring 0.
-    let w = base;
-    if (!salesUnits(a) && base.sales) w = without(base, "sales");
+    const lon = longevity(a);
+    const w = lon == null ? without(base, "longevity") : base; // nothing known: its weight goes to the others
     a.parts = {
       popularity: pct.popularity(popularity(a)),
       critics: pct.critics(critVal(a), false),
-      sales: pct.sales(salesUnits(a)),
-      ...(base.today ? { today: today(a) } : {}),
+      ...(lon != null ? { longevity: lon } : {}),
       lists: pct.lists(listPoints(a)), // shown, not weighted: the tiebreaker
     };
     a.bonus = awardBonus(a);
@@ -776,7 +777,7 @@ function publicAlbum(a) {
   if (a.criticCount) m.critics = { value: round1(a.critics), count: a.criticCount, rank: a._rank.critics };
   if (a._rank.lists) m.lists = { value: listPoints(a), rank: a._rank.lists };
   if (salesUnits(a)) m.sales = { value: salesUnits(a), rank: a._rank.sales };
-  if (lastfm(a)) m.today = { lastfm: lastfm(a), plays: a.lastfmPlays || 0, rank: a._rank.lastfm };
+  if (lastfm(a)) m.lastfm = { listeners: lastfm(a), plays: a.lastfmPlays || 0, rank: a._rank.lastfm };
   if (a.yearEnd) m.charts = { ...(m.charts || {}), yearEnd: a.yearEnd };
   if (a.bonus) m.awards = { bonus: a.bonus };
   m.parts = Object.fromEntries(Object.entries(a.parts).map(([k, v]) => [k, Math.round(v * 100)]));
@@ -817,9 +818,9 @@ function yearReport(year, candidates, top) {
       `critic scores ${pctOf(count(a => a.criticCount), top.length)}, best-of lists ${pctOf(count(a => listPoints(a) > 0), top.length)}, ` +
       `certifications/sales ${pctOf(count(a => salesUnits(a) > 0), top.length)}, awards ${pctOf(count(a => a.bonus > 0), top.length)}, ` +
       `English Wikipedia article ${pctOf(count(a => a.wikipedia), top.length)}. ` +
-      `Weights: ${Object.entries(weightsFor(year, candidates.some(a => lastfm(a) > 0))).filter(([, w]) => w).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}, awards bonus up to ${AWARD_BONUS}.`,
+      `Weights: ${Object.entries(weightsFor(year)).filter(([, w]) => w).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}, awards bonus up to ${AWARD_BONUS}.`,
     "",
-    "| # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/today/sales) |",
+    "| # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |",
     "|---|---|---|---|---|---|---|---|---|",
   ];
   const fmtUnits = u => (u >= 1e6 ? `${round1(u / 1e6)}M` : u ? `${Math.round(u / 1e3)}k` : "");
@@ -827,7 +828,7 @@ function yearReport(year, candidates, top) {
     `| ${i + 1} | ${a.artist.replace(/\|/g, "/")} — ${a.title.replace(/\|/g, "/")} | ${a.score} | ` +
     `${Object.entries(a.charts || {}).map(([m, p]) => `${m} ${p}`).join(", ")} | ` +
     `${a.criticCount ? `${round1(a.critics)} (${a.criticCount})` : ""} | ${listPoints(a) || ""} | ${fmtUnits(salesUnits(a))} | ${a.bonus || ""} | ` +
-    `${["popularity", "critics", "today", "sales"].map(k => a.parts[k] == null ? "–" : Math.round(a.parts[k] * 100)).join(" / ")} |`));
+    `${["popularity", "critics", "longevity"].map(k => a.parts[k] == null ? "–" : Math.round(a.parts[k] * 100)).join(" / ")} |`));
   out.push("");
   return out.join("\n");
 }
@@ -968,7 +969,7 @@ async function main() {
     `Charted albums: ${inMain.size.toLocaleString()} in the main lists, ${unique.size.toLocaleString()} including genre lists.`,
     "",
     `Weights for albums ${18}+ years old: ${Object.entries(WEIGHTS).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; ` +
-      `sales fade out for newer albums, their share going to the other parts. Best-of lists only order albums within ${TIEBREAK * 100}% of each other. ` +
+      `longevity is Last.fm listeners and certified sales averaged (sales count less for albums under 18 years old). Best-of lists only order albums within ${TIEBREAK * 100}% of each other. ` +
       `Grammys add up to ${AWARD_BONUS} points; other awards are shown but not scored.`,
     "",
   ];

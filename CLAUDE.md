@@ -20,8 +20,8 @@ It's a place where people come to:
 - **Appreciation over judgement.** Copy celebrates albums. No "overrated", no snark.
 - **Logging is remembering.** 1 to 5 hearts (never a score out of 10), a star for favourite albums and
   favourite tracks, and a few words on what it meant to you.
-- **Charts are a way in**, a guided crate-dig rather than a league table. Rankings weigh critics 40, chart peaks 20 (markets
-  weighted by music-market size), still loved today 25 (Last.fm listeners) and sales 15.
+- **Charts are a way in**, a guided crate-dig rather than a league table. Rankings weigh critics 40, popularity 20 (chart peaks,
+  markets weighted by music-market size) and longevity 40 (Last.fm listeners + certified sales).
   Best-of lists only break near-ties (within 2%). Only Grammys add a bonus (up to 5); every other award
   (Mercury, Junos…) is shown for reference only, so no country's prizes tilt the charts. Year-end chart
   positions are collected (`yearEnd`) but not scored: only ~40% of articles have them.

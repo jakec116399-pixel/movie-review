@@ -107,7 +107,7 @@ function scoreBreakdown(album) {
   if (m.charts?.peaks) parts.push(`Peaked ${Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).slice(0, 4).map(([k, v]) => `#${v} ${k}`).join(", ")}${rank(m.charts)}`);
   if (m.critics?.value != null) parts.push(`Critics ${m.critics.value.toFixed(1)}/10${m.critics.count ? ` from ${plural(m.critics.count, "review")}` : ""}${rank(m.critics)}`);
   if (m.sales?.value != null) parts.push(`Certified sales ~${compact(m.sales.value)}${rank(m.sales)}`);
-  if (m.today?.lastfm) parts.push(`${compact(m.today.lastfm)} Last.fm listeners${rank(m.today)}`);
+  if (m.lastfm?.listeners) parts.push(`${compact(m.lastfm.listeners)} Last.fm listeners${rank(m.lastfm)}`);
   if (m.lists?.value != null) parts.push(`Awards & recognition${rank(m.lists)}`);
   if (m.awards?.bonus) parts.push(`Awards +${m.awards.bonus}`);
   return parts;
@@ -325,7 +325,7 @@ function genrePicker(tl, filter, apply) {
 function chartNote(tl) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
   return h("p", { class: "muted chart-note" },
-    "Ranked by critic reviews, chart peaks, how many people still play an album (Last.fm), and certified sales, plus a bonus for Grammys. Best-of lists (with the Hall of Fame and National Recording Registry) settle near-ties. Sales count less for recent years, which haven't had time to earn them. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 15 seconds of its best-known track, or Spotify to open it there. ",
+    "Ranked by critic reviews, chart peaks and longevity (Last.fm listeners and certified sales), plus a bonus for Grammys. Best-of lists (with the Hall of Fame and National Recording Registry) settle near-ties. Sales count less for recent years, which haven't had time to earn them. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 15 seconds of its best-known track, or Spotify to open it there. ",
     `Updated ${updated}.`);
 }
 
@@ -586,10 +586,11 @@ function albumChartSection(album, year, rank, topN) {
   const dims = [
     ["Popularity", parts.popularity, peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets"],
     ["Critics", parts.critics, m.critics ? `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}` : "No reviews found (counted as average)"],
-    ...(parts.today != null ? [["Still loved today", parts.today, m.today
-      ? `${compact(m.today.lastfm)} listeners on Last.fm${m.today.plays ? `, ${compact(m.today.plays)} plays` : ""}`
-      : "Not found on Last.fm"]] : []),
-    ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : "No certifications found (not counted)"],
+    // Longevity (Last.fm listeners and certified sales). Charts built before it existed show Sales instead.
+    "longevity" in parts || m.lastfm || !("sales" in parts)
+      ? ["Longevity", parts.longevity, [m.lastfm && `${compact(m.lastfm.listeners)} listeners on Last.fm`, m.sales && `about ${compact(m.sales.value)} units certified`]
+          .filter(Boolean).join(" · ").replace(/^a/, "A") || "No listening or sales figures found (not counted)"]
+      : ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : "No certifications found (not counted)"],
     ["Awards & recognition", parts.lists, m.lists ? "Best-of lists, Halls of Fame and the National Recording Registry" : "Not on any best-of lists or honour rolls yet"],
   ];
   const bar = (label, pct, note) => h("div", { class: "dim" },

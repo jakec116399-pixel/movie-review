@@ -46,13 +46,12 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab �
    Rolling Stone, Pitchfork, Christgau, Metacritic…) and the best-of lists and honours it mentions
    (Rolling Stone's 500 Greatest Albums, 1001 Albums You Must Hear, Grammy Hall of Fame, National
    Recording Registry…).
-4. Each album gets a percentile (0–100) within its year in four dimensions: **critics** (review
-   scores, pulled toward a typical value when there are few), **popularity** (chart peaks in eight
-   big markets, each weighted by the square root of its share of world music sales), **still loved
-   today** (Last.fm listeners, read when a `LASTFM_API_KEY` secret is set; without it this part's
-   weight goes to the others) and **long-term sales** (units the album's certifications stand
-   for). For albums 18+ years old they count 40/20/25/15; sales fade out for newer albums (none at
-   3 years old), their share going to the others. **Best-of lists** (plus Grammy Hall of Fame and
+4. Each album gets a percentile (0–100) within its year in three parts: **critics** 40% (review
+   scores, pulled toward a typical value when there are few), **popularity** 20% (chart peaks in
+   eight big markets, each weighted by the square root of its share of world music sales) and
+   **longevity** 40% (Last.fm listeners, read when a `LASTFM_API_KEY` secret is set, averaged with
+   long-term certified sales; sales count less for albums under 18 years old and none under 3).
+   Missing figures count as unknown, not zero. **Best-of lists** (plus Grammy Hall of Fame and
    National Recording Registry) don't count in the score: they only order albums within 2% of each
    other. Grammys add up to 5 bonus points (other awards are shown, not scored). Percentiles are
    taken against everyone near the top of any dimension that year. One artist can take at most 2–3
