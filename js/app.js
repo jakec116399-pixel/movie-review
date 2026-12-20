@@ -590,24 +590,28 @@ async function searchPage(type, q, t) {
   if (!q) return homePage();
 
   showLoading(`Searching for “${q}”…`);
-  const [artists, albums] = await Promise.all([
-    API.searchArtists(q).catch(() => []),
-    API.searchAlbums(q).catch(() => []),
-  ]);
+  // Artists come first (one request), then albums (the next). Show each as it
+  // arrives instead of waiting for both.
+  const artistsP = API.searchArtists(q).catch(() => []);
+  const albumsP = API.searchAlbums(q).catch(() => []);
+  const artists = await artistsP;
   if (t !== token) return;
   const logged = Store.all();
   const artistList = artists.slice(0, 6);
+  // The top artist is the likeliest tap: start on its discography now.
+  if (artistList[0]) API.prefetchArtist(artistList[0].id);
+  const albumSlot = h("section", { class: "search-section" }, h("h2", null, "Albums"), h("p", { class: "muted loading-line" }, "Finding albums…"));
   app.replaceChildren(...[
     h("h1", null, `Results for “${q}”`),
-    artistList.length || albums.length ? null : h("p", { class: "empty" }, "Nothing found. Check the spelling, or try just the artist or album name."),
     artistList.length
       ? h("section", { class: "search-section" },
           h("h2", null, "Artists"),
           h("ul", { class: "artist-list" }, artistList.map(ar => {
             const count = logged.filter(e => e.artistId === ar.id).length;
             const details = [ar.type, ar.country, ar.disambiguation].filter(Boolean).join(" · ");
+            const warm = () => API.prefetchArtist(ar.id);
             return h("li", null,
-              h("a", { href: `#/artist/${ar.id}`, class: "artist-row" },
+              h("a", { href: `#/artist/${ar.id}`, class: "artist-row", onpointerdown: warm, onmouseenter: warm, onfocus: warm },
                 h("span", { class: "artist-avatar", "aria-hidden": "true" }, initials(ar.name)),
                 h("span", { class: "artist-text" },
                   h("strong", null, ar.name),
@@ -615,18 +619,42 @@ async function searchPage(type, q, t) {
                 count ? h("span", { class: "badge" }, `${count} logged`) : null));
           })))
       : null,
-    albums.length
-      ? h("section", { class: "search-section" },
-          h("h2", null, "Albums"),
-          h("div", { class: "album-grid" }, albums.map(rg => albumCard(toAlbum(rg)))))
-      : null,
+    albumSlot,
   ].filter(Boolean));
+
+  const albums = await albumsP;
+  if (t !== token) return;
+  if (albums.length) albumSlot.replaceChildren(h("h2", null, "Albums"), h("div", { class: "album-grid" }, albums.map(rg => albumCard(toAlbum(rg)))));
+  else if (artistList.length) albumSlot.remove();
+  else albumSlot.replaceWith(h("p", { class: "empty" }, "Nothing found. Check the spelling, or try just the artist or album name."));
 }
 
 async function artistPage(id, t) {
   showLoading("Loading discography…");
-  const [artist, groups] = await Promise.all([API.getArtist(id), API.getDiscography(id)]);
-  if (t !== token) return;
+  // Draw as soon as the first page of the discography is in; a big one fills
+  // in as the rest arrives.
+  const artistP = API.getArtist(id);
+  let drawnWith = 0;
+  const firstPage = new Promise(resolve => {
+    API.getDiscography(id, async (groups, done) => {
+      resolve();
+      if (t !== token || groups.length === drawnWith) return;
+      const artist = await artistP.catch(() => null);
+      if (!artist || t !== token) return;
+      const y = window.scrollY;
+      drawnWith = groups.length;
+      drawArtist(id, artist, groups, done);
+      if (y) window.scrollTo(0, y);
+    }).then(resolve, resolve);
+  });
+  const [artist, groups] = await Promise.all([artistP, API.getDiscography(id)]);
+  await firstPage;
+  if (t !== token || groups.length === drawnWith) return;
+  drawnWith = groups.length;
+  drawArtist(id, artist, groups, true);
+}
+
+function drawArtist(id, artist, groups, done) {
 
   const albums = groups.map(rg => toAlbum(rg, artist)).sort((x, y) => (x.date || "9999").localeCompare(y.date || "9999"));
   const studio = albums.filter(a => a.isStudio);
@@ -665,6 +693,7 @@ async function artistPage(id, t) {
     shown.length
       ? timeline(groupBy(shown, a => a.year || "Year unknown"), as => h("div", { class: "album-grid" }, as.map(a => albumCard(a, { showArtist: false }))))
       : h("p", { class: "empty" }, "MusicBrainz doesn't list any albums for this artist."),
+    done ? "" : h("p", { class: "muted loading-line" }, "Loading more…"),
   );
 }
 

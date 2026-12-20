@@ -1005,3 +1005,5 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
 .people-section h2 { margin: 0 0 .5rem; }
 .friend-ghost { grid-template-columns: 2.2rem 1fr 5rem; }
+.loading-line { font-size: .9rem; margin: .5rem 0 0; animation: pulse-text 1.4s ease-in-out infinite; }
+@keyframes pulse-text { 50% { opacity: .45; } }

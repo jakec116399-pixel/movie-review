@@ -5,7 +5,7 @@ const API = (() => {
   const CAA = "https://coverartarchive.org";
   // MusicBrainz allows ~1 request/second per IP on average and answers 503 to
   // everything once you go over, so stay well under it.
-  const GAP_MS = 1500;
+  const GAP_MS = 1000; // their stated limit; 503s still back everything off
   const CACHE_PREFIX = "mb2:";
   const CACHE_DAYS = 7;
   const LAST_KEY = "mb:lastRequest";
@@ -130,19 +130,38 @@ const API = (() => {
   }
 
   // All albums and EPs credited to an artist (paged, capped at 500).
-  async function getDiscography(id) {
-    const all = [];
-    let offset = 0, total = Infinity;
-    while (offset < total && offset < 500) {
-      const data = await get("/release-group", { artist: id, type: "album|ep", limit: 100, offset });
-      const page = data["release-groups"] || [];
-      all.push(...page);
-      total = data["release-group-count"] ?? all.length;
-      if (!page.length) break;
-      offset += page.length;
+  // onPage(soFar, done) is called after each page, so a big discography can
+  // show its first hundred straight away.
+  const discoInFlight = new Map();
+  function getDiscography(id, onPage) {
+    if (!discoInFlight.has(id)) {
+      const pages = [];
+      const run = (async () => {
+        const all = [];
+        let offset = 0, total = Infinity;
+        while (offset < total && offset < 500) {
+          const data = await get("/release-group", { artist: id, type: "album|ep", limit: 100, offset });
+          const page = data["release-groups"] || [];
+          all.push(...page);
+          total = data["release-group-count"] ?? all.length;
+          const done = !page.length || all.length >= Math.min(total, 500);
+          pages.forEach(f => f(all.slice(), done));
+          if (!page.length) break;
+          offset += page.length;
+        }
+        return all;
+      })();
+      run.pages = pages;
+      discoInFlight.set(id, run);
+      run.catch(() => discoInFlight.delete(id));
     }
-    return all;
+    const run = discoInFlight.get(id);
+    if (onPage) run.pages.push(onPage);
+    return run;
   }
+  // Start loading an artist's discography before it's opened (search results,
+  // a finger landing on an artist), so the page is ready or nearly.
+  const prefetchArtist = id => { getDiscography(id).catch(() => {}); };
 
   function getAlbum(id) {
     return get(`/release-group/${id}`, { inc: "artist-credits+releases" });
@@ -178,5 +197,5 @@ const API = (() => {
     return `${CAA}/release-group/${releaseGroupId}/front-${size}`;
   }
 
-  return { searchArtists, searchAlbums, getArtist, getDiscography, getAlbum, getAlbumWithTracks, getRelease, coverUrl };
+  return { searchArtists, searchAlbums, getArtist, getDiscography, prefetchArtist, getAlbum, getAlbumWithTracks, getRelease, coverUrl };
 })();
