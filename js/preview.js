@@ -126,7 +126,10 @@ const Preview = (() => {
   const albumKnown = new Map(); // album id -> { title, preview } once found
   function find(album) {
     if (!cache.has(album.id)) {
-      const p = fromDeezer(album).catch(() => null)
+      // Deezer's album search first: its exact artist:/album: search has
+      // started returning nothing for many albums (even Nevermind).
+      const p = deezerAlbumSearch(album).catch(() => null).then(bestOf)
+        .then(t => t || fromDeezer(album).catch(() => null))
         .then(t => t || fromItunes(album).catch(() => null))
         .then(t => t || looseTracks(album).then(bestOf));
       p.then(t => { if (t) albumKnown.set(album.id, t); });
@@ -185,7 +188,8 @@ const Preview = (() => {
 
   function albumTracks(album) {
     if (!albumTracksCache.has(album.id)) {
-      const p = deezerAlbumTracks(album).catch(() => null)
+      const p = deezerAlbumSearch(album).catch(() => null)
+        .then(t => t || deezerAlbumTracks(album).catch(() => null))
         .then(t => t || itunesAlbumTracks(album).catch(() => null))
         .then(t => t || looseTracks(album));
       albumTracksCache.set(album.id, p);
