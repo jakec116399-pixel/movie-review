@@ -89,9 +89,9 @@ It's a place where people come to:
 - **Activity + Friends**: your own activity is real (Store records an entry when you log, change hearts,
   favourite or write thoughts; quick edits fold into one; `data.activity`, latest 300). Friends, finding
   people and friends' activity go through `js/social.js`, which returns Promises and finds no one until
-  accounts exist (`Social.live = false` shows "Opening soon"). Swap that file for server calls; pages stay.
+  accounts exist (`Social.live = false` shows "Opening soon"). Swap that file for Supabase calls when accounts come; pages stay.
 - **Notes (shared reviews) + Top contributors** exist as look only ("Opening soon"), with no fake
-  content. They need a free backend; the choice between Supabase free tier and GitHub sign-in is still open. Plan: hearts as
+  content. They need a free backend: **Supabase (free tier) is the choice**, to be set up later, not yet. Plan: hearts as
   upvotes, "Most loved" order, but 1 in 5 visits shuffled so the top note doesn't snowball;
   leaderboard by hearts received.
 - Track ▶ previews and the album-match fix haven't been confirmed on a real iPhone yet.
