@@ -49,8 +49,8 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab â
 4. Each album gets a percentile (0â€“100) within its year in four dimensions: **critics** (review
    scores, pulled toward a typical value when there are few), **popularity** (chart peaks in eight
    big markets, each weighted by the square root of its share of world music sales), **still loved
-   today** (English Wikipedia page views over the past 12 months, averaged with Last.fm listeners
-   when a `LASTFM_API_KEY` is set) and **long-term sales** (units the album's certifications stand
+   today** (Last.fm listeners, read when a `LASTFM_API_KEY` secret is set; without it this part's
+   weight goes to the others) and **long-term sales** (units the album's certifications stand
    for). For albums 18+ years old they count 40/20/25/15; sales fade out for newer albums (none at
    3 years old), their share going to the others. **Best-of lists** (plus Grammy Hall of Fame and
    National Recording Registry) don't count in the score: they only order albums within 2% of each

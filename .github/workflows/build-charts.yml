@@ -14,7 +14,7 @@ on:
         required: false
         default: ""
       mode:
-        description: "full = new MusicBrainz dump and every lookup (~2.5 h); wikipedia = re-read Wikipedia for the saved albums (reviews, lists, chart peaks, certifications), fetch page views and Last.fm, and re-rank; rerank = re-rank the saved numbers only"
+        description: "full = new MusicBrainz dump and every lookup (~2.5 h); wikipedia = re-read Wikipedia for the saved albums (reviews, lists, chart peaks, certifications), fetch Last.fm, and re-rank; rerank = re-rank the saved numbers only"
         type: choice
         options: [full, wikipedia, rerank]
         default: full
