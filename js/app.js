@@ -317,6 +317,45 @@ function yearPicker() {
   return btn;
 }
 
+// A dropdown in the site's own style (the phone's built-in picker looks out of
+// place): a button with the current choice, opening a small list under it.
+function menuPicker(label, options, value, onChange) {
+  let pop = null, current = value;
+  const name = v => options.find(([k]) => k === v)?.[1] || "";
+  const text = h("span", null, name(current));
+  const btn = h("button", { type: "button", class: "btn secondary menu-btn", "aria-haspopup": "listbox", "aria-expanded": "false", "aria-label": `${label}: ${name(current)}`,
+    onclick: e => { e.stopPropagation(); pop ? close() : open(); } }, text, h("span", { class: "menu-caret", "aria-hidden": "true" }, "▾"));
+  const close = () => {
+    pop?.remove(); pop = null; btn.setAttribute("aria-expanded", "false");
+    document.removeEventListener("click", outside); document.removeEventListener("keydown", keys); window.removeEventListener("resize", close);
+  };
+  const outside = e => { if (pop && !pop.contains(e.target)) close(); };
+  const keys = e => {
+    if (e.key === "Escape") { close(); btn.focus(); return; }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const items = [...pop.querySelectorAll("button")], i = items.indexOf(document.activeElement);
+    items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length]?.focus();
+  };
+  function open() {
+    pop = h("div", { class: "menu-pop", role: "listbox", "aria-label": label },
+      options.map(([k, l]) => h("button", { type: "button", role: "option", class: "menu-item" + (k === current ? " on" : ""), "aria-selected": String(k === current),
+        onclick: e => { e.stopPropagation(); current = k; text.textContent = l; btn.setAttribute("aria-label", `${label}: ${l}`); close(); btn.focus(); onChange(k); } },
+        h("span", { class: "menu-check", "aria-hidden": "true" }, k === current ? "✓" : ""), l)));
+    document.body.append(pop);
+    const r = btn.getBoundingClientRect();
+    pop.style.minWidth = `${r.width}px`;
+    const left = Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - pop.offsetWidth - 12);
+    pop.style.left = `${Math.max(12, left)}px`;
+    pop.style.top = `${r.bottom + scrollY + 6}px`;
+    btn.setAttribute("aria-expanded", "true");
+    pop.querySelector(".on")?.focus();
+    setTimeout(() => { document.addEventListener("click", outside); document.addEventListener("keydown", keys); window.addEventListener("resize", close); });
+    addEventListener("hashchange", close, { once: true });
+  }
+  return btn;
+}
+
 // Every few seconds one cover in the collage nudges up a little from the row,
 // like a finger lifting a record in a crate, then settles back. It stays under
 // the dark fade, so you only see it if you're looking. Stops when you leave.
@@ -754,13 +793,8 @@ function mePage() {
     entries.length
       ? h("div", { class: "controls" },
           h("input", { type: "search", placeholder: "Filter by album or artist…", value: meFilter, "aria-label": "Filter", oninput: e => { meFilter = e.target.value; fill(); } }),
-          (() => {
-            const sel = h("select", { "aria-label": "Sort", onchange: e => { meSort = e.target.value; fill(); } },
-              [["recent", "Recently logged"], ["high", "Most loved"], ["fav", "Favourites first"], ["artist", "Artist A–Z"], ["year", "Release year (newest)"]]
-                .map(([v, label]) => h("option", { value: v }, label)));
-            sel.value = meSort;
-            return sel;
-          })())
+          menuPicker("Sort", [["recent", "Recently logged"], ["high", "Most loved"], ["fav", "Favourites first"], ["artist", "Artist A–Z"], ["year", "Release year (newest)"]],
+            meSort, v => { meSort = v; fill(); }))
       : "",
     grid,
     empty,

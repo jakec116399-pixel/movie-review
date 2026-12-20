@@ -863,3 +863,20 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
 
 /* Places on a best-of list, under the list's name. */
 .honor-places { display: block; margin-top: .15rem; color: #fbbf24; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Site-styled dropdown (sort on My listenography) */
+.menu-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.menu-caret { color: var(--muted); font-size: .8em; }
+.menu-pop {
+  position: absolute; z-index: 50; padding: .35rem; display: flex; flex-direction: column; gap: .1rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.55); animation: yp-in .14s ease-out;
+}
+.menu-item {
+  display: flex; align-items: center; gap: .5rem; width: 100%; text-align: left; white-space: nowrap;
+  background: none; border: 0; border-radius: 8px; padding: .6rem .8rem .6rem .5rem; cursor: pointer;
+  color: var(--text); font: inherit; font-size: .95rem;
+}
+.menu-item:hover, .menu-item:focus-visible { background: var(--surface-2); outline: none; }
+.menu-item.on { color: var(--accent); font-weight: 600; }
+.menu-check { width: 1rem; text-align: center; color: var(--accent); }
