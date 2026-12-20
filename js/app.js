@@ -777,7 +777,20 @@ function mePage() {
     const list = entries
       .filter(e => !q || e.title.toLowerCase().includes(q) || e.artist.toLowerCase().includes(q))
       .sort(sorters[meSort]);
-    grid.replaceChildren(...list.map(e => albumCard(e, { showReview: true })));
+    if (meSort === "year") {
+      // Release order as a timeline: a line down the side with a dot per year,
+      // that year's albums beside it, newest first.
+      const years = new Map();
+      for (const e of list) { const y = e.year || "Unknown"; years.set(y, [...(years.get(y) || []), e]); }
+      grid.className = "log-timeline";
+      grid.replaceChildren(...[...years].map(([y, es]) =>
+        h("section", { class: "lt-year" },
+          h("div", { class: "lt-mark" }, h("span", { class: "lt-dot", "aria-hidden": "true" }), h("h3", null, y)),
+          h("div", { class: "album-grid" }, es.map(e => albumCard(e, { showReview: true }))))));
+    } else {
+      grid.className = "album-grid";
+      grid.replaceChildren(...list.map(e => albumCard(e, { showReview: true })));
+    }
     empty.textContent = entries.length ? "Nothing matches that filter." : "Your listenography is empty. Search for an artist to start logging.";
     empty.hidden = list.length > 0;
   }
