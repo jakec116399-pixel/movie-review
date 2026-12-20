@@ -496,7 +496,7 @@ async function yearPage(yearParam, genreParam, t) {
   const next = allYears.find(y => y > year);
   const g = encodeURIComponent(genreKey(filter));
   const genreText = isAllGenres(filter) ? "" : `${genreTitle(filter)} `;
-  const list = h("ol", { class: "year-list" });
+  const list = h("div", { class: "year-list" });
   const orderNote = h("p", { class: "muted" });
   let toggleBtns = [];
 
@@ -526,13 +526,25 @@ async function yearPage(yearParam, genreParam, t) {
     return h("div", { class: "sort-toggle", role: "group", "aria-label": "Sort albums by" }, h("span", { class: "muted" }, "Sort by"), btns);
   }
   function showOrder(order) {
-    const albums = order === "rank" ? ranked : chronological;
-    list.replaceChildren(...albums.map(album => yearRow(album, year)));
+    if (order === "rank") {
+      list.className = "year-list";
+      list.replaceChildren(...ranked.map(album => yearRow(album, year)));
+    } else {
+      // Release order as a timeline, a dot per month.
+      list.className = "year-timeline";
+      const months = groupBy(chronological, a => monthOf(a.date));
+      months.sort(([x], [y]) => (x === "Date unknown") - (y === "Date unknown")); // undated last
+      list.replaceChildren(timeline(months, as => h("ol", { class: "year-list" }, as.map(album => yearRow(album, year)))));
+    }
     for (const b of toggleBtns) b.setAttribute("aria-pressed", String(b.dataset.order === order));
     orderNote.textContent = (order === "rank" ? "Shown by ranking, best first." : "Shown in release order. The # is each album's rank for the year.")
       + (ranked.length && ranked.length < topN ? ` Only ${ranked.length} qualified.` : "");
   }
 }
+
+// "1971-03-05" -> "March"; just a year (or nothing) -> "Date unknown".
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const monthOf = date => MONTHS[Number(String(date || "").slice(5, 7)) - 1] || "Date unknown";
 
 function yearOrder() {
   try { return localStorage.getItem("yearOrder") === "rank" ? "rank" : "date"; } catch { return "date"; }

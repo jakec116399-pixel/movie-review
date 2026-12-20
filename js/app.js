@@ -650,7 +650,7 @@ async function artistPage(id, t) {
             h("button", { class: showAll ? "active" : "", onclick: () => { showAllReleases = true; render({ keepScroll: true }); } }, `Everything (${albums.length})`))
         : null),
     shown.length
-      ? h("div", { class: "album-grid" }, shown.map(a => albumCard(a, { showArtist: false })))
+      ? timeline(groupBy(shown, a => a.year || "Year unknown"), as => h("div", { class: "album-grid" }, as.map(a => albumCard(a, { showArtist: false }))))
       : h("p", { class: "empty" }, "MusicBrainz doesn't list any albums for this artist."),
   );
 }
@@ -754,6 +754,21 @@ function trackStar(album, title) {
     on ? "★" : "☆");
 }
 
+// Items in order, grouped by a label: [[label, [items]], …], keeping first-seen order.
+function groupBy(items, labelOf) {
+  const groups = new Map();
+  for (const x of items) { const k = labelOf(x); groups.set(k, [...(groups.get(k) || []), x]); }
+  return [...groups];
+}
+// Release order as a timeline: a line down the side, a dot and heading per
+// group (a year or a month), and the group's albums beside it.
+function timeline(groups, body) {
+  return h("div", { class: "vtimeline" }, groups.map(([label, items]) =>
+    h("section", { class: "vt-group" },
+      h("div", { class: "vt-mark" }, h("span", { class: "vt-dot", "aria-hidden": "true" }), h("h3", null, label)),
+      body(items))));
+}
+
 let meFilter = "";
 let meSort = "recent";
 
@@ -780,13 +795,8 @@ function mePage() {
     if (meSort === "year") {
       // Release order as a timeline: a line down the side with a dot per year,
       // that year's albums beside it, newest first.
-      const years = new Map();
-      for (const e of list) { const y = e.year || "Unknown"; years.set(y, [...(years.get(y) || []), e]); }
       grid.className = "log-timeline";
-      grid.replaceChildren(...[...years].map(([y, es]) =>
-        h("section", { class: "lt-year" },
-          h("div", { class: "lt-mark" }, h("span", { class: "lt-dot", "aria-hidden": "true" }), h("h3", null, y)),
-          h("div", { class: "album-grid" }, es.map(e => albumCard(e, { showReview: true }))))));
+      grid.replaceChildren(timeline(groupBy(list, e => e.year || "Year unknown"), es => h("div", { class: "album-grid" }, es.map(e => albumCard(e, { showReview: true })))));
     } else {
       grid.className = "album-grid";
       grid.replaceChildren(...list.map(e => albumCard(e, { showReview: true })));

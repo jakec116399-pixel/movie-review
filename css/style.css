@@ -881,12 +881,16 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
 .menu-item.on { color: var(--accent); font-weight: 600; }
 .menu-check { width: 1rem; text-align: center; color: var(--accent); }
 
-/* My listenography in release order: a timeline down the left. */
-.log-timeline { position: relative; padding-left: 1.75rem; }
-.log-timeline::before { content: ""; position: absolute; left: .45rem; top: .6rem; bottom: .5rem; width: 2px;
+/* Release order as a timeline (My listenography, artist pages, year charts):
+   a line down the left, a dot and heading per year or month. */
+.vtimeline { position: relative; padding-left: 1.75rem; }
+.vtimeline::before { content: ""; position: absolute; left: .45rem; top: .6rem; bottom: .5rem; width: 2px;
   background: linear-gradient(var(--accent), rgba(167, 139, 250, .15)); border-radius: 2px; }
-.lt-year { position: relative; padding-bottom: 1.75rem; }
-.lt-mark { display: flex; align-items: center; margin-bottom: .75rem; }
-.lt-mark h3 { margin: 0; font-size: 1.15rem; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
-.lt-dot { position: absolute; left: calc(-1.75rem + .45rem + 1px); transform: translateX(-50%); width: .85rem; height: .85rem;
-  border-radius: 50%; background: var(--bg, #0b0b0f); border: 2px solid var(--accent); box-shadow: 0 0 0 4px rgba(167, 139, 250, .12); }
+.vt-group { position: relative; padding-bottom: 1.75rem; }
+.vt-group:last-child { padding-bottom: 0; }
+.vt-mark { display: flex; align-items: center; margin-bottom: .75rem; }
+.vt-mark h3 { margin: 0; font-size: 1.15rem; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.vt-dot { position: absolute; left: calc(-1.75rem + .45rem + 1px); transform: translateX(-50%); width: .85rem; height: .85rem;
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 4px rgba(167, 139, 250, .12); }
+.year-timeline { margin-top: 1rem; }
+.year-timeline .year-list { margin-top: 0; }
