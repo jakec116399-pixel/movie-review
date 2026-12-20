@@ -577,7 +577,7 @@ const listSize = e => e.size || Number((e.name.match(/\b(\d{2,4})\b(?!\s*(?:–|
 const RETROSPECTIVE_YEARS = 10;
 // "all": every list the article names (accolades tables too); "major": only the
 // big lists in KNOWN_LISTS, which every album's article is equally likely to mention.
-const LIST_SCOPE = process.env.LIST_SCOPE || "all";
+const LIST_SCOPE = process.env.LIST_SCOPE || "major";
 function listEntryPoints(e, albumYear) {
   if (!e.year || e.year - albumYear < RETROSPECTIVE_YEARS) return 0;
   const size = listSize(e), rank = e.rank && e.rank <= Math.max(size, 1001) ? e.rank : size / 2;

@@ -50,7 +50,8 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab �
    scores, pulled toward a typical value when there are few), **popularity** 20% (chart peaks in
    eight big markets, each weighted by the square root of its share of world music sales) and
    **longevity** 40% (ListenBrainz listeners and long-term certified sales, averaged, plus
-   best-of lists, the Grammy Hall of Fame and the National Recording Registry when they lift it: only
+   the main best-of lists (Rolling Stone 500, NME 500, 1001 Albums, Time's All-TIME 100, Apple Music 100,
+   Pitchfork's decade lists), the Grammy Hall of Fame and the National Recording Registry when they lift it: only
    lists published 10+ years after release count, each worth 1/√(1 + rank ÷ years the list covers),
    unranked lists counting as their middle place, added up on a curve that flattens out; sales count less for albums under 18 years old and none under 3).
    Missing figures count as unknown, not zero. **Awards** (Grammys, Mercury and every other

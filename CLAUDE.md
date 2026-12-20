@@ -24,7 +24,7 @@ It's a place where people come to:
   markets weighted by music-market size) and longevity 40 (ListenBrainz listeners + certified sales).
   Awards (all of them, Grammys included) only break near-ties (within 2%); no award adds points.
   Best-of lists (from articles' text and Accolades tables), Hall of Fame and Registry feed longevity, only
-  when they lift it and only lists from 10+ years after release (LIST_SCOPE=all|major in build-charts.js). Year-end chart
+  when they lift it and only lists from 10+ years after release (main lists only by default: LIST_SCOPE=major|all in build-charts.js). Year-end chart
   positions are collected (`yearEnd`) but not scored: only ~40% of articles have them.
 - **Learning is part of loving.** About panels and honours spark curiosity, not show off.
 - **Show, don't tell.** No instructions on the page: no "Try it", "How it works", "Step 1", "Click
