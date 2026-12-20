@@ -769,6 +769,24 @@ function timeline(groups, body) {
       body(items))));
 }
 
+// Prompts for the Thoughts box, one picked at random each time it shows, to
+// give people an idea of what to write.
+const THOUGHT_PROMPTS = [
+  t => `What does ${t} mean to you?`,
+  t => `Where were you when you first heard ${t}?`,
+  () => "Which track got you, and why?",
+  () => "Who would you play this to first?",
+  () => "What does it sound like to you? A place, a season, a time of day?",
+  () => "Did it grow on you, or hit you straight away?",
+  () => "What would you tell someone who's never heard it?",
+  () => "Is there a lyric that stuck with you?",
+  () => "What does it remind you of?",
+  () => "Front to back, or a few favourites?",
+  () => "How did you find it?",
+  () => "Has it changed for you over the years?",
+];
+const thoughtPrompt = title => THOUGHT_PROMPTS[Math.floor(Math.random() * THOUGHT_PROMPTS.length)](title || "this album");
+
 let meFilter = "";
 let meSort = "recent";
 
@@ -851,7 +869,7 @@ function notesSection(album, entry) {
       sort,
       h("a", { href: "#/people", class: "notes-board" }, "Top contributors →")),
     h("form", { class: "note-compose", onsubmit: e => e.preventDefault() },
-      h("textarea", { rows: 3, placeholder: `What does ${album.title} mean to you?`, "aria-label": "Your thoughts", disabled: true }),
+      h("textarea", { rows: 3, placeholder: thoughtPrompt(album.title), "aria-label": "Your thoughts", disabled: true }),
       h("div", { class: "note-compose-foot" },
         h("span", { class: "soon-stamp" }, "Opening soon"),
         h("button", { type: "submit", class: "btn small", disabled: true }, "Post"))),
@@ -920,6 +938,7 @@ function openLog(album) {
   paintHearts(chosenHearts());
   logForm.starred.checked = !!entry?.starred;
   logForm.review.value = entry?.review || "";
+  logForm.review.placeholder = thoughtPrompt(album.title);
   document.getElementById("log-remove").hidden = !entry;
   dialog.showModal();
 }
