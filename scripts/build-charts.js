@@ -48,7 +48,8 @@ const artistCapFor = n => (n <= 40 ? 2 : 3);
 // How much each dimension counts for albums old enough to have built up
 // best-of lists and long-term sales (sums to 1).
 // Three parts: critics, popularity at the time (chart peaks) and longevity
-// (ListenBrainz listeners and long-term certified sales, averaged).
+// (ListenBrainz listeners and long-term certified sales, averaged, plus
+// best-of lists from 10+ years after release when they lift it).
 // Awards don't count in the score: they only settle near-ties (TIEBREAK).
 const WEIGHTS = { critics: 0.40, popularity: 0.20, longevity: 0.40,
   ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.4}' to experiment
@@ -434,6 +435,163 @@ function honorsFromWikitext(text) {
   return ARTICLE_HONORS.filter(([re]) => re.test(prose)).map(([, label, kind]) => ({ label, kind }));
 }
 
+// ---------- 4c2. Best-of lists for longevity ----------
+// Every best-of list the album's article names, with its year and rank:
+// from "Accolades"/"Rankings" tables, and from sentences about the big lists
+// (Rolling Stone 500, 1001 Albums, NME 500, Pitchfork's decade lists, Time's
+// All-TIME 100, Apple Music 100). Returns [{ name, year, rank|null, size, span }].
+
+// Rows of a wikitable as arrays of cell text, carrying "rowspan" cells down.
+function wikiTableRows(table) {
+  const rows = [], carry = [];
+  for (const raw of table.split(/\n\|-[^\n]*/).slice(1)) {
+    const cells = [];
+    for (let c of raw.replace(/^\s*\n/, "").split(/\n[|!]|\|\||!!/)) {
+      c = c.replace(/^[|!]/, "");
+      if (!c.trim() && !cells.length) continue;
+      const span = c.match(/^\s*(?:[a-z-]+="?[^|"]*"?\s*)*rowspan="?(\d+)"?[^|]*\|(?!\|)/i);
+      const attrs = c.match(/^\s*(?:(?:scope|style|class|align|rowspan|colspan|data-sort-value)="?[^|"]*"?\s*)+\|(?!\|)/i);
+      const text = cleanWiki((attrs ? c.slice(attrs[0].length) : c).replace(/\{\{[^{}]*\}\}/g, " ")).replace(/\s+/g, " ").trim();
+      cells.push({ text, span: span ? Number(span[1]) : 1 });
+    }
+    const row = [];
+    let i = 0;
+    for (let col = 0; i < cells.length || carry[col]?.left > 0; col++) {
+      if (carry[col]?.left > 0) { row.push(carry[col].text); carry[col].left--; continue; }
+      const cell = cells[i++];
+      if (!cell) break;
+      row.push(cell.text);
+      if (cell.span > 1) carry[col] = { text: cell.text, left: cell.span - 1 };
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+
+const ORDINALS = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10,
+  eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20 };
+const ranksIn = s => [...s.matchAll(/\b(?:number|no\.?|#)\s*(\d{1,4})\b|\b(\d{1,4})(?:st|nd|rd|th)\b|\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth)\b(?! (?:edition|time|album|studio|single))/gi)]
+  .map(m => ({ at: m.index, rank: Number(m[1] || m[2]) || ORDINALS[(m[3] || "").toLowerCase()] })).filter(x => x.rank >= 1 && x.rank <= 1001);
+const yearsIn = s => [...s.matchAll(/\b(19[5-9]\d|20[0-3]\d)\b/g)].map(m => ({ at: m.index, year: Number(m[1]) }));
+
+// The big lists, found in the article's sentences.
+const KNOWN_LISTS = [
+  { name: "NME's 500 Greatest Albums of All Time", re: /NME[^.]{0,150}(500 )?greatest albums of all time|greatest albums of all time[^.]{0,80}NME/i, size: 500, year: 2013 },
+  { name: "Rolling Stone's 500 Greatest Albums of All Time", re: /500 Greatest Albums of All Time/i, not: /NME|Rock Hard|Metal|Spin/i, size: 500, editions: [2003, 2012, 2020] },
+  { name: "1001 Albums You Must Hear Before You Die", re: /1001 Albums You Must Hear/i, size: 1001, year: 2005, unranked: true },
+  { name: "Time's All-TIME 100 Albums", re: /All-?TIME 100 Albums|Time'?s? (list of the )?100 (best|greatest) albums/i, size: 100, year: 2006, unranked: true },
+  { name: "Apple Music 100 Best Albums", re: /Apple Music'?s? 100 Best Albums/i, size: 100, year: 2024 },
+  { name: "Pitchfork's best albums of the decade", re: /Pitchfork[^.]{0,150}(albums of the (?:19|20)?\d0s|of the decade)/i, size: 200, decade: true },
+];
+
+function proseSentences(text) {
+  const prose = cleanWiki(text.replace(/\{\{[^{}]*\}\}/g, " ").replace(/\{\|[\s\S]*?\n\|\}/g, " "));
+  return prose.split(/(?<=[.!?]["”']?)\s+(?=[A-Z"'(])/);
+}
+
+function listsFromWikitext(text, albumYear) {
+  const out = [];
+  const add = e => { if (e.year && e.year - albumYear >= 0) out.push(e); };
+  // 1. Accolades / Rankings tables: a "Year" column and a "Rank" column.
+  for (const [heading, body] of sections(text)) {
+    if (!/accolade|ranking|list|legacy|reception|recognition|critic/i.test(heading)) continue;
+    for (const table of body.match(/\{\|[\s\S]*?\n\|\}/g) || []) {
+      // Column names: the first block of "!" header cells (not row headers).
+      const headBlock = table.split(/\n\|-[^\n]*/).find(b => /^\s*!(?!\s*scope="?row)/m.test(b) && !/^\s*\|(?!\+)/m.test(b)) || "";
+      const head = headBlock.split(/\n!|!!/).slice(1).map(h => cleanWiki(h.replace(/^\s*(?:(?:scope|style|class|rowspan|colspan)="?[^|"]*"?\s*)*\|(?!\|)/i, "").replace(/\{\{[^{}]*\}\}/g, "")).trim().toLowerCase());
+      const yi = head.findIndex(h => /^year|date/.test(h)), ri = head.findIndex(h => /rank|position|place/.test(h));
+      const ni = head.findIndex(h => /accolade|list|title|award/.test(h)), pi = head.findIndex(h => /publication|source|publisher|critic|magazine/.test(h));
+      if (yi < 0 || ri < 0 || ni < 0) continue;
+      for (const row of wikiTableRows(table)) {
+        if (row.length < head.length - 1) continue;
+        const name = `${pi >= 0 ? row[pi] + ": " : ""}${row[ni] || ""}`.replace(/["“”]/g, "").trim();
+        const year = Number((row[yi] || "").match(/(19|20)\d\d/)?.[0]);
+        const rank = Number((row[ri] || "").match(/^\D{0,3}(\d{1,4})/)?.[1]) || null;
+        if (name.length > 3) add({ name, year, rank });
+      }
+    }
+  }
+  // 2. Sentences about the big lists.
+  for (const s of proseSentences(text)) {
+    for (const L of KNOWN_LISTS) {
+      if (!L.re.test(s) || (L.not && L.not.test(s.replace(L.re, "")) && !/Rolling Stone/i.test(s))) continue;
+      const ranks = L.unranked ? [] : ranksIn(s.replace(/\b(?:500|1001|100|200|150|250)\b(?=\s+(?:greatest|best|albums))/gi, "")).map(x => x.rank);
+      if (L.editions) {
+        // Each edition year takes the rank said just after "In 2003, …", else
+        // the last rank before it ("ranked 17 …, keeping it in the 2012 list").
+        const rk = ranksIn(s.replace(/\b(?:500|100)\b(?=\s+(?:greatest|best|albums))/gi, m => " ".repeat(m.length)));
+        const yrs = yearsIn(s).filter(x => L.editions.includes(x.year === 2023 ? 2020 : x.year));
+        const found = new Map();
+        for (const y of yrs) {
+          const year = y.year === 2023 ? 2020 : y.year;
+          const before = rk.filter(r => r.at < y.at).pop(), after = rk.find(r => r.at > y.at);
+          const forward = /\bin\s*$/i.test(s.slice(Math.max(0, y.at - 4), y.at));
+          const r = (forward ? after || before : before || after)?.rank || null;
+          if (!found.has(year)) found.set(year, r);
+        }
+        if (rk.length && (!yrs.length || rk[0].at < yrs[0].at) && !found.has(2003)) found.set(2003, rk[0].rank);
+        if (!found.size) found.set(2003, null);
+        for (const [year, rank] of found) add({ name: L.name, year, rank, size: L.size });
+      } else if (L.decade) {
+        const d = s.match(/albums of the ((?:19|20)?(\d)0s)/i);
+        const decade = d ? (d[1].length === 5 ? Number(d[1].slice(0, 4)) : (Number(d[2]) >= 5 ? 1900 : 2000) + Number(d[2]) * 10) : Math.floor(albumYear / 10) * 10;
+        const year = Number(yearsIn(s).map(x => x.year).find(y => y >= decade + 10)) || decade + 13;
+        add({ name: L.name.replace("the decade", `the ${decade}s`), year, rank: ranks[0] || null, size: L.size, span: 10 });
+      } else {
+        const year = Number(yearsIn(s).map(x => x.year).find(y => y >= L.year - 1)) || L.year;
+        add({ name: L.name, year, rank: L.unranked ? null : ranks[0] || null, size: L.size });
+      }
+    }
+  }
+  // Known lists get one name however they're written ("Rolling Stone: The 500
+  // Greatest Albums of All Time" in a table = the prose mention); one entry per
+  // list and year, keeping the best rank.
+  for (const e of out) {
+    const L = KNOWN_LISTS.find(L => L.re.test(e.name) && !(L.not && L.not.test(e.name.replace(L.re, "")) && !/Rolling Stone/i.test(e.name)));
+    if (L) { e.major = true; e.size = L.size; if (!L.decade) e.name = L.name; else e.span = e.span || 10; }
+  }
+  const best = new Map();
+  for (const e of out) {
+    const key = `${e.name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()}|${e.year}`;
+    const was = best.get(key);
+    if (!was || (e.rank && (!was.rank || e.rank < was.rank))) best.set(key, e);
+  }
+  return [...best.values()];
+}
+
+// How many years of music a list covers, from its name.
+function listSpan(e) {
+  if (e.span) return e.span;
+  const n = e.name.toLowerCase();
+  if (/\b(19|20)?\d0s\b|decade|fifties|sixties|seventies|eighties|nineties|noughties|aughts|two.?thousands/.test(n)) return 10;
+  const past = n.match(/(?:past|last) (\d+) years/); if (past) return Number(past[1]);
+  const since = n.match(/since ((?:19|20)\d\d)/); if (since) return Math.max(1, e.year - Number(since[1]));
+  if (/of (?:the year|(?:19|20)\d\d\b)|year.?end|best albums of (19|20)\d\d/.test(n)) return 1;
+  return Math.max(10, e.year - 1950); // all-time
+}
+const listSize = e => e.size || Number((e.name.match(/\b(\d{2,4})\b(?!\s*(?:–|-)\s*\d)/) || [])[1]) || 100;
+
+// Points for one list: 1 / sqrt(1 + rank per year), where rank per year is
+// the rank divided by the years the list covers (unranked = the middle).
+// Only lists from 10+ years after the album count: hindsight, not hype.
+const RETROSPECTIVE_YEARS = 10;
+// "all": every list the article names (accolades tables too); "major": only the
+// big lists in KNOWN_LISTS, which every album's article is equally likely to mention.
+const LIST_SCOPE = process.env.LIST_SCOPE || "all";
+function listEntryPoints(e, albumYear) {
+  if (!e.year || e.year - albumYear < RETROSPECTIVE_YEARS) return 0;
+  const size = listSize(e), rank = e.rank && e.rank <= Math.max(size, 1001) ? e.rank : size / 2;
+  return 1 / Math.sqrt(1 + rank / listSpan(e));
+}
+// All lists together on a 0–1 curve that flattens out.
+// The National Recording Registry (10+ years after release) and the Grammy
+// Hall of Fame (25+ years) are hindsight honours too: they count like a list
+// entry near the top.
+const HINDSIGHT_HONOURS = { registry: 1, "hall-of-fame": 0.9 };
+const listLongevity = a => 1 - Math.exp(-(
+  (a.listEntries || []).filter(e => LIST_SCOPE === "all" || e.major).reduce((t, e) => t + listEntryPoints(e, a.year), 0)
+  + (a.honors || []).reduce((t, h) => t + (HINDSIGHT_HONOURS[h.kind] || 0), 0)) / 1.5);
+
 // ---------- 4c. Wikipedia: chart peaks and sales certifications ----------
 // Album articles have a "Charts" section ({{Album chart|Billboard200|1}} or a
 // plain table row "US Billboard 200 | 1") and a "Certifications" table
@@ -601,6 +759,8 @@ async function addWikipediaAcclaim(list) {
       if (Object.keys(yearEnd).length) a.yearEnd = yearEnd;
       const certUnits = certUnitsFromWikitext(text);
       if (certUnits) { withCerts++; a.certUnits = certUnits; }
+      const listEntries = listsFromWikitext(text, a.year);
+      if (listEntries.length) a.listEntries = listEntries;
       const honors = honorsFromWikitext(text);
       if (honors.length) withLists++;
       a.honors = a.honors || [];
@@ -709,7 +869,13 @@ function scoreYear(list, year) {
     if (hasListenbrainz) xs.push([1, pct.listenbrainz(listenbrainz(a))]);
     if (salesUnits(a) && salesShare) xs.push([salesShare, pct.sales(salesUnits(a))]);
     const w = xs.reduce((t, [x]) => t + x, 0);
-    return w ? xs.reduce((t, [x, v]) => t + x * v, 0) / w : null;
+    const base = w ? xs.reduce((t, [x, v]) => t + x * v, 0) / w : null;
+    // Best-of lists from 10+ years later join in only when they lift the album:
+    // most albums are on none, and that's no mark against them.
+    const lists = listLongevity(a);
+    if (!lists) return base;
+    const withLists = (xs.reduce((t, [x, v]) => t + x * v, 0) + lists) / (w + 1);
+    return base == null ? lists : Math.max(base, withLists);
   };
   rankBy(list, "popularity", a => popularity(a) || null);
   rankBy(list, "critics", a => (a.criticCount ? critVal(a) : null));
@@ -724,7 +890,7 @@ function scoreYear(list, year) {
       popularity: pct.popularity(popularity(a)),
       critics: pct.critics(critVal(a), false),
       ...(lon != null ? { longevity: lon } : {}),
-      lists: pct.lists(listPoints(a)), // shown, not weighted: the tiebreaker
+      lists: listLongevity(a), // 0–1, part of longevity (only when it lifts it)
     };
     a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * (a.parts[k] || 0), 0));
   }
@@ -953,4 +1119,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(err => { console.error(err.stack || err.message); process.exit(1); });
-module.exports = { sections, templates, templateParams, cleanWiki, reviewsFromWikitext, certUnitsFromWikitext, chartsFromWikitext, yearEndFromWikitext, marketOf, scoreYear, listPoints };
+module.exports = { wikiTableRows, listsFromWikitext, listEntryPoints, listLongevity, listSpan, sections, templates, templateParams, cleanWiki, reviewsFromWikitext, certUnitsFromWikitext, chartsFromWikitext, yearEndFromWikitext, marketOf, scoreYear, listPoints };

@@ -83,7 +83,7 @@ the rank as a badge.
   among that year's candidates. `critics` is out of 10. `charts.peaks` are peak positions in the
   big markets; `sales` is roughly how many units the album's certifications stand for. `parts` are
   the album's percentiles (0–100) in each dimension; the score is built from all but `lists`, which
-  only breaks near-ties. `longevity` combines ListenBrainz listeners and certified `sales`; it is missing when
+  is the 0–100 best-of-list score that feeds longevity. `longevity` combines ListenBrainz listeners and certified `sales`; it is missing when
   neither is known. `charts.yearEnd` (when present) is `{ market: { year: position } }` from year-end charts.
 - `honors` may be empty. `kind` is one of `award`, `nomination`, `registry`, `hall-of-fame`, `list`,
   `certification`.
