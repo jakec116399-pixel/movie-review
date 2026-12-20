@@ -46,16 +46,18 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab �
    Rolling Stone, Pitchfork, Christgau, Metacritic…) and the best-of lists and honours it mentions
    (Rolling Stone's 500 Greatest Albums, 1001 Albums You Must Hear, Grammy Hall of Fame, National
    Recording Registry…).
-4. Each album gets a percentile (0–100) within its year in four dimensions: **popularity** (chart
-   peaks in the US, UK and six other big markets, from the Wikipedia article's chart table),
-   **critics** (review scores, pulled toward a typical value when there are few), **best-of lists**
-   (plus Grammy Hall of Fame and National Recording Registry) and **long-term sales** (units the
-   album's certifications stand for). For albums 18+ years old they count 25/40/25/10; lists and
-   sales fade out for newer albums (none at 3 years old), their share going to popularity and
-   critics. Grammys add up to 5 bonus points (other awards are shown, not scored). Percentiles are taken against everyone near the top of
-   any dimension that year. One artist can take at most 2–3 places per list. An album appears in
-   every genre it belongs to. Compilations, live albums, soundtracks and Christmas albums are left
-   out.
+4. Each album gets a percentile (0–100) within its year in four dimensions: **critics** (review
+   scores, pulled toward a typical value when there are few), **popularity** (chart peaks in eight
+   big markets, each weighted by the square root of its share of world music sales), **still loved
+   today** (English Wikipedia page views over the past 12 months, averaged with Last.fm listeners
+   when a `LASTFM_API_KEY` is set) and **long-term sales** (units the album's certifications stand
+   for). For albums 18+ years old they count 40/20/25/15; sales fade out for newer albums (none at
+   3 years old), their share going to the others. **Best-of lists** (plus Grammy Hall of Fame and
+   National Recording Registry) don't count in the score: they only order albums within 2% of each
+   other. Grammys add up to 5 bonus points (other awards are shown, not scored). Percentiles are
+   taken against everyone near the top of any dimension that year. One artist can take at most 2–3
+   places per list. An album appears in every genre it belongs to. Compilations, live albums,
+   soundtracks and Christmas albums are left out.
 
 The numbers collected for each year's strongest albums are saved in `sources/metrics/`, so the
 weighting can be changed and the charts re-ranked in seconds without downloading anything:

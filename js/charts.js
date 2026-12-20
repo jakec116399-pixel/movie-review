@@ -107,6 +107,8 @@ function scoreBreakdown(album) {
   if (m.charts?.peaks) parts.push(`Peaked ${Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).slice(0, 4).map(([k, v]) => `#${v} ${k}`).join(", ")}${rank(m.charts)}`);
   if (m.critics?.value != null) parts.push(`Critics ${m.critics.value.toFixed(1)}/10${m.critics.count ? ` from ${plural(m.critics.count, "review")}` : ""}${rank(m.critics)}`);
   if (m.sales?.value != null) parts.push(`Certified sales ~${compact(m.sales.value)}${rank(m.sales)}`);
+  if (m.today?.pageviews) parts.push(`${compact(m.today.pageviews)} Wikipedia views this past year`);
+  if (m.today?.lastfm) parts.push(`${compact(m.today.lastfm)} Last.fm listeners`);
   if (m.lists?.value != null) parts.push(`Awards & recognition${rank(m.lists)}`);
   if (m.awards?.bonus) parts.push(`Awards +${m.awards.bonus}`);
   return parts;
@@ -324,7 +326,7 @@ function genrePicker(tl, filter, apply) {
 function chartNote(tl) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
   return h("p", { class: "muted chart-note" },
-    "Ranked by chart peaks, critic reviews, best-of lists (with the Hall of Fame and National Recording Registry) and certified sales, plus a bonus for Grammys. Lists and sales count less for recent years, which haven't had time to earn them. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 15 seconds of its best-known track, or Spotify to open it there. ",
+    "Ranked by critic reviews, chart peaks, how much an album is still read about and played today, and certified sales, plus a bonus for Grammys. Best-of lists (with the Hall of Fame and National Recording Registry) settle near-ties. Sales count less for recent years, which haven't had time to earn them. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 15 seconds of its best-known track, or Spotify to open it there. ",
     `Updated ${updated}.`);
 }
 
@@ -585,6 +587,9 @@ function albumChartSection(album, year, rank, topN) {
   const dims = [
     ["Popularity", parts.popularity, peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets"],
     ["Critics", parts.critics, m.critics ? `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}` : "No reviews found (counted as average)"],
+    ...(parts.today != null ? [["Still loved today", parts.today, m.today
+      ? [m.today.pageviews && `${compact(m.today.pageviews)} Wikipedia views this past year`, m.today.lastfm && `${compact(m.today.lastfm)} Last.fm listeners`].filter(Boolean).join(" · ")
+      : "Hardly read about or played now"]] : []),
     ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : "No certifications found (not counted)"],
     ["Awards & recognition", parts.lists, m.lists ? "Best-of lists, Halls of Fame and the National Recording Registry" : "Not on any best-of lists or honour rolls yet"],
   ];

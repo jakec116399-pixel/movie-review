@@ -73,7 +73,8 @@ the rank as a badge.
     "lists":    { "value": 21, "rank": 1 },
     "sales":    { "value": 32000000, "rank": 1 },
     "awards":   { "bonus": 5 },
-    "parts":    { "popularity": 100, "critics": 97, "lists": 100, "sales": 100 }
+    "today":    { "pageviews": 639359, "pageviewsRank": 1, "lastfm": 3500000, "lastfmRank": 1 },
+    "parts":    { "popularity": 100, "critics": 97, "sales": 100, "today": 100, "lists": 100 }
   }
 }
 ```
@@ -82,7 +83,9 @@ the rank as a badge.
 - Every `metrics` entry is optional (missing = no data). `rank` is the album's rank for that metric
   among that year's candidates. `critics` is out of 10. `charts.peaks` are peak positions in the
   big markets; `sales` is roughly how many units the album's certifications stand for. `parts` are
-  the album's percentiles (0–100) in each dimension, which the score is built from.
+  the album's percentiles (0–100) in each dimension; the score is built from all but `lists`, which
+  only breaks near-ties. `today` is English Wikipedia page views over the past 12 months and Last.fm
+  listeners. `charts.yearEnd` (when present) is `{ market: { year: position } }` from year-end charts.
 - `honors` may be empty. `kind` is one of `award`, `nomination`, `registry`, `hall-of-fame`, `list`,
   `certification`.
 

@@ -47,12 +47,16 @@ const artistCapFor = n => (n <= 40 ? 2 : 3);
 
 // How much each dimension counts for albums old enough to have built up
 // best-of lists and long-term sales (sums to 1). Grammys are a bonus on top.
-const WEIGHTS = { popularity: 0.25, critics: 0.40, lists: 0.25, sales: 0.10,
+// "today" is how much the album is still read about and played now.
+// Best-of lists don't count in the score: they only settle near-ties (TIEBREAK).
+const WEIGHTS = { critics: 0.40, popularity: 0.20, today: 0.25, sales: 0.15,
   ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.4}' to experiment
 const AWARD_BONUS = 5;          // points on top of the 0–100 score, at most
-// Longevity (lists + sales) fades in with age: none for albums up to 3 years
-// old, full weight from 18 years. The weight it gives up is split between
-// popularity and critics.
+// Albums within this share of each other's score are ordered by their
+// best-of lists, Hall of Fame and Registry entries instead.
+const TIEBREAK = 0.02;
+// Long-term sales fade in with age: none for albums up to 3 years old, full
+// weight from 18 years. The weight it gives up is shared by the other parts.
 const longevityShare = age => Math.max(0, Math.min(1, (age - 3) / 15));
 
 const SAMPLE_YEARS = process.env.YEARS ? new Set(process.env.YEARS.split(",").map(s => Number(s.trim()))) : null;
@@ -436,7 +440,12 @@ function honorsFromWikitext(text) {
 // Only the big markets count, so an article that lists 30 countries doesn't
 // beat one that lists the US and UK.
 
-const MARKETS = { US: 3, UK: 2, Canada: 1, Australia: 1, Germany: 1, France: 1, Japan: 1, Netherlands: 1 };
+// Each market counts by the size of its recorded-music market (rough shares of
+// world revenue, IFPI), square-rooted so the US doesn't drown out the rest:
+// US ≈39%, Japan ≈9.5%, UK ≈7.5%, Germany ≈6.5%, France ≈3.6%, Canada ≈2.4%,
+// Australia ≈2%, Netherlands ≈1%.
+const MARKET_SHARE = { US: 39, Japan: 9.5, UK: 7.5, Germany: 6.5, France: 3.6, Canada: 2.4, Australia: 2, Netherlands: 1 };
+const MARKETS = Object.fromEntries(Object.entries(MARKET_SHARE).map(([k, v]) => [k, Math.round(Math.sqrt(v) * 10) / 10]));
 const NOT_MAIN_CHART = /single|hot 100|songs|r ?& ?b|randb|soul|country|jazz|catalog|independent|indie|heatseeker|latin|rock|rap|hip.?hop|dance|vinyl|digital|download|stream|compilation|year|christian|gospel|soundtrack|holiday|tastemaker|alternative|americana|folk|blues|classical|new ?age|reggae|world|comedy|cast|kids|physical|budget|mid.?price|regional|club|tropical|electronic|metal/i;
 function marketOf(label) {
   const s = label.toLowerCase();
@@ -503,6 +512,32 @@ function chartsFromWikitext(text) {
   return peaks;
 }
 
+// Year-end charts: where the album finished in a whole year's chart, which
+// rewards staying power rather than one big week. Tables carry their year in
+// a "Chart (1991)" header, and one section often covers several years.
+// Returns { market: { year: position } }.
+function yearEndFromWikitext(text) {
+  const out = {};
+  for (const [heading, body] of sections(text)) {
+    if (!/year.?end|end.of.(the.)?year|annual/i.test(heading) || /decade|all.?time|single|song/i.test(heading)) continue;
+    let year = null;
+    for (const row of body.replace(/\{\{\s*album ?chart[\s\S]*?\}\}/gi, "").split(/\n\|-[^\n]*|\n\{\|[^\n]*/)) {
+      const y = row.match(/chart\s*\((?:\[\[[^\]|]*\|)?((?:19|20)\d\d)/i);
+      if (y) { year = Number(y[1]); continue; }
+      if (!year) continue;
+      const cells = row.split(/\n[|!]|\|\||!!/).map(c => c.trim()).filter(Boolean);
+      if (cells.length < 2) continue;
+      const label = cleanWiki(cells[0].replace(/^[^|\[{]*=\s*"[^"]*"\s*\|/, "").replace(/\{\{[^{}]*\}\}/g, " ")).replace(/year.?end/ig, " ");
+      const market = /[a-z]/i.test(label) && marketOf(label);
+      const pos = market && cells.slice(1).map(peakNumber).find(n => n != null);
+      if (!pos) continue;
+      out[market] = out[market] || {};
+      if (!out[market][year] || pos < out[market][year]) out[market][year] = pos;
+    }
+  }
+  return out;
+}
+
 // Rough units per certification level (album, platinum), by country.
 const PLATINUM_UNITS = [
   [/united states|^us$|usa/, 1e6], [/united kingdom|^uk$|britain/, 3e5], [/canada/, 8e4], [/australia/, 7e4],
@@ -556,6 +591,8 @@ async function addWikipediaAcclaim(list) {
       if (reviews.length) { withReviews++; addReviews(a, reviews); }
       const peaks = chartsFromWikitext(text);
       if (Object.keys(peaks).length) { withCharts++; a.charts = peaks; }
+      const yearEnd = yearEndFromWikitext(text);
+      if (Object.keys(yearEnd).length) a.yearEnd = yearEnd;
       const certUnits = certUnitsFromWikitext(text);
       if (certUnits) { withCerts++; a.certUnits = certUnits; }
       const honors = honorsFromWikitext(text);
@@ -568,6 +605,57 @@ async function addWikipediaAcclaim(list) {
   }
   console.error(`Wikipedia: ${titles.length} articles read, ${withReviews} with review scores, ${withLists} naming best-of lists or honours, ` +
     `${withCharts} with chart peaks, ${withCerts} with certifications`);
+}
+
+// ---------- 4d. Still loved today: Wikipedia page views and Last.fm ----------
+
+// English Wikipedia page views over the last 12 full months.
+async function addPageviews(list) {
+  const end = new Date(); end.setUTCDate(1); end.setUTCDate(0); // last day of last month
+  const start = new Date(Date.UTC(end.getUTCFullYear() - 1, end.getUTCMonth() + 1, 1));
+  const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, "");
+  const items = list.filter(a => a.wikipedia);
+  let done = 0, found = 0;
+  await pool(items, 4, async a => {
+    const title = a.wikipedia.split("/wiki/")[1] || "";
+    try {
+      const res = await request(`https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(decodeURIComponent(title))}/monthly/${ymd(start)}/${ymd(end)}`, { headers: {} }, "Wikipedia page views");
+      a.pageviews = ((await res.json()).items || []).reduce((t, x) => t + (x.views || 0), 0);
+      if (a.pageviews) found++;
+    } catch { a.pageviews = 0; } // no views recorded (404) or a lasting error
+    if (++done % 5000 === 0) console.error(`…page views: ${done} of ${items.length}`);
+  });
+  console.error(`Wikipedia page views: ${found} of ${items.length} articles`);
+}
+
+// Last.fm listeners and plays (needs LASTFM_API_KEY; skipped without one).
+// Last.fm asks for at most 5 requests a second. Values are kept for 180 days.
+async function addLastfm(byYear) {
+  const key = process.env.LASTFM_API_KEY;
+  if (!key) { console.error("Last.fm: no LASTFM_API_KEY, skipped"); return; }
+  const fresh = a => a.lastfmAt && Date.now() - Date.parse(a.lastfmAt) < 180 * 864e5;
+  const items = [];
+  for (const list of byYear.values()) {
+    const top = new Set([...list].sort((x, y) => prelim(y) - prelim(x)).slice(0, 200));
+    items.push(...list.filter(a => (a.wikipedia || top.has(a)) && !fresh(a)));
+  }
+  let done = 0, found = 0;
+  for (const a of items) {
+    const started = Date.now();
+    try {
+      const res = await request("https://ws.audioscrobbler.com/2.0/?" + new URLSearchParams({
+        method: "album.getinfo", artist: a.artist, album: a.title, autocorrect: "1", api_key: key, format: "json",
+      }), { headers: {} }, "Last.fm");
+      const info = (await res.json()).album;
+      a.lastfmListeners = Number(info?.listeners) || 0;
+      a.lastfmPlays = Number(info?.playcount) || 0;
+      if (a.lastfmListeners) found++;
+    } catch { a.lastfmListeners = a.lastfmListeners || 0; }
+    a.lastfmAt = new Date().toISOString();
+    if (++done % 5000 === 0) console.error(`…Last.fm: ${done} of ${items.length}`);
+    await sleep(Math.max(0, 220 - (Date.now() - started)));
+  }
+  console.error(`Last.fm: ${found} of ${items.length} albums found`);
 }
 
 // ---------- 5. Score ----------
@@ -587,7 +675,7 @@ const awardBonus = a => Math.min(AWARD_BONUS, (a.honors || []).filter(h => SCORI
   t + (h.kind === "award" ? (MAJOR_AWARD.test(h.label) ? 5 : 3) : h.kind === "nomination" ? 1 : 0), 0));
 
 // Chart success: each big market's peak counts 1/sqrt(peak) (#1 = 1, #4 = 0.5,
-// #25 = 0.2), weighted by market size.
+// #25 = 0.2), weighted by market size (MARKETS).
 const popularity = a => Object.entries(a.charts || {}).reduce((t, [m, peak]) => t + (MARKETS[m] || 0) / Math.sqrt(peak), 0);
 
 // Long-term sales: certified units from Wikipedia, else Wikidata's figures.
@@ -624,6 +712,9 @@ function percentile(refValues) {
 // Each year's albums are ranked against a reference group: everyone near the
 // top of any one dimension (top 100 for charts, top 100 for critics, every
 // album on a best-of list or with an award), padded to 3× the list size.
+const views = a => a.pageviews || 0;
+const lastfm = a => a.lastfmListeners || 0;
+
 function referenceGroup(list, n) {
   const top = (f, k) => list.filter(a => f(a) > 0).sort((x, y) => f(y) - f(x)).slice(0, k);
   const ref = new Set([
@@ -638,10 +729,19 @@ function referenceGroup(list, n) {
   return [...ref];
 }
 
-function weightsFor(year) {
+// Shares a weight that doesn't apply out over the others, in proportion.
+const without = (w, key) => {
+  const rest = 1 - w[key];
+  return Object.fromEntries(Object.entries(w).map(([k, x]) => [k, k === key ? 0 : x / rest]));
+};
+
+function weightsFor(year, hasToday = true) {
   const f = longevityShare(LAST_YEAR - year);
-  const spare = (WEIGHTS.lists + WEIGHTS.sales) * (1 - f) / 2;
-  return { popularity: WEIGHTS.popularity + spare, critics: WEIGHTS.critics + spare, lists: WEIGHTS.lists * f, sales: WEIGHTS.sales * f };
+  let w = { ...WEIGHTS, sales: WEIGHTS.sales * f };
+  const spare = WEIGHTS.sales * (1 - f), others = 1 - WEIGHTS.sales;
+  for (const k of ["critics", "popularity", "today"]) w[k] += spare * WEIGHTS[k] / others;
+  if (!hasToday) w = without(w, "today"); // saved data from before page views were collected
+  return w;
 }
 
 function scoreYear(list, year) {
@@ -652,31 +752,48 @@ function scoreYear(list, year) {
     critics: percentile(ref.map(critVal)),
     lists: percentile(ref.map(listPoints)),
     sales: percentile(ref.map(salesUnits)),
+    views: percentile(ref.map(views)),
+    lastfm: percentile(ref.map(lastfm)),
+  };
+  const hasViews = list.some(a => views(a) > 0), hasLastfm = list.some(a => lastfm(a) > 0);
+  // Still loved today: page views and Last.fm listeners, averaged when both exist.
+  const today = a => {
+    const xs = [hasViews && pct.views(views(a)), hasLastfm && pct.lastfm(lastfm(a))].filter(x => x !== false);
+    return xs.length ? xs.reduce((t, x) => t + x, 0) / xs.length : 0;
   };
   rankBy(list, "popularity", a => popularity(a) || null);
   rankBy(list, "critics", a => (a.criticCount ? critVal(a) : null));
   rankBy(list, "lists", a => listPoints(a) || null);
   rankBy(list, "sales", a => salesUnits(a) || null);
-  const base = weightsFor(year);
+  rankBy(list, "views", a => views(a) || null);
+  rankBy(list, "lastfm", a => lastfm(a) || null);
+  const base = weightsFor(year, hasViews || hasLastfm);
   for (const a of list) {
     // No certifications found usually means the article doesn't list them,
     // not that nothing sold, so missing sales is "unknown": its weight is
     // shared out over the other dimensions instead of scoring 0.
     let w = base;
-    if (!salesUnits(a) && base.sales) {
-      const rest = 1 - base.sales;
-      w = { popularity: base.popularity / rest, critics: base.critics / rest, lists: base.lists / rest, sales: 0 };
-    }
+    if (!salesUnits(a) && base.sales) w = without(base, "sales");
     a.parts = {
       popularity: pct.popularity(popularity(a)),
       critics: pct.critics(critVal(a), false),
-      lists: pct.lists(listPoints(a)),
       sales: pct.sales(salesUnits(a)),
+      ...(base.today ? { today: today(a) } : {}),
+      lists: pct.lists(listPoints(a)), // shown, not weighted: the tiebreaker
     };
     a.bonus = awardBonus(a);
-    a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * a.parts[k], 0) + a.bonus);
+    a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * (a.parts[k] || 0), 0) + a.bonus);
   }
   list.sort((x, y) => y.score - x.score || popularity(y) - popularity(x) || (y.listeners || 0) - (x.listeners || 0));
+  // Tiebreaker: an album moves above the ones just ahead of it while they
+  // score within TIEBREAK of it and have fewer best-of lists.
+  const out = [];
+  for (const a of list) {
+    let k = out.length;
+    while (k > 0 && out[k - 1].score * (1 - TIEBREAK) <= a.score && listPoints(out[k - 1]) < listPoints(a)) k--;
+    out.splice(k, 0, a);
+  }
+  list.splice(0, list.length, ...out);
 }
 
 function publicAlbum(a) {
@@ -685,6 +802,11 @@ function publicAlbum(a) {
   if (a.criticCount) m.critics = { value: round1(a.critics), count: a.criticCount, rank: a._rank.critics };
   if (a._rank.lists) m.lists = { value: listPoints(a), rank: a._rank.lists };
   if (salesUnits(a)) m.sales = { value: salesUnits(a), rank: a._rank.sales };
+  if (views(a) || lastfm(a)) m.today = {
+    ...(views(a) ? { pageviews: views(a), pageviewsRank: a._rank.views } : {}),
+    ...(lastfm(a) ? { lastfm: lastfm(a), lastfmRank: a._rank.lastfm } : {}),
+  };
+  if (a.yearEnd) m.charts = { ...(m.charts || {}), yearEnd: a.yearEnd };
   if (a.bonus) m.awards = { bonus: a.bonus };
   m.parts = Object.fromEntries(Object.entries(a.parts).map(([k, v]) => [k, Math.round(v * 100)]));
   const order = { registry: 0, "hall-of-fame": 1, award: 2, list: 3, nomination: 4, certification: 5 };
@@ -724,9 +846,9 @@ function yearReport(year, candidates, top) {
       `critic scores ${pctOf(count(a => a.criticCount), top.length)}, best-of lists ${pctOf(count(a => listPoints(a) > 0), top.length)}, ` +
       `certifications/sales ${pctOf(count(a => salesUnits(a) > 0), top.length)}, awards ${pctOf(count(a => a.bonus > 0), top.length)}, ` +
       `English Wikipedia article ${pctOf(count(a => a.wikipedia), top.length)}. ` +
-      `Weights: ${Object.entries(weightsFor(year)).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}, awards bonus up to ${AWARD_BONUS}.`,
+      `Weights: ${Object.entries(weightsFor(year, candidates.some(a => views(a) > 0 || lastfm(a) > 0))).filter(([, w]) => w).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}, awards bonus up to ${AWARD_BONUS}.`,
     "",
-    "| # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/lists/sales) |",
+    "| # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/today/sales) |",
     "|---|---|---|---|---|---|---|---|---|",
   ];
   const fmtUnits = u => (u >= 1e6 ? `${round1(u / 1e6)}M` : u ? `${Math.round(u / 1e3)}k` : "");
@@ -734,7 +856,7 @@ function yearReport(year, candidates, top) {
     `| ${i + 1} | ${a.artist.replace(/\|/g, "/")} — ${a.title.replace(/\|/g, "/")} | ${a.score} | ` +
     `${Object.entries(a.charts || {}).map(([m, p]) => `${m} ${p}`).join(", ")} | ` +
     `${a.criticCount ? `${round1(a.critics)} (${a.criticCount})` : ""} | ${listPoints(a) || ""} | ${fmtUnits(salesUnits(a))} | ${a.bonus || ""} | ` +
-    `${["popularity", "critics", "lists", "sales"].map(k => Math.round(a.parts[k] * 100)).join(" / ")} |`));
+    `${["popularity", "critics", "today", "sales"].map(k => a.parts[k] == null ? "–" : Math.round(a.parts[k] * 100)).join(" / ")} |`));
   out.push("");
   return out.join("\n");
 }
@@ -742,7 +864,8 @@ function yearReport(year, candidates, top) {
 // Saves each year's strongest candidates with everything collected about them,
 // and returns just those, so a normal build and --from-metrics rank the same pool.
 const SAVED_FIELDS = ["id", "title", "artist", "artistId", "year", "date", "genres", "broad", "rating", "votes", "listeners", "plays",
-  "wikipedias", "wikipedia", "honors", "sales", "criticCount", "critics", "reviews", "charts", "certUnits"];
+  "wikipedias", "wikipedia", "honors", "sales", "criticCount", "critics", "reviews", "charts", "certUnits", "yearEnd",
+  "pageviews", "lastfmListeners", "lastfmPlays", "lastfmAt"];
 
 // Each year's strongest candidates: the pool that gets ranked and saved.
 function choosePool(byYear) {
@@ -805,7 +928,9 @@ async function collect(started) {
   const byYear = groupByYear([...albums.values()].filter(a => shortSet.has(a.id) && !a.notStudio));
   const pool = choosePool(byYear);
   await addWikipediaAcclaim([...pool.values()].flat());
-  console.error(`Wikipedia done (${mins(started)} min so far)`);
+  await addPageviews([...pool.values()].flat());
+  await addLastfm(pool);
+  console.error(`Wikipedia, page views and Last.fm done (${mins(started)} min so far)`);
   saveMetrics(pool, { dump: dumpName, collectedAt: new Date().toISOString() });
   const summary = `Dump ${dumpName || "(local file)"}: ${lines.toLocaleString()} release groups, ${studio.toLocaleString()} studio albums, ` +
     `${albums.size.toLocaleString()} tagged or rated candidates, ${withListeners.toLocaleString()} with ListenBrainz listeners, ` +
@@ -819,8 +944,10 @@ async function main() {
   if (REFRESH_WIKIPEDIA) {
     byYear = loadMetrics();
     await addWikipediaAcclaim([...byYear.values()].flat());
+    await addPageviews([...byYear.values()].flat());
+    await addLastfm(byYear);
     saveMetrics(byYear, { dump: dumpName, collectedAt: new Date().toISOString() });
-    summary = `Saved metrics with Wikipedia reviews, lists, chart peaks and certifications re-read (${mins(started)} min).`;
+    summary = `Saved metrics with Wikipedia reviews, lists, chart peaks and certifications re-read, page views and Last.fm added (${mins(started)} min).`;
   } else if (FROM_METRICS) {
     byYear = loadMetrics();
     summary = "Re-ranked from saved metrics (sources/metrics).";
@@ -872,7 +999,8 @@ async function main() {
     `Charted albums: ${inMain.size.toLocaleString()} in the main lists, ${unique.size.toLocaleString()} including genre lists.`,
     "",
     `Weights for albums ${18}+ years old: ${Object.entries(WEIGHTS).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; ` +
-      `lists and sales fade out for newer albums, their share going to popularity and critics. Grammys add up to ${AWARD_BONUS} points; other awards are shown but not scored.`,
+      `sales fade out for newer albums, their share going to the other parts. Best-of lists only order albums within ${TIEBREAK * 100}% of each other. ` +
+      `Grammys add up to ${AWARD_BONUS} points; other awards are shown but not scored.`,
     "",
   ];
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
@@ -889,4 +1017,5 @@ async function main() {
   console.error(`Done: ${years.length} years, genres: ${timeline.genres.join(", ")} (${mins(started)} min)`);
 }
 
-main().catch(err => { console.error(err.stack || err.message); process.exit(1); });
+if (require.main === module) main().catch(err => { console.error(err.stack || err.message); process.exit(1); });
+module.exports = { chartsFromWikitext, yearEndFromWikitext, marketOf, addPageviews, addLastfm, scoreYear, listPoints };
