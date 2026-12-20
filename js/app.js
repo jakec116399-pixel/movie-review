@@ -929,7 +929,10 @@ function dayLabel(iso) {
 }
 
 function initials(name) { return (name || "?").trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase(); }
-const avatar = person => h("span", { class: "avatar", "aria-hidden": "true" }, person ? initials(person.name) : h("span", { class: "avatar-you" }));
+// A plain head-and-shoulders outline for anyone without a name or picture yet.
+const PERSON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4.5 21c.8-4 3.8-6.3 7.5-6.3s6.7 2.3 7.5 6.3"/></svg>';
+const personIcon = () => Object.assign(h("span", { class: "avatar-person" }), { innerHTML: PERSON_SVG });
+const avatar = person => h("span", { class: "avatar", "aria-hidden": "true" }, person ? initials(person.name) : personIcon());
 
 function activityItem(a, person) {
   const al = a.album;
@@ -1011,7 +1014,7 @@ async function friendsPage(t) {
   app.replaceChildren(
     h("div", { class: "section-head" }, h("h1", null, "Friends")),
     h("div", { class: "me-card" },
-      h("span", { class: "avatar big" }, me.name ? initials(me.name) : h("span", { class: "avatar-you" })),
+      h("span", { class: "avatar big" }, me.name ? initials(me.name) : personIcon()),
       h("div", { class: "me-card-body" },
         nameInput,
         h("p", { class: "muted" }, `${Store.all().length} albums in your listenography`))),
@@ -1022,7 +1025,7 @@ async function friendsPage(t) {
         ? h("ol", { class: "people-list" }, friends.map(personRow))
         : h("div", null,
             h("ol", { class: "board" }, Array.from({ length: 4 }, () => h("li", { class: "board-row empty friend-ghost", "aria-hidden": "true" },
-              h("span", { class: "board-avatar" }), h("span", { class: "ghost-line" }), h("span", { class: "ghost-line w40" })))),
+              h("span", { class: "avatar" }, personIcon()), h("span", { class: "ghost-line" }), h("span", { class: "ghost-line w40" })))),
             Social.live ? null : h("p", { class: "soon-stamp board-soon" }, "Opening soon"))));
 }
 
