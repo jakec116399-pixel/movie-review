@@ -17,6 +17,8 @@ function h(tag, props, ...kids) {
 }
 
 const app = document.getElementById("app");
+// A small chevron for dropdown buttons (CSS draws it; flips up when open).
+const caret = () => h("span", { class: "caret", "aria-hidden": "true" });
 const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
 const yearOf = date => (date || "").slice(0, 4) || null;
 
@@ -177,7 +179,7 @@ window.addEventListener("hashchange", () => render());
 // Header "Decades" button: a small popover of decades instead of a native dropdown.
 const headerDecadeBtn = document.getElementById("decade-select");
 function setHeaderDecade(d) {
-  headerDecadeBtn.textContent = d && d !== "all" ? `${d}s ▾` : d === "all" ? "All decades ▾" : "Decades ▾";
+  headerDecadeBtn.replaceChildren(d && d !== "all" ? `${d}s` : d === "all" ? "All decades" : "Decades", caret());
   headerDecadeBtn.dataset.current = d || "";
 }
 attachDecadePopover(headerDecadeBtn, () => headerDecadeBtn.dataset.current, d => { location.hash = `#/charts/${d}/all`; });
@@ -292,7 +294,7 @@ function yearPicker() {
   const decades = []; for (let d = 1950; d <= now; d += 10) decades.push(d);
   let pop = null;
   const btn = h("button", { type: "button", class: "btn secondary", "aria-haspopup": "dialog", "aria-expanded": "false",
-    onclick: e => { e.stopPropagation(); pop ? close() : open(); } }, "Discover music ▾");
+    onclick: e => { e.stopPropagation(); pop ? close() : open(); } }, "Discover music", caret());
   const close = () => {
     pop?.remove(); pop = null; btn.setAttribute("aria-expanded", "false");
     document.removeEventListener("click", outside); document.removeEventListener("keydown", esc); window.removeEventListener("resize", close);
@@ -330,7 +332,7 @@ function menuPicker(label, options, value, onChange) {
   const name = v => options.find(([k]) => k === v)?.[1] || "";
   const text = h("span", null, name(current));
   const btn = h("button", { type: "button", class: "btn secondary menu-btn", "aria-haspopup": "listbox", "aria-expanded": "false", "aria-label": `${label}: ${name(current)}`,
-    onclick: e => { e.stopPropagation(); pop ? close() : open(); } }, text, h("span", { class: "menu-caret", "aria-hidden": "true" }, "▾"));
+    onclick: e => { e.stopPropagation(); pop ? close() : open(); } }, text, caret());
   const close = () => {
     pop?.remove(); pop = null; btn.setAttribute("aria-expanded", "false");
     document.removeEventListener("click", outside); document.removeEventListener("keydown", keys); window.removeEventListener("resize", close);

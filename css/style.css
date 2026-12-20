@@ -569,7 +569,14 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .genre-picker > summary::-webkit-details-marker { display: none; }
-.genre-picker > summary::after { content: " ▾"; color: var(--muted); }
+.genre-picker > summary::after { content: ""; }
+.genre-picker > summary::after, .caret {
+  display: inline-block; flex: none; width: .45em; height: .45em; margin-left: .65em;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; border-radius: 0 0 2px 0;
+  color: var(--muted); transform: translateY(-.15em) rotate(45deg); transition: transform .2s ease, color .2s;
+}
+[aria-expanded="true"] > .caret, .genre-picker[open] > summary::after { transform: translateY(.1em) rotate(-135deg); color: var(--accent); }
+button:hover > .caret, .genre-picker > summary:hover::after { color: var(--text); }
 .genre-picker[open] > summary { border-color: var(--accent-strong); }
 .genre-panel {
   position: absolute; z-index: 20; top: calc(100% + .4rem); left: 0; width: min(560px, 92vw);
@@ -872,7 +879,6 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
 
 /* Site-styled dropdown (sort on My listenography) */
 .menu-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: .6rem; }
-.menu-caret { color: var(--muted); font-size: .8em; }
 .menu-pop {
   position: absolute; z-index: 50; padding: .35rem; display: flex; flex-direction: column; gap: .1rem;
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px;

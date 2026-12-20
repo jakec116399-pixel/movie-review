@@ -252,7 +252,7 @@ function chartFilters(tl, { decade, year, filter }) {
   const key = encodeURIComponent(genreKey(filter));
   const current = decade ?? String(Math.floor(year / 10) * 10);
   const decadeSel = h("button", { type: "button", class: "btn secondary decade-btn", "aria-haspopup": "dialog", "aria-expanded": "false" },
-    current === "all" ? "All decades ▾" : `${current}s ▾`);
+    current === "all" ? "All decades" : `${current}s`, caret());
   attachDecadePopover(decadeSel, () => current, d => { location.hash = `#/charts/${d}/${key}`; });
   return h("div", { class: "controls" }, decadeSel, genrePicker(tl, filter, f => {
     const k = encodeURIComponent(genreKey(f));
