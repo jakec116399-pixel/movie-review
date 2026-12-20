@@ -279,14 +279,14 @@ function homePage() {
   );
 }
 
-// "Pick a year": a small popover with a row of decades and that decade's years.
+// "Discover music": a small popover with a row of decades and that decade's years.
 // It lives on <body> so the hero's overflow doesn't clip it.
 function yearPicker() {
   const now = new Date().getFullYear();
   const decades = []; for (let d = 1950; d <= now; d += 10) decades.push(d);
   let pop = null;
   const btn = h("button", { type: "button", class: "btn secondary", "aria-haspopup": "dialog", "aria-expanded": "false",
-    onclick: e => { e.stopPropagation(); pop ? close() : open(); } }, "Pick a year ▾");
+    onclick: e => { e.stopPropagation(); pop ? close() : open(); } }, "Discover music ▾");
   const close = () => {
     pop?.remove(); pop = null; btn.setAttribute("aria-expanded", "false");
     document.removeEventListener("click", outside); document.removeEventListener("keydown", esc); window.removeEventListener("resize", close);
