@@ -83,7 +83,7 @@ const heartText = n => `${n} of 5 hearts`;
 
 function ratingBadge(entry) {
   if (!entry) return null;
-  // The favourite star sits in its own small gold circle beside the hearts,
+  // The favourite star sits on its own beside the hearts,
   // so it doesn't read as a sixth heart.
   const star = entry.starred ? h("span", { class: "fav-chip", title: "Favourite album", "aria-label": "Favourite album" }, starIcon()) : null;
   const main = entry.rating != null
@@ -811,14 +811,14 @@ function mePage() {
       high: (x, y) => (y.rating ?? -1) - (x.rating ?? -1),
       fav: (x, y) => (y.starred - x.starred) || (y.rating ?? -1) - (x.rating ?? -1),
       artist: (x, y) => x.artist.localeCompare(y.artist) || (x.year || "").localeCompare(y.year || ""),
-      year: (x, y) => (y.year || "").localeCompare(x.year || ""),
+      year: (x, y) => (x.year || "9999").localeCompare(y.year || "9999") || x.title.localeCompare(y.title), // oldest first
     };
     const list = entries
       .filter(e => !q || e.title.toLowerCase().includes(q) || e.artist.toLowerCase().includes(q))
       .sort(sorters[meSort]);
     if (meSort === "year") {
       // Release order as a timeline: a line down the side with a dot per year,
-      // that year's albums beside it, newest first.
+      // that year's albums beside it, oldest first.
       grid.className = "log-timeline";
       grid.replaceChildren(timeline(groupBy(list, e => e.year || "Year unknown"), es => h("div", { class: "album-grid" }, es.map(e => albumCard(e, { showReview: true })))));
     } else {
@@ -840,7 +840,7 @@ function mePage() {
     entries.length
       ? h("div", { class: "controls" },
           h("input", { type: "search", placeholder: "Filter by album or artist…", value: meFilter, "aria-label": "Filter", oninput: e => { meFilter = e.target.value; fill(); } }),
-          menuPicker("Sort", [["recent", "Recently logged"], ["high", "Most loved"], ["fav", "Favourites first"], ["artist", "Artist A–Z"], ["year", "Release year (newest)"]],
+          menuPicker("Sort", [["recent", "Recently logged"], ["high", "Most loved"], ["fav", "Favourites first"], ["artist", "Artist A–Z"], ["year", "Release year"]],
             meSort, v => { meSort = v; fill(); }))
       : "",
     grid,
