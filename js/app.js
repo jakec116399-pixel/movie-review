@@ -70,6 +70,9 @@ const HEART_D = "M12 20.6c-.45 0-.9-.16-1.25-.46C6.1 16.3 2.8 13.4 2.8 9.4 2.8 6
 const ROUND_HEART = `<svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="${HEART_D}"/></svg>`;
 const EMPTY_HEART = `<svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="none" stroke="currentColor" stroke-width="1.8" d="${HEART_D}"/></svg>`;
 // fill: 1 (or true) whole, 0.5 half (outline with its left half filled), 0 (or false) empty.
+// A soft drawn star: outlined when off, filled gold when on (by CSS).
+const STAR_SVG = `<svg class="star-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 3.2l2.6 5.3 5.85.85-4.23 4.12 1 5.83L12 16.55l-5.22 2.75 1-5.83L3.55 9.35l5.85-.85z"/></svg>`;
+const starIcon = () => Object.assign(h("span", { class: "star-ico" }), { innerHTML: STAR_SVG });
 const heart = (fill = true) => {
   const f = fill === true ? 1 : fill === false ? 0 : fill;
   if (f === 0.5) return Object.assign(h("span", { class: "rh rh-half" }), { innerHTML: EMPTY_HEART + `<span class="rh-fill">${ROUND_HEART}</span>` });
@@ -80,17 +83,20 @@ const heartText = n => `${n} of 5 hearts`;
 
 function ratingBadge(entry) {
   if (!entry) return null;
-  const star = entry.starred ? h("span", { class: "fav-star", title: "Favourite" }, "★") : null;
-  return entry.rating != null
-    ? h("span", { class: "badge hearts", title: heartText(entry.rating) }, star, h("span", { class: "heart-row" }, hearts(entry.rating)))
-    : h("span", { class: "badge listened", title: "Listened" }, star, star ? "Favourite" : [h("span", { class: "mini-record", "aria-hidden": "true" }), "Listened"]);
+  // The favourite star sits in its own small gold circle beside the hearts,
+  // so it doesn't read as a sixth heart.
+  const star = entry.starred ? h("span", { class: "fav-chip", title: "Favourite album", "aria-label": "Favourite album" }, starIcon()) : null;
+  const main = entry.rating != null
+    ? h("span", { class: "badge hearts", title: heartText(entry.rating) }, h("span", { class: "heart-row" }, hearts(entry.rating)))
+    : h("span", { class: "badge listened", title: "Listened" }, h("span", { class: "mini-record", "aria-hidden": "true" }), "Listened");
+  return star ? h("span", { class: "badge-pair" }, star, main) : main;
 }
 
 function starButton(album, onChange) {
   const on = !!Store.get(album.id)?.starred;
   return h("button", { type: "button", class: "star-btn" + (on ? " on" : ""), "aria-pressed": String(on), title: "Favourite album",
-    onclick: e => { const now = Store.toggleStar(album); e.currentTarget.classList.toggle("on", now); e.currentTarget.setAttribute("aria-pressed", String(now)); e.currentTarget.textContent = now ? "★" : "☆"; onChange?.(); } },
-    on ? "★" : "☆");
+    onclick: e => { const now = Store.toggleStar(album); e.currentTarget.classList.toggle("on", now); e.currentTarget.setAttribute("aria-pressed", String(now)); onChange?.(); } },
+    starIcon());
 }
 
 function albumCard(album, { showArtist = true, showReview = false } = {}) {
@@ -750,8 +756,8 @@ async function albumPage(id, t, yearParam) {
 function trackStar(album, title) {
   const on = !!Store.get(album.id)?.favTracks?.includes(title);
   return h("button", { type: "button", class: "track-star" + (on ? " on" : ""), "aria-pressed": String(on), title: "Favourite track",
-    onclick: e => { const now = Store.toggleTrack(album, title); const b = e.currentTarget; b.classList.toggle("on", now); b.setAttribute("aria-pressed", String(now)); b.textContent = now ? "★" : "☆"; } },
-    on ? "★" : "☆");
+    onclick: e => { const now = Store.toggleTrack(album, title); const b = e.currentTarget; b.classList.toggle("on", now); b.setAttribute("aria-pressed", String(now)); } },
+    starIcon());
 }
 
 // Items in order, grouped by a label: [[label, [items]], …], keeping first-seen order.

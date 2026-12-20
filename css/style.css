@@ -157,10 +157,11 @@ textarea { resize: vertical; }
 .track-star { font-size: 1rem; }
 .star-btn:hover, .track-star:hover { color: #fbbf24; transform: scale(1.15); }
 .star-btn.on, .track-star.on { color: #fbbf24; }
-#log-form .fav-toggle { display: flex; flex-direction: row; color: var(--text); align-items: center; gap: .5rem; cursor: pointer; margin: 0 0 1rem; font-size: 1rem; gap: .25rem; }
+#log-form .fav-toggle { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; display: flex; flex-direction: row; color: var(--text); align-items: center; gap: .5rem; cursor: pointer; margin: 0 0 1rem; font-size: 1rem; gap: .25rem; }
 .fav-toggle input { position: absolute; opacity: 0; pointer-events: none; }
-.fav-box { font-size: 2.6rem; width: 3.4rem; text-align: center; line-height: 1; color: var(--border); transition: color .2s, transform .2s; }
-.fav-toggle input:checked + .fav-box { color: #fbbf24; transform: scale(1.1); }
+.fav-box { font-size: 2.5rem; width: 3.4rem; display: grid; place-items: center; line-height: 1; color: var(--muted); }
+.fav-toggle input:checked + .fav-box { color: #fbbf24; }
+.fav-toggle input:checked + .fav-box .star-svg { animation: star-pop .35s cubic-bezier(.3, 1.6, .5, 1); filter: drop-shadow(0 0 8px rgba(251, 191, 36, .45)); }
 .fav-toggle input:focus-visible + .fav-box { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Artist search results */
@@ -451,14 +452,14 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 .crumbs { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; }
 .year-nav { display: flex; gap: 1rem; }
 .year-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
-/* Compact rows so a 100-album year stays readable; offscreen rows skip rendering. */
+/* Compact rows so a 100-album year stays readable. (No content-visibility: Safari
+   clipped rows that grew, e.g. after rating an album.) */
 .year-row {
   position: relative;
   display: grid; grid-template-columns: 3rem 96px minmax(0, 1fr);
   grid-template-areas: "rank art info" "rank art foot" "about about about";
   gap: .35rem 1rem; align-items: start;
   padding: .7rem 2.75rem .7rem .75rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  content-visibility: auto; contain-intrinsic-size: auto 124px;
 }
 .year-row > .rank { grid-area: rank; align-self: center; }
 .year-row > .cover-art { grid-area: art; align-self: center; }
@@ -899,3 +900,18 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
   border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 4px rgba(167, 139, 250, .12); }
 .year-timeline { margin-top: 1rem; }
 .year-timeline .year-list { margin-top: 0; }
+
+/* Drawn stars (favourite album / track): outline when off, gold fill when on. */
+.star-svg { display: block; overflow: visible; }
+.star-svg path { fill: transparent; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; transition: fill .2s; }
+.fav-toggle input:checked + .fav-box .star-svg path, .star-btn.on .star-svg path, .track-star.on .star-svg path, .fav-star .star-svg path { fill: currentColor; }
+.star-ico { display: inline-grid; place-items: center; }
+.fav-star .star-ico { vertical-align: -0.12em; }
+.star-btn, .track-star { -webkit-tap-highlight-color: transparent; }
+.star-btn.on .star-svg, .track-star.on .star-svg { animation: star-pop .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes star-pop { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
+.badge-pair { display: inline-flex; align-items: center; gap: .3rem; min-width: 0; }
+.badge-pair > .badge { display: inline-flex; align-items: center; height: 1.6rem; box-sizing: border-box; }
+.fav-chip { flex: none; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; box-sizing: border-box; border-radius: 50%;
+  color: #fbbf24; font-size: .8rem; border: 1px solid rgba(251, 191, 36, .4); background: rgba(251, 191, 36, .1); }
+.fav-chip .star-svg path { fill: currentColor; stroke-width: 1.2; }
