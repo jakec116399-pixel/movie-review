@@ -50,9 +50,9 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab â
    scores, pulled toward a typical value when there are few), **popularity** 20% (chart peaks in
    eight big markets, each weighted by the square root of its share of world music sales) and
    **longevity** 40% (ListenBrainz listeners and long-term certified sales, averaged; sales count less for albums under 18 years old and none under 3).
-   Missing figures count as unknown, not zero. **Best-of lists** (plus Grammy Hall of Fame and
-   National Recording Registry) don't count in the score: they only order albums within 2% of each
-   other. Grammys add up to 5 bonus points (other awards are shown, not scored). Percentiles are
+   Missing figures count as unknown, not zero. **Awards** (Grammys, Mercury and every other
+   award) don't count in the score: they only order albums within 2% of each other. Best-of lists
+   are shown but not scored for now. Percentiles are
    taken against everyone near the top of any dimension that year. One artist can take at most 2â€“3
    places per list. An album appears in every genre it belongs to. Compilations, live albums,
    soundtracks and Christmas albums are left out.

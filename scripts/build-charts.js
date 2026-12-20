@@ -46,13 +46,12 @@ const topNFor = y => TOP_N[Math.max(...Object.keys(TOP_N).map(Number).filter(k =
 const artistCapFor = n => (n <= 40 ? 2 : 3);
 
 // How much each dimension counts for albums old enough to have built up
-// best-of lists and long-term sales (sums to 1). Grammys are a bonus on top.
+// best-of lists and long-term sales (sums to 1).
 // Three parts: critics, popularity at the time (chart peaks) and longevity
 // (ListenBrainz listeners and long-term certified sales, averaged).
-// Best-of lists don't count in the score: they only settle near-ties (TIEBREAK).
+// Awards don't count in the score: they only settle near-ties (TIEBREAK).
 const WEIGHTS = { critics: 0.40, popularity: 0.20, longevity: 0.40,
   ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.4}' to experiment
-const AWARD_BONUS = 5;          // points on top of the 0–100 score, at most
 // Albums within this share of each other's score are ordered by their
 // best-of lists, Hall of Fame and Registry entries instead.
 const TIEBREAK = 0.02;
@@ -622,13 +621,10 @@ const round1 = x => Math.round(x * 10) / 10;
 const LIST_POINTS = { registry: 10, "hall-of-fame": 7, list: 4 };
 const listPoints = a => (a.honors || []).reduce((t, h) => t + (LIST_POINTS[h.kind] || 0), 0);
 
-// Grammys only (won 3, Album of the Year 5, nominated 1), capped: a bonus.
-// Every other award (Mercury, Junos, Victoires…) is shown on the album page
-// for reference but adds nothing: national prizes would favour their own
-// country's albums.
-const SCORING_AWARD = /^grammy award\b/i; // not the Latin Grammys
-const awardBonus = a => Math.min(AWARD_BONUS, (a.honors || []).filter(h => SCORING_AWARD.test(h.label || "")).reduce((t, h) =>
-  t + (h.kind === "award" ? (MAJOR_AWARD.test(h.label) ? 5 : 3) : h.kind === "nomination" ? 1 : 0), 0));
+// Award points for the tiebreaker: every award counts (won 3, a major one
+// like Album of the Year or the Mercury 5, nominated 1). They add nothing to the score.
+const awardPoints = a => (a.honors || []).reduce((t, h) =>
+  t + (h.kind === "award" ? (MAJOR_AWARD.test(h.label) ? 5 : 3) : h.kind === "nomination" ? 1 : 0), 0);
 
 // Chart success: each big market's peak counts 1/sqrt(peak) (#1 = 1, #4 = 0.5,
 // #25 = 0.2), weighted by market size (MARKETS).
@@ -675,7 +671,7 @@ function referenceGroup(list, n) {
   const ref = new Set([
     ...top(popularity, 100),
     ...top(a => (a.criticCount ? critVal(a) : 0), 100),
-    ...list.filter(a => listPoints(a) > 0 || awardBonus(a) > 0),
+    ...list.filter(a => listPoints(a) > 0 || awardPoints(a) > 0),
   ]);
   for (const a of [...list].sort((x, y) => (y.listeners || 0) - (x.listeners || 0))) {
     if (ref.size >= 3 * n) break;
@@ -730,16 +726,15 @@ function scoreYear(list, year) {
       ...(lon != null ? { longevity: lon } : {}),
       lists: pct.lists(listPoints(a)), // shown, not weighted: the tiebreaker
     };
-    a.bonus = awardBonus(a);
-    a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * (a.parts[k] || 0), 0) + a.bonus);
+    a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * (a.parts[k] || 0), 0));
   }
   list.sort((x, y) => y.score - x.score || popularity(y) - popularity(x) || (y.listeners || 0) - (x.listeners || 0));
   // Tiebreaker: an album moves above the ones just ahead of it while they
-  // score within TIEBREAK of it and have fewer best-of lists.
+  // score within TIEBREAK of it and have fewer award points.
   const out = [];
   for (const a of list) {
     let k = out.length;
-    while (k > 0 && out[k - 1].score * (1 - TIEBREAK) <= a.score && listPoints(out[k - 1]) < listPoints(a)) k--;
+    while (k > 0 && out[k - 1].score * (1 - TIEBREAK) <= a.score && awardPoints(out[k - 1]) < awardPoints(a)) k--;
     out.splice(k, 0, a);
   }
   list.splice(0, list.length, ...out);
@@ -753,7 +748,6 @@ function publicAlbum(a) {
   if (salesUnits(a)) m.sales = { value: salesUnits(a), rank: a._rank.sales };
   if (listenbrainz(a)) m.listenbrainz = { listeners: listenbrainz(a), rank: a._rank.listenbrainz };
   if (a.yearEnd) m.charts = { ...(m.charts || {}), yearEnd: a.yearEnd };
-  if (a.bonus) m.awards = { bonus: a.bonus };
   m.parts = Object.fromEntries(Object.entries(a.parts).map(([k, v]) => [k, Math.round(v * 100)]));
   const order = { registry: 0, "hall-of-fame": 1, award: 2, list: 3, nomination: 4, certification: 5 };
   return {
@@ -790,9 +784,9 @@ function yearReport(year, candidates, top) {
     "",
     `${candidates.length} candidates. Of the top ${top.length}: chart peaks ${pctOf(count(a => popularity(a) > 0), top.length)}, ` +
       `critic scores ${pctOf(count(a => a.criticCount), top.length)}, best-of lists ${pctOf(count(a => listPoints(a) > 0), top.length)}, ` +
-      `certifications/sales ${pctOf(count(a => salesUnits(a) > 0), top.length)}, awards ${pctOf(count(a => a.bonus > 0), top.length)}, ` +
+      `certifications/sales ${pctOf(count(a => salesUnits(a) > 0), top.length)}, awards ${pctOf(count(a => awardPoints(a) > 0), top.length)}, ` +
       `English Wikipedia article ${pctOf(count(a => a.wikipedia), top.length)}. ` +
-      `Weights: ${Object.entries(weightsFor(year)).filter(([, w]) => w).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}, awards bonus up to ${AWARD_BONUS}.`,
+      `Weights: ${Object.entries(weightsFor(year)).filter(([, w]) => w).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; awards break ties within ${TIEBREAK * 100}%.`,
     "",
     "| # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |",
     "|---|---|---|---|---|---|---|---|---|",
@@ -801,7 +795,7 @@ function yearReport(year, candidates, top) {
   top.slice(0, 25).forEach((a, i) => out.push(
     `| ${i + 1} | ${a.artist.replace(/\|/g, "/")} — ${a.title.replace(/\|/g, "/")} | ${a.score} | ` +
     `${Object.entries(a.charts || {}).map(([m, p]) => `${m} ${p}`).join(", ")} | ` +
-    `${a.criticCount ? `${round1(a.critics)} (${a.criticCount})` : ""} | ${listPoints(a) || ""} | ${fmtUnits(salesUnits(a))} | ${a.bonus || ""} | ` +
+    `${a.criticCount ? `${round1(a.critics)} (${a.criticCount})` : ""} | ${listPoints(a) || ""} | ${fmtUnits(salesUnits(a))} | ${awardPoints(a) || ""} | ` +
     `${["popularity", "critics", "longevity"].map(k => a.parts[k] == null ? "–" : Math.round(a.parts[k] * 100)).join(" / ")} |`));
   out.push("");
   return out.join("\n");
@@ -940,8 +934,8 @@ async function main() {
     `Charted albums: ${inMain.size.toLocaleString()} in the main lists, ${unique.size.toLocaleString()} including genre lists.`,
     "",
     `Weights for albums ${18}+ years old: ${Object.entries(WEIGHTS).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; ` +
-      `longevity is ListenBrainz listeners and certified sales averaged (sales count less for albums under 18 years old). Best-of lists only order albums within ${TIEBREAK * 100}% of each other. ` +
-      `Grammys add up to ${AWARD_BONUS} points; other awards are shown but not scored.`,
+      `longevity is ListenBrainz listeners and certified sales averaged (sales count less for albums under 18 years old). Awards (all of them) only order albums within ${TIEBREAK * 100}% of each other. ` +
+      `Best-of lists are shown but not scored.`,
     "",
   ];
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });

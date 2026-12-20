@@ -72,7 +72,6 @@ the rank as a badge.
     "critics":  { "value": 9.4, "count": 6, "rank": 2 },
     "lists":    { "value": 21, "rank": 1 },
     "sales":    { "value": 32000000, "rank": 1 },
-    "awards":   { "bonus": 5 },
     "listenbrainz": { "listeners": 41000, "rank": 1 },
     "parts":    { "popularity": 100, "critics": 97, "longevity": 100, "lists": 100 }
   }

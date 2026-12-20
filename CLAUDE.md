@@ -22,8 +22,8 @@ It's a place where people come to:
   favourite tracks, and a few words on what it meant to you.
 - **Charts are a way in**, a guided crate-dig rather than a league table. Rankings weigh critics 40, popularity 20 (chart peaks,
   markets weighted by music-market size) and longevity 40 (ListenBrainz listeners + certified sales).
-  Best-of lists only break near-ties (within 2%). Only Grammys add a bonus (up to 5); every other award
-  (Mercury, Junos…) is shown for reference only, so no country's prizes tilt the charts. Year-end chart
+  Awards (all of them, Grammys included) only break near-ties (within 2%); no award adds points.
+  Best-of lists are shown but not scored yet (plan: retrospective lists inside longevity). Year-end chart
   positions are collected (`yearEnd`) but not scored: only ~40% of articles have them.
 - **Learning is part of loving.** About panels and honours spark curiosity, not show off.
 - **Show, don't tell.** No instructions on the page: no "Try it", "How it works", "Step 1", "Click
