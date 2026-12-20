@@ -1039,21 +1039,13 @@ function personRow(p) {
 }
 
 // ---------- Waffle: every section, one tap away ----------
-const WAFFLE_ICONS = {
-  home: '<path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z"/>',
-  discover: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M12 4a8 8 0 0 1 8 8" opacity=".5"/>',
-  log: '<rect x="4" y="4" width="11" height="16"/><circle cx="16" cy="12" r="5"/>',
-  activity: '<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>',
-  friends: '<circle cx="9" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.6"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.6-.3 1.3-.5 2-.5 2.2 0 3.7 1.5 4.1 4.4"/>',
-  people: '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v4M8.5 20h7M17 5h3v1.5a3 3 0 0 1-3 3M7 5H4v1.5a3 3 0 0 0 3 3"/>',
-};
 const WAFFLE_ITEMS = [
-  ["#/", "Home", "home"],
-  ["#/charts/all/all", "Discover", "discover"],
-  ["#/me", "My listenography", "log"],
-  ["#/activity/you", "Activity", "activity"],
-  ["#/friends", "Friends", "friends"],
-  ["#/people", "Top contributors", "people"],
+  ["#/", "Home"],
+  ["#/charts/all/all", "Discover"],
+  ["#/me", "My listenography"],
+  ["#/activity/you", "Activity"],
+  ["#/friends", "Friends"],
+  ["#/people", "Top contributors"],
 ];
 (function waffle() {
   const nav = document.querySelector(".site-nav");
@@ -1073,11 +1065,10 @@ const WAFFLE_ITEMS = [
     if (pop) return close();
     const here = location.hash || "#/";
     pop = h("nav", { class: "waffle-pop", "aria-label": "All sections" },
-      WAFFLE_ITEMS.map(([href, label, icon]) => {
-        const a = h("a", { href, class: "waffle-item" + (here.startsWith(href.split("/").slice(0, 2).join("/")) && (href !== "#/" || here === "#/" || here === "") ? " on" : ""), onclick: close },
-          Object.assign(h("span", { class: "waffle-ico", "aria-hidden": "true" }), { innerHTML: `<svg viewBox="0 0 24 24" width="24" height="24">${WAFFLE_ICONS[icon]}</svg>` }),
-          h("span", null, label));
-        return a;
+      WAFFLE_ITEMS.map(([href, label]) => {
+        const page = href.split("/")[1] || "";
+        const on = (here.replace(/^#\/?/, "").split("/")[0] || "") === page;
+        return h("a", { href, class: "waffle-item" + (on ? " on" : ""), "aria-current": on ? "page" : null, onclick: close }, label);
       }));
     document.body.append(pop);
     const r = btn.getBoundingClientRect();

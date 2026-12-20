@@ -950,15 +950,12 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
   transition: color .2s, background .2s; }
 .waffle-btn:hover, .waffle-btn[aria-expanded="true"] { color: var(--text); background: var(--surface-2); }
 .waffle-pop {
-  position: absolute; z-index: 60; width: 18.5rem; padding: .5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,.55); animation: yp-in .14s ease-out;
+  position: absolute; z-index: 60; min-width: 13rem; padding: .35rem; display: flex; flex-direction: column; gap: .1rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,.55); animation: yp-in .14s ease-out;
 }
-.waffle-item { display: flex; flex-direction: column; align-items: center; gap: .45rem; padding: .8rem .3rem .7rem; border-radius: 10px;
-  color: var(--text); font-size: .78rem; font-weight: 600; text-align: center; line-height: 1.2; text-decoration: none; }
+.waffle-item { display: block; padding: .65rem .85rem; border-radius: 8px; color: var(--text); font-weight: 600; text-decoration: none; }
 .waffle-item:hover { background: var(--surface-2); text-decoration: none; }
-.waffle-ico { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--surface-2); color: var(--accent); }
-.waffle-ico svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.waffle-item.on .waffle-ico { background: var(--accent); color: #0b0b0f; }
+.waffle-item.on { color: var(--accent); }
 
 /* ---------- Activity ---------- */
 .avatar { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
