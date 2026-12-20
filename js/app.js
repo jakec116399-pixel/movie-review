@@ -703,12 +703,21 @@ async function albumPage(id, t, yearParam) {
   // straight away from our own chart data; only the tracklist comes from
   // MusicBrainz, which can be slow (about one request a second).
   const year = /^\d{4}$/.test(yearParam || "") ? Number(yearParam) : null;
-  let chart = null, rank = null, topN = null;
+  let chart = null, rank = null, topN = null, lists = null, chartYear = year;
+  // Find the album in a year's chart (its own year, or the one either side,
+  // as release dates sometimes disagree).
+  const findInCharts = async years => {
+    for (const y of years) {
+      const data = await Charts.getYear(y).catch(() => null);
+      const hit = data?.albums?.[id];
+      if (hit) return { chart: hit, rank: data.lists.all.indexOf(id) + 1 || null, topN: data.topN, lists: data.lists, year: y };
+    }
+    return null;
+  };
   if (year) {
-    const data = await Charts.getYear(year).catch(() => null);
+    const found = await findInCharts([year]);
     if (t !== token) return;
-    chart = data?.albums?.[id] || null;
-    if (chart) { rank = data.lists.all.indexOf(id) + 1 || null; topN = data.topN; }
+    if (found) ({ chart, rank, topN, lists } = found);
   }
 
   let rg = null, firstRelease = null;
@@ -729,6 +738,7 @@ async function albumPage(id, t, yearParam) {
   const entry = Store.get(id);
 
   const tracks = h("section", { class: "tracklist" }, h("h2", null, "Tracklist"), h("p", { class: "muted" }, "Loading tracks from MusicBrainz…"));
+  const chartSlot = chart ? albumChartSection(chart, chartYear, rank, topN, lists) : h("div");
 
   app.replaceChildren(
     h("section", { class: "album-header" },
@@ -753,7 +763,7 @@ async function albumPage(id, t, yearParam) {
       ),
     ),
     tracks,
-    chart ? albumChartSection(chart, year, rank, topN) : "",
+    chartSlot,
     notesSection(album, entry),
   );
 
@@ -787,6 +797,14 @@ async function albumPage(id, t, yearParam) {
     }
   };
   showTracks();
+
+  // Opened from search or an artist page: look it up in the charts by its year.
+  if (!chart && /^\d{4}$/.test(album.year || "")) {
+    const y = Number(album.year);
+    const found = await findInCharts([y, y + 1, y - 1]);
+    if (t !== token || !found) return;
+    chartSlot.replaceWith(albumChartSection(found.chart, found.year, found.rank, found.topN, found.lists));
+  }
 }
 
 function trackStar(album, title) {

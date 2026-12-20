@@ -596,7 +596,12 @@ function yearRow(album, year) {
 
 // The album's place in its year's chart, its percentile in each dimension
 // (0–100: the share of that year's albums it beat) and its honours.
-function albumChartSection(album, year, rank, topN) {
+// Where it places in each of its genres that year: [[genre, rank]], best first.
+function genreRanks(lists, album) {
+  return (album.broad || []).map(g => [g, (lists?.[g] || []).indexOf(album.id) + 1]).filter(([, r]) => r > 0).sort((a, b) => a[1] - b[1]);
+}
+
+function albumChartSection(album, year, rank, topN, lists) {
   const m = album.metrics || {}, parts = m.parts || {};
   const peaks = m.charts?.peaks ? Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).map(([k, v]) => `#${v} ${k}`).join(", ") : null;
   const dims = [
@@ -620,6 +625,11 @@ function albumChartSection(album, year, rank, topN) {
       h("a", { href: `#/year/${year}` }, rankText),
       album.score != null ? h("span", { class: "badge score" }, h("span", { class: "score-label" }, "Score"), " ", h("span", { class: "score-num" }, String(Math.round(album.score)))) : null,
       m.awards?.bonus ? h("span", { class: "badge score awards" }, h("span", { class: "score-label" }, "Awards"), " ", h("span", { class: "score-num" }, `+${m.awards.bonus}`)) : null),
+    (() => {
+      const gr = genreRanks(lists, album);
+      return gr.length ? h("p", { class: "genre-ranks" }, gr.map(([g, r], i) => [i ? h("span", { class: "sep", "aria-hidden": "true" }, "·") : null,
+        h("a", { href: `#/year/${year}/${encodeURIComponent(g)}` }, `#${r} in ${genreLabel(g)}`)]).flat().filter(Boolean)) : "";
+    })(),
     parts.popularity != null || parts.critics != null
       ? h("div", { class: "dims" }, dims.map(d => bar(...d)))
       : h("p", { class: "muted" }, "Dimension scores appear after the next chart update."),
