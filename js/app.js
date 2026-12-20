@@ -910,22 +910,77 @@ ratingOptions.append(
       Object.assign(h("span", { class: "rating-heart", "aria-hidden": "true" }), { innerHTML: ROUND_HEART + `<span class="rating-fill">${ROUND_HEART}</span>` }),
       ...[n - 0.5, n].map((v, i) =>
         h("label", { class: "rating-half " + (i ? "right" : "left"), title: heartText(v) },
-          h("input", { type: "radio", name: "rating", value: String(v), "aria-label": heartText(v) }))))),
+          h("input", { type: "radio", name: "rating", value: String(v), tabindex: "-1", "aria-hidden": "true" }))))),
 );
-const paintHearts = upTo => ratingOptions.querySelectorAll(".rating-option").forEach((o, i) => {
-  o.classList.toggle("on", upTo >= i + 1);
-  o.classList.toggle("half", upTo === i + 0.5);
-});
+const ratingValue = h("span", { class: "rating-value", "aria-live": "polite" });
+document.querySelector(".rating-picker legend").append(ratingValue);
+const heartWords = v => v ? `${Math.floor(v) || ""}${v % 1 ? "½" : ""} ${v > 1 ? "hearts" : "heart"}` : "";
+const paintHearts = upTo => {
+  ratingOptions.querySelectorAll(".rating-option").forEach((o, i) => {
+    o.classList.toggle("on", upTo >= i + 1);
+    o.classList.toggle("half", upTo === i + 0.5);
+  });
+  ratingValue.textContent = upTo ? ` · ${heartWords(upTo)}` : "";
+};
 const chosenHearts = () => Number(logForm.querySelector("input[name=rating]:checked")?.value || 0);
-ratingOptions.addEventListener("mouseover", e => { const l = e.target.closest(".rating-half"); if (l) paintHearts(Number(l.querySelector("input").value)); });
-ratingOptions.addEventListener("mouseleave", () => paintHearts(chosenHearts()));
-ratingOptions.addEventListener("click", e => {
-  const input = e.target.closest(".rating-half")?.querySelector("input");
-  if (!input) return;
+const setHearts = v => { logForm.querySelector(`input[name=rating][value="${v || ""}"]`).checked = true; paintHearts(v); };
+
+// Tap or slide a finger (or mouse) along the hearts: the left half of a heart
+// gives half, the right half a whole one. Tapping your current rating clears it.
+// Works on the whole row, so you don't have to hit an exact spot.
+const heartAt = x => {
+  const opts = [...ratingOptions.querySelectorAll(".rating-option")];
+  const first = opts[0].getBoundingClientRect(), last = opts[opts.length - 1].getBoundingClientRect();
+  if (x <= first.left) return 0.5;
+  if (x >= last.right) return 5;
+  for (const [i, o] of opts.entries()) {
+    const r = o.getBoundingClientRect();
+    if (x < r.right + 1) return i + (x < r.left + r.width / 2 ? 0.5 : 1);
+  }
+  return 5;
+};
+let drag = null;
+ratingOptions.addEventListener("pointerdown", e => {
+  ratingOptions.classList.remove("kb");
+  if (e.button > 0) return;
   e.preventDefault();
-  (input.checked ? ratingOptions.querySelector("input[value='']") : input).checked = true;
-  paintHearts(chosenHearts());
+  ratingOptions.setPointerCapture(e.pointerId);
+  drag = { start: chosenHearts(), x: e.clientX, moved: false, v: heartAt(e.clientX) };
+  paintHearts(drag.v);
+  ratingOptions.classList.add("dragging");
 });
+ratingOptions.addEventListener("pointermove", e => {
+  const v = heartAt(e.clientX);
+  if (!drag) { if (e.pointerType === "mouse") paintHearts(v); return; }
+  if (Math.abs(e.clientX - drag.x) > 6) drag.moved = true;
+  if (v !== drag.v) { drag.v = v; paintHearts(v); navigator.vibrate?.(5); }
+});
+const endDrag = cancel => {
+  if (!drag) return;
+  const { start, moved, v } = drag;
+  drag = null;
+  ratingOptions.classList.remove("dragging");
+  if (cancel) return paintHearts(chosenHearts());
+  setHearts(!moved && v === start ? 0 : v);
+};
+ratingOptions.addEventListener("pointerup", () => endDrag(false));
+ratingOptions.addEventListener("pointercancel", () => endDrag(true));
+ratingOptions.addEventListener("pointerleave", e => { if (!drag && e.pointerType === "mouse") paintHearts(chosenHearts()); });
+ratingOptions.addEventListener("click", e => e.preventDefault()); // the pointer handlers do the work
+// Keyboard: arrows move half a heart at a time.
+ratingOptions.tabIndex = 0;
+ratingOptions.setAttribute("role", "slider");
+ratingOptions.setAttribute("aria-label", "Hearts");
+ratingOptions.setAttribute("aria-valuemin", "0");
+ratingOptions.setAttribute("aria-valuemax", "5");
+ratingOptions.addEventListener("keydown", e => {
+  const step = { ArrowRight: 0.5, ArrowUp: 0.5, ArrowLeft: -0.5, ArrowDown: -0.5 }[e.key];
+  if (step == null) return;
+  e.preventDefault();
+  ratingOptions.classList.add("kb"); // show the focus ring only for keyboard use
+  setHearts(Math.min(5, Math.max(0, chosenHearts() + step)));
+});
+new MutationObserver(() => ratingOptions.setAttribute("aria-valuenow", String(chosenHearts()))).observe(ratingValue, { childList: true, characterData: true, subtree: true });
 
 function openLog(album) {
   logTarget = album;
@@ -936,6 +991,7 @@ function openLog(album) {
   const rating = entry?.rating != null ? String(entry.rating) : "";
   logForm.querySelector(`input[name=rating][value="${rating}"]`).checked = true;
   paintHearts(chosenHearts());
+  ratingOptions.classList.remove("kb");
   logForm.starred.checked = !!entry?.starred;
   logForm.review.value = entry?.review || "";
   logForm.review.placeholder = thoughtPrompt(album.title);
