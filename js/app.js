@@ -743,25 +743,6 @@ function mePage() {
     empty.hidden = list.length > 0;
   }
 
-  const fileInput = h("input", { type: "file", accept: "application/json,.json", hidden: true, onchange: async e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try {
-      const n = Store.importJson(await file.text());
-      alert(`Imported ${n} album${n === 1 ? "" : "s"}.`);
-      render();
-    } catch (err) {
-      alert(`Import failed: ${err.message}`);
-    }
-  } });
-
-  function exportLog() {
-    const blob = new Blob([Store.exportJson()], { type: "application/json" });
-    const a = h("a", { href: URL.createObjectURL(blob), download: `listenography-${today()}.json` });
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }
-
   app.replaceChildren(
     h("div", { class: "section-head" },
       h("div", null,
@@ -769,10 +750,7 @@ function mePage() {
         h("p", { class: "muted" },
           `${entries.length} album${entries.length === 1 ? "" : "s"} · ${artistCount} artist${artistCount === 1 ? "" : "s"}`,
           favCount ? ` · ${favCount} favourite${favCount === 1 ? "" : "s"}` : "")),
-      h("div", { class: "row-actions" },
-        h("button", { class: "btn secondary small", onclick: exportLog, disabled: !entries.length }, "Export"),
-        h("button", { class: "btn secondary small", onclick: () => fileInput.click() }, "Import"),
-        fileInput)),
+      ),
     entries.length
       ? h("div", { class: "controls" },
           h("input", { type: "search", placeholder: "Filter by album or artist…", value: meFilter, "aria-label": "Filter", oninput: e => { meFilter = e.target.value; fill(); } }),

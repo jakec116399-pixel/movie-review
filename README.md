@@ -12,10 +12,9 @@ Plain HTML, CSS and JavaScript — no build step, no accounts, no API keys.
 - **Star favourite tracks** on any album page, and star favourite albums
 - **Album pages** with cover, release date, tracklist and your rating/review
 - **My listenography**: everything you've logged, with filter and sort (recent, highest/lowest rated, artist, year), plus album/artist counts and your average rating
-- **Export / Import** your log as a JSON file
 - **Best albums by decade**: a scrolling timeline of the top album of every year, with covers. Filter by genre to follow how that genre developed, open any year's chart in release order (top 40 per year up to 1969, 60 in the 1970s, 80 in the 1980s, 100 from 1990), flip a card to read about the album's sound and influence, and click a cover to find the album on Spotify
 
-Your log is stored in your browser's `localStorage`, so it stays on the device and browser you use. Export it now and then as a backup.
+Your log is stored in your browser's `localStorage`, so for now it stays on the device and browser you use (accounts come with production).
 
 ## Running it
 
@@ -89,7 +88,7 @@ change, so browsers fetch the new code instead of a cached copy.
 index.html      Page shell, search bar, log dialog
 css/style.css   Styles
 js/api.js       MusicBrainz / Cover Art Archive client (rate-limited to ~1 req/sec, cached)
-js/store.js     Your log in localStorage, plus export/import
+js/store.js     Your log in localStorage
 js/charts.js    Decade timeline, year charts and flip cards
 js/app.js       Routing (#/search, #/artist, #/album, #/charts, #/year, #/me), pages, and the log dialog
 scripts/        build-charts.js: MusicBrainz dump + ListenBrainz + Wikidata -> data/charts/
