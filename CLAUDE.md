@@ -69,7 +69,7 @@ It's a place where people come to:
 ## How the code fits together
 
 - `index.html` (shell, header, log dialog) · `js/api.js` (MusicBrainz, Cover Art Archive) ·
-  `js/store.js` (your log) · `js/preview.js` (15s clips) · `js/charts.js` (decade/year charts,
+  `js/store.js` (your log) · `js/preview.js` (20s clips) · `js/charts.js` (decade/year charts,
   honours, album "In the charts") · `js/app.js` (router, pages, helpers) · `css/style.css` · `data/charts/` (built by workflows).
 - Hash routes: `#/`, `#/charts/<decade|all>/<genre>`, `#/year/<y>/<filter>`, `#/album/<id>/<year>`,
   `#/artist/<id>`, `#/search/all/<q>`, `#/me`, `#/people`, `#/activity/<you|friends>`, `#/friends`.
