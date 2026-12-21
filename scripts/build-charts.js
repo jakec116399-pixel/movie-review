@@ -292,7 +292,7 @@ async function addWikidata(ids) {
       const a = albums.get(b.rgid.value);
       if (!a) continue;
       a.wikipedias = Math.max(a.wikipedias || 0, Number(b.links.value) || 0);
-      if (b.article) a.wikipedia = b.article.value;
+      if (b.article) a.wikipedia = fixWikipedia(b.article.value);
       const types = (b.types?.value || "").split("|");
       if (types.some(t => NOT_STUDIO.test(t)) && !types.some(t => /studio album/i.test(t))) a.notStudio = true;
     }
@@ -1026,13 +1026,27 @@ function saveMetrics(pool, meta) {
   }
 }
 
+// Wikidata sometimes links an album to the article about a reissue or a
+// translated edition, which has none of the original's reviews or lists.
+const WIKIPEDIA_FIXES = {
+  "Revolver:_Special_Edition": "Revolver_(Beatles_album)",
+  "Sgt._Pepper%27s_Lonely_Hearts_Club_Band:_50th_Anniversary_Edition": "Sgt._Pepper%27s_Lonely_Hearts_Club_Band",
+  "The_Beatles:_50th_Anniversary_Edition": "The_Beatles_(album)",
+  "Born_This_Way_The_Tenth_Anniversary": "Born_This_Way_(album)",
+  "Deutsches_Album": "Peter_Gabriel_(1982_album)",
+};
+function fixWikipedia(url) {
+  const [base, title] = String(url).split("/wiki/");
+  return title && WIKIPEDIA_FIXES[title] ? `${base}/wiki/${WIKIPEDIA_FIXES[title]}` : url;
+}
+
 function loadMetrics() {
   const byYear = new Map();
   for (const file of fs.readdirSync(metricsDir).filter(f => f.endsWith(".json.gz")).sort()) {
     const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(metricsDir, file))));
     if (SAMPLE_YEARS && !SAMPLE_YEARS.has(data.year)) continue;
     dumpName = data.dump || dumpName;
-    byYear.set(data.year, data.albums.map(a => ({ honors: [], ...a }))
+    byYear.set(data.year, data.albums.map(a => ({ honors: [], ...a, ...(a.wikipedia ? { wikipedia: fixWikipedia(a.wikipedia) } : {}) }))
       .filter(a => !KNOWN_COMPILATIONS.test(`${a.artist} — ${a.title}`.replace(/'/g, "’"))));
   }
   if (!byYear.size) throw new Error("No saved metrics in sources/metrics. Run a normal build first.");
@@ -1152,4 +1166,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(err => { console.error(err.stack || err.message); process.exit(1); });
-module.exports = { proseSentences, editionRanksIn, withListRanks, wikiTableRows, listsFromWikitext, listEntryPoints, listLongevity, listSpan, sections, templates, templateParams, cleanWiki, reviewsFromWikitext, certUnitsFromWikitext, chartsFromWikitext, yearEndFromWikitext, marketOf, scoreYear, listPoints };
+module.exports = { addWikipediaAcclaim, fixWikipedia, WIKIPEDIA_FIXES, proseSentences, editionRanksIn, withListRanks, wikiTableRows, listsFromWikitext, listEntryPoints, listLongevity, listSpan, sections, templates, templateParams, cleanWiki, reviewsFromWikitext, certUnitsFromWikitext, chartsFromWikitext, yearEndFromWikitext, marketOf, scoreYear, listPoints };
