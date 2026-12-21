@@ -106,7 +106,6 @@ function scoreBreakdown(album) {
   const parts = [];
   if (m.charts?.peaks) parts.push(`Peaked ${Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).slice(0, 4).map(([k, v]) => `#${v} ${k}`).join(", ")}${rank(m.charts)}`);
   if (m.critics?.value != null) parts.push(`Critics ${m.critics.value.toFixed(1)}/10${m.critics.count ? ` from ${plural(m.critics.count, "review")}` : ""}${rank(m.critics)}`);
-  if (m.sales?.value != null) parts.push(`Certified sales ~${compact(m.sales.value)}${rank(m.sales)}`);
   if (m.awards?.bonus) parts.push(`Awards +${m.awards.bonus}`);
   return parts;
 }
@@ -605,11 +604,10 @@ function albumChartSection(album, year, rank, topN, lists) {
   const dims = [
     ["Popularity", parts.popularity, peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets"],
     ["Critics", parts.critics, m.critics ? `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}` : "No reviews found (counted as average)"],
-    // Longevity (ListenBrainz listeners, certified sales). Charts built before it existed show Sales instead.
+    // Longevity: just the bar. What goes into it isn't spelled out. Charts built
+    // before it existed show Sales instead.
     "longevity" in parts || !("sales" in parts)
-      // Listener counts feed the score but aren't shown: only certified sales are.
-      ? ["Longevity", parts.longevity, m.sales ? `About ${compact(m.sales.value)} units certified`
-          : m.listenbrainz ? "No certified sales found" : "No listening or sales figures found (not counted)"]
+      ? ["Longevity", parts.longevity, null]
       : ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : "No certifications found (not counted)"],
     // I ♥ Music: hearts from the site's own listeners.
     [h("span", { class: "ilm-label" }, "I", heart(1), "Music"), parts.iLoveMusic,
@@ -618,7 +616,7 @@ function albumChartSection(album, year, rank, topN, lists) {
   const bar = (label, pct, note) => h("div", { class: "dim" },
     h("div", { class: "dim-top" }, h("span", null, label), h("strong", null, pct != null ? pct : "–")),
     h("div", { class: "dim-bar", "aria-hidden": "true" }, h("span", { style: `width:${Math.max(0, Math.min(100, pct || 0))}%` })),
-    h("p", { class: "muted dim-note" }, note));
+    note ? h("p", { class: "muted dim-note" }, note) : null);
   const rankText = rank ? `#${rank} of the Top ${topN} albums of ${year}` : `In ${year}'s genre charts (outside the main Top ${topN})`;
   return h("section", { class: "album-chart" },
     h("h2", null, "In the charts"),
