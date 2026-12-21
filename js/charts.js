@@ -603,10 +603,9 @@ function albumChartSection(album, year, rank, topN, lists) {
   const peaks = m.charts?.peaks ? Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).map(([k, v]) => `#${v} ${k}`).join(", ") : null;
   const dims = [
     ["Popularity", parts.popularity, peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets"],
-    // Fewer than 3 reviews count as average (build-charts.js MIN_REVIEWS).
-    ["Critics", parts.critics, !m.critics ? "No reviews found (counted as average)"
-      : m.critics.count < 3 ? `Only ${plural(m.critics.count, "review")} found, too few to count (counted as average)`
-      : `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}`],
+    // Fewer than 3 reviews: "Not enough data" (they count as average, build-charts.js MIN_REVIEWS).
+    (m.critics?.count || 0) < 3 ? ["Critics", null, "Not enough data"]
+      : ["Critics", parts.critics, `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}`],
     // Longevity: just the bar. What goes into it isn't spelled out. Charts built
     // before it existed show Sales instead.
     // Albums under 10 years old have no longevity yet: no bar.
