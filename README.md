@@ -45,7 +45,9 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab �
    Rolling Stone, Pitchfork, Christgau, Metacritic…) and the best-of lists and honours it mentions
    (Rolling Stone's 500 Greatest Albums, 1001 Albums You Must Hear, Grammy Hall of Fame, National
    Recording Registry…).
-4. Each album gets a percentile (0–100) within its year in four parts: **critics** 50% (review
+4. Each album gets a percentile (0–100) within its year in four parts: **critics** 50%, **popularity** 20%, and longevity + I ♥ Music sharing 30% by age
+   (longevity 0% under 10 years old, then 10% at 10 years rising evenly to 20% for 1950; I ♥ Music the rest).
+   In detail: **critics** (review
    scores, pulled toward a typical value when there are few), **popularity** 20% (chart peaks in
    eight big markets, each weighted by the square root of its share of world music sales) and
    **longevity** 20% (ListenBrainz listeners and long-term certified sales, averaged with

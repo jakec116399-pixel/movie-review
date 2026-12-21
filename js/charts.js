@@ -606,7 +606,9 @@ function albumChartSection(album, year, rank, topN, lists) {
     ["Critics", parts.critics, m.critics ? `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}` : "No reviews found (counted as average)"],
     // Longevity: just the bar. What goes into it isn't spelled out. Charts built
     // before it existed show Sales instead.
-    "longevity" in parts || !("sales" in parts)
+    // Albums under 10 years old have no longevity yet: no bar.
+    new Date().getFullYear() - Number(year) < 10 ? null
+    : "longevity" in parts || !("sales" in parts)
       ? ["Longevity", parts.longevity, null]
       : ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : "No certifications found (not counted)"],
     // I ♥ Music: hearts from the site's own listeners.
@@ -630,7 +632,10 @@ function albumChartSection(album, year, rank, topN, lists) {
         h("a", { href: `#/year/${year}/${encodeURIComponent(g)}` }, `#${r} in ${genreLabel(g)}`)]).flat().filter(Boolean)) : "";
     })(),
     parts.popularity != null || parts.critics != null
-      ? h("div", { class: "dims" }, dims.map(d => bar(...d)))
+      ? h("div", { class: "dims" }, dims.filter(Boolean).map(d => bar(...d)))
       : h("p", { class: "muted" }, "Dimension scores appear after the next chart update."),
-    honorsList(album) || h("p", { class: "muted" }, "No awards or honours recorded."));
+    // A section, not a score: honours and best-of lists, headed like the bars above.
+    h("div", { class: "recognition" },
+      h("div", { class: "dim-top" }, h("span", null, "Recognition")),
+      honorsList(album) || h("p", { class: "muted" }, "No awards or honours recorded.")));
 }

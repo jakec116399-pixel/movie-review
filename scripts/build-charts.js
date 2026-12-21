@@ -868,8 +868,19 @@ const heartsOf = a => (HEARTS[a.id] || []).filter(x => typeof x === "number" && 
 // 0–1: average hearts out of 5. Albums nobody has rated are unknown, not marked down.
 const iLoveMusic = a => { const xs = heartsOf(a); return xs.length ? xs.reduce((t, x) => t + x, 0) / xs.length / 5 : null; };
 
-function weightsFor() {
-  return { ...WEIGHTS };
+// Longevity needs time. Albums 9 years old or younger get none; from 10 years
+// old it rises in equal yearly steps from 10% to 20% for the oldest year
+// (1950). Whatever longevity doesn't take of its 20% goes to I ♥ Music.
+const LONGEVITY_MIN_AGE = 10;
+function weightsFor(year) {
+  const w = { ...WEIGHTS };
+  if (process.env.WEIGHTS) return w;
+  const age = LAST_YEAR - year, oldest = LAST_YEAR - FIRST_YEAR;
+  const lon = age < LONGEVITY_MIN_AGE ? 0
+    : 0.10 + 0.10 * (age - LONGEVITY_MIN_AGE) / Math.max(1, oldest - LONGEVITY_MIN_AGE);
+  w.iLoveMusic += w.longevity - lon;
+  w.longevity = lon;
+  return w;
 }
 
 function scoreYear(list, year) {
@@ -905,11 +916,11 @@ function scoreYear(list, year) {
   rankBy(list, "listenbrainz", a => listenbrainz(a) || null);
   const base = weightsFor(year);
   for (const a of list) {
-    const lon = longevity(a), ilm = iLoveMusic(a);
+    const lon = base.longevity ? longevity(a) : null, ilm = iLoveMusic(a);
     // Nothing known: its weight goes to the others.
     let w = base;
     if (ilm == null) w = without(w, "iLoveMusic");
-    if (lon == null) w = without(w, "longevity");
+    if (lon == null && w.longevity) w = without(w, "longevity");
     a.parts = {
       popularity: pct.popularity(popularity(a)),
       critics: pct.critics(critVal(a), false),

@@ -615,6 +615,8 @@ button:hover > .caret, .genre-picker > summary:hover::after { color: var(--text)
 .album-rank { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; font-size: 1.05rem; }
 .dims { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 1.5rem; margin: 1rem 0 .5rem; }
 .dim-top { display: flex; justify-content: space-between; margin-bottom: .3rem; }
+.recognition { margin-top: 1.4rem; }
+.recognition > .dim-top { margin-bottom: .6rem; }
 .dim-bar { height: .5rem; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 .dim-bar > span { display: block; height: 100%; background: var(--accent-strong); border-radius: 999px; }
 .dim-note { font-size: .85rem; margin: .35rem 0 0; }

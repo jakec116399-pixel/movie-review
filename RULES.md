@@ -70,7 +70,11 @@ the code itself. Where the docs and the code disagree, this file follows the cod
 Each album gets a score from 0 to 100 within its release year, built from three parts. Each part is
 a percentile against the strongest albums of that year.
 
-- **Weights:** critics 50%, popularity 20%, longevity 20%, I ♥ Music 10%.
+- **Weights:** critics 50%, popularity 20%, and longevity + I ♥ Music sharing 30% by album age:
+  - albums **9 years old or younger**: longevity 0% (no Longevity bar on their pages), I ♥ Music 30%;
+  - albums **10 years old or more**: longevity rises in equal yearly steps from 10% (10 years old, now
+    2016) to 20% (the oldest year, 1950); I ♥ Music gets the rest of the 30% (20% down to 10%).
+- **Recognition** on album pages (honours and best-of lists) is a section to read, not a score.
 - **I ♥ Music** is the average hearts this site's listeners give an album (`sources/community/hearts.json`,
   filled by hand until accounts exist). An album nobody has rated isn't marked down: its 10% is shared out
   over the other parts.
