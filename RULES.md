@@ -72,7 +72,10 @@ the code itself. Where the docs and the code disagree, this file follows the cod
 Each album gets a score from 0 to 100 within its release year, built from three parts. Each part is
 a percentile against the strongest albums of that year.
 
-- **Weights:** critics 40%, popularity 20%, longevity 40%.
+- **Weights:** critics 50%, popularity 20%, longevity 20%, I ♥ Music 10%.
+- **I ♥ Music** is the average hearts this site's listeners give an album (`sources/community/hearts.json`,
+  filled by hand until accounts exist). An album nobody has rated isn't marked down: its 10% is shared out
+  over the other parts.
 - **Critics:** review scores from Wikipedia's "Professional ratings" box, averaged. Albums with few
   reviews are pulled toward a typical score (7.5 out of 10); albums with none get 7.5 ("unknown,
   not bad").
@@ -84,7 +87,7 @@ a percentile against the strongest albums of that year.
   - **Sales fade in with age:** they don't count for albums up to 3 years old, then count a little
     more each year until they have full, equal weight at 18 years.
 - **Missing data is unknown, not zero.** Missing sales are left out of longevity rather than
-  scored 0. If nothing about longevity is known, its 40% is shared out over critics and popularity.
+  scored 0. If nothing about longevity is known, its share is spread over the other parts.
 - **Best-of lists** (and the Grammy Hall of Fame and National Recording Registry) feed longevity:
   - only the **main lists** by default (Rolling Stone 500, NME 500, 1001 Albums You Must Hear,
     Time's All-TIME 100, Apple Music 100, Pitchfork's decade lists); a setting

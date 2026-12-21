@@ -328,7 +328,7 @@ function genrePicker(tl, filter, apply) {
 function chartNote(tl) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
   return h("p", { class: "muted chart-note" },
-    "Ranked by critic reviews, chart peaks and longevity (listeners on ListenBrainz, certified sales, and the main best-of lists and halls of fame from years later). Awards settle near-ties. Sales count less for recent years, which haven't had time to earn them. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 20 seconds of its best-known track, or Spotify to open it there. ",
+    "Ranked by critic reviews, chart peaks, longevity (listeners on ListenBrainz, certified sales, and the main best-of lists and halls of fame from years later) and hearts from listeners here. Awards settle near-ties. Sales count less for recent years, which haven't had time to earn them. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 20 seconds of its best-known track, or Spotify to open it there. ",
     `Updated ${updated}.`);
 }
 
@@ -612,6 +612,9 @@ function albumChartSection(album, year, rank, topN, lists) {
       ? ["Longevity", parts.longevity, m.sales ? `About ${compact(m.sales.value)} units certified`
           : m.listenbrainz ? "No certified sales found" : "No listening or sales figures found (not counted)"]
       : ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : "No certifications found (not counted)"],
+    // I ♥ Music: hearts from the site's own listeners.
+    [h("span", { class: "ilm-label" }, "I", heart(1), "Music"), parts.iLoveMusic,
+      m.iLoveMusic ? `${m.iLoveMusic.hearts} ${m.iLoveMusic.hearts === 1 ? "heart" : "hearts"} from ${plural(m.iLoveMusic.count, "listener")}` : "No hearts yet (not counted)"],
     ["Awards & recognition", parts.lists, m.lists ? "Best-of lists, Halls of Fame and the National Recording Registry" : "Not on any best-of lists or honour rolls yet"],
   ];
   const bar = (label, pct, note) => h("div", { class: "dim" },

@@ -615,6 +615,8 @@ button:hover > .caret, .genre-picker > summary:hover::after { color: var(--text)
 .dim-bar { height: .5rem; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 .dim-bar > span { display: block; height: 100%; background: var(--accent-strong); border-radius: 999px; }
 .dim-note { font-size: .85rem; margin: .35rem 0 0; }
+.ilm-label { display: inline-flex; align-items: center; gap: .3em; }
+.ilm-label .rh, .ilm-label svg { width: .95em; height: .95em; color: var(--heart, #f43f5e); }
 .dim-help { font-size: .85rem; }
 .album-chart .about-honors { margin-top: 1rem; }
 

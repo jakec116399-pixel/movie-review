@@ -45,15 +45,16 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab �
    Rolling Stone, Pitchfork, Christgau, Metacritic…) and the best-of lists and honours it mentions
    (Rolling Stone's 500 Greatest Albums, 1001 Albums You Must Hear, Grammy Hall of Fame, National
    Recording Registry…).
-4. Each album gets a percentile (0–100) within its year in three parts: **critics** 40% (review
+4. Each album gets a percentile (0–100) within its year in four parts: **critics** 50% (review
    scores, pulled toward a typical value when there are few), **popularity** 20% (chart peaks in
    eight big markets, each weighted by the square root of its share of world music sales) and
-   **longevity** 40% (ListenBrainz listeners and long-term certified sales, averaged, plus
+   **longevity** 20% (ListenBrainz listeners and long-term certified sales, averaged, plus
    the main best-of lists (Rolling Stone 500, NME 500, 1001 Albums, Time's All-TIME 100, Apple Music 100,
    Pitchfork's decade lists), the Grammy Hall of Fame and the National Recording Registry when they lift it: only
    lists published 10+ years after release count, each worth 1/√(1 + rank ÷ years the list covers),
    unranked lists counting as their middle place, added up on a curve that flattens out; sales count less for albums under 18 years old and none under 3).
-   Missing figures count as unknown, not zero. **Awards** (Grammys, Mercury and every other
+   **I ♥ Music** 10% is the average hearts listeners here give the album (`sources/community/hearts.json`).
+   Missing figures count as unknown, not zero: an unrated album's I ♥ Music share goes to the other parts. **Awards** (Grammys, Mercury and every other
    award) don't count in the score: they only order albums within 2% of each other.  Percentiles are
    taken against everyone near the top of any dimension that year. One artist can take at most 2–3
    places per list. An album appears in every genre it belongs to. Compilations, live albums,

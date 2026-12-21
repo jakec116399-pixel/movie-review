@@ -20,8 +20,10 @@ It's a place where people come to:
 - **Appreciation over judgement.** Copy celebrates albums. No "overrated", no snark.
 - **Logging is remembering.** 0.5 to 5 hearts in half steps (never a score out of 10), a star for favourite albums and
   favourite tracks, and a few words on what it meant to you.
-- **Charts are a way in**, a guided crate-dig rather than a league table. Rankings weigh critics 40, popularity 20 (chart peaks,
-  markets weighted by music-market size) and longevity 40 (ListenBrainz listeners + certified sales).
+- **Charts are a way in**, a guided crate-dig rather than a league table. Rankings weigh critics 50, popularity 20 (chart peaks,
+  markets weighted by music-market size), longevity 20 (ListenBrainz listeners + certified sales) and
+  I ♥ Music 10 (hearts from the site's own listeners, `sources/community/hearts.json`; unrated albums share it out).
+  Listener counts count but are never shown. Re-recordings (Taylor's Version) are left out.
   Awards (all of them, Grammys included) only break near-ties (within 2%); no award adds points.
   Best-of lists (from articles' text and Accolades tables), Hall of Fame and Registry feed longevity, only
   when they lift it and only lists from 10+ years after release (main lists only by default: LIST_SCOPE=major|all in build-charts.js). Year-end chart

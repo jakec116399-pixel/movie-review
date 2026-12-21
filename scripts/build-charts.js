@@ -47,11 +47,12 @@ const artistCapFor = n => (n <= 40 ? 2 : 3);
 
 // How much each dimension counts for albums old enough to have built up
 // best-of lists and long-term sales (sums to 1).
-// Three parts: critics, popularity at the time (chart peaks) and longevity
+// Four parts: critics, popularity at the time (chart peaks), longevity
 // (ListenBrainz listeners and long-term certified sales, averaged, plus
 // best-of lists from 10+ years after release when they lift it).
 // Awards don't count in the score: they only settle near-ties (TIEBREAK).
-const WEIGHTS = { critics: 0.40, popularity: 0.20, longevity: 0.40,
+// I ♥ Music: the hearts people give albums on this site (sources/community/hearts.json).
+const WEIGHTS = { critics: 0.50, popularity: 0.20, longevity: 0.20, iLoveMusic: 0.10,
   ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.4}' to experiment
 // Albums within this share of each other's score are ordered by their
 // best-of lists, Hall of Fame and Registry entries instead.
@@ -863,6 +864,14 @@ const without = (w, key) => {
   return Object.fromEntries(Object.entries(w).map(([k, x]) => [k, k === key ? 0 : x / rest]));
 };
 
+// Hearts from the site's own listeners: { "<album id>": [5, 4.5, …] }. Until
+// accounts exist the file is filled by hand from logs people send in.
+const heartsFile = path.join(__dirname, "..", "sources", "community", "hearts.json");
+const HEARTS = fs.existsSync(heartsFile) ? JSON.parse(fs.readFileSync(heartsFile, "utf8")) : {};
+const heartsOf = a => (HEARTS[a.id] || []).filter(x => typeof x === "number" && x >= 0.5 && x <= 5);
+// 0–1: average hearts out of 5. Albums nobody has rated are unknown, not marked down.
+const iLoveMusic = a => { const xs = heartsOf(a); return xs.length ? xs.reduce((t, x) => t + x, 0) / xs.length / 5 : null; };
+
 function weightsFor() {
   return { ...WEIGHTS };
 }
@@ -901,12 +910,16 @@ function scoreYear(list, year) {
   rankBy(list, "listenbrainz", a => listenbrainz(a) || null);
   const base = weightsFor(year);
   for (const a of list) {
-    const lon = longevity(a);
-    const w = lon == null ? without(base, "longevity") : base; // nothing known: its weight goes to the others
+    const lon = longevity(a), ilm = iLoveMusic(a);
+    // Nothing known: its weight goes to the others.
+    let w = base;
+    if (ilm == null) w = without(w, "iLoveMusic");
+    if (lon == null) w = without(w, "longevity");
     a.parts = {
       popularity: pct.popularity(popularity(a)),
       critics: pct.critics(critVal(a), false),
       ...(lon != null ? { longevity: lon } : {}),
+      ...(ilm != null ? { iLoveMusic: ilm } : {}),
       lists: listLongevity(a), // 0–1, part of longevity (only when it lifts it)
     };
     a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * (a.parts[k] || 0), 0));
@@ -929,6 +942,7 @@ function publicAlbum(a) {
   if (a.criticCount) m.critics = { value: round1(a.critics), count: a.criticCount, rank: a._rank.critics };
   if (a._rank.lists) m.lists = { value: listPoints(a), rank: a._rank.lists };
   if (salesUnits(a)) m.sales = { value: salesUnits(a), rank: a._rank.sales };
+  if (heartsOf(a).length) m.iLoveMusic = { hearts: round1(iLoveMusic(a) * 5), count: heartsOf(a).length };
   if (listenbrainz(a)) m.listenbrainz = { listeners: listenbrainz(a), rank: a._rank.listenbrainz };
   if (a.yearEnd) m.charts = { ...(m.charts || {}), yearEnd: a.yearEnd };
   m.parts = Object.fromEntries(Object.entries(a.parts).map(([k, v]) => [k, Math.round(v * 100)]));
@@ -1150,7 +1164,7 @@ async function main() {
     `Charted albums: ${inMain.size.toLocaleString()} in the main lists, ${unique.size.toLocaleString()} including genre lists.`,
     "",
     `Weights for albums ${18}+ years old: ${Object.entries(WEIGHTS).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; ` +
-      `longevity is ListenBrainz listeners and certified sales averaged (sales count less for albums under 18 years old). Awards (all of them) only order albums within ${TIEBREAK * 100}% of each other. ` +
+      `longevity is ListenBrainz listeners and certified sales averaged (sales count less for albums under 18 years old). iLoveMusic is the average hearts from this site's listeners (sources/community/hearts.json); unrated albums share its weight out. Awards (all of them) only order albums within ${TIEBREAK * 100}% of each other. ` +
       `Best-of lists are shown but not scored.`,
     "",
   ];
