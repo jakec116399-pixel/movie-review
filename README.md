@@ -48,9 +48,9 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab �
 4. Each album gets a percentile (0–100) within its year in four parts: **critics** 50% (review
    scores, pulled toward a typical value when there are few), **popularity** 20% (chart peaks in
    eight big markets, each weighted by the square root of its share of world music sales) and
-   **longevity** 20% (ListenBrainz listeners and long-term certified sales, averaged, plus
+   **longevity** 20% (ListenBrainz listeners and long-term certified sales, averaged with
    the main best-of lists (Rolling Stone 500, NME 500, 1001 Albums, Time's All-TIME 100, Apple Music 100,
-   Pitchfork's decade lists) when they lift it (Halls of Fame and the Registry are shown, not scored): only
+   Pitchfork's decade lists) as a full third part (Halls of Fame and the Registry are shown, not scored): only
    lists published 10+ years after release count, each worth 1/√(1 + rank ÷ years the list covers),
    unranked lists counting as their middle place, added up on a curve that flattens out; sales count less for albums under 18 years old and none under 3).
    **I ♥ Music** 10% is the average hearts listeners here give the album (`sources/community/hearts.json`).

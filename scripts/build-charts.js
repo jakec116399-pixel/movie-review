@@ -48,8 +48,8 @@ const artistCapFor = n => (n <= 40 ? 2 : 3);
 // How much each dimension counts for albums old enough to have built up
 // best-of lists and long-term sales (sums to 1).
 // Four parts: critics, popularity at the time (chart peaks), longevity
-// (ListenBrainz listeners and long-term certified sales, averaged, plus
-// best-of lists from 10+ years after release when they lift it).
+// (ListenBrainz listeners and long-term certified sales, averaged with
+// best-of lists from 10+ years after release as a full third part).
 // Awards don't count in the score: they only settle near-ties (TIEBREAK).
 // I ♥ Music: the hearts people give albums on this site (sources/community/hearts.json).
 const WEIGHTS = { critics: 0.50, popularity: 0.20, longevity: 0.20, iLoveMusic: 0.10,
@@ -884,20 +884,19 @@ function scoreYear(list, year) {
   };
   const hasListenbrainz = list.some(a => listenbrainz(a) > 0);
   const salesShare = longevityShare(LAST_YEAR - year);
+  const listsApply = LAST_YEAR - year >= 10;
   // Longevity: the average of what's known. Missing certifications mean
   // "unknown", so they're left out, not scored 0.
   const longevity = a => {
     const xs = [];
     if (hasListenbrainz) xs.push([1, pct.listenbrainz(listenbrainz(a))]);
     if (salesUnits(a) && salesShare) xs.push([salesShare, pct.sales(salesUnits(a))]);
+    // Best-of lists are the third part, in full: an album on none scores 0 here.
+    // Lists only count from 10+ years after release, so younger years leave them out.
+    // With no listening or sales figures, being on no lists stays "unknown", not 0.
+    if (listsApply && (xs.length || listLongevity(a))) xs.push([1, listLongevity(a)]);
     const w = xs.reduce((t, [x]) => t + x, 0);
-    const base = w ? xs.reduce((t, [x, v]) => t + x * v, 0) / w : null;
-    // Best-of lists from 10+ years later join in only when they lift the album:
-    // most albums are on none, and that's no mark against them.
-    const lists = listLongevity(a);
-    if (!lists) return base;
-    const withLists = (xs.reduce((t, [x, v]) => t + x * v, 0) + lists) / (w + 1);
-    return base == null ? lists : Math.max(base, withLists);
+    return w ? xs.reduce((t, [x, v]) => t + x * v, 0) / w : null;
   };
   rankBy(list, "popularity", a => popularity(a) || null);
   rankBy(list, "critics", a => (a.criticCount ? critVal(a) : null));
@@ -916,7 +915,7 @@ function scoreYear(list, year) {
       critics: pct.critics(critVal(a), false),
       ...(lon != null ? { longevity: lon } : {}),
       ...(ilm != null ? { iLoveMusic: ilm } : {}),
-      lists: listLongevity(a), // 0–1, part of longevity (only when it lifts it)
+      lists: listLongevity(a), // 0–1, one third of longevity
     };
     a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * (a.parts[k] || 0), 0));
   }

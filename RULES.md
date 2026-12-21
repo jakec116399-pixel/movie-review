@@ -93,7 +93,8 @@ a percentile against the strongest albums of that year.
     (`LIST_SCOPE=all`) can include every list an article names;
   - only lists published **10 or more years after release** count (hindsight, not hype);
   - higher places count more; lists add up on a curve that flattens out;
-  - they are only used **when they lift the score**: being on no list is no mark against an album.
+  - they are a **full third of longevity**, with certified sales and ListenBrainz listeners: an album
+    on no list scores 0 for that part (unless nothing else about its longevity is known).
 - **Awards only break near-ties.** Grammys, Mercury and every other award add no points. They only
   move an album above others scoring **within 2%** of it that have fewer award points.
 - **Year-end chart positions are collected but not scored** (only about 40% of articles have them).
