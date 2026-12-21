@@ -1013,3 +1013,6 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
 .genre-ranks { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem; margin: -.25rem 0 1rem; font-size: .9rem; }
 .genre-ranks a { color: var(--text); font-weight: 600; }
 .genre-ranks .sep { color: var(--muted); }
+
+/* Rank beside the album type: in normal case, in the accent colour. */
+.eyebrow .rank-link { text-transform: none; letter-spacing: 0; font-size: .85rem; font-weight: 600; }

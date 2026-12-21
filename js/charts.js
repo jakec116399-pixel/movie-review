@@ -598,6 +598,12 @@ function genreRanks(lists, album) {
   return (album.broad || []).map(g => [g, (lists?.[g] || []).indexOf(album.id) + 1]).filter(([, r]) => r > 0).sort((a, b) => a[1] - b[1]);
 }
 
+// The album's place in its year, shown beside the album type at the top of its page.
+function albumRankLink(year, rank, topN) {
+  return h("a", { href: `#/year/${year}`, class: "rank-link" },
+    rank ? `#${rank} of the Top ${topN} albums of ${year}` : `In ${year}'s genre charts (outside the main Top ${topN})`);
+}
+
 function albumChartSection(album, year, rank, topN, lists) {
   const m = album.metrics || {}, parts = m.parts || {};
   const peaks = m.charts?.peaks ? Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).map(([k, v]) => `#${v} ${k}`).join(", ") : null;
@@ -621,11 +627,9 @@ function albumChartSection(album, year, rank, topN, lists) {
     h("div", { class: "dim-top" }, h("span", null, label), h("strong", null, pct != null ? pct : "–")),
     h("div", { class: "dim-bar", "aria-hidden": "true" }, h("span", { style: `width:${Math.max(0, Math.min(100, pct || 0))}%` })),
     note ? h("p", { class: "muted dim-note" }, note) : null);
-  const rankText = rank ? `#${rank} of the Top ${topN} albums of ${year}` : `In ${year}'s genre charts (outside the main Top ${topN})`;
   return h("section", { class: "album-chart" },
     h("h2", null, "In the charts"),
     h("p", { class: "album-rank" },
-      h("a", { href: `#/year/${year}` }, rankText),
       album.score != null ? h("span", { class: "badge score" }, h("span", { class: "score-label" }, "Score"), " ", h("span", { class: "score-num" }, String(Math.round(album.score)))) : null,
       m.awards?.bonus ? h("span", { class: "badge score awards" }, h("span", { class: "score-label" }, "Awards"), " ", h("span", { class: "score-num" }, `+${m.awards.bonus}`)) : null),
     (() => {

@@ -90,7 +90,8 @@ function ratingBadge(entry) {
   const star = entry.starred ? h("span", { class: "fav-chip", title: "Favourite album", "aria-label": "Favourite album" }, starIcon()) : null;
   const main = entry.rating != null
     ? h("span", { class: "badge hearts", title: heartText(entry.rating) }, h("span", { class: "heart-row" }, hearts(entry.rating)))
-    : h("span", { class: "badge listened", title: "Listened" }, h("span", { class: "mini-record", "aria-hidden": "true" }), "Listened");
+    : null;
+  if (!main) return star;
   return star ? h("span", { class: "badge-pair" }, star, main) : main;
 }
 
@@ -745,12 +746,13 @@ async function albumPage(id, t, yearParam) {
 
   const tracks = h("section", { class: "tracklist" }, h("h2", null, "Tracklist"), h("p", { class: "muted" }, "Loading tracks from MusicBrainz…"));
   const chartSlot = chart ? albumChartSection(chart, chartYear, rank, topN, lists) : h("div");
+  const rankSlot = h("span", { class: "eyebrow-rank" }, chart ? [" · ", albumRankLink(chartYear, rank, topN)] : null);
 
   app.replaceChildren(
     h("section", { class: "album-header" },
       cover(id, album.title, 500),
       h("div", { class: "album-header-info" },
-        h("p", { class: "muted eyebrow" }, album.type || "Album"),
+        h("p", { class: "muted eyebrow" }, album.type || "Album", rankSlot),
         h("h1", { class: "album-title-row" }, album.title, starButton(album, () => render({ keepScroll: true }))),
         album.artistId ? h("a", { href: `#/artist/${album.artistId}`, class: "album-header-artist" }, album.artist) : h("p", null, album.artist),
         h("p", { class: "muted" }, album.date ? formatDate(album.date.length === 10 ? album.date : null) || album.year : "Release date unknown"),
@@ -810,6 +812,7 @@ async function albumPage(id, t, yearParam) {
     const found = await findInCharts([y, y + 1, y - 1]);
     if (t !== token || !found) return;
     chartSlot.replaceWith(albumChartSection(found.chart, found.year, found.rank, found.topN, found.lists));
+    rankSlot.replaceChildren(" · ", albumRankLink(found.year, found.rank, found.topN));
   }
 }
 
@@ -854,7 +857,7 @@ const THOUGHT_PROMPTS = [
 const thoughtPrompt = title => THOUGHT_PROMPTS[Math.floor(Math.random() * THOUGHT_PROMPTS.length)](title || "this album");
 
 let meFilter = "";
-let meSort = "recent";
+let meSort = "high";
 
 function mePage() {
   const entries = Store.all();
@@ -868,7 +871,7 @@ function mePage() {
     const q = meFilter.toLowerCase();
     const sorters = {
       recent: (x, y) => (y.listenedOn + y.updatedAt).localeCompare(x.listenedOn + x.updatedAt),
-      high: (x, y) => (y.rating ?? -1) - (x.rating ?? -1),
+      high: (x, y) => ((y.rating ?? -1) - (x.rating ?? -1)) || (y.listenedOn + y.updatedAt).localeCompare(x.listenedOn + x.updatedAt),
       fav: (x, y) => (y.starred - x.starred) || (y.rating ?? -1) - (x.rating ?? -1),
       artist: (x, y) => x.artist.localeCompare(y.artist) || (x.year || "").localeCompare(y.year || ""),
       year: (x, y) => (x.year || "9999").localeCompare(y.year || "9999") || x.title.localeCompare(y.title), // oldest first
@@ -900,7 +903,7 @@ function mePage() {
     entries.length
       ? h("div", { class: "controls" },
           h("input", { type: "search", placeholder: "Filter by album or artist…", value: meFilter, "aria-label": "Filter", oninput: e => { meFilter = e.target.value; fill(); } }),
-          menuPicker("Sort", [["recent", "Recently logged"], ["high", "Most loved"], ["fav", "Favourites first"], ["artist", "Artist A–Z"], ["year", "Release year"]],
+          menuPicker("Sort", [["high", "Most loved"], ["recent", "Recently logged"], ["fav", "Favourites first"], ["artist", "Artist A–Z"], ["year", "Release year"]],
             meSort, v => { meSort = v; fill(); }))
       : "",
     grid,
