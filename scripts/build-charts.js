@@ -989,7 +989,7 @@ function yearReport(year, candidates, top) {
 // Saves each year's strongest candidates with everything collected about them,
 // and returns just those, so a normal build and --from-metrics rank the same pool.
 const SAVED_FIELDS = ["id", "title", "artist", "artistId", "year", "date", "genres", "broad", "rating", "votes", "listeners", "plays",
-  "wikipedias", "wikipedia", "honors", "sales", "criticCount", "critics", "reviews", "charts", "certUnits", "yearEnd"];
+  "wikipedias", "wikipedia", "honors", "sales", "criticCount", "critics", "reviews", "charts", "certUnits", "yearEnd", "listEntries"];
 
 // Each year's strongest candidates: the pool that gets ranked and saved.
 function choosePool(byYear) {
