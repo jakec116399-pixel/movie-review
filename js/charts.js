@@ -326,7 +326,7 @@ function genrePicker(tl, filter, apply) {
 function chartNote(tl) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
   return h("p", { class: "muted chart-note" },
-    "Ranked by critic reviews, chart peaks, longevity (listeners on ListenBrainz, certified sales, and the main best-of lists from years later) and hearts from listeners here. Awards settle near-ties. Sales count less for recent years, which haven't had time to earn them. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 20 seconds of its best-known track, or Spotify to open it there. ",
+    "Ranked by critic reviews, chart peaks, longevity and hearts from listeners here. Awards settle near-ties. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 20 seconds of its best-known track, or Spotify to open it there. ",
     `Updated ${updated}.`);
 }
 
