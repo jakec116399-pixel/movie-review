@@ -492,7 +492,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Bob Dylan — Highway 61 Revisited | 97.9 | Germany 28, UK 4, US 3 | 9.9 (10) | 15 | 1.3M |  | 94 / 100 / 96 |
+| 1 | Bob Dylan — Highway 61 Revisited | 97.6 | Germany 28, UK 4, US 3 | 9.9 (10) | 15 | 1.3M |  | 94 / 100 / 95 |
 | 2 | The Beatles — Rubber Soul | 97.4 | Australia 1, Canada 1, UK 1, US 1, Germany 1, Netherlands 53, Japan 24 | 9.8 (10) | 19 | 7.1M |  | 100 / 99 / 89 |
 | 3 | Bob Dylan — Bringing It All Back Home | 95.3 | UK 1, US 6 | 9.7 (7) | 15 | 1.2M |  | 93 / 97 / 92 |
 | 4 | Otis Redding — Otis Blue / Otis Redding Sings Soul | 93.5 | UK 4, US 73 | 9.7 (10) | 16 | 150k |  | 82 / 99 / 92 |
@@ -527,7 +527,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 | 1 | The Beatles — Revolver | 98.6 | Australia 1, Canada 1, UK 1, US 1, Germany 1, Netherlands 57, Japan 4 | 9.9 (9) | 11 | 6.2M |  | 100 / 99 / 95 |
 | 2 | The Beach Boys — Pet Sounds | 98.2 | UK 2, US 8, Germany 16, Canada 40, Netherlands 72, France 185, Japan 56 | 10 (10) | 21 | 2.6M |  | 95 / 100 / 96 |
 | 3 | The Rolling Stones — Aftermath | 94.5 | Germany 1, US 1, Australia 2, Canada 1, UK 1 | 8.9 (10) | 12 | 1.2M |  | 99 / 94 / 91 |
-| 4 | Bob Dylan — Blonde on Blonde | 91.8 | UK 3 | 9.8 (7) | 15 | 2.3M |  | 74 / 99 / 93 |
+| 4 | Bob Dylan — Blonde on Blonde | 91.9 | UK 3 | 9.8 (7) | 15 | 2.3M |  | 74 / 99 / 93 |
 | 5 | John Mayall & the Bluesbreakers — Blues Breakers With Eric Clapton | 85.9 | UK 6 | 9.8 (6) | 8 | 150k |  | 67 / 98 / 73 |
 | 6 | The Kinks — Face to Face | 85.2 | UK 8, US 57, Germany 12 | 9.2 (5) | 4 |  |  | 86 / 95 / 57 |
 | 7 | Cream — Fresh Cream | 82.6 | UK 6, US 39, Australia 10, France 20 | 8.2 (7) | 4 | 685k |  | 89 / 83 / 73 |
@@ -694,7 +694,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 | 8 | Joni Mitchell — Blue | 90.8 | UK 3, US 14, Canada 9 | 9.9 (6) | 15 | 1.7M |  | 78 / 99 / 80 |
 | 9 | T. Rex — Electric Warrior | 89.8 | Germany 14, Australia 15, UK 1, US 32 | 9.4 (9) | 8 | 650k |  | 83 / 96 / 81 |
 | 10 | John Lennon — Imagine | 88.3 | Australia 1, Canada 2, Netherlands 1, Japan 1, UK 1, US 1, Germany 10 | 8.6 (10) | 4 | 2.2M |  | 99 / 84 / 87 |
-| 11 | Marvin Gaye — What’s Going On | 88.2 | Canada 37, US 6, UK 56 | 9.2 (10) | 21 | 800k |  | 74 / 93 / 91 |
+| 11 | Marvin Gaye — What’s Going On | 88.1 | Canada 37, US 6, UK 56 | 9.2 (10) | 21 | 800k |  | 74 / 93 / 90 |
 | 12 | Janis Joplin — Pearl | 85.6 | Canada 1, Netherlands 1, Germany 3, UK 20, US 1, Australia 1 | 8.9 (3) | 11 | 4.5M |  | 96 / 82 / 85 |
 | 13 | The Doors — L.A. Woman | 80.5 | Canada 11, Netherlands 1, Germany 32, UK 28, US 9, France 89 | 8.5 (11) | 4 | 4.2M |  | 82 / 83 / 72 |
 | 14 | Black Sabbath — Master of Reality | 79.7 | Canada 6, Netherlands 10, Germany 5, UK 5, US 8, Australia 4 | 8.4 (9) | 4 | 2.2M |  | 87 / 76 / 82 |
@@ -876,7 +876,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Fleetwood Mac — Rumours | 97.3 | Australia 1, Canada 1, Netherlands 1, France 116, Germany 5, UK 1, US 1, Japan 33 | 9.9 (11) | 25 | 29.7M |  | 100 / 99 / 89 |
+| 1 | Fleetwood Mac — Rumours | 98.8 | Australia 1, Canada 1, Netherlands 1, France 116, Germany 5, UK 1, US 1, Japan 33 | 9.9 (11) | 25 | 29.7M |  | 100 / 99 / 97 |
 | 2 | Sex Pistols — Never Mind the Bollocks Here’s the Sex Pistols | 91 | Netherlands 9, UK 1, US 106, France 101, Germany 77, Australia 23 | 9.7 (10) | 11 | 1.7M |  | 79 / 98 / 85 |
 | 3 | Steely Dan — Aja | 89.7 | Canada 3, Netherlands 9, UK 5, US 3, Australia 9 | 8.8 (10) | 25 | 2.3M |  | 91 / 91 / 86 |
 | 4 | David Bowie — Low | 89.1 | UK 2, France 80, Australia 10, Canada 56, Netherlands 6, Japan 35, US 11 | 9.3 (11) | 12 | 190k |  | 88 / 96 / 71 |

@@ -474,8 +474,14 @@ function wikiTableRows(table) {
 
 const ORDINALS = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10,
   eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20 };
-const ranksIn = s => [...s.matchAll(/\b(?:number|no\.?|#)\s*(\d{1,4})\b|\b(\d{1,4})(?:st|nd|rd|th)\b|\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth)\b(?! (?:edition|time|album|studio|single))/gi)]
-  .map(m => ({ at: m.index, rank: Number(m[1] || m[2]) || ORDINALS[(m[3] || "").toLowerCase()] })).filter(x => x.rank >= 1 && x.rank <= 1001);
+const CARDINALS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20 };
+// "number one" … "number twenty" in words, as in "placed it at number one".
+const wordRanksIn = s => [...s.matchAll(/\b(?:number|no\.)\s+(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b(?!-)/gi)]
+  .map(m => ({ at: m.index, rank: CARDINALS[m[1].toLowerCase()] }));
+const ranksIn = s => [...wordRanksIn(s), ...[...s.matchAll(/\b(?:number|no\.?|#)\s*(\d{1,4})\b|\b(\d{1,4})(?:st|nd|rd|th)\b|\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth)\b(?! (?:edition|time|album|studio|single))/gi)]
+  .map(m => ({ at: m.index, rank: Number(m[1] || m[2]) || ORDINALS[(m[3] || "").toLowerCase()] }))].filter(x => x.rank >= 1 && x.rank <= 1001)
+  .sort((a, b) => a.at - b.at);
 // For list editions, also bare numbers that name a place: "221 in a 2012
 // revised list and 73 in another revised list published in 2020".
 const editionRanksIn = s => [...ranksIn(s), ...[...s.matchAll(/(?<![\d,.$£€-]|(?:number|no\.?|#)\s*)\b(\d{1,3})(?=\s+(?:in|on)\s+(?:a|an|another|the|its|their|\d{4})\b)/gi)]
@@ -494,8 +500,10 @@ const KNOWN_LISTS = [
 ];
 
 function proseSentences(text) {
-  const prose = cleanWiki(text.replace(/\{\{[^{}]*\}\}/g, " ").replace(/\{\|[\s\S]*?\n\|\}/g, " "));
-  return prose.split(/(?<=[.!?]["”']?)\s+(?=[A-Z"'(])/);
+  const prose = cleanWiki(text.replace(/\{\{[^{}]*\}\}/g, " ").replace(/\{\|[\s\S]*?\n\|\}/g, " ")).replace(/&nbsp;|\u00a0/g, " ");
+  // A paragraph is one line in wikitext, so a sentence never runs on into a
+  // heading, track listing or the next paragraph.
+  return prose.split(/\n+/).flatMap(p => p.split(/(?<=[.!?]["”']?)\s+(?=[A-Z"'(])/)).filter(x => x.trim());
 }
 
 function listsFromWikitext(text, albumYear) {
@@ -534,17 +542,25 @@ function listsFromWikitext(text, albumYear) {
         // the 2012 version had it at number 14"), but shares one when there's
         // only one ("number 2 in 2003, 2012 and 2020").
         const found = new Map(), used = new Set();
+        let prevYear = null, prevEnd = 0;
         for (const y of yrs) {
           const year = y.year === 2023 ? 2020 : y.year;
           if (found.has(year)) continue;
-          const forward = /\bin\s*$/i.test(s.slice(Math.max(0, y.at - 4), y.at));
-          const pick = list => {
-            const before = list.filter(r => r.at < y.at).pop(), after = list.find(r => r.at > y.at);
-            return forward ? after || before : before || after;
-          };
-          const r = pick(rk.filter(x => !used.has(x))) || pick(rk);
-          if (r) used.add(r);
-          found.set(year, r?.rank || null);
+          const between = s.slice(prevEnd, y.at), inBetween = rk.filter(x => !used.has(x) && x.at >= prevEnd && x.at < y.at);
+          let rank;
+          if (prevYear != null && found.get(prevYear) != null && !inBetween.length &&
+              (/^\s*(?:,\s*(?:and\s+)?|and\s+)$/i.test(between) || /\b(?:retain|maintain|kept|keep|same (?:position|place|spot|ranking))/i.test(between))) {
+            // "the 2003 and 2012 editions", "a ranking it retained in … 2012".
+            rank = found.get(prevYear);
+          } else {
+            // The nearest place said since the last year ("No. 18 in the 2020
+            // revision"), else the next one after ("In 2003, … ranked it third").
+            const r = inBetween.pop() || rk.find(x => !used.has(x) && x.at > y.at) || null;
+            if (r) used.add(r);
+            rank = r?.rank || null;
+          }
+          found.set(year, rank);
+          prevYear = year; prevEnd = y.at + 4;
         }
         // No edition year named at all: the original 2003 list.
         if (rk.length && !yrs.length) found.set(2003, rk[0].rank);
