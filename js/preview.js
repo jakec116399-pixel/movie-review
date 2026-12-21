@@ -23,21 +23,62 @@ const Preview = (() => {
     });
   }
 
+  // Letters that don't lose their accent by Unicode rules ("Manœuvres",
+  // "Bamyası"), and title symbols the stores spell out ("★" is Blackstar,
+  // "Sign ☮ the Times" is "Sign O' the Times", "×" is Ed Sheeran's "x").
+  const FOLD = { "œ": "oe", "æ": "ae", "ø": "o", "ß": "ss", "ı": "i", "ł": "l", "đ": "d", "þ": "th",
+    "$": "s", "★": " blackstar ", "☮": " o ", "×": " x ", "÷": " divide " };
+  // A dot inside a word joins it: "E•MO•TION" ~ "Emotion".
+  const fold = s => String(s || "").replace(/[œæøßıłđþ$★☮×÷]/gi, c => FOLD[c.toLowerCase()] || c).replace(/(\p{L})[•·](?=\p{L})/gu, "$1");
+  // A title wholly in brackets is the title itself: "[Led Zeppelin IV]", "(Moving)".
+  const unwrap = s => String(s || "").replace(/^\s*[([]([^()[\]]+)[)\]]\s*$/, "$1");
   // "OK Computer (Remastered)" ~ "OK Computer": lower case, no accents, brackets or punctuation.
-  const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    .replace(/[([].*?[)\]]/g, " ").replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
+  // Initials close up ("Run‐D.M.C." ~ "Run DMC"), apostrophes go ("Mama’s" ~ "Mamas")
+  // and short forms are spelt out ("Main St." ~ "Main Street").
+  const norm = s => fold(unwrap(s)).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[([].*?[)\]]/g, " ").replace(/\b[a-z](?:\.[a-z])+\b\.?/g, m => m.replace(/\./g, ""))
+    .replace(/['’‘`]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim()
+    .replace(/\bst\b/g, "street").replace(/\bvol\b/g, "volume").replace(/\bpt\b/g, "part");
   // Same album: the same title, or the title plus only edition words
   // ("Abbey Road Remastered", "Rumours Deluxe Edition"). A bare prefix isn't
   // enough: "Elvis Presley's 50 Greatest Hits" is not the album "Elvis Presley".
-  const EDITION = /^(?:(?:\d+(?:th|st|nd|rd)?|super|deluxe|expanded|remaster(?:ed)?|anniversary|edition|version|legacy|special|collector s|bonus|tracks?|mono|stereo|mix|remix(?:ed)?|original|album|lp|reissue|and|the|of|from|year|years|\d{4}|s|de|luxe)\s*)+$/;
+  const EDITION = /^(?:(?:\d+(?:th|st|nd|rd)?|super|deluxe|expanded|remaster(?:ed)?|anniversary|edition|version|legacy|special|collectors?|bonus|tracks?|mono|stereo|mix|remix(?:ed)?|original|album|lp|reissue|and|the|of|from|year|years|\d{4}|s|de|luxe)\s*)+$/;
+  // A leading "The" doesn't count ("The Traveling Wilburys, Vol. 1").
+  // Also the same when only spaces differ ("beautifulgarbage"), or when the
+  // words in brackets are part of the title on both sides ("Vol. 3: (The
+  // Subliminal Verses)" ~ "Vol. 3 The Subliminal Verses").
   const sameAlbum = (a, b) => {
-    const x = norm(a), y = norm(b);
+    const x = norm(a).replace(/^the /, ""), y = norm(b).replace(/^the /, "");
     if (!x || !y) return false;
-    if (x === y) return true;
+    if (x === y || x.replace(/ /g, "") === y.replace(/ /g, "")) return true;
+    const kept = s => norm(String(s || "").replace(/[()[\]]/g, " ")).replace(/^the /, "");
+    if (kept(a) === kept(b)) return true;
     const [long, short] = x.length > y.length ? [x, y] : [y, x];
     return long.startsWith(short + " ") && EDITION.test(long.slice(short.length + 1));
   };
-  const sameArtist = (a, b) => { const x = norm(a), y = norm(b); return !!x && !!y && (x.includes(y) || y.includes(x)); };
+  // Same artist (a is the store's name, b ours): ours holds theirs as whole
+  // words ("Duke Ellington" in "Duke Ellington • Charlie Mingus • Max Roach"),
+  // theirs starts with ours or our main name ("Fela Kuti" for "Fẹla and Afrika
+  // 70", but never "Speedy Justice" for "Justice"), or theirs skips a nickname
+  // in ours ("Sam Cooke" for "Sam “Mr. Soul” Cooke", "Missy Elliott" for
+  // "Missy Misdemeanor Elliott"): its words in order, from the same first word.
+  const sameArtist = (a, b) => {
+    const [x, y, m] = [a, b, mainArtist(b)].map(s => norm(s).replace(/^the /, ""));
+    if (!x || !y) return false;
+    if (` ${y} `.includes(` ${x} `) || `${x} `.startsWith(`${y} `) || (m && `${x} `.startsWith(`${m} `))
+      || x.replace(/ /g, "") === y.replace(/ /g, "")) return true;
+    const long = y.split(" "), short = x.split(" ");
+    if (short.length < 2 || short[0] !== long[0]) return false;
+    let i = 0;
+    for (const w of long) if (w === short[i]) i++;
+    return i === short.length;
+  };
+  // The main name in a long credit, for searching: "Frank Sinatra, orchestra
+  // conducted by Nelson Riddle", "John Lennon / Plastic Ono Band", "Rufus
+  // featuring Chaka Khan". With noNick, a nickname in quotes goes too.
+  const mainArtist = (s, noNick) => String(s || "").replace(noNick ? /\s*[“"][^”"]*[”"]\s*/g : /[“”"]/g, " ")
+    .split(/\s+(?:with|feat\.?|featuring|ft\.?|&|\+|and)\s+|\s*[/•·]\s*|,\s*(?=(?:his|her|the|orchestra|conducted|with)\b)/i)[0]
+    .replace(/\s+/g, " ").trim();
 
   // Looser match for the fallback searches: the same title, or the same main
   // title when one side drops or rewords its subtitle ("Apocalypse 91…" for
@@ -48,11 +89,35 @@ const Preview = (() => {
   const looseAlbum = (a, b) => {
     if (sameAlbum(a, b)) return true;
     const ma = mainTitle(a), mb = mainTitle(b);
-    if (!ma || ma !== mb || ma.length < 4) return false; // too short to trust alone
-    return !NOT_THE_ALBUM.test(norm(a)) && !NOT_THE_ALBUM.test(norm(b));
+    if (NOT_THE_ALBUM.test(norm(a)) || NOT_THE_ALBUM.test(norm(b))) return false;
+    if (ma && ma === mb && ma.length >= 4) return true; // shorter main titles are too short to trust alone
+    // A guest named in one title only: "Blues Breakers With Eric Clapton" ~ "Blues Breakers".
+    const ga = norm(noGuest(a)), gb = norm(noGuest(b));
+    if (ga === gb && ga.includes(" ")) return true;
+    // A translated title one letter apart: "Trans Europa Express" ~ "Trans-Europe Express".
+    // Only for long words without numbers, so "Led Zeppelin II" never meets "III".
+    const wa = norm(a).split(" "), wb = norm(b).split(" ");
+    if (wa.length !== wb.length || wa.length < 2) return false;
+    const diff = wa.filter((w, i) => w !== wb[i]);
+    return diff.length === 1 && wa.every((w, i) => w === wb[i]
+      || (w.length >= 5 && w.length === wb[i].length && !/\d/.test(w + wb[i]) && w.slice(0, -1) === wb[i].slice(0, -1)));
   };
-  // Plain words for a free-text search: no brackets or punctuation.
-  const plain = s => String(s || "").replace(/[([].*?[)\]]/g, " ").replace(/[^\p{L}\p{N}&'’ ]+/gu, " ").replace(/\s+/g, " ").trim();
+  // A box set, live record or remix named in brackets: "(The Ultimate Collection)", "(Sam Wilkes Remix)".
+  const boxed = s => { const t = norm(String(s || "").replace(/[()[\]]/g, " ")); return /\b(remix|mix)\b/.test(t) || NOT_THE_ALBUM.test(t); };
+  const noGuest = s => String(s || "").replace(/\s+(?:with|featuring|feat\.?)\s+.*$/i, "");
+  // One store's title may begin with the artist ("John Lennon/Plastic Ono Band"
+  // for John Lennon's "Plastic Ono Band").
+  const titled = (artist, title, want) => looseAlbum(title, want) || sameAlbum(`${artist} ${title}`, want);
+  // Plain words for a free-text search: no brackets, punctuation or dots in initials.
+  const plain = s => fold(unwrap(s)).replace(/[([].*?[)\]]/g, " ").replace(/\b\p{L}(?:\.\p{L})+\b\.?/gu, m => m.replace(/\./g, ""))
+    .replace(/[^\p{L}\p{N}&'’ ]+/gu, " ").replace(/\s+/g, " ").trim();
+  // The searches to try: the whole credit and title first, then the main artist,
+  // then the main title (no subtitle).
+  const searches = album => {
+    const titles = [album.title, album.title.split(/\s*(?::|\s[-–—]\s|\.\.\.|…)\s*/)[0]];
+    const artists = [album.artist, mainArtist(album.artist), mainArtist(album.artist, true)];
+    return [...new Set(titles.flatMap(t => artists.map(a => `${plain(a)} ${plain(t)}`)))];
+  };
 
   async function fromDeezer(album) {
     const q = `artist:"${album.artist}" album:"${album.title}"`;
@@ -77,12 +142,14 @@ const Preview = (() => {
   const looseCache = new Map(); // album id -> Promise<[{ title, preview, disc, pos }] | null>
 
   async function deezerAlbumSearch(album) {
-    const queries = [...new Set([`${plain(album.artist)} ${plain(album.title)}`, `${plain(album.artist)} ${plain(album.title.split(/\s*(?::|\s[-–—]\s|\.\.\.|…)\s*/)[0])}`])];
-    for (const q of queries) {
+    for (const q of searches(album)) {
       const res = await jsonp(`https://api.deezer.com/search/album?q=${encodeURIComponent(q)}&limit=25&output=jsonp`);
-      const hits = (res?.data || []).filter(a => looseAlbum(a.title, album.title) && sameArtist(a.artist?.name, album.artist));
-      // Prefer the exact title, then the album with the most tracks (the full edition).
-      hits.sort((x, y) => (sameAlbum(y.title, album.title) - sameAlbum(x.title, album.title)) || ((y.nb_tracks || 0) - (x.nb_tracks || 0)));
+      // A single with a remix or live take in brackets isn't the album.
+      const hits = (res?.data || []).filter(a => titled(a.artist?.name, a.title, album.title) && sameArtist(a.artist?.name, album.artist)
+        && !(a.record_type === "single" && boxed(a.title)));
+      // Prefer the exact title, then the album with the most tracks (the full edition),
+      // but not a box set, live record or remix named in brackets.
+      hits.sort((x, y) => (boxed(x.title) - boxed(y.title)) || (sameAlbum(y.title, album.title) - sameAlbum(x.title, album.title)) || ((y.nb_tracks || 0) - (x.nb_tracks || 0)));
       for (const hit of hits.slice(0, 2)) {
         const list = await jsonp(`https://api.deezer.com/album/${hit.id}/tracks?limit=200&output=jsonp`).catch(() => null);
         const tracks = (list?.data || []).filter(t => t.preview)
@@ -94,11 +161,10 @@ const Preview = (() => {
   }
 
   async function itunesAlbumSearch(album) {
-    const terms = [...new Set([`${plain(album.artist)} ${plain(album.title)}`, `${plain(album.artist)} ${plain(album.title.split(/\s*(?::|\s[-–—]\s|\.\.\.|…)\s*/)[0])}`])];
-    for (const term of terms) {
+    for (const term of searches(album)) {
       const res = await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=album&limit=50`);
-      const hits = (res?.results || []).filter(r => r.collectionId && looseAlbum(r.collectionName, album.title) && sameArtist(r.artistName, album.artist));
-      hits.sort((x, y) => (sameAlbum(y.collectionName, album.title) - sameAlbum(x.collectionName, album.title)) || ((y.trackCount || 0) - (x.trackCount || 0)));
+      const hits = (res?.results || []).filter(r => r.collectionId && titled(r.artistName, r.collectionName, album.title) && sameArtist(r.artistName, album.artist));
+      hits.sort((x, y) => (boxed(x.collectionName) - boxed(y.collectionName)) || (sameAlbum(y.collectionName, album.title) - sameAlbum(x.collectionName, album.title)) || ((y.trackCount || 0) - (x.trackCount || 0)));
       for (const hit of hits.slice(0, 2)) {
         const list = await jsonp(`https://itunes.apple.com/lookup?id=${hit.collectionId}&entity=song&limit=200`).catch(() => null);
         const tracks = (list?.results || []).filter(t => t.wrapperType === "track" && t.previewUrl)
