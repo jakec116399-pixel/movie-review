@@ -472,6 +472,11 @@ const ORDINALS = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6,
   eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20 };
 const ranksIn = s => [...s.matchAll(/\b(?:number|no\.?|#)\s*(\d{1,4})\b|\b(\d{1,4})(?:st|nd|rd|th)\b|\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth)\b(?! (?:edition|time|album|studio|single))/gi)]
   .map(m => ({ at: m.index, rank: Number(m[1] || m[2]) || ORDINALS[(m[3] || "").toLowerCase()] })).filter(x => x.rank >= 1 && x.rank <= 1001);
+// For list editions, also bare numbers that name a place: "221 in a 2012
+// revised list and 73 in another revised list published in 2020".
+const editionRanksIn = s => [...ranksIn(s), ...[...s.matchAll(/(?<![\d,.$£€-]|(?:number|no\.?|#)\s*)\b(\d{1,3})(?=\s+(?:in|on)\s+(?:a|an|another|the|its|their|\d{4})\b)/gi)]
+  .map(m => ({ at: m.index, rank: Number(m[1]) }))].filter(x => x.rank >= 1 && x.rank <= 500)
+  .sort((a, b) => a.at - b.at).filter((x, i, all) => !i || all[i - 1].at !== x.at);
 const yearsIn = s => [...s.matchAll(/\b(19[5-9]\d|20[0-3]\d)\b/g)].map(m => ({ at: m.index, year: Number(m[1]) }));
 
 // The big lists, found in the article's sentences.
@@ -519,17 +524,26 @@ function listsFromWikitext(text, albumYear) {
       if (L.editions) {
         // Each edition year takes the rank said just after "In 2003, …", else
         // the last rank before it ("ranked 17 …, keeping it in the 2012 list").
-        const rk = ranksIn(s.replace(/\b(?:500|100)\b(?=\s+(?:greatest|best|albums))/gi, m => " ".repeat(m.length)));
+        const rk = editionRanksIn(s.replace(/\b(?:500|100)\b(?=\s+(?:greatest|best|albums))/gi, m => " ".repeat(m.length)));
         const yrs = yearsIn(s).filter(x => L.editions.includes(x.year === 2023 ? 2020 : x.year));
-        const found = new Map();
+        // Each year prefers a rank no other year has taken ("number 5 in 2020;
+        // the 2012 version had it at number 14"), but shares one when there's
+        // only one ("number 2 in 2003, 2012 and 2020").
+        const found = new Map(), used = new Set();
         for (const y of yrs) {
           const year = y.year === 2023 ? 2020 : y.year;
-          const before = rk.filter(r => r.at < y.at).pop(), after = rk.find(r => r.at > y.at);
+          if (found.has(year)) continue;
           const forward = /\bin\s*$/i.test(s.slice(Math.max(0, y.at - 4), y.at));
-          const r = (forward ? after || before : before || after)?.rank || null;
-          if (!found.has(year)) found.set(year, r);
+          const pick = list => {
+            const before = list.filter(r => r.at < y.at).pop(), after = list.find(r => r.at > y.at);
+            return forward ? after || before : before || after;
+          };
+          const r = pick(rk.filter(x => !used.has(x))) || pick(rk);
+          if (r) used.add(r);
+          found.set(year, r?.rank || null);
         }
-        if (rk.length && (!yrs.length || rk[0].at < yrs[0].at) && !found.has(2003)) found.set(2003, rk[0].rank);
+        // No edition year named at all: the original 2003 list.
+        if (rk.length && !yrs.length) found.set(2003, rk[0].rank);
         if (!found.size) found.set(2003, null);
         for (const [year, rank] of found) add({ name: L.name, year, rank, size: L.size });
       } else if (L.decade) {
@@ -1138,4 +1152,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(err => { console.error(err.stack || err.message); process.exit(1); });
-module.exports = { withListRanks, wikiTableRows, listsFromWikitext, listEntryPoints, listLongevity, listSpan, sections, templates, templateParams, cleanWiki, reviewsFromWikitext, certUnitsFromWikitext, chartsFromWikitext, yearEndFromWikitext, marketOf, scoreYear, listPoints };
+module.exports = { proseSentences, editionRanksIn, withListRanks, wikiTableRows, listsFromWikitext, listEntryPoints, listLongevity, listSpan, sections, templates, templateParams, cleanWiki, reviewsFromWikitext, certUnitsFromWikitext, chartsFromWikitext, yearEndFromWikitext, marketOf, scoreYear, listPoints };
