@@ -1,6 +1,6 @@
 # I ♥ Music: what this site is for
 
-Read this before changing anything. Every design, copy and feature decision should come back to it.
+Read this before changing anything. **RULES.md** has every rule in one place, checked against the code: use it instead of re-reading the code. Every design, copy and feature decision should come back to it.
 
 ## The heart of the site
 
@@ -18,7 +18,7 @@ It's a place where people come to:
 ## What that means in practice
 
 - **Appreciation over judgement.** Copy celebrates albums. No "overrated", no snark.
-- **Logging is remembering.** 1 to 5 hearts (never a score out of 10), a star for favourite albums and
+- **Logging is remembering.** 0.5 to 5 hearts in half steps (never a score out of 10), a star for favourite albums and
   favourite tracks, and a few words on what it meant to you.
 - **Charts are a way in**, a guided crate-dig rather than a league table. Rankings weigh critics 40, popularity 20 (chart peaks,
   markets weighted by music-market size) and longevity 40 (ListenBrainz listeners + certified sales).
@@ -56,7 +56,7 @@ It's a place where people come to:
 - **No money.** No paid APIs, keys or hosting (Last.fm's API now needs a paid subscription, so it's out). GitHub Pages and free, keyless sources only
   (MusicBrainz, Cover Art Archive, Deezer/iTunes previews via JSONP).
 - Chart-building workflows run only by hand (workflow_dispatch), never on a schedule.
-- Plain HTML/CSS/JS, no build step. **Bump the `?v=` cache tag in index.html (6 places) on every change.**
+- Plain HTML/CSS/JS, no build step. **Bump the `?v=` cache tag in index.html (7 places) on every change.**
 
 ## Working routine
 

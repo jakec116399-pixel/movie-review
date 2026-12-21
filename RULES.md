@@ -1,0 +1,134 @@
+# I ♥ Music: the basic rules
+
+A one-page reference of the rules for the site. They come from CLAUDE.md, README.md, docs/ and
+the code itself. Where the docs and the code disagree, this file follows the code.
+
+## 1. What the site is for
+
+- **I love music, not I rate music.** The site is a friendly alternative to rating sites such as
+  Letterboxd, RateYourMusic and Album of the Year. It's for appreciating music, not picking it apart.
+- **Appreciation over judgement.** People can still have opinions (hearts, favourites, thoughts),
+  but judging isn't the point. No snobbery, no gatekeeping.
+- People come here to:
+  - **appreciate** the albums they love and the ones they're just meeting;
+  - **discover** new music, year by year and genre by genre;
+  - **learn** where an album came from, its influence and how it fits its time;
+  - **catalogue** what they've listened to, as a personal record.
+- **Charts are a way in**: a guided crate-dig, not a league table.
+- **Learning is part of loving.** About panels and honours should spark curiosity, not show off.
+
+## 2. Copy and tone
+
+- Copy celebrates albums. No "overrated", no snark.
+- **Show, don't tell.** No instructions on the page: no "Try it", "How it works", "Step 1",
+  "Click here", and no explainer lines under charts. (A button on a wall doesn't say "push this
+  button".) Demos are purely visual, with no captions.
+- Fixed names:
+  - **My listenography**: your personal log (header link, page title, waffle menu).
+  - **Thoughts**: the few words you write about an album (log dialog and album page).
+  - **Discover music**: the header popover of decades and years.
+  - **Awards & recognition**: the best-of lists, Halls of Fame and National Recording Registry
+    part of an album's chart details.
+
+## 3. Design rules
+
+- **Must not look AI-made** ("Claudy"): no emoji as icons, no generic coloured pills, no stock
+  app look. It should feel like flicking through records in a shop: warm, crafted, original.
+- Honours are set like small print on a record sleeve: spaced capitals, soft gold, thin rules.
+- **Album covers are square.** No rounded corners on covers, ever.
+- **Hearts are drawn, rounded SVGs** (the `heart()`/`hearts()` helpers in js/app.js), never the
+  pointy ♥ character.
+- **Logo** ("Midnight", assets/logo.svg): a black sleeve, white stacked "I / MU / SIC" in Bowlby
+  One (drawn as paths), a red heart tilted right behind the letters, and a record half out of the
+  sleeve. **The vinyl is always black**, with a purple dot and close thin and thick rings. The
+  search bar sits beside the logo.
+- **The record motif** comes back in the interface: a playing preview turns into a small spinning
+  record (about 2 seconds a turn), and "Listened" is marked with a tiny record.
+- **Pickers are small popovers**, never full-screen native dropdowns.
+- **Motion is subtle** (for example a hero cover lifts gently with a slight tilt). If you'd notice
+  it straight away, it's too much.
+- **Brand colours:** heart red `#f43f5e`, accent purple `#a78bfa`. The name is written **I ♥ Music**.
+
+## 4. Logging rules
+
+- **Hearts, not scores.** 0.5 to 5 hearts in half-heart steps (the left half of a heart gives a
+  half). Never a score out of 10. Hearts are optional: an album with no hearts is simply
+  "Listened". Tapping your current rating clears it; arrow keys move half a heart at a time.
+- **Favourite album:** a star. Starring an album you haven't logged logs it as listened.
+- **Favourite tracks:** any track on an album page can be starred.
+- **Thoughts:** optional free text on what the album meant to you.
+- **The logged date is the date of logging.** There is no date picker: the first time you save an
+  album it records today's date, and later edits keep that date. It shows as "Logged <date>".
+- Old logs that used scores out of 10 are converted to hearts automatically (9/10 becomes 5).
+- The log lives in your browser (localStorage) until accounts exist. It can be exported and imported
+  as a file; when the same album is in both, the newer edit wins.
+- **Activity entries** are recorded when you first log an album, change its hearts, favourite it,
+  or write thoughts. Changes to the same album **within 10 minutes fold into one entry** ("logged
+  it, then added thoughts" shows as one thing). Only the latest 300 entries are kept. Removing an
+  album from the log also removes its activity.
+
+## 5. Chart ranking rules (scripts/build-charts.js)
+
+Each album gets a score from 0 to 100 within its release year, built from three parts. Each part is
+a percentile against the strongest albums of that year.
+
+- **Weights:** critics 40%, popularity 20%, longevity 40%.
+- **Critics:** review scores from Wikipedia's "Professional ratings" box, averaged. Albums with few
+  reviews are pulled toward a typical score (7.5 out of 10); albums with none get 7.5 ("unknown,
+  not bad").
+- **Popularity** (how the album did at the time): its peak chart position in eight big markets
+  (US, Japan, UK, Germany, France, Canada, Australia, Netherlands). Each market counts by the
+  square root of its share of world music sales, so the US counts most. A higher peak counts more
+  (#1 = 1, #4 = half, #25 = a fifth). Genre and other side charts don't count.
+- **Longevity:** ListenBrainz listener numbers and certified sales, averaged.
+  - **Sales fade in with age:** they don't count for albums up to 3 years old, then count a little
+    more each year until they have full, equal weight at 18 years.
+- **Missing data is unknown, not zero.** Missing sales are left out of longevity rather than
+  scored 0. If nothing about longevity is known, its 40% is shared out over critics and popularity.
+- **Best-of lists** (and the Grammy Hall of Fame and National Recording Registry) feed longevity:
+  - only the **main lists** by default (Rolling Stone 500, NME 500, 1001 Albums You Must Hear,
+    Time's All-TIME 100, Apple Music 100, Pitchfork's decade lists); a setting
+    (`LIST_SCOPE=all`) can include every list an article names;
+  - only lists published **10 or more years after release** count (hindsight, not hype);
+  - higher places count more; lists add up on a curve that flattens out;
+  - they are only used **when they lift the score**: being on no list is no mark against an album.
+- **Awards only break near-ties.** Grammys, Mercury and every other award add no points. They only
+  move an album above others scoring **within 2%** of it that have fewer award points.
+- **Year-end chart positions are collected but not scored** (only about 40% of articles have them).
+- One artist can take at most 2–3 places per list (README). Compilations, live albums, soundtracks
+  and Christmas albums are left out. An album appears in every genre it belongs to.
+- Chart sizes per year: 40 up to 1969, 60 in the 1970s, 80 in the 1980s, 100 from 1990.
+
+## 6. Social, accounts and placeholders
+
+- **No fake content.** No made-up people, notes or contributors.
+- Features that need accounts (friends, finding people, friends' activity, shared Thoughts/notes,
+  Top contributors) are shown as look only, marked **"Opening soon"**. Searching for people finds
+  no one yet.
+- Your own activity is real and works now.
+- All friend and people features go through js/social.js, the one file that will talk to a server.
+  **Supabase (free tier) is the chosen backend, to be set up later, not yet.** When it comes, only
+  that file changes; the pages stay.
+- Plan for shared notes: hearts as upvotes, "Most loved" order but 1 in 5 visits shuffled so the top
+  note doesn't snowball; a leaderboard by hearts received.
+
+## 7. Practical constraints
+
+- **No money:** no paid APIs, keys or hosting. Hosting is GitHub Pages.
+- **Free, keyless sources only:** MusicBrainz, Cover Art Archive, Deezer/iTunes previews (via
+  JSONP), and for the charts ListenBrainz, Wikidata and Wikipedia. Last.fm is out (its API now
+  needs a paid subscription).
+- Plain HTML, CSS and JavaScript, with no build step.
+- **Workflows run by hand only** (the "Run workflow" button in GitHub Actions), never on a schedule.
+  This applies to all three: Build album charts, Describe albums and Fetch articles.
+
+## 8. Working routine
+
+- **Bump the `?v=` cache tag in index.html on every change.** It appears in **7 places**, and all
+  7 must match.
+- **Test with Playwright** against `python3 -m http.server` on desktop (1280×900) and phone
+  (iPhone 13) before pushing. Outside services are blocked in the dev sandbox, so mock them with
+  `page.route`.
+- **Push straight to `main`:** `git pull --rebase origin main && git push origin main`.
+- **After every update, send the live link:** https://jakec116399-pixel.github.io/movie-review/
+- Use up to 3 subagents for separate changes, never more.
