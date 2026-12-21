@@ -601,14 +601,10 @@ function listEntryPoints(e, albumYear) {
   const size = listSize(e), rank = e.rank && e.rank <= Math.max(size, 1001) ? e.rank : size / 2;
   return 1 / Math.sqrt(1 + rank / listSpan(e));
 }
-// All lists together on a 0–1 curve that flattens out.
-// The National Recording Registry (10+ years after release) and the Grammy
-// Hall of Fame (25+ years) are hindsight honours too: they count like a list
-// entry near the top.
-const HINDSIGHT_HONOURS = { registry: 1, "hall-of-fame": 0.9 };
+// All best-of lists together on a 0–1 curve that flattens out. Only best-of
+// lists count: Halls of Fame and the Recording Registry are shown, not scored.
 const listLongevity = a => 1 - Math.exp(-(
-  (a.listEntries || []).filter(e => LIST_SCOPE === "all" || e.major).reduce((t, e) => t + listEntryPoints(e, a.year), 0)
-  + (a.honors || []).reduce((t, h) => t + (HINDSIGHT_HONOURS[h.kind] || 0), 0)) / 1.5);
+  (a.listEntries || []).filter(e => LIST_SCOPE === "all" || e.major).reduce((t, e) => t + listEntryPoints(e, a.year), 0)) / 1.5);
 
 // ---------- 4c. Wikipedia: chart peaks and sales certifications ----------
 // Album articles have a "Charts" section ({{Album chart|Billboard200|1}} or a
@@ -795,7 +791,7 @@ async function addWikipediaAcclaim(list) {
 
 const round1 = x => Math.round(x * 10) / 10;
 
-// Best-of lists, Hall of Fame and the National Recording Registry: longevity.
+// Best-of lists, Hall of Fame and Registry entries: shown and used for ordering stats, not scored.
 const LIST_POINTS = { registry: 10, "hall-of-fame": 7, list: 4 };
 const listPoints = a => (a.honors || []).reduce((t, h) => t + (LIST_POINTS[h.kind] || 0), 0);
 

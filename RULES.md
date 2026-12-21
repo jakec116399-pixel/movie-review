@@ -27,8 +27,6 @@ the code itself. Where the docs and the code disagree, this file follows the cod
   - **My listenography**: your personal log (header link, page title, waffle menu).
   - **Thoughts**: the few words you write about an album (log dialog and album page).
   - **Discover music**: the header popover of decades and years.
-  - **Awards & recognition**: the best-of lists, Halls of Fame and National Recording Registry
-    part of an album's chart details.
 
 ## 3. Design rules
 
@@ -88,7 +86,8 @@ a percentile against the strongest albums of that year.
     more each year until they have full, equal weight at 18 years.
 - **Missing data is unknown, not zero.** Missing sales are left out of longevity rather than
   scored 0. If nothing about longevity is known, its share is spread over the other parts.
-- **Best-of lists** (and the Grammy Hall of Fame and National Recording Registry) feed longevity:
+- **Best-of lists** feed longevity (the Grammy Hall of Fame and National Recording Registry are shown
+  under Honours but don't count):
   - only the **main lists** by default (Rolling Stone 500, NME 500, 1001 Albums You Must Hear,
     Time's All-TIME 100, Apple Music 100, Pitchfork's decade lists); a setting
     (`LIST_SCOPE=all`) can include every list an article names;
