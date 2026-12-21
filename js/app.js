@@ -282,10 +282,10 @@ function homePage() {
         h("h2", null, "Your listening"),
         entries.length ? h("a", { href: "#/me" }, `See all ${entries.length} →`) : null),
       entries.length
-        // One row you swipe sideways: the latest few show, the rest are a scroll away.
+        // One row you swipe sideways: the latest 10, then a + to log another.
         ? h("div", { class: "album-row", tabindex: "0", "aria-label": "Your latest albums" },
-            entries.slice(0, 20).map(e => albumCard(e)),
-            entries.length > 4 ? h("a", { href: "#/me", class: "row-see-all" }, h("span", null, `See all ${entries.length}`), h("span", { "aria-hidden": "true" }, "→")) : null)
+            entries.slice(0, 10).map(e => albumCard(e)),
+            h("button", { type: "button", class: "shelf-slot row-add", "aria-label": "Log an album", onclick: focusSearchToLog }, h("span", { "aria-hidden": "true" }, "+")))
         : h("div", { class: "shelf-empty" }, Array.from({ length: 6 }, () =>
             h("button", { type: "button", class: "shelf-slot", "aria-label": "Log an album", onclick: focusSearchToLog }, h("span", { "aria-hidden": "true" }, "+")))),
     ),
