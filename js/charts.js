@@ -615,7 +615,7 @@ function albumChartSection(album, year, rank, topN, lists) {
       : ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : "No certifications found (not counted)"],
     // I ♥ Music: hearts from the site's own listeners.
     [h("span", { class: "ilm-label" }, "I", heart(1), "Music"), parts.iLoveMusic,
-      m.iLoveMusic ? `${m.iLoveMusic.hearts} ${m.iLoveMusic.hearts === 1 ? "heart" : "hearts"} from ${plural(m.iLoveMusic.count, "listener")}` : "No hearts yet (not counted)"],
+      m.iLoveMusic ? `${m.iLoveMusic.hearts} ${m.iLoveMusic.hearts === 1 ? "heart" : "hearts"} from ${plural(m.iLoveMusic.count, "listener")}` : (m.critics?.count || 0) < 3 ? "No hearts yet (counted as average)" : "No hearts yet (not counted)"],
   ];
   const bar = (label, pct, note) => h("div", { class: "dim" },
     h("div", { class: "dim-top" }, h("span", null, label), h("strong", null, pct != null ? pct : "–")),

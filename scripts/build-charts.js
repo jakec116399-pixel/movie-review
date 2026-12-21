@@ -918,16 +918,24 @@ function scoreYear(list, year) {
   rankBy(list, "listenbrainz", a => listenbrainz(a) || null);
   const base = weightsFor(year);
   for (const a of list) {
-    const lon = base.longevity ? longevity(a) : null, ilm = iLoveMusic(a);
+    // Too few critic reviews: no critics part. I ♥ Music 50%, popularity 25%,
+    // longevity 25% (albums under 10 years old have no longevity: it goes to I ♥ Music).
+    const thin = (a.criticCount || 0) < MIN_REVIEWS;
+    const own = !thin ? base : base.longevity
+      ? { critics: 0, popularity: 0.25, longevity: 0.25, iLoveMusic: 0.50 }
+      : { critics: 0, popularity: 0.25, longevity: 0, iLoveMusic: 0.75 };
+    // No hearts yet: a thin-review album's I ♥ Music counts as average (50/100), so
+    // chart peaks alone can't carry it to the top.
+    const lon = own.longevity ? longevity(a) : null, ilm = iLoveMusic(a) ?? (thin ? 0.5 : null);
     // Nothing known: its weight goes to the others.
-    let w = base;
+    let w = own;
     if (ilm == null) w = without(w, "iLoveMusic");
     if (lon == null && w.longevity) w = without(w, "longevity");
     a.parts = {
       popularity: pct.popularity(popularity(a)),
       critics: pct.critics(critVal(a), false),
       ...(lon != null ? { longevity: lon } : {}),
-      ...(ilm != null ? { iLoveMusic: ilm } : {}),
+      ...(iLoveMusic(a) != null ? { iLoveMusic: iLoveMusic(a) } : {}),
       lists: listLongevity(a), // 0–1, one third of longevity
     };
     a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * (a.parts[k] || 0), 0));

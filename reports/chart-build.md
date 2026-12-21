@@ -2,7 +2,7 @@
 
 Re-ranked from saved metrics (sources/metrics).
 
-Charted albums: 5,900 in the main lists, 75,220 including genre lists.
+Charted albums: 5,900 in the main lists, 77,147 including genre lists.
 
 Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iLoveMusic 10%; longevity is ListenBrainz listeners and certified sales averaged (sales count less for albums under 18 years old). iLoveMusic is the average hearts from this site's listeners (sources/community/hearts.json); unrated albums share its weight out. Awards (all of them) only order albums within 2% of each other. Best-of lists are shown but not scored.
 
@@ -12,31 +12,31 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Frank Sinatra — Sing and Dance With Frank Sinatra | 39.2 |  | 8 (1) |  |  |  | 0 / 51 / 50 |
-| 2 | Jo Stafford — Autumn in New York | 39.1 |  | 9 (1) |  |  |  | 0 / 51 / 49 |
-| 3 | Bud Powell — Piano Solos | 39 |  |  |  |  |  | 0 / 51 / 49 |
-| 4 | Yma Sumac — Voice of the Xtabay | 38.8 |  |  |  |  |  | 0 / 51 / 48 |
-| 5 | Charlie Parker — Charlie Parker Sextet | 38.7 |  |  |  |  |  | 0 / 51 / 47 |
-| 6 | Billy Eckstine — Billy Eckstine Favorites | 38.5 |  |  |  |  |  | 0 / 51 / 47 |
-| 7 | Johnny Mercer — Johnny Mercer Sings | 38.4 |  |  |  |  |  | 0 / 51 / 46 |
-| 8 | The Chordettes — The Little Adventures of The Chordettes | 38.3 |  |  |  |  |  | 0 / 51 / 46 |
-| 9 | Lee Wiley — Night in Manhattan | 38.1 |  |  |  |  |  | 0 / 51 / 45 |
-| 10 | Patti Page — Patti Page | 38 |  |  |  |  |  | 0 / 51 / 44 |
-| 11 | Eddy Duchin — Dance Parade | 37.8 |  |  |  |  |  | 0 / 51 / 44 |
-| 12 | Les Paul — The New Sound! | 37.7 |  |  |  |  |  | 0 / 51 / 43 |
-| 13 | Pérez Prado and His Orchestra — Plays Mucho Mambo for Dancing | 37.6 |  |  |  |  |  | 0 / 51 / 42 |
-| 14 | Pete Seeger — Darling Corey | 37.4 |  |  |  |  |  | 0 / 51 / 42 |
-| 15 | Laurindo Almeida — Concert Creations for Guitar | 37.3 |  |  |  |  |  | 0 / 51 / 41 |
-| 16 | Erroll Garner — Rhapsody | 37.1 |  |  |  |  |  | 0 / 51 / 41 |
-| 17 | Erroll Garner — Piano Moods | 37 |  |  |  |  |  | 0 / 51 / 40 |
-| 18 | Stan Kenton — Innovations in Modern Music | 36.8 |  |  |  |  |  | 0 / 51 / 39 |
-| 19 | Dr. Samuel J. Hoffman — Music For Peace Of Mind | 36.7 |  |  |  |  |  | 0 / 51 / 39 |
-| 20 | Édith Piaf — Chansons des cafés de Paris | 36.5 |  |  |  |  |  | 0 / 51 / 38 |
-| 21 | Jan Garber And His Orchestra / Ray Anthony and His Orchestra — Dance Time | 36.5 |  |  |  |  |  | 0 / 51 / 38 |
-| 22 | Ella Fitzgerald with Ellis Larkins at the Piano — Ella Sings Gershwin | 36.3 |  | 7 (2) |  |  |  | 0 / 51 / 37 |
-| 23 | Trío Aguilillas — Sones of Mexico | 36.1 |  |  |  |  |  | 0 / 51 / 36 |
-| 24 | Louis Armstrong & His All‐Stars — New Orleans Nights | 36 |  |  |  |  |  | 0 / 51 / 35 |
-| 25 | Leroy Anderson and His “Pops” Concert Orchestra — Leroy Anderson Conducts His Own Compositions | 35.9 |  |  |  |  |  | 0 / 51 / 35 |
+| 1 | Frank Sinatra — Sing and Dance With Frank Sinatra | 12.5 |  | 8 (1) |  |  |  | 0 / 51 / 50 |
+| 2 | Jo Stafford — Autumn in New York | 12.3 |  | 9 (1) |  |  |  | 0 / 51 / 49 |
+| 3 | Bud Powell — Piano Solos | 12.2 |  |  |  |  |  | 0 / 51 / 49 |
+| 4 | Yma Sumac — Voice of the Xtabay | 12 |  |  |  |  |  | 0 / 51 / 48 |
+| 5 | Charlie Parker — Charlie Parker Sextet | 11.9 |  |  |  |  |  | 0 / 51 / 47 |
+| 6 | Billy Eckstine — Billy Eckstine Favorites | 11.7 |  |  |  |  |  | 0 / 51 / 47 |
+| 7 | Johnny Mercer — Johnny Mercer Sings | 11.6 |  |  |  |  |  | 0 / 51 / 46 |
+| 8 | The Chordettes — The Little Adventures of The Chordettes | 11.4 |  |  |  |  |  | 0 / 51 / 46 |
+| 9 | Lee Wiley — Night in Manhattan | 11.2 |  |  |  |  |  | 0 / 51 / 45 |
+| 10 | Patti Page — Patti Page | 11.1 |  |  |  |  |  | 0 / 51 / 44 |
+| 11 | Eddy Duchin — Dance Parade | 10.9 |  |  |  |  |  | 0 / 51 / 44 |
+| 12 | Les Paul — The New Sound! | 10.8 |  |  |  |  |  | 0 / 51 / 43 |
+| 13 | Pérez Prado and His Orchestra — Plays Mucho Mambo for Dancing | 10.6 |  |  |  |  |  | 0 / 51 / 42 |
+| 14 | Pete Seeger — Darling Corey | 10.4 |  |  |  |  |  | 0 / 51 / 42 |
+| 15 | Laurindo Almeida — Concert Creations for Guitar | 10.3 |  |  |  |  |  | 0 / 51 / 41 |
+| 16 | Erroll Garner — Rhapsody | 10.1 |  |  |  |  |  | 0 / 51 / 41 |
+| 17 | Erroll Garner — Piano Moods | 10 |  |  |  |  |  | 0 / 51 / 40 |
+| 18 | Stan Kenton — Innovations in Modern Music | 9.8 |  |  |  |  |  | 0 / 51 / 39 |
+| 19 | Dr. Samuel J. Hoffman — Music For Peace Of Mind | 9.7 |  |  |  |  |  | 0 / 51 / 39 |
+| 20 | Édith Piaf — Chansons des cafés de Paris | 9.4 |  |  |  |  |  | 0 / 51 / 38 |
+| 21 | Jan Garber And His Orchestra / Ray Anthony and His Orchestra — Dance Time | 9.4 |  |  |  |  |  | 0 / 51 / 38 |
+| 22 | Ella Fitzgerald with Ellis Larkins at the Piano — Ella Sings Gershwin | 9.2 |  | 7 (2) |  |  |  | 0 / 51 / 37 |
+| 23 | Trío Aguilillas — Sones of Mexico | 9 |  |  |  |  |  | 0 / 51 / 36 |
+| 24 | Louis Armstrong & His All‐Stars — New Orleans Nights | 8.9 |  |  |  |  |  | 0 / 51 / 35 |
+| 25 | Leroy Anderson and His “Pops” Concert Orchestra — Leroy Anderson Conducts His Own Compositions | 8.7 |  |  |  |  |  | 0 / 51 / 35 |
 
 ## 1951
 
@@ -45,30 +45,30 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Thelonious Monk — Genius of Modern Music, Volume 1 | 66.5 |  | 10 (5) |  |  |  | 0 / 100 / 49 |
-| 2 | Billie Holiday — Lover Man | 38.9 |  |  |  |  |  | 0 / 50 / 50 |
-| 3 | Fats Navarro, Dizzy Gillespie, Miles Davis, Kenny Dorham — Modern Jazz Trumpets | 38.5 |  |  |  |  |  | 0 / 50 / 48 |
-| 4 | Édith Piaf — Encores | 38.3 |  |  |  |  |  | 0 / 50 / 48 |
-| 5 | Fats Navarro — Fats Navarro Memorial Album | 38.2 |  |  |  |  |  | 0 / 50 / 47 |
-| 6 | Doris Day — Lullaby Of Broadway | 38 |  |  |  |  |  | 0 / 50 / 46 |
-| 7 | Les Paul & Mary Ford — Les Paul's New Sound Vol. 2 | 37.8 |  |  |  |  |  | 0 / 50 / 45 |
-| 8 | Yves Montand — Yves Montand chante Paris | 37.6 |  |  |  |  |  | 0 / 50 / 44 |
-| 9 | Johnny Hodges and His Orchestra — Castle Rock | 37.5 |  |  |  |  |  | 0 / 50 / 44 |
-| 10 | Les Brown and His Band of Renown — The Les Brown Show | 37.3 |  |  |  |  |  | 0 / 50 / 43 |
-| 11 | Erroll Garner — Erroll Garner, Vol. 2 | 37.1 |  |  |  |  |  | 0 / 50 / 42 |
-| 12 | Josephine Baker — Encores Américaines | 36.9 |  |  |  |  |  | 0 / 50 / 41 |
-| 13 | Stan Kenton — Stan Kenton Presents | 36.8 |  |  |  |  |  | 0 / 50 / 40 |
-| 14 | Bechet / Luter / Réwéliotty et son orchestre — Bechet Souvenirs | 36.6 |  |  |  |  |  | 0 / 50 / 40 |
-| 15 | James P. Johnson’s Blue Note Jazzmen — Jazz Band Ball | 36.4 |  |  |  |  |  | 0 / 50 / 39 |
-| 16 | Wolfgang Amadeus Mozart; Elisabeth Höngen, Sena Jurinac, Erich Kunz, George London, Elisabeth Schwarzkopf, Irmgard Seefried, Herbert von Karajan — Le nozze di Figaro | 36.2 |  |  |  |  |  | 0 / 50 / 38 |
-| 17 | Erroll Garner — Piano Solos | 36.1 |  |  |  |  |  | 0 / 50 / 37 |
-| 18 | Sister Rosetta Tharpe — Blessed Assurance | 35.9 |  |  |  |  |  | 0 / 50 / 37 |
-| 19 | James Moody — Favorites Volume One | 35.7 |  |  |  |  |  | 0 / 50 / 36 |
-| 20 | The Andrews Sisters — Irving Berlin Songs | 35.5 |  |  |  |  |  | 0 / 50 / 35 |
-| 21 | Ralph Sutton — Bix Beiderbecke Suite / Piano Portraits | 35.4 |  |  |  |  |  | 0 / 50 / 34 |
-| 22 | Lefty Frizzell — Songs of Jimmie Rodgers | 35.2 |  |  |  |  |  | 0 / 50 / 33 |
-| 23 | Bennie Green, J.J. Johnson with Sonny Stitt — Modern Jazz Trombones Volume Two | 34.7 |  |  |  |  |  | 0 / 50 / 31 |
-| 24 | Red Norvo, Flip Phillips, Teddy Wilson, Dizzy Gillespie, Charlie Parker, Slam Stewart — Red Norvo's Fabulous Jam Session | 34.7 |  |  |  |  |  | 0 / 50 / 31 |
-| 25 | Percy Faith & His Orchestra — Carefree Rhythms | 34.7 |  |  |  |  |  | 0 / 50 / 31 |
+| 2 | Billie Holiday — Lover Man | 12.5 |  |  |  |  |  | 0 / 50 / 50 |
+| 3 | Fats Navarro, Dizzy Gillespie, Miles Davis, Kenny Dorham — Modern Jazz Trumpets | 12.1 |  |  |  |  |  | 0 / 50 / 48 |
+| 4 | Édith Piaf — Encores | 11.9 |  |  |  |  |  | 0 / 50 / 48 |
+| 5 | Fats Navarro — Fats Navarro Memorial Album | 11.7 |  |  |  |  |  | 0 / 50 / 47 |
+| 6 | Doris Day — Lullaby Of Broadway | 11.5 |  |  |  |  |  | 0 / 50 / 46 |
+| 7 | Les Paul & Mary Ford — Les Paul's New Sound Vol. 2 | 11.3 |  |  |  |  |  | 0 / 50 / 45 |
+| 8 | Yves Montand — Yves Montand chante Paris | 11.1 |  |  |  |  |  | 0 / 50 / 44 |
+| 9 | Johnny Hodges and His Orchestra — Castle Rock | 10.9 |  |  |  |  |  | 0 / 50 / 44 |
+| 10 | Les Brown and His Band of Renown — The Les Brown Show | 10.7 |  |  |  |  |  | 0 / 50 / 43 |
+| 11 | Erroll Garner — Erroll Garner, Vol. 2 | 10.5 |  |  |  |  |  | 0 / 50 / 42 |
+| 12 | Josephine Baker — Encores Américaines | 10.3 |  |  |  |  |  | 0 / 50 / 41 |
+| 13 | Stan Kenton — Stan Kenton Presents | 10.1 |  |  |  |  |  | 0 / 50 / 40 |
+| 14 | Bechet / Luter / Réwéliotty et son orchestre — Bechet Souvenirs | 9.9 |  |  |  |  |  | 0 / 50 / 40 |
+| 15 | James P. Johnson’s Blue Note Jazzmen — Jazz Band Ball | 9.7 |  |  |  |  |  | 0 / 50 / 39 |
+| 16 | Wolfgang Amadeus Mozart; Elisabeth Höngen, Sena Jurinac, Erich Kunz, George London, Elisabeth Schwarzkopf, Irmgard Seefried, Herbert von Karajan — Le nozze di Figaro | 9.5 |  |  |  |  |  | 0 / 50 / 38 |
+| 17 | Erroll Garner — Piano Solos | 9.3 |  |  |  |  |  | 0 / 50 / 37 |
+| 18 | Sister Rosetta Tharpe — Blessed Assurance | 9.1 |  |  |  |  |  | 0 / 50 / 37 |
+| 19 | James Moody — Favorites Volume One | 8.9 |  |  |  |  |  | 0 / 50 / 36 |
+| 20 | The Andrews Sisters — Irving Berlin Songs | 8.7 |  |  |  |  |  | 0 / 50 / 35 |
+| 21 | Ralph Sutton — Bix Beiderbecke Suite / Piano Portraits | 8.5 |  |  |  |  |  | 0 / 50 / 34 |
+| 22 | Lefty Frizzell — Songs of Jimmie Rodgers | 8.3 |  |  |  |  |  | 0 / 50 / 33 |
+| 23 | Bennie Green, J.J. Johnson with Sonny Stitt — Modern Jazz Trombones Volume Two | 7.8 |  |  |  |  |  | 0 / 50 / 31 |
+| 24 | Red Norvo, Flip Phillips, Teddy Wilson, Dizzy Gillespie, Charlie Parker, Slam Stewart — Red Norvo's Fabulous Jam Session | 7.8 |  |  |  |  |  | 0 / 50 / 31 |
+| 25 | Percy Faith & His Orchestra — Carefree Rhythms | 7.8 |  |  |  |  |  | 0 / 50 / 31 |
 
 ## 1952
 
@@ -78,61 +78,61 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 |---|---|---|---|---|---|---|---|---|
 | 1 | Billie Holiday — Solitude | 66.7 |  | 8.4 (4) |  |  |  | 0 / 100 / 50 |
 | 2 | Charlie Parker & Dizzy Gillespie — Bird and Diz | 66 |  | 8.1 (5) |  |  |  | 0 / 99 / 49 |
-| 3 | Liberace — Liberace at the Piano | 57.6 | US 1 | 8.6 (1) |  |  |  | 100 / 50 / 35 |
-| 4 | Thelonious Monk — Genius of Modern Music, Volume 2 | 38.5 |  |  |  |  |  | 0 / 50 / 50 |
-| 5 | Hank Williams — Moanin’ the Blues | 38.3 |  |  |  |  |  | 0 / 50 / 49 |
-| 6 | Gerry Mulligan Quartet — Gerry Mulligan Quartet | 38.2 |  |  |  |  |  | 0 / 50 / 48 |
-| 7 | Modern Jazz Quartet — Modern Jazz Quartet | 38.1 |  |  |  |  |  | 0 / 50 / 48 |
-| 8 | Charlie Parker — South of the Border | 38 |  |  |  |  |  | 0 / 50 / 47 |
-| 9 | Jean Ritchie — Singing the Traditional Songs of Her Kentucky Mountain Family | 37.9 |  |  |  |  |  | 0 / 50 / 47 |
-| 10 | Les Paul & Mary Ford — Bye Bye Blues! | 37.8 |  |  |  |  |  | 0 / 50 / 46 |
-| 11 | Lena Horne Orchestra Conducted By Marty Paich — Lena Sings Your Requests | 37.7 |  |  |  |  |  | 0 / 50 / 46 |
-| 12 | The Andrews Sisters — Sing! Sing! Sing! | 37.6 |  |  |  |  |  | 0 / 50 / 45 |
-| 13 | Milt Jackson — Wizard of the Vibes | 37.5 |  | 9.5 (2) |  |  |  | 0 / 50 / 45 |
-| 14 | Tony Bennett — Because of You | 37.4 |  |  |  |  |  | 0 / 50 / 44 |
-| 15 | Sidney Bechet & Claude Luter — On Parade | 37.3 |  |  |  |  |  | 0 / 50 / 44 |
-| 16 | Oscar Peterson — Plays Pretty | 37.1 |  |  |  |  |  | 0 / 50 / 43 |
-| 17 | Wagner; Ludwig Suthaus, Kirsten Flagstad, Blanche Thebom, Josef Greindl, Dietrich Fischer‐Dieskau, Rudolf Schock, Edgar Evans, Rhydderch Davies, Chorus & Orchestra of the Royal Opera House, Covent Garden, Wilhelm Furtwängler — Tristan und Isolde | 37.1 |  |  |  |  |  | 0 / 50 / 43 |
-| 18 | Dinah Washington — Blazing Ballads | 36.9 |  | 6 (1) |  |  |  | 0 / 50 / 43 |
-| 19 | Juliette Gréco — Juliette Gréco chante ses derniers succès | 36.8 |  |  |  |  |  | 0 / 50 / 42 |
-| 20 | Yma Sumac — Legend of the Sun Virgin | 36.7 |  |  |  |  |  | 0 / 50 / 42 |
-| 21 | Billie Holiday — Billie Holiday Sings | 36.6 |  |  |  |  |  | 0 / 50 / 41 |
-| 22 | Édith Piaf — La Vie en rose | 36.5 |  |  |  |  |  | 0 / 50 / 41 |
-| 23 | Lou Donaldson, Clifford Brown — New Faces - New Sounds | 36.4 |  |  |  |  |  | 0 / 50 / 40 |
-| 24 | Erroll Garner — Piano | 36.3 |  |  |  |  |  | 0 / 50 / 40 |
-| 25 | Lefty Frizzell — Listen to Lefty | 36.2 |  |  |  |  |  | 0 / 50 / 39 |
+| 3 | Liberace — Liberace at the Piano | 33.8 | US 1 | 8.6 (1) |  |  |  | 100 / 50 / 35 |
+| 4 | Thelonious Monk — Genius of Modern Music, Volume 2 | 12.4 |  |  |  |  |  | 0 / 50 / 50 |
+| 5 | Hank Williams — Moanin’ the Blues | 12.1 |  |  |  |  |  | 0 / 50 / 49 |
+| 6 | Gerry Mulligan Quartet — Gerry Mulligan Quartet | 12 |  |  |  |  |  | 0 / 50 / 48 |
+| 7 | Modern Jazz Quartet — Modern Jazz Quartet | 11.9 |  |  |  |  |  | 0 / 50 / 48 |
+| 8 | Charlie Parker — South of the Border | 11.8 |  |  |  |  |  | 0 / 50 / 47 |
+| 9 | Jean Ritchie — Singing the Traditional Songs of Her Kentucky Mountain Family | 11.7 |  |  |  |  |  | 0 / 50 / 47 |
+| 10 | Les Paul & Mary Ford — Bye Bye Blues! | 11.6 |  |  |  |  |  | 0 / 50 / 46 |
+| 11 | Lena Horne Orchestra Conducted By Marty Paich — Lena Sings Your Requests | 11.4 |  |  |  |  |  | 0 / 50 / 46 |
+| 12 | The Andrews Sisters — Sing! Sing! Sing! | 11.3 |  |  |  |  |  | 0 / 50 / 45 |
+| 13 | Milt Jackson — Wizard of the Vibes | 11.2 |  | 9.5 (2) |  |  |  | 0 / 50 / 45 |
+| 14 | Tony Bennett — Because of You | 11.1 |  |  |  |  |  | 0 / 50 / 44 |
+| 15 | Sidney Bechet & Claude Luter — On Parade | 11 |  |  |  |  |  | 0 / 50 / 44 |
+| 16 | Oscar Peterson — Plays Pretty | 10.8 |  |  |  |  |  | 0 / 50 / 43 |
+| 17 | Wagner; Ludwig Suthaus, Kirsten Flagstad, Blanche Thebom, Josef Greindl, Dietrich Fischer‐Dieskau, Rudolf Schock, Edgar Evans, Rhydderch Davies, Chorus & Orchestra of the Royal Opera House, Covent Garden, Wilhelm Furtwängler — Tristan und Isolde | 10.8 |  |  |  |  |  | 0 / 50 / 43 |
+| 18 | Dinah Washington — Blazing Ballads | 10.6 |  | 6 (1) |  |  |  | 0 / 50 / 43 |
+| 19 | Juliette Gréco — Juliette Gréco chante ses derniers succès | 10.5 |  |  |  |  |  | 0 / 50 / 42 |
+| 20 | Yma Sumac — Legend of the Sun Virgin | 10.4 |  |  |  |  |  | 0 / 50 / 42 |
+| 21 | Billie Holiday — Billie Holiday Sings | 10.3 |  |  |  |  |  | 0 / 50 / 41 |
+| 22 | Édith Piaf — La Vie en rose | 10.2 |  |  |  |  |  | 0 / 50 / 41 |
+| 23 | Lou Donaldson, Clifford Brown — New Faces - New Sounds | 10 |  |  |  |  |  | 0 / 50 / 40 |
+| 24 | Erroll Garner — Piano | 9.9 |  |  |  |  |  | 0 / 50 / 40 |
+| 25 | Lefty Frizzell — Listen to Lefty | 9.8 |  |  |  |  |  | 0 / 50 / 39 |
 
 ## 1953
 
-152 candidates. Of the top 40: chart peaks 3%, critic scores 25%, best-of lists 5%, certifications/sales 0%, awards 0%, English Wikipedia article 35%. Weights: critics 50%, popularity 20%, longevity 20%, iLoveMusic 10%; awards break ties within 2%.
+152 candidates. Of the top 40: chart peaks 3%, critic scores 28%, best-of lists 5%, certifications/sales 0%, awards 0%, English Wikipedia article 38%. Weights: critics 50%, popularity 20%, longevity 20%, iLoveMusic 10%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Thelonious Monk — Thelonious Monk Trio | 66.8 |  | 9.3 (7) |  |  |  | 0 / 100 / 50 |
 | 2 | Ben Webster — King of the Tenors | 65.9 |  | 8.7 (3) |  |  |  | 0 / 99 / 48 |
 | 3 | Duke Ellington and His Orchestra — Ellington Uptown | 63.7 |  | 8.6 (3) |  |  |  | 0 / 98 / 40 |
-| 4 | Mantovani and His Orchestra — The Music of Victor Herbert | 54.3 | US 1 |  |  |  |  | 100 / 50 / 20 |
-| 5 | Nat ‘King’ Cole — Sings for Two in Love | 38.5 |  | 9 (1) |  |  |  | 0 / 50 / 50 |
-| 6 | Django Reinhardt — The Great Artistry of Django Reinhardt | 38.4 |  |  |  |  |  | 0 / 50 / 49 |
-| 7 | Fred Astaire — The Astaire Story | 38.3 |  | 9 (2) | 7 |  |  | 0 / 50 / 49 |
-| 8 | Peggy Lee — Black Coffee With Peggy Lee | 38.1 |  | 9 (1) |  |  |  | 0 / 50 / 48 |
-| 9 | Duke Ellington — Piano Reflections | 38.1 |  |  |  |  |  | 0 / 50 / 48 |
-| 10 | Miles Davis — Miles Davis, Vol. 2 | 37.9 |  | 8.4 (2) |  |  |  | 0 / 50 / 47 |
-| 11 | Tom Lehrer — Songs by Tom Lehrer | 37.8 |  |  | 10 |  |  | 0 / 50 / 46 |
-| 12 | Chet Baker Quartet Featuring Russ Freeman — Chet Baker Quartet featuring Russ Freeman | 37.7 |  | 8 (1) |  |  |  | 0 / 50 / 46 |
-| 13 | Les Paul & Mary Ford — The Hit Makers! | 37.6 |  |  |  |  |  | 0 / 50 / 45 |
-| 14 | Wynton Kelly — New Faces - New Sounds | 37.5 |  |  |  |  |  | 0 / 50 / 45 |
-| 15 | Lead Belly — Easy Rider: Leadbelly Legacy, Volume Four | 37.4 |  |  |  |  |  | 0 / 50 / 45 |
-| 16 | Édith Piaf — Édith Piaf | 37.3 |  |  |  |  |  | 0 / 50 / 44 |
-| 17 | Miles Davis — The Compositions of Al Cohn | 37.2 |  | 6 (1) |  |  |  | 0 / 50 / 44 |
-| 18 | Raymond Scott — Get Happy | 37.1 |  |  |  |  |  | 0 / 50 / 43 |
-| 19 | Louis Prima — Louis Prima Plays for the People | 37.1 |  |  |  |  |  | 0 / 50 / 43 |
-| 20 | George Lewis — Jazz Funeral in New Orleans | 37 |  |  |  |  |  | 0 / 50 / 43 |
-| 21 | Oscar Peterson — Oscar Peterson Plays Cole Porter | 36.9 |  |  |  |  |  | 0 / 50 / 42 |
-| 22 | Yma Sumac & Moises Vivanco — Inca Taqui | 36.8 |  |  |  |  |  | 0 / 50 / 42 |
-| 23 | Kenny Drew Trio — New Faces – New Sounds, Introducing the Kenny Drew Trio | 36.7 |  |  |  |  |  | 0 / 50 / 41 |
-| 24 | Charles Aznavour — Charles Aznavour chante Charles Aznavour | 36.6 |  |  |  |  |  | 0 / 50 / 41 |
-| 25 | Moondog — Moondog and His Friends | 36.4 |  |  |  |  |  | 0 / 50 / 40 |
+| 4 | Mantovani and His Orchestra — The Music of Victor Herbert | 29.9 | US 1 |  |  |  |  | 100 / 50 / 20 |
+| 5 | Nat ‘King’ Cole — Sings for Two in Love | 12.4 |  | 9 (1) |  |  |  | 0 / 50 / 50 |
+| 6 | Django Reinhardt — The Great Artistry of Django Reinhardt | 12.3 |  |  |  |  |  | 0 / 50 / 49 |
+| 7 | Fred Astaire — The Astaire Story | 12.2 |  | 9 (2) | 7 |  |  | 0 / 50 / 49 |
+| 8 | Peggy Lee — Black Coffee With Peggy Lee | 12 |  | 9 (1) |  |  |  | 0 / 50 / 48 |
+| 9 | Duke Ellington — Piano Reflections | 11.9 |  |  |  |  |  | 0 / 50 / 48 |
+| 10 | Miles Davis — Miles Davis, Vol. 2 | 11.7 |  | 8.4 (2) |  |  |  | 0 / 50 / 47 |
+| 11 | Tom Lehrer — Songs by Tom Lehrer | 11.6 |  |  | 10 |  |  | 0 / 50 / 46 |
+| 12 | Chet Baker Quartet Featuring Russ Freeman — Chet Baker Quartet featuring Russ Freeman | 11.5 |  | 8 (1) |  |  |  | 0 / 50 / 46 |
+| 13 | Les Paul & Mary Ford — The Hit Makers! | 11.4 |  |  |  |  |  | 0 / 50 / 45 |
+| 14 | Wynton Kelly — New Faces - New Sounds | 11.3 |  |  |  |  |  | 0 / 50 / 45 |
+| 15 | Lead Belly — Easy Rider: Leadbelly Legacy, Volume Four | 11.1 |  |  |  |  |  | 0 / 50 / 45 |
+| 16 | Édith Piaf — Édith Piaf | 11 |  |  |  |  |  | 0 / 50 / 44 |
+| 17 | Miles Davis — The Compositions of Al Cohn | 10.9 |  | 6 (1) |  |  |  | 0 / 50 / 44 |
+| 18 | Raymond Scott — Get Happy | 10.8 |  |  |  |  |  | 0 / 50 / 43 |
+| 19 | Billie Holiday — An Evening With Billie Holiday | 10.7 |  | 7.4 (4) |  |  |  | 0 / 1 / 47 |
+| 20 | Louis Prima — Louis Prima Plays for the People | 10.7 |  |  |  |  |  | 0 / 50 / 43 |
+| 21 | George Lewis — Jazz Funeral in New Orleans | 10.6 |  |  |  |  |  | 0 / 50 / 43 |
+| 22 | Oscar Peterson — Oscar Peterson Plays Cole Porter | 10.5 |  |  |  |  |  | 0 / 50 / 42 |
+| 23 | Yma Sumac & Moises Vivanco — Inca Taqui | 10.4 |  |  |  |  |  | 0 / 50 / 42 |
+| 24 | Kenny Drew Trio — New Faces – New Sounds, Introducing the Kenny Drew Trio | 10.3 |  |  |  |  |  | 0 / 50 / 41 |
+| 25 | Charles Aznavour — Charles Aznavour chante Charles Aznavour | 10.2 |  |  |  |  |  | 0 / 50 / 41 |
 
 ## 1954
 
@@ -143,32 +143,32 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 | 1 | Frank Sinatra — Swing Easy! | 69.7 |  | 9 (3) | 4 | 150k |  | 0 / 99 / 66 |
 | 2 | Louis Armstrong — Louis Armstrong Plays W.C. Handy | 66.4 |  | 9.4 (3) |  |  |  | 0 / 100 / 48 |
 | 3 | Frank Sinatra — Songs for Young Lovers | 65.7 |  | 8.3 (3) | 10 |  |  | 0 / 98 / 49 |
-| 4 | Mario Lanza — Mario Lanza sings the Hit Songs From the Student Prince and Other Great Musical Comedies | 59.6 | US 1 |  |  | 500k |  | 100 / 49 / 45 |
-| 5 | Harry Belafonte — “Mark Twain” and Other Folk Favorites | 58 | US 3 | 6 (1) |  |  |  | 99 / 49 / 38 |
-| 6 | Chet Baker — Chet Baker Sings | 38.3 |  | 8.9 (2) | 7 |  |  | 0 / 49 / 50 |
-| 7 | Bud Powell — The Amazing Bud Powell, Volume 2 | 38.3 |  |  |  |  |  | 0 / 49 / 50 |
-| 8 | Chet Baker — Chet Baker & Strings | 37.9 |  | 6.8 (2) |  |  |  | 0 / 49 / 48 |
-| 9 | Lester Young with The Oscar Peterson Trio — Lester Young with The Oscar Peterson Trio #1 | 37.8 |  |  |  |  |  | 0 / 49 / 48 |
-| 10 | Jacques Brel — N°1 : Jacques Brel et ses Chansons | 37.7 |  |  |  |  |  | 0 / 49 / 47 |
-| 11 | Clifford Brown, Max Roach, Harold Land, Richie Powell, George Morrow, Herb Geller, Keter Betts, Junior Mance, Clark Terry, Maynard Ferguson, Dinah Washington — Jam Session | 37.6 |  |  |  |  |  | 0 / 49 / 47 |
-| 12 | June Christy — Something Cool | 37.5 |  | 10 (2) |  |  |  | 0 / 49 / 46 |
-| 13 | Ella Fitzgerald — Ella-Songs in a Mellow Mood | 37.4 |  | 8 (2) |  |  |  | 0 / 49 / 46 |
-| 14 | Bud Powell — Bud Powell's Moods | 37.4 |  | 10 (2) |  |  |  | 0 / 49 / 45 |
-| 15 | Frantz Casséus — Haitian Dances | 37.3 |  |  |  |  |  | 0 / 49 / 45 |
-| 16 | Thelonious Monk — Piano Solo | 37.2 |  |  |  |  |  | 0 / 49 / 45 |
-| 17 | Betty Hutton — Satins and Spurs | 37.1 |  |  |  |  |  | 0 / 49 / 44 |
-| 18 | Barney Kessel — Kessel Plays Standards | 37 |  | 8.3 (2) |  |  |  | 0 / 49 / 44 |
-| 19 | Dizzy Gillespie and His Orchestra — Afro | 36.9 |  | 8.4 (2) |  |  |  | 0 / 49 / 43 |
-| 20 | Benny Goodman — B.G. in Hi-Fi | 36.8 |  |  |  |  |  | 0 / 49 / 43 |
-| 21 | Toshiko Akiyoshi — Toshiko’s Piano | 36.7 |  | 6 (1) |  |  |  | 0 / 49 / 43 |
-| 22 | Dinah Washington — After Hours With Miss “D” | 36.6 |  | 8.9 (2) |  |  |  | 0 / 49 / 42 |
-| 23 | Lee Konitz — Konitz | 36.5 |  |  |  |  |  | 0 / 49 / 42 |
-| 24 | Tal Farlow — The Tal Farlow Album | 36.4 |  |  |  |  |  | 0 / 49 / 41 |
-| 25 | Stan Getz — Split Kick | 36.4 |  |  |  |  |  | 0 / 49 / 41 |
+| 4 | Mario Lanza — Mario Lanza sings the Hit Songs From the Student Prince and Other Great Musical Comedies | 36.2 | US 1 |  |  | 500k |  | 100 / 49 / 45 |
+| 5 | Harry Belafonte — “Mark Twain” and Other Folk Favorites | 34.3 | US 3 | 6 (1) |  |  |  | 99 / 49 / 38 |
+| 6 | Chet Baker — Chet Baker Sings | 12.5 |  | 8.9 (2) | 7 |  |  | 0 / 49 / 50 |
+| 7 | Bud Powell — The Amazing Bud Powell, Volume 2 | 12.4 |  |  |  |  |  | 0 / 49 / 50 |
+| 8 | Chet Baker — Chet Baker & Strings | 12 |  | 6.8 (2) |  |  |  | 0 / 49 / 48 |
+| 9 | Lester Young with The Oscar Peterson Trio — Lester Young with The Oscar Peterson Trio #1 | 11.9 |  |  |  |  |  | 0 / 49 / 48 |
+| 10 | Jacques Brel — N°1 : Jacques Brel et ses Chansons | 11.8 |  |  |  |  |  | 0 / 49 / 47 |
+| 11 | Clifford Brown, Max Roach, Harold Land, Richie Powell, George Morrow, Herb Geller, Keter Betts, Junior Mance, Clark Terry, Maynard Ferguson, Dinah Washington — Jam Session | 11.7 |  |  |  |  |  | 0 / 49 / 47 |
+| 12 | June Christy — Something Cool | 11.6 |  | 10 (2) |  |  |  | 0 / 49 / 46 |
+| 13 | Ella Fitzgerald — Ella-Songs in a Mellow Mood | 11.5 |  | 8 (2) |  |  |  | 0 / 49 / 46 |
+| 14 | Bud Powell — Bud Powell's Moods | 11.4 |  | 10 (2) |  |  |  | 0 / 49 / 45 |
+| 15 | Frantz Casséus — Haitian Dances | 11.3 |  |  |  |  |  | 0 / 49 / 45 |
+| 16 | Thelonious Monk — Piano Solo | 11.1 |  |  |  |  |  | 0 / 49 / 45 |
+| 17 | Betty Hutton — Satins and Spurs | 11 |  |  |  |  |  | 0 / 49 / 44 |
+| 18 | Barney Kessel — Kessel Plays Standards | 10.9 |  | 8.3 (2) |  |  |  | 0 / 49 / 44 |
+| 19 | Dizzy Gillespie and His Orchestra — Afro | 10.8 |  | 8.4 (2) |  |  |  | 0 / 49 / 43 |
+| 20 | Benny Goodman — B.G. in Hi-Fi | 10.7 |  |  |  |  |  | 0 / 49 / 43 |
+| 21 | Toshiko Akiyoshi — Toshiko’s Piano | 10.6 |  | 6 (1) |  |  |  | 0 / 49 / 43 |
+| 22 | Dinah Washington — After Hours With Miss “D” | 10.5 |  | 8.9 (2) |  |  |  | 0 / 49 / 42 |
+| 23 | Lee Konitz — Konitz | 10.4 |  |  |  |  |  | 0 / 49 / 42 |
+| 24 | Tal Farlow — The Tal Farlow Album | 10.3 |  |  |  |  |  | 0 / 49 / 41 |
+| 25 | Stan Getz — Split Kick | 10.2 |  |  |  |  |  | 0 / 49 / 41 |
 
 ## 1955
 
-406 candidates. Of the top 40: chart peaks 10%, critic scores 78%, best-of lists 8%, certifications/sales 3%, awards 0%, English Wikipedia article 88%. Weights: critics 50%, popularity 20%, longevity 19%, iLoveMusic 11%; awards break ties within 2%.
+406 candidates. Of the top 40: chart peaks 10%, critic scores 83%, best-of lists 8%, certifications/sales 3%, awards 0%, English Wikipedia article 93%. Weights: critics 50%, popularity 20%, longevity 19%, iLoveMusic 11%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -184,23 +184,23 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 | 10 | Diz and Getz — Diz and Getz | 60.9 |  | 8.2 (3) |  |  |  | 0 / 93 / 41 |
 | 11 | Billie Holiday — Music for Torching | 59.5 |  | 7.7 (4) |  |  |  | 0 / 90 / 42 |
 | 12 | Miles Davis — Blue Moods | 59.2 |  | 7.8 (3) |  |  |  | 0 / 91 / 38 |
-| 13 | Julie London — Julie Is Her Name | 59 | US 1 | 8 (1) |  |  |  | 100 / 46 / 50 |
-| 14 | Frank Sinatra — The Voice | 56 | US 1 | 8 (1) |  |  |  | 100 / 46 / 36 |
-| 15 | Mahalia Jackson — The World’s Greatest Gospel Singer | 56 |  | 7.7 (3) |  |  |  | 0 / 89 / 28 |
-| 16 | Les Baxter, His Chorus and Orchestra — Tamboo! | 55.4 | US 6 |  |  |  |  | 98 / 46 / 35 |
-| 17 | Dexter Gordon — Daddy Plays the Horn | 54.6 |  | 8.1 (3) |  |  |  | 0 / 92 / 15 |
-| 18 | Art Farmer & Gigi Gryce — When Farmer Met Gryce | 54.5 |  | 7.6 (3) |  |  |  | 0 / 88 / 23 |
-| 19 | The Four Freshmen — Four Freshmen and 5 Trombones | 48.8 | US 6 |  |  |  |  | 98 / 46 / 5 |
-| 20 | Sarah Vaughan — Sarah Vaughan | 36.6 |  | 10 (2) | 7 |  |  | 0 / 46 / 50 |
-| 21 | Stan Getz — West Coast Jazz | 36.4 |  | 9 (2) |  |  |  | 0 / 46 / 49 |
-| 22 | Sarah Vaughan — After Hours With Sarah Vaughan | 36.3 |  |  |  |  |  | 0 / 46 / 48 |
-| 23 | Judy Garland — Miss Show Business | 36.2 |  |  |  |  |  | 0 / 46 / 48 |
-| 24 | Erroll Garner — Serenade to Laura | 36 |  |  |  |  |  | 0 / 46 / 47 |
-| 25 | Yma Sumac — Mambo! | 35.8 |  | 9 (1) |  |  |  | 0 / 46 / 46 |
+| 13 | Mahalia Jackson — The World’s Greatest Gospel Singer | 56 |  | 7.7 (3) |  |  |  | 0 / 89 / 28 |
+| 14 | Dexter Gordon — Daddy Plays the Horn | 54.6 |  | 8.1 (3) |  |  |  | 0 / 92 / 15 |
+| 15 | Art Farmer & Gigi Gryce — When Farmer Met Gryce | 54.5 |  | 7.6 (3) |  |  |  | 0 / 88 / 23 |
+| 16 | Julie London — Julie Is Her Name | 37.4 | US 1 | 8 (1) |  |  |  | 100 / 46 / 50 |
+| 17 | Frank Sinatra — The Voice | 34 | US 1 | 8 (1) |  |  |  | 100 / 46 / 36 |
+| 18 | Les Baxter, His Chorus and Orchestra — Tamboo! | 33.2 | US 6 |  |  |  |  | 98 / 46 / 35 |
+| 19 | The Four Freshmen — Four Freshmen and 5 Trombones | 25.6 | US 6 |  |  |  |  | 98 / 46 / 5 |
+| 20 | Sarah Vaughan — Sarah Vaughan | 12.4 |  | 10 (2) | 7 |  |  | 0 / 46 / 50 |
+| 21 | Miles Davis and Milt Jackson — Miles Davis and Milt Jackson Quintet / Sextet | 12.3 |  | 7.2 (4) |  |  |  | 0 / 4 / 46 |
+| 22 | Stan Getz — West Coast Jazz | 12.2 |  | 9 (2) |  |  |  | 0 / 46 / 49 |
+| 23 | Sarah Vaughan — After Hours With Sarah Vaughan | 12.1 |  |  |  |  |  | 0 / 46 / 48 |
+| 24 | Judy Garland — Miss Show Business | 11.9 |  |  |  |  |  | 0 / 46 / 48 |
+| 25 | Erroll Garner — Serenade to Laura | 11.7 |  |  |  |  |  | 0 / 46 / 47 |
 
 ## 1956
 
-587 candidates. Of the top 40: chart peaks 28%, critic scores 80%, best-of lists 20%, certifications/sales 10%, awards 0%, English Wikipedia article 90%. Weights: critics 50%, popularity 20%, longevity 19%, iLoveMusic 11%; awards break ties within 2%.
+587 candidates. Of the top 40: chart peaks 28%, critic scores 83%, best-of lists 18%, certifications/sales 10%, awards 0%, English Wikipedia article 93%. Weights: critics 50%, popularity 20%, longevity 19%, iLoveMusic 11%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -213,26 +213,26 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 | 7 | Billie Holiday — Lady Sings the Blues | 60.9 |  | 8.9 (4) |  |  |  | 0 / 90 / 50 |
 | 8 | Sonny Rollins Quartet — Tenor Madness | 60.5 |  | 9.7 (3) |  |  |  | 0 / 96 / 31 |
 | 9 | Clifford Brown & Max Roach — Clifford Brown and Max Roach at Basin Street | 59.1 |  | 9.1 (4) |  |  |  | 0 / 94 / 29 |
-| 10 | Harry Belafonte — Calypso | 58.9 | US 1 | 10 (1) | 17 | 500k |  | 97 / 43 / 62 |
-| 11 | Thelonious Monk — The Unique Thelonious Monk | 57.5 |  | 8.2 (3) |  |  |  | 0 / 86 / 43 |
-| 12 | The Modern Jazz Quartet — Fontessa | 57.4 |  | 9.3 (3) |  |  |  | 0 / 93 / 24 |
-| 13 | Count Basie & His Orchestra — April in Paris | 57.1 |  | 8.9 (4) |  |  |  | 0 / 90 / 32 |
-| 14 | Thelonious Monk — Thelonious Monk Plays Duke Ellington | 56.8 |  | 7.6 (4) |  |  |  | 0 / 84 / 45 |
-| 15 | Miles Davis featuring Sonny Rollins — Dig | 56.7 |  | 7.9 (5) |  |  |  | 0 / 85 / 42 |
-| 16 | Anita O’Day — Pick Yourself Up With Anita O’Day | 56.2 |  | 9.3 (3) |  |  |  | 0 / 93 / 19 |
-| 17 | Sonny Rollins — Sonny Rollins Plus 4 | 56.1 |  | 8.9 (3) |  |  |  | 0 / 88 / 31 |
-| 18 | Sonny Rollins — Work Time | 55.7 |  | 8.7 (4) |  |  |  | 0 / 88 / 31 |
-| 19 | Julie London — Calendar Girl | 53.5 | US 18 | 7 (2) |  |  |  | 93 / 43 / 41 |
-| 20 | Max Roach — Max Roach + 4 | 53.3 |  | 8.9 (4) |  |  |  | 0 / 91 / 11 |
-| 21 | Sonny Rollins Quintet with Kenny Dorham and Max Roach — Rollins Plays for Bird | 53.2 |  | 7.6 (3) |  |  |  | 0 / 83 / 30 |
-| 22 | Harry Belafonte — Belafonte | 52.6 | US 1 | 8 (1) |  |  |  | 97 / 43 / 33 |
-| 23 | Frankie Lymon & The Teenagers — The Teenagers Featuring Frankie Lymon | 51.1 | UK 1 | 8 (1) |  |  |  | 95 / 43 / 27 |
-| 24 | Julie London — Lonely Girl | 50.4 | US 16 | 7 (2) |  |  |  | 93 / 43 / 26 |
-| 25 | Doris Day with Paul Weston and His Music From Hollywood — Day by Day | 49.1 | US 11 | 8 (1) |  |  |  | 94 / 43 / 19 |
+| 10 | Thelonious Monk — The Unique Thelonious Monk | 57.5 |  | 8.2 (3) |  |  |  | 0 / 86 / 43 |
+| 11 | The Modern Jazz Quartet — Fontessa | 57.4 |  | 9.3 (3) |  |  |  | 0 / 93 / 24 |
+| 12 | Count Basie & His Orchestra — April in Paris | 57.1 |  | 8.9 (4) |  |  |  | 0 / 90 / 32 |
+| 13 | Thelonious Monk — Thelonious Monk Plays Duke Ellington | 56.8 |  | 7.6 (4) |  |  |  | 0 / 84 / 45 |
+| 14 | Miles Davis featuring Sonny Rollins — Dig | 56.7 |  | 7.9 (5) |  |  |  | 0 / 85 / 42 |
+| 15 | Anita O’Day — Pick Yourself Up With Anita O’Day | 56.2 |  | 9.3 (3) |  |  |  | 0 / 93 / 19 |
+| 16 | Sonny Rollins — Sonny Rollins Plus 4 | 56.1 |  | 8.9 (3) |  |  |  | 0 / 88 / 31 |
+| 17 | Sonny Rollins — Work Time | 55.7 |  | 8.7 (4) |  |  |  | 0 / 88 / 31 |
+| 18 | Max Roach — Max Roach + 4 | 53.3 |  | 8.9 (4) |  |  |  | 0 / 91 / 11 |
+| 19 | Sonny Rollins Quintet with Kenny Dorham and Max Roach — Rollins Plays for Bird | 53.2 |  | 7.6 (3) |  |  |  | 0 / 83 / 30 |
+| 20 | The Jackie McLean Quintet — Lights Out! | 47.2 |  | 7.6 (5) |  |  |  | 0 / 83 / 4 |
+| 21 | Harry Belafonte — Calypso | 39.8 | US 1 | 10 (1) | 17 | 500k |  | 97 / 43 / 62 |
+| 22 | Julie London — Calendar Girl | 33.4 | US 18 | 7 (2) |  |  |  | 93 / 43 / 41 |
+| 23 | Harry Belafonte — Belafonte | 32.4 | US 1 | 8 (1) |  |  |  | 97 / 43 / 33 |
+| 24 | Frankie Lymon & The Teenagers — The Teenagers Featuring Frankie Lymon | 30.6 | UK 1 | 8 (1) |  |  |  | 95 / 43 / 27 |
+| 25 | Julie London — Lonely Girl | 29.9 | US 16 | 7 (2) |  |  |  | 93 / 43 / 26 |
 
 ## 1957
 
-627 candidates. Of the top 40: chart peaks 15%, critic scores 98%, best-of lists 15%, certifications/sales 3%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 19%, iLoveMusic 11%; awards break ties within 2%.
+627 candidates. Of the top 40: chart peaks 10%, critic scores 100%, best-of lists 15%, certifications/sales 3%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 19%, iLoveMusic 11%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -253,18 +253,18 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 | 15 | The Ben Webster Quintet — Soulville | 58 |  | 9.2 (6) |  |  |  | 0 / 92 / 30 |
 | 16 | Duke Ellington & His Orchestra — Such Sweet Thunder | 56.4 |  | 9.7 (3) |  |  |  | 0 / 93 / 21 |
 | 17 | Charles Mingus — The Clown | 56.1 |  | 8.8 (3) |  |  |  | 0 / 85 / 38 |
-| 18 | The Voice of Nat “King” Cole with The Orchestra of Gordon Jenkins — Love Is the Thing | 53.5 | UK 1 | 8.5 (2) |  | 1M |  | 99 / 32 / 63 |
-| 19 | Cecil Taylor Quartet — Jazz Advance | 51.4 |  | 8.7 (3) |  |  |  | 0 / 84 / 20 |
-| 20 | Red Garland Trio — Groovy | 50.4 |  | 8.8 (3) |  |  |  | 0 / 85 / 11 |
-| 21 | The Poll Winners — The Poll Winners: Barney Kessel With Shelly Manne and Ray Brown | 49.5 |  | 8.9 (3) |  |  |  | 0 / 88 / 1 |
-| 22 | Blossom Dearie — Blossom Dearie | 48.9 |  | 8.2 (3) |  |  |  | 0 / 71 / 43 |
-| 23 | Johnny Griffin — A Blowin' Session | 48.5 |  | 8.5 (3) |  |  |  | 0 / 80 / 15 |
-| 24 | Thelonious Monk and Gerry Mulligan — Mulligan Meets Monk | 48.4 |  | 8.2 (4) |  |  |  | 0 / 78 / 23 |
-| 25 | Coleman Hawkins — The Hawk Flies High | 47.4 |  | 8.3 (4) |  |  |  | 0 / 78 / 16 |
+| 18 | Cecil Taylor Quartet — Jazz Advance | 51.4 |  | 8.7 (3) |  |  |  | 0 / 84 / 20 |
+| 19 | Red Garland Trio — Groovy | 50.4 |  | 8.8 (3) |  |  |  | 0 / 85 / 11 |
+| 20 | The Poll Winners — The Poll Winners: Barney Kessel With Shelly Manne and Ray Brown | 49.5 |  | 8.9 (3) |  |  |  | 0 / 88 / 1 |
+| 21 | Blossom Dearie — Blossom Dearie | 48.9 |  | 8.2 (3) |  |  |  | 0 / 71 / 43 |
+| 22 | Johnny Griffin — A Blowin' Session | 48.5 |  | 8.5 (3) |  |  |  | 0 / 80 / 15 |
+| 23 | Thelonious Monk and Gerry Mulligan — Mulligan Meets Monk | 48.4 |  | 8.2 (4) |  |  |  | 0 / 78 / 23 |
+| 24 | Coleman Hawkins — The Hawk Flies High | 47.4 |  | 8.3 (4) |  |  |  | 0 / 78 / 16 |
+| 25 | The Jimmy Giuffre 3 — The Jimmy Giuffre 3 | 46.9 |  | 8.3 (3) |  |  |  | 0 / 75 / 21 |
 
 ## 1958
 
-606 candidates. Of the top 40: chart peaks 20%, critic scores 93%, best-of lists 15%, certifications/sales 5%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 19%, iLoveMusic 11%; awards break ties within 2%.
+606 candidates. Of the top 40: chart peaks 15%, critic scores 98%, best-of lists 15%, certifications/sales 5%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 19%, iLoveMusic 11%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -296,7 +296,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1959
 
-620 candidates. Of the top 40: chart peaks 20%, critic scores 100%, best-of lists 18%, certifications/sales 10%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 19%, iLoveMusic 11%; awards break ties within 2%.
+620 candidates. Of the top 40: chart peaks 18%, critic scores 100%, best-of lists 18%, certifications/sales 10%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 19%, iLoveMusic 11%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -322,13 +322,13 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 | 20 | Ella Fitzgerald — Ella Fitzgerald Sings the George and Ira Gershwin Song Book | 57.4 |  | 8.8 (4) |  |  |  | 0 / 84 / 47 |
 | 21 | Johnny Mathis — Open Fire, Two Guitars | 56.4 | US 3 | 7.7 (3) |  |  |  | 98 / 59 / 4 |
 | 22 | Chuck Berry — Chuck Berry Is on Top | 56.3 |  | 8.7 (3) |  |  |  | 0 / 81 / 50 |
-| 23 | Marty Robbins — Gunfighter Ballads and Trail Songs | 54.5 | UK 20, US 6 | 9 (1) | 14 | 1M |  | 98 / 31 / 72 |
-| 24 | Duke Ellington & Johnny Hodges — Side by Side | 53.9 |  | 9.1 (5) |  |  |  | 0 / 88 / 20 |
-| 25 | Jackie McLean — New Soil | 52.7 |  | 9.7 (3) |  |  |  | 0 / 91 / 7 |
+| 23 | Duke Ellington & Johnny Hodges — Side by Side | 53.9 |  | 9.1 (5) |  |  |  | 0 / 88 / 20 |
+| 24 | Jackie McLean — New Soil | 52.7 |  | 9.7 (3) |  |  |  | 0 / 91 / 7 |
+| 25 | Sonny Rollins — Newk’s Time | 52.1 |  | 8.6 (5) |  |  |  | 0 / 83 / 26 |
 
 ## 1960
 
-645 candidates. Of the top 40: chart peaks 15%, critic scores 100%, best-of lists 20%, certifications/sales 13%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
+645 candidates. Of the top 40: chart peaks 8%, critic scores 100%, best-of lists 18%, certifications/sales 13%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -360,7 +360,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1961
 
-626 candidates. Of the top 40: chart peaks 15%, critic scores 100%, best-of lists 13%, certifications/sales 5%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
+626 candidates. Of the top 40: chart peaks 8%, critic scores 100%, best-of lists 13%, certifications/sales 3%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -392,7 +392,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1962
 
-647 candidates. Of the top 40: chart peaks 13%, critic scores 100%, best-of lists 18%, certifications/sales 3%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
+647 candidates. Of the top 40: chart peaks 10%, critic scores 100%, best-of lists 18%, certifications/sales 3%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -424,7 +424,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1963
 
-633 candidates. Of the top 40: chart peaks 45%, critic scores 98%, best-of lists 20%, certifications/sales 15%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
+633 candidates. Of the top 40: chart peaks 33%, critic scores 100%, best-of lists 18%, certifications/sales 8%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -452,11 +452,11 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 | 22 | Grant Green — Feelin’ the Spirit | 56.3 |  | 8.9 (3) |  |  |  | 0 / 90 / 25 |
 | 23 | Bill Evans — Conversations With Myself | 56.1 |  | 8.7 (4) | 7 |  |  | 0 / 87 / 33 |
 | 24 | Coleman Hawkins Quartet — Today and Now | 55.4 |  | 8.7 (3) |  |  |  | 0 / 85 / 36 |
-| 25 | Peter, Paul and Mary — (Moving) | 54.4 | US 1 | 7 (2) |  | 500k |  | 97 / 36 / 57 |
+| 25 | Art Pepper — Intensity | 53.7 |  | 8.8 (4) |  |  |  | 0 / 88 / 17 |
 
 ## 1964
 
-629 candidates. Of the top 40: chart peaks 50%, critic scores 100%, best-of lists 10%, certifications/sales 20%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
+629 candidates. Of the top 40: chart peaks 40%, critic scores 100%, best-of lists 8%, certifications/sales 13%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -484,11 +484,11 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 | 22 | Wayne Shorter — Night Dreamer | 57.3 |  | 8.7 (4) |  |  |  | 0 / 88 / 36 |
 | 23 | Johnny Hodges — Everybody Knows | 57.1 |  | 9 (3) |  |  |  | 0 / 91 / 25 |
 | 24 | Joe Henderson — Inner Urge | 56.4 |  | 8.8 (4) |  |  |  | 0 / 88 / 30 |
-| 25 | Louis Armstrong — Hello, Dolly! | 54.9 | US 1 | 7 (1) |  |  |  | 99 / 41 / 45 |
+| 25 | Sam Rivers — Fuchsia Swing Song | 54.9 |  | 8.6 (5) |  |  |  | 0 / 87 / 27 |
 
 ## 1965
 
-644 candidates. Of the top 40: chart peaks 48%, critic scores 100%, best-of lists 38%, certifications/sales 25%, awards 5%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
+644 candidates. Of the top 40: chart peaks 40%, critic scores 100%, best-of lists 35%, certifications/sales 23%, awards 5%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -520,7 +520,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1966
 
-660 candidates. Of the top 40: chart peaks 55%, critic scores 100%, best-of lists 48%, certifications/sales 33%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
+660 candidates. Of the top 40: chart peaks 38%, critic scores 100%, best-of lists 40%, certifications/sales 23%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 18%, iLoveMusic 12%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -540,19 +540,19 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 | 14 | Ike & Tina Turner — River Deep – Mountain High | 68.7 | Australia 29, UK 27, US 102 | 8.1 (3) |  |  |  | 72 / 78 / 40 |
 | 15 | Otis Redding — Complete & Unbelievable: The Otis Redding Dictionary of Soul | 62.7 |  | 8.5 (4) | 4 |  |  | 0 / 87 / 66 |
 | 16 | The Monks — Black Monk Time | 61.5 |  | 9 (5) | 8 |  |  | 0 / 92 / 43 |
-| 17 | Simon and Garfunkel — Parsley, Sage, Rosemary and Thyme | 60.9 | Australia 14, US 4, UK 13, Canada 8 | 9 (1) | 15 | 3.1M |  | 93 / 40 / 84 |
-| 18 | Cecil Taylor — Unit Structures | 59.4 |  | 9.7 (4) | 4 |  |  | 0 / 96 / 23 |
-| 19 | The Byrds — Fifth Dimension | 57.7 |  | 8.2 (8) | 4 |  |  | 0 / 83 / 52 |
-| 20 | 13th Floor Elevators — The Psychedelic Sounds of the 13th Floor Elevators | 57.3 |  | 8.2 (5) | 4 |  |  | 0 / 82 / 53 |
-| 21 | Skip James — Today! | 56.1 |  | 8.8 (3) |  |  |  | 0 / 89 / 27 |
-| 22 | John Coltrane — Meditations | 56.1 |  | 9.2 (5) |  |  |  | 0 / 93 / 15 |
-| 23 | Benny Carter — Additions to Further Definitions | 56.1 |  | 9.8 (4) |  |  |  | 0 / 97 / 4 |
-| 24 | Roscoe Mitchell Sextet — Sound | 55.7 |  | 10 (3) |  |  |  | 0 / 97 / 2 |
-| 25 | Love — Da Capo | 55.6 |  | 8.3 (7) | 4 |  |  | 0 / 84 / 38 |
+| 17 | Cecil Taylor — Unit Structures | 59.4 |  | 9.7 (4) | 4 |  |  | 0 / 96 / 23 |
+| 18 | The Byrds — Fifth Dimension | 57.7 |  | 8.2 (8) | 4 |  |  | 0 / 83 / 52 |
+| 19 | 13th Floor Elevators — The Psychedelic Sounds of the 13th Floor Elevators | 57.3 |  | 8.2 (5) | 4 |  |  | 0 / 82 / 53 |
+| 20 | Skip James — Today! | 56.1 |  | 8.8 (3) |  |  |  | 0 / 89 / 27 |
+| 21 | John Coltrane — Meditations | 56.1 |  | 9.2 (5) |  |  |  | 0 / 93 / 15 |
+| 22 | Benny Carter — Additions to Further Definitions | 56.1 |  | 9.8 (4) |  |  |  | 0 / 97 / 4 |
+| 23 | Roscoe Mitchell Sextet — Sound | 55.7 |  | 10 (3) |  |  |  | 0 / 97 / 2 |
+| 24 | Love — Da Capo | 55.6 |  | 8.3 (7) | 4 |  |  | 0 / 84 / 38 |
+| 25 | Sun Ra and His Solar Arkestra — The Magic City | 54.2 |  | 9.2 (5) |  |  |  | 0 / 95 / 0 |
 
 ## 1967
 
-671 candidates. Of the top 40: chart peaks 70%, critic scores 100%, best-of lists 53%, certifications/sales 43%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 17%, iLoveMusic 13%; awards break ties within 2%.
+671 candidates. Of the top 40: chart peaks 63%, critic scores 100%, best-of lists 50%, certifications/sales 35%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 17%, iLoveMusic 13%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -584,7 +584,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1968
 
-675 candidates. Of the top 40: chart peaks 63%, critic scores 98%, best-of lists 58%, certifications/sales 38%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 17%, iLoveMusic 13%; awards break ties within 2%.
+675 candidates. Of the top 40: chart peaks 55%, critic scores 100%, best-of lists 55%, certifications/sales 33%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 17%, iLoveMusic 13%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -648,7 +648,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1970
 
-777 candidates. Of the top 60: chart peaks 78%, critic scores 100%, best-of lists 48%, certifications/sales 55%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 17%, iLoveMusic 13%; awards break ties within 2%.
+777 candidates. Of the top 60: chart peaks 77%, critic scores 100%, best-of lists 48%, certifications/sales 52%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 17%, iLoveMusic 13%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -680,7 +680,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1971
 
-773 candidates. Of the top 60: chart peaks 80%, critic scores 100%, best-of lists 52%, certifications/sales 57%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 17%, iLoveMusic 13%; awards break ties within 2%.
+773 candidates. Of the top 60: chart peaks 78%, critic scores 100%, best-of lists 50%, certifications/sales 52%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 17%, iLoveMusic 13%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -712,7 +712,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1972
 
-756 candidates. Of the top 60: chart peaks 70%, critic scores 100%, best-of lists 52%, certifications/sales 45%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 17%, iLoveMusic 13%; awards break ties within 2%.
+756 candidates. Of the top 60: chart peaks 68%, critic scores 100%, best-of lists 50%, certifications/sales 40%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 17%, iLoveMusic 13%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -744,7 +744,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1973
 
-794 candidates. Of the top 60: chart peaks 77%, critic scores 100%, best-of lists 58%, certifications/sales 53%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 17%, iLoveMusic 13%; awards break ties within 2%.
+794 candidates. Of the top 60: chart peaks 73%, critic scores 100%, best-of lists 58%, certifications/sales 48%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 17%, iLoveMusic 13%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -776,7 +776,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1974
 
-821 candidates. Of the top 60: chart peaks 68%, critic scores 100%, best-of lists 47%, certifications/sales 53%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 16%, iLoveMusic 14%; awards break ties within 2%.
+821 candidates. Of the top 60: chart peaks 55%, critic scores 100%, best-of lists 43%, certifications/sales 38%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 16%, iLoveMusic 14%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -840,7 +840,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1976
 
-852 candidates. Of the top 60: chart peaks 72%, critic scores 100%, best-of lists 28%, certifications/sales 62%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 16%, iLoveMusic 14%; awards break ties within 2%.
+852 candidates. Of the top 60: chart peaks 60%, critic scores 100%, best-of lists 33%, certifications/sales 53%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 16%, iLoveMusic 14%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -872,7 +872,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1977
 
-857 candidates. Of the top 60: chart peaks 73%, critic scores 100%, best-of lists 42%, certifications/sales 55%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 16%, iLoveMusic 14%; awards break ties within 2%.
+857 candidates. Of the top 60: chart peaks 73%, critic scores 100%, best-of lists 42%, certifications/sales 52%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 16%, iLoveMusic 14%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -904,7 +904,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1978
 
-885 candidates. Of the top 60: chart peaks 72%, critic scores 100%, best-of lists 38%, certifications/sales 52%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 16%, iLoveMusic 14%; awards break ties within 2%.
+885 candidates. Of the top 60: chart peaks 63%, critic scores 100%, best-of lists 40%, certifications/sales 43%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 16%, iLoveMusic 14%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -968,7 +968,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1980
 
-1124 candidates. Of the top 80: chart peaks 83%, critic scores 100%, best-of lists 31%, certifications/sales 65%, awards 1%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
+1124 candidates. Of the top 80: chart peaks 76%, critic scores 100%, best-of lists 31%, certifications/sales 58%, awards 1%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1000,7 +1000,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1981
 
-1155 candidates. Of the top 80: chart peaks 76%, critic scores 100%, best-of lists 24%, certifications/sales 56%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
+1155 candidates. Of the top 80: chart peaks 66%, critic scores 100%, best-of lists 25%, certifications/sales 44%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1032,7 +1032,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1982
 
-1261 candidates. Of the top 80: chart peaks 75%, critic scores 100%, best-of lists 20%, certifications/sales 48%, awards 1%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
+1261 candidates. Of the top 80: chart peaks 65%, critic scores 100%, best-of lists 20%, certifications/sales 36%, awards 1%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1064,7 +1064,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1983
 
-1249 candidates. Of the top 80: chart peaks 80%, critic scores 100%, best-of lists 23%, certifications/sales 60%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
+1249 candidates. Of the top 80: chart peaks 64%, critic scores 100%, best-of lists 23%, certifications/sales 46%, awards 1%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1096,7 +1096,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1984
 
-1267 candidates. Of the top 80: chart peaks 85%, critic scores 98%, best-of lists 18%, certifications/sales 65%, awards 1%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
+1267 candidates. Of the top 80: chart peaks 73%, critic scores 100%, best-of lists 20%, certifications/sales 54%, awards 1%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1128,7 +1128,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1985
 
-1261 candidates. Of the top 80: chart peaks 80%, critic scores 99%, best-of lists 19%, certifications/sales 59%, awards 1%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
+1261 candidates. Of the top 80: chart peaks 64%, critic scores 100%, best-of lists 23%, certifications/sales 45%, awards 1%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1160,7 +1160,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1986
 
-1254 candidates. Of the top 80: chart peaks 76%, critic scores 98%, best-of lists 25%, certifications/sales 63%, awards 4%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
+1254 candidates. Of the top 80: chart peaks 55%, critic scores 100%, best-of lists 26%, certifications/sales 41%, awards 5%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 15%, iLoveMusic 15%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1192,7 +1192,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1987
 
-1231 candidates. Of the top 80: chart peaks 76%, critic scores 100%, best-of lists 30%, certifications/sales 61%, awards 5%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 14%, iLoveMusic 16%; awards break ties within 2%.
+1231 candidates. Of the top 80: chart peaks 70%, critic scores 100%, best-of lists 31%, certifications/sales 56%, awards 4%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 14%, iLoveMusic 16%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1224,7 +1224,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1988
 
-1277 candidates. Of the top 80: chart peaks 80%, critic scores 100%, best-of lists 30%, certifications/sales 60%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 14%, iLoveMusic 16%; awards break ties within 2%.
+1277 candidates. Of the top 80: chart peaks 75%, critic scores 100%, best-of lists 31%, certifications/sales 54%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 14%, iLoveMusic 16%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1256,7 +1256,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1989
 
-1305 candidates. Of the top 80: chart peaks 84%, critic scores 99%, best-of lists 26%, certifications/sales 66%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 14%, iLoveMusic 16%; awards break ties within 2%.
+1305 candidates. Of the top 80: chart peaks 81%, critic scores 100%, best-of lists 26%, certifications/sales 63%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 14%, iLoveMusic 16%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1288,7 +1288,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1990
 
-1574 candidates. Of the top 100: chart peaks 81%, critic scores 99%, best-of lists 22%, certifications/sales 58%, awards 5%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 14%, iLoveMusic 16%; awards break ties within 2%.
+1574 candidates. Of the top 100: chart peaks 71%, critic scores 100%, best-of lists 22%, certifications/sales 48%, awards 4%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 14%, iLoveMusic 16%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1320,7 +1320,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1991
 
-1568 candidates. Of the top 100: chart peaks 79%, critic scores 100%, best-of lists 25%, certifications/sales 59%, awards 6%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 14%, iLoveMusic 16%; awards break ties within 2%.
+1568 candidates. Of the top 100: chart peaks 78%, critic scores 100%, best-of lists 24%, certifications/sales 57%, awards 6%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 14%, iLoveMusic 16%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1352,7 +1352,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1992
 
-1569 candidates. Of the top 100: chart peaks 86%, critic scores 100%, best-of lists 23%, certifications/sales 53%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 14%, iLoveMusic 16%; awards break ties within 2%.
+1569 candidates. Of the top 100: chart peaks 85%, critic scores 100%, best-of lists 23%, certifications/sales 48%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 14%, iLoveMusic 16%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1384,7 +1384,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1993
 
-1589 candidates. Of the top 100: chart peaks 77%, critic scores 100%, best-of lists 21%, certifications/sales 45%, awards 5%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 13%, iLoveMusic 17%; awards break ties within 2%.
+1589 candidates. Of the top 100: chart peaks 76%, critic scores 100%, best-of lists 21%, certifications/sales 44%, awards 5%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 13%, iLoveMusic 17%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1448,7 +1448,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1995
 
-1573 candidates. Of the top 100: chart peaks 82%, critic scores 97%, best-of lists 20%, certifications/sales 54%, awards 4%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 13%, iLoveMusic 17%; awards break ties within 2%.
+1573 candidates. Of the top 100: chart peaks 79%, critic scores 100%, best-of lists 20%, certifications/sales 48%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 13%, iLoveMusic 17%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1480,7 +1480,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1996
 
-1550 candidates. Of the top 100: chart peaks 76%, critic scores 100%, best-of lists 20%, certifications/sales 52%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 13%, iLoveMusic 17%; awards break ties within 2%.
+1550 candidates. Of the top 100: chart peaks 75%, critic scores 100%, best-of lists 20%, certifications/sales 51%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 13%, iLoveMusic 17%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1512,7 +1512,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1997
 
-1610 candidates. Of the top 100: chart peaks 77%, critic scores 100%, best-of lists 29%, certifications/sales 58%, awards 5%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 13%, iLoveMusic 17%; awards break ties within 2%.
+1610 candidates. Of the top 100: chart peaks 76%, critic scores 100%, best-of lists 30%, certifications/sales 57%, awards 6%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 13%, iLoveMusic 17%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1544,7 +1544,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1998
 
-1632 candidates. Of the top 100: chart peaks 75%, critic scores 98%, best-of lists 23%, certifications/sales 58%, awards 9%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 13%, iLoveMusic 17%; awards break ties within 2%.
+1632 candidates. Of the top 100: chart peaks 74%, critic scores 100%, best-of lists 24%, certifications/sales 54%, awards 8%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 13%, iLoveMusic 17%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1576,7 +1576,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 1999
 
-1653 candidates. Of the top 100: chart peaks 78%, critic scores 99%, best-of lists 25%, certifications/sales 52%, awards 6%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 13%, iLoveMusic 17%; awards break ties within 2%.
+1653 candidates. Of the top 100: chart peaks 76%, critic scores 100%, best-of lists 25%, certifications/sales 51%, awards 6%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 13%, iLoveMusic 17%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1608,7 +1608,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 2000
 
-1623 candidates. Of the top 100: chart peaks 83%, critic scores 100%, best-of lists 24%, certifications/sales 60%, awards 6%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
+1623 candidates. Of the top 100: chart peaks 81%, critic scores 100%, best-of lists 24%, certifications/sales 55%, awards 6%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1640,7 +1640,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 2001
 
-1591 candidates. Of the top 100: chart peaks 74%, critic scores 99%, best-of lists 21%, certifications/sales 46%, awards 3%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
+1591 candidates. Of the top 100: chart peaks 74%, critic scores 100%, best-of lists 21%, certifications/sales 46%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1672,7 +1672,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 2002
 
-1577 candidates. Of the top 100: chart peaks 76%, critic scores 100%, best-of lists 21%, certifications/sales 46%, awards 4%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
+1577 candidates. Of the top 100: chart peaks 76%, critic scores 100%, best-of lists 21%, certifications/sales 45%, awards 4%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1704,7 +1704,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 2003
 
-1591 candidates. Of the top 100: chart peaks 74%, critic scores 100%, best-of lists 19%, certifications/sales 43%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
+1591 candidates. Of the top 100: chart peaks 72%, critic scores 100%, best-of lists 19%, certifications/sales 40%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1736,7 +1736,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 2004
 
-1592 candidates. Of the top 100: chart peaks 74%, critic scores 100%, best-of lists 22%, certifications/sales 50%, awards 7%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
+1592 candidates. Of the top 100: chart peaks 72%, critic scores 100%, best-of lists 22%, certifications/sales 48%, awards 7%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1768,7 +1768,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 2005
 
-1588 candidates. Of the top 100: chart peaks 75%, critic scores 99%, best-of lists 19%, certifications/sales 48%, awards 6%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
+1588 candidates. Of the top 100: chart peaks 73%, critic scores 100%, best-of lists 19%, certifications/sales 45%, awards 7%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1800,7 +1800,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 2006
 
-1625 candidates. Of the top 100: chart peaks 83%, critic scores 99%, best-of lists 16%, certifications/sales 48%, awards 4%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
+1625 candidates. Of the top 100: chart peaks 80%, critic scores 100%, best-of lists 16%, certifications/sales 44%, awards 4%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 12%, iLoveMusic 18%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1832,7 +1832,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 2007
 
-1577 candidates. Of the top 100: chart peaks 77%, critic scores 99%, best-of lists 13%, certifications/sales 46%, awards 8%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 11%, iLoveMusic 19%; awards break ties within 2%.
+1577 candidates. Of the top 100: chart peaks 76%, critic scores 100%, best-of lists 13%, certifications/sales 46%, awards 8%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 11%, iLoveMusic 19%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1896,7 +1896,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 2009
 
-1692 candidates. Of the top 100: chart peaks 79%, critic scores 100%, best-of lists 5%, certifications/sales 31%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 11%, iLoveMusic 19%; awards break ties within 2%.
+1692 candidates. Of the top 100: chart peaks 79%, critic scores 100%, best-of lists 5%, certifications/sales 30%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 11%, iLoveMusic 19%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1960,7 +1960,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 2011
 
-1740 candidates. Of the top 100: chart peaks 77%, critic scores 100%, best-of lists 12%, certifications/sales 39%, awards 5%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 11%, iLoveMusic 19%; awards break ties within 2%.
+1740 candidates. Of the top 100: chart peaks 76%, critic scores 100%, best-of lists 12%, certifications/sales 38%, awards 5%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 11%, iLoveMusic 19%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1992,7 +1992,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 2012
 
-1685 candidates. Of the top 100: chart peaks 83%, critic scores 100%, best-of lists 8%, certifications/sales 33%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 11%, iLoveMusic 19%; awards break ties within 2%.
+1685 candidates. Of the top 100: chart peaks 83%, critic scores 100%, best-of lists 8%, certifications/sales 32%, awards 2%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, longevity 11%, iLoveMusic 19%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -2440,7 +2440,7 @@ Weights for albums 18+ years old: critics 50%, popularity 20%, longevity 20%, iL
 
 ## 2026
 
-1578 candidates. Of the top 100: chart peaks 94%, critic scores 83%, best-of lists 0%, certifications/sales 15%, awards 1%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, iLoveMusic 30%; awards break ties within 2%.
+1578 candidates. Of the top 100: chart peaks 94%, critic scores 100%, best-of lists 0%, certifications/sales 16%, awards 0%, English Wikipedia article 100%. Weights: critics 50%, popularity 20%, iLoveMusic 30%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|

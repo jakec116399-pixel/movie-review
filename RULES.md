@@ -106,6 +106,9 @@ a percentile against the strongest albums of that year.
   Christmas albums and re-recordings ("Red (Taylor’s Version)") are left out. An album appears in every genre it belongs to.
 - Chart sizes per year: 40 up to 1969, 60 in the 1970s, 80 in the 1980s, 100 from 1990.
 
+- **Albums with fewer than 3 critic reviews** are scored without critics: I ♥ Music 50%, popularity 25%,
+  longevity 25% (under 10 years old: I ♥ Music 75%, popularity 25%). With no hearts yet, their
+  I ♥ Music counts as average (50/100).
 - **Critics need at least 3 reviews.** With 1 or 2 reviews an album counts as average (7.5/10), the same as
   one with none; its page says "Not enough data".
 
