@@ -107,7 +107,6 @@ function scoreBreakdown(album) {
   if (m.charts?.peaks) parts.push(`Peaked ${Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).slice(0, 4).map(([k, v]) => `#${v} ${k}`).join(", ")}${rank(m.charts)}`);
   if (m.critics?.value != null) parts.push(`Critics ${m.critics.value.toFixed(1)}/10${m.critics.count ? ` from ${plural(m.critics.count, "review")}` : ""}${rank(m.critics)}`);
   if (m.sales?.value != null) parts.push(`Certified sales ~${compact(m.sales.value)}${rank(m.sales)}`);
-  if (m.listenbrainz?.listeners) parts.push(`${compact(m.listenbrainz.listeners)} ListenBrainz listeners${rank(m.listenbrainz)}`);
   if (m.lists?.value != null) parts.push(`Awards & recognition${rank(m.lists)}`);
   if (m.awards?.bonus) parts.push(`Awards +${m.awards.bonus}`);
   return parts;
@@ -609,8 +608,9 @@ function albumChartSection(album, year, rank, topN, lists) {
     ["Critics", parts.critics, m.critics ? `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}` : "No reviews found (counted as average)"],
     // Longevity (ListenBrainz listeners, certified sales). Charts built before it existed show Sales instead.
     "longevity" in parts || !("sales" in parts)
-      ? ["Longevity", parts.longevity, [m.listenbrainz && `${compact(m.listenbrainz.listeners)} listeners on ListenBrainz`, m.sales && `about ${compact(m.sales.value)} units certified`]
-          .filter(Boolean).join(" · ").replace(/^a/, "A") || "No listening or sales figures found (not counted)"]
+      // Listener counts feed the score but aren't shown: only certified sales are.
+      ? ["Longevity", parts.longevity, m.sales ? `About ${compact(m.sales.value)} units certified`
+          : m.listenbrainz ? "No certified sales found" : "No listening or sales figures found (not counted)"]
       : ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : "No certifications found (not counted)"],
     ["Awards & recognition", parts.lists, m.lists ? "Best-of lists, Halls of Fame and the National Recording Registry" : "Not on any best-of lists or honour rolls yet"],
   ];
