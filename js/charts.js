@@ -105,7 +105,7 @@ function scoreBreakdown(album) {
   const rank = x => x.rank != null ? ` (#${x.rank})` : "";
   const parts = [];
   if (m.charts?.peaks) parts.push(`Peaked ${Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).slice(0, 4).map(([k, v]) => `#${v} ${k}`).join(", ")}${rank(m.charts)}`);
-  if (m.critics?.value != null) parts.push(`Critics ${m.critics.value.toFixed(1)}/10${m.critics.count ? ` from ${plural(m.critics.count, "review")}` : ""}${rank(m.critics)}`);
+  if (m.critics?.value != null && m.critics.count >= 3) parts.push(`Critics ${m.critics.value.toFixed(1)}/10${m.critics.count ? ` from ${plural(m.critics.count, "review")}` : ""}${rank(m.critics)}`);
   if (m.awards?.bonus) parts.push(`Awards +${m.awards.bonus}`);
   return parts;
 }
@@ -603,7 +603,10 @@ function albumChartSection(album, year, rank, topN, lists) {
   const peaks = m.charts?.peaks ? Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).map(([k, v]) => `#${v} ${k}`).join(", ") : null;
   const dims = [
     ["Popularity", parts.popularity, peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets"],
-    ["Critics", parts.critics, m.critics ? `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}` : "No reviews found (counted as average)"],
+    // Fewer than 3 reviews count as average (build-charts.js MIN_REVIEWS).
+    ["Critics", parts.critics, !m.critics ? "No reviews found (counted as average)"
+      : m.critics.count < 3 ? `Only ${plural(m.critics.count, "review")} found, too few to count (counted as average)`
+      : `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}`],
     // Longevity: just the bar. What goes into it isn't spelled out. Charts built
     // before it existed show Sales instead.
     // Albums under 10 years old have no longevity yet: no bar.

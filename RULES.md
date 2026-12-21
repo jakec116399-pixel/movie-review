@@ -106,6 +106,9 @@ a percentile against the strongest albums of that year.
   Christmas albums and re-recordings ("Red (Taylor’s Version)") are left out. An album appears in every genre it belongs to.
 - Chart sizes per year: 40 up to 1969, 60 in the 1970s, 80 in the 1980s, 100 from 1990.
 
+- **Critics need at least 3 reviews.** With 1 or 2 reviews an album counts as average (7.5/10), the same as
+  one with none; its page says the reviews were too few to count.
+
 ## 6. Social, accounts and placeholders
 
 - **No fake content.** No made-up people, notes or contributors.

@@ -126,7 +126,7 @@ function consider(rg) {
   const title = rg.title || "";
   if (isChristmas(title, genres) || COMPILATION_TITLE.test(title) || RERECORDING.test(title)) return;
   const credit = rg["artist-credit"] || [];
-  if (KNOWN_COMPILATIONS.test(`${credit.map(c => (c.name || "") + (c.joinphrase || "")).join("")} — ${title}`.replace(/'/g, "’"))) return;
+  if (KNOWN_COMPILATIONS.test(`${credit.map(c => (c.name || "") + (c.joinphrase || "")).join("")} — ${title}`.replace(/'/g, "’").replace(/×/g, "x"))) return;
   albums.set(rg.id, {
     id: rg.id,
     title,
@@ -810,7 +810,9 @@ const salesUnits = a => Math.max(a.certUnits || 0, a.sales || 0,
 
 // Critic score pulled toward 7.5 when based on few reviews, so one 10/10
 // doesn't beat twenty 9/10s. Albums with no reviews get 7.5: unknown, not bad.
-const critVal = a => (a.criticCount ? (a.critics * a.criticCount + 7.5 * 2) / (a.criticCount + 2) : 7.5);
+// An album needs MIN_REVIEWS reviews for a critic score; with fewer it counts as average.
+const MIN_REVIEWS = 3;
+const critVal = a => (a.criticCount >= MIN_REVIEWS ? (a.critics * a.criticCount + 7.5 * 2) / (a.criticCount + 2) : 7.5);
 
 // Rank (1 = best) of each album for one signal within the year; ties share a rank.
 function rankBy(list, name, valueOf) {
@@ -910,7 +912,7 @@ function scoreYear(list, year) {
     return w ? xs.reduce((t, [x, v]) => t + x * v, 0) / w : null;
   };
   rankBy(list, "popularity", a => popularity(a) || null);
-  rankBy(list, "critics", a => (a.criticCount ? critVal(a) : null));
+  rankBy(list, "critics", a => (a.criticCount >= MIN_REVIEWS ? critVal(a) : null));
   rankBy(list, "lists", a => listPoints(a) || null);
   rankBy(list, "sales", a => salesUnits(a) || null);
   rankBy(list, "listenbrainz", a => listenbrainz(a) || null);
@@ -1070,7 +1072,7 @@ function loadMetrics() {
     if (SAMPLE_YEARS && !SAMPLE_YEARS.has(data.year)) continue;
     dumpName = data.dump || dumpName;
     byYear.set(data.year, data.albums.map(a => ({ honors: [], ...a, ...(a.wikipedia ? { wikipedia: fixWikipedia(a.wikipedia) } : {}) }))
-      .filter(a => !RERECORDING.test(a.title) && !KNOWN_COMPILATIONS.test(`${a.artist} — ${a.title}`.replace(/'/g, "’"))));
+      .filter(a => !RERECORDING.test(a.title) && !KNOWN_COMPILATIONS.test(`${a.artist} — ${a.title}`.replace(/'/g, "’").replace(/×/g, "x"))));
   }
   if (!byYear.size) throw new Error("No saved metrics in sources/metrics. Run a normal build first.");
   return byYear;
