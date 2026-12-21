@@ -101,12 +101,15 @@ function starButton(album, onChange) {
     starIcon());
 }
 
+// With a year, an album in our charts opens straight away from our own data.
+const albumHref = album => `#/album/${album.id}${/^\d{4}$/.test(String(album.year || "")) ? "/" + album.year : ""}`;
+
 function albumCard(album, { showArtist = true, showReview = false } = {}) {
   const entry = Store.get(album.id);
   return h("article", { class: "album-card" + (entry ? " logged" : "") },
-    h("a", { href: `#/album/${album.id}`, class: "cover-link" }, cover(album.id, album.title)),
+    h("a", { href: albumHref(album), class: "cover-link" }, cover(album.id, album.title)),
     h("div", { class: "album-info" },
-      h("a", { href: `#/album/${album.id}`, class: "album-title" }, album.title),
+      h("a", { href: albumHref(album), class: "album-title" }, album.title),
       showArtist && album.artist
         ? (album.artistId
           ? h("a", { href: `#/artist/${album.artistId}`, class: "album-artist" }, album.artist)
@@ -715,6 +718,9 @@ async function albumPage(id, t, yearParam) {
     return null;
   };
   if (year) {
+    // Ask MusicBrainz at the same time, so an album that isn't in our charts
+    // doesn't wait for the chart file first (shared with the tracklist request).
+    API.getAlbumWithTracks(id, { tries: 1 }).catch(() => {});
     const found = await findInCharts([year]);
     if (t !== token) return;
     if (found) ({ chart, rank, topN, lists } = found);

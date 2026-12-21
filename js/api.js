@@ -11,21 +11,39 @@ const API = (() => {
   const LAST_KEY = "mb:lastRequest";
 
   const memCache = new Map();
-  let queue = Promise.resolve();
+  // Requests wait here for their turn. What you opened goes before anything
+  // fetched in advance (background), but never faster than GAP_MS apart.
+  const waiters = [];
+  let pumping = false;
   // Remembered across page refreshes, so reloading doesn't cause a burst.
   let lastRequest = Number(localStorage.getItem(LAST_KEY)) || 0;
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-  function waitTurn() {
-    const turn = queue.then(async () => {
-      const wait = lastRequest + GAP_MS - Date.now();
-      if (wait > 0) await sleep(Math.min(wait, 60000));
-      lastRequest = Date.now();
-      try { localStorage.setItem(LAST_KEY, String(lastRequest)); } catch { /* ignore */ }
+  function waitTurn(background = false) {
+    return new Promise(resolve => {
+      waiters.push({ resolve, background });
+      pump();
     });
-    queue = turn.catch(() => {});
-    return turn;
+  }
+
+  async function pump() {
+    if (pumping) return;
+    pumping = true;
+    try {
+      while (waiters.length) {
+        // Re-checked after every sleep: a 503 can push lastRequest later meanwhile.
+        const wait = lastRequest + GAP_MS - Date.now();
+        if (wait > 0) { await sleep(Math.min(wait, 60000)); continue; }
+        const i = waiters.findIndex(w => !w.background);
+        const [next] = waiters.splice(i < 0 ? 0 : i, 1);
+        lastRequest = Date.now();
+        try { localStorage.setItem(LAST_KEY, String(lastRequest)); } catch { /* ignore */ }
+        next.resolve();
+      }
+    } finally {
+      pumping = false;
+    }
   }
 
   // After a 503, hold back every queued request, not just the one that failed.
@@ -54,7 +72,7 @@ const API = (() => {
     }
   }
 
-  async function get(path, params = {}, { tries = 3 } = {}) {
+  async function get(path, params = {}, { tries = 3, background = false } = {}) {
     const url = new URL(MB + path);
     for (const [k, v] of Object.entries({ ...params, fmt: "json" })) url.searchParams.set(k, v);
     const key = url.toString();
@@ -67,7 +85,7 @@ const API = (() => {
     }
 
     // Share one in-flight request between callers asking for the same URL.
-    const promise = fetchWithRetry(key, tries).then(data => {
+    const promise = fetchWithRetry(key, tries, background).then(data => {
       writeCache(key, data);
       return data;
     });
@@ -78,10 +96,10 @@ const API = (() => {
 
   // 503 means "slow down" (or MusicBrainz is overloaded). It sometimes arrives
   // without CORS headers, which the browser reports as a network error.
-  async function fetchWithRetry(url, tries = 3) {
+  async function fetchWithRetry(url, tries = 3, background = false) {
     let lastError;
     for (let attempt = 0; attempt < tries; attempt++) {
-      await waitTurn();
+      await waitTurn(background);
       try {
         const res = await fetch(url, { headers: { Accept: "application/json" } });
         if (res.ok) return await res.json();
@@ -161,7 +179,12 @@ const API = (() => {
   }
   // Start loading an artist's discography before it's opened (search results,
   // a finger landing on an artist), so the page is ready or nearly.
-  const prefetchArtist = id => { getDiscography(id).catch(() => {}); };
+  // Only the first page (up to 100 albums), at background priority; opening the
+  // artist then finds it cached and fetches any further pages as usual.
+  const prefetchArtist = id => {
+    if (discoInFlight.has(id)) return;
+    get("/release-group", { artist: id, type: "album|ep", limit: 100, offset: 0 }, { background: true }).catch(() => {});
+  };
 
   function getAlbum(id) {
     return get(`/release-group/${id}`, { inc: "artist-credits+releases" });
