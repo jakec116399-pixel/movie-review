@@ -1,6 +1,6 @@
 # Chart data format
 
-Written by `scripts/build-charts.js` and `scripts/describe-albums.js`; read by `js/charts.js`.
+Written by `scripts/build-charts.js`; read by `js/charts.js`.
 All files live in `data/` and are plain JSON served by GitHub Pages.
 
 ## Chart size per year
@@ -90,8 +90,8 @@ the rank as a badge.
 
 ## `data/descriptions/YYYY.json`
 
-Written separately by `scripts/describe-albums.js` (AI summaries of Wikipedia articles), so the
-site loads it only when a card is flipped:
+Not written by anything yet (the paid AI writer was removed). The site loads it only when a card
+is flipped, and a missing file means no texts:
 
 ```json
 {

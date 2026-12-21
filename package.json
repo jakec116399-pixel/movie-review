@@ -1,8 +1,6 @@
 {
   "name": "listenography",
   "private": true,
-  "description": "Scripts that build the chart data and album descriptions (the site itself needs no build).",
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.20.0"
-  }
+  "description": "Scripts that build the chart data (the site itself needs no build).",
+  "dependencies": {}
 }

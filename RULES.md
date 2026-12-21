@@ -120,7 +120,7 @@ a percentile against the strongest albums of that year.
   needs a paid subscription).
 - Plain HTML, CSS and JavaScript, with no build step.
 - **Workflows run by hand only** (the "Run workflow" button in GitHub Actions), never on a schedule.
-  This applies to all three: Build album charts, Describe albums and Fetch articles.
+  This applies to both: Build album charts and Fetch Wikipedia articles.
 
 ## 8. Working routine
 

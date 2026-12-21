@@ -70,12 +70,9 @@ that writes `reports/chart-preview.md` and leaves the charts alone. The data for
 
 ### Album descriptions
 
-The text on the back of each card comes from a second workflow, *Describe albums*
-(`.github/workflows/describe-albums.yml`), also run by hand. It sends each charted album's English
-Wikipedia article to Claude, which writes 2–3 sentences on the album's sound and influence using
-only that article. Results go to `data/descriptions/YYYY.json`. Albums that already have a text are
-skipped, so you can run it a decade at a time. It needs an Anthropic API key saved as a repository
-secret named `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions).
+The back of each card can show a short text from `data/descriptions/YYYY.json`. There is no
+writer for these yet: the old *Describe albums* workflow used a paid API, so it was removed
+(the site uses free sources only). Cards without a text simply have none.
 
 ## Publishing changes
 
@@ -92,10 +89,9 @@ js/store.js     Your log in localStorage
 js/charts.js    Decade timeline, year charts and flip cards
 js/app.js       Routing (#/search, #/artist, #/album, #/charts, #/year, #/me), pages, and the log dialog
 scripts/        build-charts.js: MusicBrainz dump + ListenBrainz + Wikidata -> data/charts/
-                describe-albums.js: Wikipedia + Claude -> data/descriptions/
 docs/           chart-data.md: the chart and description file formats
 reports/        Coverage report from the last chart build
-.github/        GitHub Actions that rebuild the charts and write descriptions when run
+.github/        GitHub Actions that rebuild the charts and fetch Wikipedia articles when run
 ```
 
 ## Ideas for later
