@@ -2280,35 +2280,35 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 40%; lo
 
 ## 2021
 
-1696 candidates. Of the top 100: chart peaks 98%, critic scores 94%, best-of lists 2%, certifications/sales 52%, awards 2%, English Wikipedia article 100%. Weights: critics 40%, popularity 20%, longevity 40%; awards break ties within 2%.
+1694 candidates. Of the top 100: chart peaks 98%, critic scores 94%, best-of lists 1%, certifications/sales 51%, awards 2%, English Wikipedia article 100%. Weights: critics 40%, popularity 20%, longevity 40%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Tyler, The Creator — CALL ME IF YOU GET LOST | 96.7 | Australia 2, Canada 3, Netherlands 4, France 32, Germany 10, UK 4, US 1 | 8.6 (12) |  | 2.3M |  | 94 / 95 / 99 |
-| 2 | Taylor Swift — Red (Taylor’s version) | 96.5 | Canada 1, Netherlands 3, France 10, Japan 15, UK 1, US 1, Germany 22, Australia 1 | 8.8 (12) | 4 | 7.2M |  | 97 / 98 / 95 |
-| 3 | Lil Nas X — MONTERO | 94.1 | Australia 1, Canada 2, Netherlands 3, France 6, Germany 13, UK 2, US 2 | 8.4 (12) |  | 2.9M |  | 94 / 90 / 98 |
-| 4 | Billie Eilish — Happier Than Ever | 92.9 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, Japan 15, UK 1, US 1 | 8.4 (12) |  | 1.5M |  | 99 / 89 / 93 |
-| 5 | Adele — 30 | 87.3 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, Japan 4, UK 1, US 1 | 8.2 (12) |  | 5.3M | 5 | 100 / 77 / 92 |
-| 6 | Turnstile — Glow On | 86.6 | Germany 9, UK 62, Australia 82, US 30 | 9.1 (12) |  |  |  | 60 / 100 / 87 |
-| 7 | Little Simz — Sometimes I Might Be Introvert | 86 | Australia 40, Netherlands 27, Germany 24, UK 4 | 8.8 (12) |  | 60k |  | 59 / 97 / 88 |
-| 8 | Olivia Rodrigo — SOUR | 83.4 | Australia 1, Canada 1, Netherlands 1, France 4, Germany 5, Japan 15, UK 1, US 1 | 7.9 (12) | 4 | 9.7M | 8 | 98 / 63 / 96 |
-| 9 | Bo Burnham — Inside (The Songs) | 84.5 | Canada 6, Netherlands 14, Germany 57, UK 5, US 7, Australia 95 | 10 (1) |  | 1.2M |  | 77 / 92 / 81 |
-| 10 | Spiritbox — Eternal Blue | 84.2 | Australia 8, Canada 17, Germany 17, UK 19, US 13 | 8.6 (11) |  |  |  | 69 / 95 / 81 |
-| 11 | Dave — We’re All Alone in This Together | 82.1 | Australia 5, Canada 18, Netherlands 6, France 151, UK 1 | 9 (12) |  | 328k |  | 72 / 100 / 70 |
-| 12 | Taylor Swift — Fearless (Taylor’s version) | 80.4 | Australia 1, Canada 1, Netherlands 2, France 26, Japan 13, UK 1, US 1, Germany 45 | 8.1 (12) |  | 4.8M |  | 97 / 66 / 87 |
-| 13 | Isaiah Rashad — The House Is Burning | 80.3 | Canada 13, Netherlands 51, UK 55, US 7, Australia 32 | 8.2 (7) |  | 500k |  | 66 / 74 / 94 |
-| 14 | Doja Cat — Planet Her | 79.2 | Australia 2, Canada 2, Netherlands 3, France 13, Germany 29, UK 3, US 2 | 7.6 (12) |  | 3.2M |  | 92 / 53 / 99 |
-| 15 | Ice Nine Kills — Welcome to Horrorwood: The Silver Scream 2 | 79.2 | Australia 35, Germany 58, US 5, Canada 92, UK 54 | 8.6 (10) |  |  |  | 70 / 93 / 70 |
-| 16 | Architects — For Those That Wish to Exist | 78.7 | Canada 57, Netherlands 39, Germany 3, UK 1, US 80, Australia 1 | 8.1 (12) |  |  |  | 83 / 73 / 82 |
-| 17 | Japanese Breakfast — Jubilee | 78.5 | Germany 77, UK 53, US 56 | 8.5 (13) |  |  |  | 51 / 94 / 77 |
-| 18 | J. Cole — The Off‐Season | 78.3 | Australia 3, Canada 1, Netherlands 1, France 33, Germany 16, UK 2, US 1 | 7.6 (12) |  | 1.2M |  | 95 / 52 / 96 |
-| 19 | Nas — King’s Disease II | 78.1 | Canada 9, Netherlands 18, Germany 52, UK 20, US 3, Australia 28 | 8.3 (8) |  |  |  | 79 / 82 / 74 |
-| 20 | Wolf Alice — Blue Weekend | 77.7 | Australia 9, Netherlands 96, UK 1 | 9 (12) |  | 150k |  | 64 / 99 / 63 |
-| 21 | Summer Walker — Still Over It | 77.4 | Australia 18, Canada 3, Netherlands 8, France 27, UK 5, US 1 | 8.2 (9) |  | 1.2M |  | 92 / 78 / 70 |
-| 22 | JPEGMAFIA — LP! | 77.1 | Canada 106, UK 35 | 8.4 (8) |  |  |  | 40 / 84 / 88 |
-| 23 | Arlo Parks — Collapsed in Sunbeams | 76.3 | Australia 18, Netherlands 47, France 84, Germany 10, UK 3 | 8.4 (12) |  | 150k |  | 63 / 89 / 70 |
-| 24 | slowthai — TYRON | 74.2 | Netherlands 53, Germany 23, UK 1, Australia 11 | 7.8 (12) |  | 60k |  | 69 / 61 / 90 |
-| 25 | Polo G — Hall of Fame | 74 | Australia 3, Canada 2, Netherlands 3, France 81, Germany 28, UK 3, US 1 | 7.8 (4) |  | 3.2M |  | 94 / 58 / 80 |
+| 1 | Tyler, The Creator — CALL ME IF YOU GET LOST | 97 | Australia 2, Canada 3, Netherlands 4, France 32, Germany 10, UK 4, US 1 | 8.6 (12) |  | 2.3M |  | 95 / 96 / 99 |
+| 2 | Lil Nas X — MONTERO | 94.4 | Australia 1, Canada 2, Netherlands 3, France 6, Germany 13, UK 2, US 2 | 8.4 (12) |  | 2.9M |  | 94 / 91 / 98 |
+| 3 | Billie Eilish — Happier Than Ever | 93.2 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, Japan 15, UK 1, US 1 | 8.4 (12) |  | 1.5M |  | 99 / 90 / 94 |
+| 4 | Adele — 30 | 87.6 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, Japan 4, UK 1, US 1 | 8.2 (12) |  | 5.3M | 5 | 100 / 77 / 92 |
+| 5 | Turnstile — Glow On | 86.9 | Germany 9, UK 62, Australia 82, US 30 | 9.1 (12) |  |  |  | 60 / 100 / 87 |
+| 6 | Little Simz — Sometimes I Might Be Introvert | 86.4 | Australia 40, Netherlands 27, Germany 24, UK 4 | 8.8 (12) |  | 60k |  | 60 / 98 / 89 |
+| 7 | Olivia Rodrigo — SOUR | 83.5 | Australia 1, Canada 1, Netherlands 1, France 4, Germany 5, Japan 15, UK 1, US 1 | 7.9 (12) | 4 | 9.7M | 8 | 98 / 64 / 96 |
+| 8 | Bo Burnham — Inside (The Songs) | 85.1 | Canada 6, Netherlands 14, Germany 57, UK 5, US 7, Australia 95 | 10 (1) |  | 1.2M |  | 78 / 92 / 82 |
+| 9 | Spiritbox — Eternal Blue | 84.7 | Australia 8, Canada 17, Germany 17, UK 19, US 13 | 8.6 (11) |  |  |  | 70 / 95 / 82 |
+| 10 | Dave — We’re All Alone in This Together | 82.5 | Australia 5, Canada 18, Netherlands 6, France 151, UK 1 | 9 (12) |  | 328k |  | 72 / 100 / 70 |
+| 11 | Isaiah Rashad — The House Is Burning | 80.6 | Canada 13, Netherlands 51, UK 55, US 7, Australia 32 | 8.2 (7) |  | 500k |  | 67 / 74 / 94 |
+| 12 | Ice Nine Kills — Welcome to Horrorwood: The Silver Scream 2 | 79.7 | Australia 35, Germany 58, US 5, Canada 92, UK 54 | 8.6 (10) |  |  |  | 71 / 93 / 71 |
+| 13 | Doja Cat — Planet Her | 79.5 | Australia 2, Canada 2, Netherlands 3, France 13, Germany 29, UK 3, US 2 | 7.6 (12) |  | 3.2M |  | 93 / 53 / 99 |
+| 14 | Architects — For Those That Wish to Exist | 79.2 | Canada 57, Netherlands 39, Germany 3, UK 1, US 80, Australia 1 | 8.1 (12) |  |  |  | 84 / 73 / 83 |
+| 15 | Japanese Breakfast — Jubilee | 79.1 | Germany 77, UK 53, US 56 | 8.5 (13) |  |  |  | 52 / 94 / 78 |
+| 16 | Nas — King’s Disease II | 78.7 | Canada 9, Netherlands 18, Germany 52, UK 20, US 3, Australia 28 | 8.3 (8) |  |  |  | 80 / 82 / 74 |
+| 17 | J. Cole — The Off‐Season | 78.6 | Australia 3, Canada 1, Netherlands 1, France 33, Germany 16, UK 2, US 1 | 7.6 (12) |  | 1.2M |  | 96 / 53 / 96 |
+| 18 | Wolf Alice — Blue Weekend | 78.1 | Australia 9, Netherlands 96, UK 1 | 9 (12) |  | 150k |  | 65 / 99 / 64 |
+| 19 | Summer Walker — Still Over It | 78 | Australia 18, Canada 3, Netherlands 8, France 27, UK 5, US 1 | 8.2 (9) |  | 1.2M |  | 92 / 78 / 71 |
+| 20 | JPEGMAFIA — LP! | 77.5 | Canada 106, UK 35 | 8.4 (8) |  |  |  | 41 / 85 / 89 |
+| 21 | Arlo Parks — Collapsed in Sunbeams | 76.9 | Australia 18, Netherlands 47, France 84, Germany 10, UK 3 | 8.4 (12) |  | 150k |  | 63 / 89 / 71 |
+| 22 | slowthai — TYRON | 74.6 | Netherlands 53, Germany 23, UK 1, Australia 11 | 7.8 (12) |  | 60k |  | 69 / 61 / 91 |
+| 23 | Polo G — Hall of Fame | 74.5 | Australia 3, Canada 2, Netherlands 3, France 81, Germany 28, UK 3, US 1 | 7.8 (4) |  | 3.2M |  | 95 / 58 / 81 |
+| 24 | KAROL G — KG0516 | 73.3 | France 155, US 20 | 9 (1) |  | 12.9M |  | 53 / 68 / 89 |
+| 25 | Halsey — If I Can’t Have Love, I Want Power | 73.1 | Australia 3, Canada 5, Netherlands 6, France 70, Germany 5, Japan 156, UK 5, US 2 | 7.8 (12) |  | 520k |  | 91 / 62 / 75 |
 
 ## 2022
 
@@ -2344,35 +2344,35 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 40%; lo
 
 ## 2023
 
-1680 candidates. Of the top 100: chart peaks 87%, critic scores 91%, best-of lists 0%, certifications/sales 49%, awards 1%, English Wikipedia article 95%. Weights: critics 40%, popularity 20%, longevity 40%; awards break ties within 2%.
+1678 candidates. Of the top 100: chart peaks 86%, critic scores 91%, best-of lists 0%, certifications/sales 47%, awards 1%, English Wikipedia article 95%. Weights: critics 40%, popularity 20%, longevity 40%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Olivia Rodrigo — GUTS | 95.5 | Australia 1, Canada 1, Netherlands 1, France 5, Germany 1, Japan 29, UK 1, US 1 | 8.7 (12) |  | 4.5M |  | 99 / 98 / 92 |
-| 2 | Taylor Swift — 1989 (Taylor’s version) | 94 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, Japan 11, UK 1, US 1 | 9.1 (12) |  | 5.8M |  | 100 / 100 / 85 |
-| 3 | Chappell Roan — The Rise and Fall of a Midwest Princess | 91.7 | Australia 3, Canada 3, Netherlands 2, France 32, Germany 10, UK 1, US 2 | 8.4 (11) |  | 2.9M |  | 92 / 89 / 95 |
-| 4 | Mitski — The Land Is Inhospitable and So Are We | 90.3 | Australia 13, Canada 36, Netherlands 18, Germany 30, UK 4, US 12 | 8.7 (12) |  | 508k |  | 77 / 98 / 89 |
-| 5 | Caroline Polachek — Desire, I Want to Turn Into You | 89.2 | Netherlands 35, France 197, Germany 44, UK 23, Australia 53, US 87 | 8.8 (12) |  |  |  | 59 / 99 / 94 |
-| 6 | Paramore — This Is Why | 87.9 | Australia 1, Canada 8, Netherlands 22, France 107, Germany 6, UK 1, US 2, Japan 27 | 8.5 (12) |  | 60k |  | 93 / 94 / 79 |
-| 7 | Agust D — D‐DAY | 84.4 | Australia 4, Canada 9, Netherlands 16, France 1, Germany 3, Japan 2, UK 41, US 2 | 8.8 (5) |  | 155k |  | 94 / 96 / 68 |
-| 8 | Lana Del Rey — Did you know that there’s a tunnel under Ocean Blvd | 84.1 | Australia 1, Canada 3, Netherlands 1, France 2, Germany 3, UK 1, US 3 | 8 (11) |  | 318k |  | 94 / 65 / 98 |
-| 9 | Troye Sivan — Something to Give Each Other | 83.7 | Australia 1, Canada 29, Netherlands 3, France 60, Germany 9, UK 4, US 20 | 8.4 (9) |  | 183k |  | 81 / 86 / 82 |
-| 10 | KAROL G — MAÑANA SERÁ BONITO | 83.1 | Canada 13, Netherlands 53, France 55, US 1 | 8.3 (5) |  | 28.4M |  | 84 / 78 / 87 |
-| 11 | boygenius — the record | 82.1 | Australia 3, Canada 11, Netherlands 1, France 126, Germany 8, UK 1, US 4 | 8.3 (12) |  | 198k |  | 88 / 85 / 77 |
-| 12 | JPEGMAFIA & Danny Brown — SCARING THE HOES | 81 | Canada 62, UK 82, US 84 | 8.4 (12) |  |  |  | 51 / 87 / 90 |
-| 13 | Gorillaz — Cracker Island | 80.7 | Australia 2, Canada 6, Netherlands 3, France 3, Germany 2, Japan 34, UK 1, US 3 | 7.6 (12) |  | 60k |  | 94 / 55 / 100 |
-| 14 | Laufey — Bewitched | 80.7 | Australia 6, Canada 38, Netherlands 15, Germany 45, UK 13, US 18 | 8.2 (6) |  | 1.2M |  | 71 / 75 / 91 |
-| 15 | Hozier — Unreal Unearth | 79 | Canada 7, Netherlands 2, France 172, Germany 4, UK 1, US 3, Australia 13 | 7.6 (10) |  | 1.2M |  | 89 / 57 / 96 |
-| 16 | Zach Bryan — Zach Bryan | 78.5 | Australia 2, Canada 1, UK 22, US 1 | 8 (6) |  | 3.6M |  | 89 / 64 / 88 |
-| 17 | RAYE — My 21st Century Blues. | 78.1 | Canada 25, Netherlands 21, France 97, Germany 34, UK 2, US 58, Australia 97 | 8 (12) |  | 475k |  | 73 / 66 / 93 |
-| 18 | Kylie — Tension | 77.9 | Australia 1, Canada 23, Netherlands 3, France 5, Germany 5, UK 1, US 21, Japan 20 | 8.4 (12) |  | 150k |  | 88 / 90 / 61 |
-| 19 | Jungle — Volcano | 76.1 | Australia 22, Netherlands 35, France 56, Germany 19, UK 3, US 165 | 7.8 (9) |  | 85k |  | 69 / 61 / 95 |
-| 20 | PinkPantheress — Heaven knows | 75.5 | Canada 59, France 166, UK 28, US 61, Australia 98 | 7.9 (11) |  | 40k |  | 57 / 63 / 97 |
-| 21 | 100 gecs — 10,000 gecs | 75.5 | US 59, Australia 89 | 8.4 (9) |  |  |  | 49 / 86 / 79 |
-| 22 | Kali Uchis — Red Moon in Venus | 74.4 | Canada 34, Netherlands 53, France 90, UK 52, US 4 | 7.8 (12) |  | 548k |  | 74 / 61 / 89 |
-| 23 | Taylor Swift — Speak Now (Taylor’s version) | 72.3 | Australia 1, Canada 1, Netherlands 1, France 2, Germany 35, UK 1, US 1, Japan 9 | 7.8 (12) |  | 4.8M |  | 98 / 62 / 70 |
-| 24 | The National — First Two Pages of Frankenstein | 72.3 | Australia 9, Canada 16, Netherlands 1, France 29, Germany 6, UK 4, US 14 | 7.7 (12) |  |  |  | 82 / 59 / 81 |
-| 25 | Nothing But Thieves — Dead Club City | 72.2 | Netherlands 1, France 89, Germany 31, UK 1, Australia 10, US 46 | 8.7 (3) |  | 60k |  | 81 / 85 / 55 |
+| 1 | Olivia Rodrigo — GUTS | 95.7 | Australia 1, Canada 1, Netherlands 1, France 5, Germany 1, Japan 29, UK 1, US 1 | 8.7 (12) |  | 4.5M |  | 99 / 98 / 92 |
+| 2 | Chappell Roan — The Rise and Fall of a Midwest Princess | 92 | Australia 3, Canada 3, Netherlands 2, France 32, Germany 10, UK 1, US 2 | 8.4 (11) |  | 2.9M |  | 93 / 89 / 95 |
+| 3 | Mitski — The Land Is Inhospitable and So Are We | 90.5 | Australia 13, Canada 36, Netherlands 18, Germany 30, UK 4, US 12 | 8.7 (12) |  | 508k |  | 77 / 99 / 89 |
+| 4 | Caroline Polachek — Desire, I Want to Turn Into You | 89.4 | Netherlands 35, France 197, Germany 44, UK 23, Australia 53, US 87 | 8.8 (12) |  |  |  | 60 / 99 / 94 |
+| 5 | Paramore — This Is Why | 88.3 | Australia 1, Canada 8, Netherlands 22, France 107, Germany 6, UK 1, US 2, Japan 27 | 8.5 (12) |  | 60k |  | 94 / 94 / 79 |
+| 6 | Agust D — D‐DAY | 84.9 | Australia 4, Canada 9, Netherlands 16, France 1, Germany 3, Japan 2, UK 41, US 2 | 8.8 (5) |  | 155k |  | 94 / 96 / 69 |
+| 7 | Lana Del Rey — Did you know that there’s a tunnel under Ocean Blvd | 84.3 | Australia 1, Canada 3, Netherlands 1, France 2, Germany 3, UK 1, US 3 | 8 (11) |  | 318k |  | 95 / 65 / 98 |
+| 8 | Troye Sivan — Something to Give Each Other | 84.1 | Australia 1, Canada 29, Netherlands 3, France 60, Germany 9, UK 4, US 20 | 8.4 (9) |  | 183k |  | 82 / 87 / 83 |
+| 9 | KAROL G — MAÑANA SERÁ BONITO | 83.3 | Canada 13, Netherlands 53, France 55, US 1 | 8.3 (5) |  | 28.4M |  | 85 / 79 / 87 |
+| 10 | boygenius — the record | 82.5 | Australia 3, Canada 11, Netherlands 1, France 126, Germany 8, UK 1, US 4 | 8.3 (12) |  | 198k |  | 89 / 85 / 77 |
+| 11 | JPEGMAFIA & Danny Brown — SCARING THE HOES | 81.2 | Canada 62, UK 82, US 84 | 8.4 (12) |  |  |  | 51 / 88 / 90 |
+| 12 | Gorillaz — Cracker Island | 81.1 | Australia 2, Canada 6, Netherlands 3, France 3, Germany 2, Japan 34, UK 1, US 3 | 7.6 (12) |  | 60k |  | 95 / 56 / 100 |
+| 13 | Laufey — Bewitched | 80.9 | Australia 6, Canada 38, Netherlands 15, Germany 45, UK 13, US 18 | 8.2 (6) |  | 1.2M |  | 72 / 75 / 91 |
+| 14 | Hozier — Unreal Unearth | 79.4 | Canada 7, Netherlands 2, France 172, Germany 4, UK 1, US 3, Australia 13 | 7.6 (10) |  | 1.2M |  | 90 / 58 / 96 |
+| 15 | Zach Bryan — Zach Bryan | 78.8 | Australia 2, Canada 1, UK 22, US 1 | 8 (6) |  | 3.6M |  | 89 / 65 / 88 |
+| 16 | Kylie — Tension | 78.4 | Australia 1, Canada 23, Netherlands 3, France 5, Germany 5, UK 1, US 21, Japan 20 | 8.4 (12) |  | 150k |  | 88 / 91 / 61 |
+| 17 | RAYE — My 21st Century Blues. | 78.4 | Canada 25, Netherlands 21, France 97, Germany 34, UK 2, US 58, Australia 97 | 8 (12) |  | 475k |  | 74 / 66 / 93 |
+| 18 | Jungle — Volcano | 76.5 | Australia 22, Netherlands 35, France 56, Germany 19, UK 3, US 165 | 7.8 (9) |  | 85k |  | 69 / 62 / 95 |
+| 19 | 100 gecs — 10,000 gecs | 75.8 | US 59, Australia 89 | 8.4 (9) |  |  |  | 49 / 86 / 79 |
+| 20 | PinkPantheress — Heaven knows | 75.7 | Canada 59, France 166, UK 28, US 61, Australia 98 | 7.9 (11) |  | 40k |  | 57 / 63 / 97 |
+| 21 | Kali Uchis — Red Moon in Venus | 74.8 | Canada 34, Netherlands 53, France 90, UK 52, US 4 | 7.8 (12) |  | 548k |  | 74 / 61 / 89 |
+| 22 | The National — First Two Pages of Frankenstein | 72.9 | Australia 9, Canada 16, Netherlands 1, France 29, Germany 6, UK 4, US 14 | 7.7 (12) |  |  |  | 82 / 60 / 81 |
+| 23 | Nothing But Thieves — Dead Club City | 72.7 | Netherlands 1, France 89, Germany 31, UK 1, Australia 10, US 46 | 8.7 (3) |  | 60k |  | 81 / 86 / 56 |
+| 24 | The Rolling Stones — Hackney Diamonds | 72.5 | Australia 1, Canada 8, Netherlands 1, France 1, Germany 1, Japan 4, UK 1, US 3 | 7.9 (12) |  | 575k |  | 98 / 64 / 68 |
+| 25 | Depeche Mode — Memento Mori | 72.3 | Australia 36, Canada 8, Netherlands 3, France 1, Germany 1, UK 2, US 14, Japan 72 | 8.3 (12) |  | 210k |  | 91 / 85 / 51 |
 
 ## 2024
 

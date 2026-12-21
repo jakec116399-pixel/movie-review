@@ -66,6 +66,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const isChristmas = (title, genres) => /\bchristmas\b|\bxmas\b/i.test(title) || genres.some(g => /christmas|holiday/.test(g));
 // US-only and other repackaged albums that MusicBrainz and Wikidata list as regular albums.
 const KNOWN_COMPILATIONS = /^the beatles — (introducing… the beatles|meet the beatles!|the beatles’ second album|something new|beatles ’65|the early beatles|beatles vi|yesterday and today|hey jude)$|^the rolling stones — (12 x 5|the rolling stones, now!|december’s children \(and everybody’s\)|big hits \(high tide and green grass\)|flowers|england’s newest hit makers)$/i;
+// Re-recordings of an earlier album ("Red (Taylor’s Version)") are reviewed like new
+// records but aren't new albums, so they stay out of their year's charts.
+const RERECORDING = /\((?:taylor[’'‘]s version|re-?recorded(?: version)?)\)/i;
 const COMPILATION_TITLE = /\b(greatest hits|best of|the very best|golden hits|all the hits|biggest hits|super hits|hit collection|the essential|anthology|the (definitive |ultimate |complete )?collection|the singles|\d+ (greatest|golden) hits)\b/i;
 
 // Broad genres offered in the dropdown. An album counts as a genre if one of
@@ -120,7 +123,7 @@ function consider(rg) {
   const genres = genresOf(rg);
   if (!genres.length && !votes) return; // nobody has tagged or rated it
   const title = rg.title || "";
-  if (isChristmas(title, genres) || COMPILATION_TITLE.test(title)) return;
+  if (isChristmas(title, genres) || COMPILATION_TITLE.test(title) || RERECORDING.test(title)) return;
   const credit = rg["artist-credit"] || [];
   if (KNOWN_COMPILATIONS.test(`${credit.map(c => (c.name || "") + (c.joinphrase || "")).join("")} — ${title}`.replace(/'/g, "’"))) return;
   albums.set(rg.id, {
@@ -1047,7 +1050,7 @@ function loadMetrics() {
     if (SAMPLE_YEARS && !SAMPLE_YEARS.has(data.year)) continue;
     dumpName = data.dump || dumpName;
     byYear.set(data.year, data.albums.map(a => ({ honors: [], ...a, ...(a.wikipedia ? { wikipedia: fixWikipedia(a.wikipedia) } : {}) }))
-      .filter(a => !KNOWN_COMPILATIONS.test(`${a.artist} — ${a.title}`.replace(/'/g, "’"))));
+      .filter(a => !RERECORDING.test(a.title) && !KNOWN_COMPILATIONS.test(`${a.artist} — ${a.title}`.replace(/'/g, "’"))));
   }
   if (!byYear.size) throw new Error("No saved metrics in sources/metrics. Run a normal build first.");
   return byYear;
