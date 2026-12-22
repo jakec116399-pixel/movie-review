@@ -70,14 +70,14 @@ the code itself. Where the docs and the code disagree, this file follows the cod
 Each album gets a score from 0 to 100 within its release year, built from three parts. Each part is
 a percentile against the strongest albums of that year.
 
-- **Weights:** critics 50%, popularity 20%, and longevity + I ♥ Music sharing 30% by album age:
-  - albums **9 years old or younger**: longevity 0% (no Longevity bar on their pages), I ♥ Music 30%;
+- **Weights:** critics 40%, popularity 20%, and longevity + I ♥ Music sharing 40% by album age:
+  - albums **9 years old or younger**: longevity 0% (no Longevity bar on their pages), I ♥ Music 40%;
   - albums **10 years old or more**: longevity rises in equal yearly steps from 10% (10 years old, now
-    2016) to 20% (the oldest year, 1950); I ♥ Music gets the rest of the 30% (20% down to 10%).
+    2016) to 20% (the oldest year, 1950); I ♥ Music gets the rest of the 40% (30% down to 20%).
 - **Recognition** on album pages (honours and best-of lists) is a section to read, not a score.
 - **I ♥ Music** is the average hearts this site's listeners give an album (`sources/community/hearts.json`,
-  filled by hand until accounts exist). An album nobody has rated isn't marked down: its 10% is shared out
-  over the other parts.
+  filled by hand until accounts exist). An album nobody has rated counts as average (50/100), and its
+  page says "No hearts yet (counted as average)".
 - **Critics:** review scores from Wikipedia's "Professional ratings" box, averaged. Albums with few
   reviews are pulled toward a typical score (7.5 out of 10); albums with none get 7.5 ("unknown,
   not bad").
@@ -108,7 +108,7 @@ a percentile against the strongest albums of that year.
 
 - **Albums with fewer than 3 critic reviews** are scored without critics: I ♥ Music 50%, popularity 25%,
   longevity 25% (under 10 years old: I ♥ Music 75%, popularity 25%). With no hearts yet, their
-  I ♥ Music counts as average (50/100).
+  I ♥ Music counts as average (50/100), like every album's.
 - **Critics need at least 3 reviews.** With 1 or 2 reviews an album counts as average (7.5/10), the same as
   one with none; its page says "Not enough data".
 

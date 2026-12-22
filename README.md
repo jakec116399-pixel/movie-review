@@ -45,7 +45,7 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab �
    Rolling Stone, Pitchfork, Christgau, Metacritic…) and the best-of lists and honours it mentions
    (Rolling Stone's 500 Greatest Albums, 1001 Albums You Must Hear, Grammy Hall of Fame, National
    Recording Registry…).
-4. Each album gets a percentile (0–100) within its year in four parts: **critics** 50%, **popularity** 20%, and longevity + I ♥ Music sharing 30% by age
+4. Each album gets a percentile (0–100) within its year in four parts: **critics** 40%, **popularity** 20%, and longevity + I ♥ Music sharing 40% by age
    (longevity 0% under 10 years old, then 10% at 10 years rising evenly to 20% for 1950; I ♥ Music the rest).
    In detail: **critics** (review
    scores, pulled toward a typical value when there are few), **popularity** 20% (chart peaks in
@@ -56,7 +56,7 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab �
    lists published 10+ years after release count, each worth 1/√(1 + rank ÷ years the list covers),
    unranked lists counting as their middle place, added up on a curve that flattens out; sales count less for albums under 18 years old and none under 3).
    **I ♥ Music** 10% is the average hearts listeners here give the album (`sources/community/hearts.json`).
-   Missing figures count as unknown, not zero: an unrated album's I ♥ Music share goes to the other parts. **Awards** (Grammys, Mercury and every other
+   Missing figures count as unknown, not zero: an album with no hearts counts as average (50/100) for I ♥ Music. **Awards** (Grammys, Mercury and every other
    award) don't count in the score: they only order albums within 2% of each other.  Percentiles are
    taken against everyone near the top of any dimension that year. One artist can take at most 2–3
    places per list. An album appears in every genre it belongs to. Compilations, live albums,

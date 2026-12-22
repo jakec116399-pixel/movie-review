@@ -52,7 +52,7 @@ const artistCapFor = n => (n <= 40 ? 2 : 3);
 // best-of lists from 10+ years after release as a full third part).
 // Awards don't count in the score: they only settle near-ties (TIEBREAK).
 // I ♥ Music: the hearts people give albums on this site (sources/community/hearts.json).
-const WEIGHTS = { critics: 0.50, popularity: 0.20, longevity: 0.20, iLoveMusic: 0.10,
+const WEIGHTS = { critics: 0.40, popularity: 0.20, longevity: 0.20, iLoveMusic: 0.20,
   ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.4}' to experiment
 // Albums within this share of each other's score are ordered by their
 // best-of lists, Hall of Fame and Registry entries instead.
@@ -940,12 +940,11 @@ function scoreYear(list, year) {
     const own = !thin ? base : base.longevity
       ? { critics: 0, popularity: 0.25, longevity: 0.25, iLoveMusic: 0.50 }
       : { critics: 0, popularity: 0.25, longevity: 0, iLoveMusic: 0.75 };
-    // No hearts yet: a thin-review album's I ♥ Music counts as average (50/100), so
-    // chart peaks alone can't carry it to the top.
-    const lon = own.longevity ? longevity(a) : null, ilm = iLoveMusic(a) ?? (thin ? 0.5 : null);
+    // No hearts yet: I ♥ Music counts as average (50/100), so chart peaks
+    // alone can't carry a thin-review album to the top.
+    const lon = own.longevity ? longevity(a) : null, ilm = iLoveMusic(a) ?? 0.5;
     // Nothing known: its weight goes to the others.
     let w = own;
-    if (ilm == null) w = without(w, "iLoveMusic");
     if (lon == null && w.longevity) w = without(w, "longevity");
     a.parts = {
       popularity: pct.popularity(popularity(a)),
@@ -954,7 +953,9 @@ function scoreYear(list, year) {
       ...(iLoveMusic(a) != null ? { iLoveMusic: iLoveMusic(a) } : {}),
       lists: listLongevity(a), // 0–1, one third of longevity
     };
-    a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * (a.parts[k] || 0), 0));
+    // The page shows I ♥ Music only when there are hearts, but the score always counts it (50/100 by default).
+    const vals = { ...a.parts, iLoveMusic: ilm };
+    a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * (vals[k] || 0), 0));
   }
   list.sort((x, y) => y.score - x.score || popularity(y) - popularity(x) || (y.listeners || 0) - (x.listeners || 0));
   // Tiebreaker: an album moves above the ones just ahead of it while they
@@ -1196,7 +1197,7 @@ async function main() {
     `Charted albums: ${inMain.size.toLocaleString()} in the main lists, ${unique.size.toLocaleString()} including genre lists.`,
     "",
     `Weights for albums ${18}+ years old: ${Object.entries(WEIGHTS).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; ` +
-      `longevity is ListenBrainz listeners and certified sales averaged (sales count less for albums under 18 years old). iLoveMusic is the average hearts from this site's listeners (sources/community/hearts.json); unrated albums share its weight out. Awards (all of them) only order albums within ${TIEBREAK * 100}% of each other. ` +
+      `longevity is ListenBrainz listeners and certified sales averaged (sales count less for albums under 18 years old). iLoveMusic is the average hearts from this site's listeners (sources/community/hearts.json); unrated albums count as average (50/100). Awards (all of them) only order albums within ${TIEBREAK * 100}% of each other. ` +
       `Best-of lists are shown but not scored.`,
     "",
   ];
