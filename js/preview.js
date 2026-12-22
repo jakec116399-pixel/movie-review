@@ -119,18 +119,38 @@ const Preview = (() => {
     return [...new Set(titles.flatMap(t => artists.map(a => `${plain(a)} ${plain(t)}`)))];
   };
 
-  async function fromDeezer(album) {
+  // The album's real songs (MusicBrainz, its first official release), so a
+  // preview never plays a song from a same-named compilation or deluxe
+  // edition ("Jailhouse Rock" on a store's "Elvis Presley" collection).
+  // Null when the track list can't be had in time: then any match goes.
+  const realCache = new Map(); // album id -> Promise<Set<song key> | null>
+  const songKey = s => norm(String(s || "").split(/\s+[-–—]\s+/)[0]);
+  function realSongs(album) {
+    if (!realCache.has(album.id)) {
+      const ask = typeof API !== "undefined" && API.getAlbumWithTracks ? API.getAlbumWithTracks(album.id) : Promise.reject();
+      const p = Promise.race([ask, new Promise((_, no) => setTimeout(no, 6000))]).then(({ release }) => {
+        const keys = new Set((release?.media || []).flatMap(m => m.tracks || []).map(t => songKey(t.title || t.recording?.title)).filter(Boolean));
+        return keys.size ? keys : null;
+      }).catch(() => null);
+      realCache.set(album.id, p);
+      p.then(k => { if (!k) realCache.delete(album.id); });
+    }
+    return realCache.get(album.id);
+  }
+  const onAlbum = (title, real) => !real || real.has(songKey(title));
+
+  async function fromDeezer(album, real) {
     const q = `artist:"${album.artist}" album:"${album.title}"`;
     const res = await jsonp(`https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=50&output=jsonp`);
-    const tracks = (res?.data || []).filter(t => t.preview && sameAlbum(t.album?.title, album.title) && sameArtist(t.artist?.name, album.artist));
+    const tracks = (res?.data || []).filter(t => t.preview && sameAlbum(t.album?.title, album.title) && sameArtist(t.artist?.name, album.artist) && onAlbum(t.title, real));
     tracks.sort((a, b) => (b.rank || 0) - (a.rank || 0)); // Deezer's popularity
     return tracks[0] ? { title: tracks[0].title, preview: tracks[0].preview } : null;
   }
 
-  async function fromItunes(album) {
+  async function fromItunes(album, real) {
     const term = `${album.artist} ${album.title}`;
     const res = await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=50`);
-    const track = (res?.results || []).find(t => t.previewUrl && sameAlbum(t.collectionName, album.title) && sameArtist(t.artistName, album.artist));
+    const track = (res?.results || []).filter(t => t.previewUrl && sameAlbum(t.collectionName, album.title) && sameArtist(t.artistName, album.artist) && onAlbum(t.trackName, real))[0];
     return track ? { title: track.trackName, preview: track.previewUrl } : null;
   }
 
@@ -194,10 +214,14 @@ const Preview = (() => {
     if (!cache.has(album.id)) {
       // Deezer's album search first: its exact artist:/album: search has
       // started returning nothing for many albums (even Nevermind).
-      const p = deezerAlbumSearch(album).catch(() => null).then(bestOf)
-        .then(t => t || fromDeezer(album).catch(() => null))
-        .then(t => t || fromItunes(album).catch(() => null))
-        .then(t => t || looseTracks(album).then(bestOf));
+      // Only songs on the album's real track list count.
+      const p = realSongs(album).then(real => {
+        const pick = tracks => bestOf((tracks || []).filter(t => onAlbum(t.title, real)));
+        return deezerAlbumSearch(album).catch(() => null).then(pick)
+          .then(t => t || fromDeezer(album, real).catch(() => null))
+          .then(t => t || fromItunes(album, real).catch(() => null))
+          .then(t => t || looseTracks(album).then(pick));
+      });
       p.then(t => { if (t) albumKnown.set(album.id, t); });
       cache.set(album.id, p);
     }

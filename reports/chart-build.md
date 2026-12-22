@@ -2,7 +2,7 @@
 
 Re-ranked from saved metrics (sources/metrics).
 
-Charted albums: 5,900 in the main lists, 76,385 including genre lists.
+Charted albums: 5,900 in the main lists, 74,300 including genre lists.
 
 Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iLoveMusic 20%; longevity is ListenBrainz listeners and certified sales averaged (sales count less for albums under 18 years old). iLoveMusic is the average hearts from this site's listeners (sources/community/hearts.json); unrated albums count as average (50/100). Awards (all of them) only order albums within 2% of each other. Best-of lists are shown but not scored.
 

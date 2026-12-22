@@ -506,8 +506,8 @@ async function yearPage(yearParam, genreParam, t) {
     h("h1", null, `Top ${topN} ${genreText}albums of ${year}`),
     chartNote(tl),
     chartFilters(tl, { year, filter }),
-    ranked.length ? sortToggle() : null,
-    orderNote,
+    ranked.length ? sortToggle() : "",
+    ranked.length ? orderNote : "",
     ranked.length
       ? list
       : h("p", { class: "empty" }, `No rated ${genreText}albums for ${year}.`),

@@ -84,6 +84,9 @@ It's a place where people come to:
   `sources/community/hearts.json` by hand, then re-rank with `--from-metrics`.
 - Log: localStorage `listenography:v1`, `{ version: 2, albums: { id: entry } }`; entry has rating 1–5
   (or null = just "Listened"), `starred`, `favTracks[]`, `review`, `listenedOn`. `upgrade()` migrates v1 (scores out of 10).
+- Previews: an album's preview song must be on its real MusicBrainz track list (first official release; `realSongs`), so a
+  same-named compilation can't supply it ("Jailhouse Rock" for Elvis's "Elvis Presley"); if the list doesn't come in 6s, any match goes.
+- Back/Forward return to the earlier scroll spot (per history entry, sessionStorage `scrollSpots:v1`); links open pages at the top.
 - Previews: Deezer search via JSONP (iTunes as fallback). Album titles must match exactly or differ only by
   edition words, never a bare prefix (compilations crept in). When the exact searches miss, a fallback finds the album itself
   (Deezer album search, then Apple album search, whole title then main title) and accepts a reworded

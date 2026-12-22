@@ -170,6 +170,34 @@ let showAllReleases = false;
 let lastRoute = "";
 let keepScrollOnce = false; // set just before a route change that should keep the scroll position
 
+// Back and Forward return to where you were on a page; a link opens a page at
+// the top. Each history entry gets a key the first time it's shown; an entry
+// that already has one was reached with Back or Forward.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+const SPOTS_KEY = "scrollSpots:v1";
+let spots = {};
+try { spots = JSON.parse(sessionStorage.getItem(SPOTS_KEY)) || {}; } catch { /* none */ }
+let restoring = false, spotsTimer = 0;
+addEventListener("scroll", () => {
+  const k = history.state?.scrollKey;
+  if (!k || restoring) return;
+  spots[k] = window.scrollY;
+  clearTimeout(spotsTimer);
+  spotsTimer = setTimeout(() => { try { sessionStorage.setItem(SPOTS_KEY, JSON.stringify(spots)); } catch { /* full */ } }, 300);
+}, { passive: true });
+// Pages that build after their data arrives may not be tall enough yet: wait
+// (up to 4s) until they are, then go to the spot.
+function scrollToSpot(y, t) {
+  const started = Date.now();
+  const go = () => {
+    if (t !== token) { restoring = false; return; }
+    const room = document.documentElement.scrollHeight - window.innerHeight;
+    if (room >= y - 2 || Date.now() - started > 4000) { window.scrollTo(0, Math.min(y, Math.max(0, room))); restoring = false; }
+    else setTimeout(go, 100);
+  };
+  go();
+}
+
 async function render({ keepScroll = false } = {}) {
   const t = ++token;
   const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
@@ -178,6 +206,10 @@ async function render({ keepScroll = false } = {}) {
   const y = window.scrollY;
   const keep = keepScroll || keepScrollOnce;
   keepScrollOnce = false;
+  const returning = !!history.state?.scrollKey;
+  if (!returning) history.replaceState({ ...(history.state || {}), scrollKey: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}` }, "");
+  const spot = returning && routeKey !== lastRoute ? spots[history.state.scrollKey] : null;
+  restoring = spot != null;
 
   document.body.classList.toggle("is-home", !page || (page === "search" && !b));
   document.querySelectorAll(".nav-link").forEach(l => l.classList.toggle("active", page === "me"));
@@ -201,6 +233,7 @@ async function render({ keepScroll = false } = {}) {
 
   if (t !== token) return;
   if (keep) window.scrollTo(0, y);
+  else if (spot != null) scrollToSpot(spot, t);
   else if (routeKey !== lastRoute) window.scrollTo(0, 0);
   lastRoute = routeKey;
 }

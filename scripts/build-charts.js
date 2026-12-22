@@ -97,6 +97,10 @@ const reportPath = path.join(root, "reports", SAMPLE_YEARS ? "chart-preview.md" 
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const genreTests = GENRES.map(g => new RegExp(`(^|[^a-z&])${escapeRe(g)}($|[^a-z&])`));
 
+// An album's chart genres come from the same top 3 genres its page shows, so
+// a weak 4th–6th tag ("rock" on an exotica record) can't put it in a chart.
+const broadOf = genres => GENRES.filter((g, i) => genres.slice(0, 3).some(name => genreTests[i].test(name)));
+
 function genresOf(rg) {
   // Prefer official genres; fall back to free-form tags.
   return (rg.genres && rg.genres.length ? rg.genres : rg.tags || [])
@@ -135,7 +139,7 @@ function consider(rg) {
     year,
     date,
     genres: genres.slice(0, 3),
-    broad: GENRES.filter((g, i) => genres.some(name => genreTests[i].test(name))),
+    broad: broadOf(genres),
     rating: rating.value != null ? Number(rating.value) : null,
     votes,
     listeners: 0, plays: 0,
@@ -828,6 +832,8 @@ const salesUnits = a => Math.max(a.certUnits || 0, a.sales || 0,
 // doesn't beat twenty 9/10s. Albums with no reviews get 7.5: unknown, not bad.
 // An album needs MIN_REVIEWS reviews for a critic score; with fewer it counts as average.
 const MIN_REVIEWS = 3;
+// A genre gets its own list for a year only with at least this many albums.
+const MIN_GENRE_LIST = 10;
 const critVal = a => (a.criticCount >= MIN_REVIEWS ? (a.critics * a.criticCount + 7.5 * 2) / (a.criticCount + 2) : 7.5);
 
 // Rank (1 = best) of each album for one signal within the year; ties share a rank.
@@ -1096,7 +1102,7 @@ function loadMetrics() {
     const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(metricsDir, file))));
     if (SAMPLE_YEARS && !SAMPLE_YEARS.has(data.year)) continue;
     dumpName = data.dump || dumpName;
-    byYear.set(data.year, data.albums.map(a => ({ honors: [], ...a, ...(a.wikipedia ? { wikipedia: fixWikipedia(a.wikipedia) } : {}) }))
+    byYear.set(data.year, data.albums.map(a => ({ honors: [], ...a, broad: broadOf(a.genres || []), ...(a.wikipedia ? { wikipedia: fixWikipedia(a.wikipedia) } : {}) }))
       .filter(a => !RERECORDING.test(a.title) && !KNOWN_COMPILATIONS.test(`${a.artist} — ${a.title}`.replace(/'/g, "’").replace(/×/g, "x"))));
   }
   if (!byYear.size) throw new Error("No saved metrics in sources/metrics. Run a normal build first.");
@@ -1168,7 +1174,7 @@ async function main() {
     const lists = { all: pick(list, n) };
     for (const g of GENRES) {
       const inGenre = pick(list.filter(a => a.broad.includes(g)), n);
-      if (inGenre.length >= 3) { lists[g] = inGenre; genreYears[g]++; }
+      if (inGenre.length >= MIN_GENRE_LIST) { lists[g] = inGenre; genreYears[g]++; }
     }
     const yearFile = { year, topN: n, lists: {}, albums: {} };
     timeline.years[year] = {};

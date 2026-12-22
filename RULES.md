@@ -103,7 +103,8 @@ a percentile against the strongest albums of that year.
   move an album above others scoring **within 2%** of it that have fewer award points.
 - **Year-end chart positions are collected but not scored** (only about 40% of articles have them).
 - One artist can take at most 2–3 places per list (README). Compilations, live albums, soundtracks,
-  Christmas albums and re-recordings ("Red (Taylor’s Version)") are left out. An album appears in every genre it belongs to.
+  Christmas albums and re-recordings ("Red (Taylor’s Version)") are left out. An album appears in every genre it belongs to, judged by the same top 3 genres its page shows
+  (never a weaker 4th–6th tag). A genre gets its own list for a year only with at least 10 albums (MIN_GENRE_LIST).
 - Chart sizes per year: 40 up to 1969, 60 in the 1970s, 80 in the 1980s, 100 from 1990.
 
 - **Albums with fewer than 3 critic reviews** are scored without critics: I ♥ Music 50%, popularity 25%,
