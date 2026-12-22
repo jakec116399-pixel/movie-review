@@ -929,12 +929,43 @@ function mePage() {
       ? h("div", { class: "controls" },
           h("input", { type: "search", placeholder: "Filter by album or artist…", value: meFilter, "aria-label": "Filter", oninput: e => { meFilter = e.target.value; fill(); } }),
           menuPicker("Sort", [["high", "Most loved"], ["recent", "Recently logged"], ["fav", "Favourites first"], ["artist", "Artist A–Z"], ["year", "Release year"]],
-            meSort, v => { meSort = v; fill(); }))
+            meSort, v => { meSort = v; fill(); }),
+          entries.some(e => e.rating != null) ? copyHeartsButton(entries) : null)
       : "",
     grid,
     empty,
   );
   fill();
+}
+
+// Your hearts as plain text to paste into the chart data (until accounts exist):
+// one album a line, "id | hearts | ★ | Title — Artist", most loved first.
+function heartsText(entries) {
+  const rated = entries.filter(e => e.rating != null).sort((x, y) => y.rating - x.rating || x.artist.localeCompare(y.artist));
+  return ["I ♥ Music hearts", ...rated.map(e => `${e.id} | ${e.rating} | ${e.starred ? "★" : "-"} | ${e.title} — ${e.artist}`)].join("\n");
+}
+
+function copyHeartsButton(entries) {
+  const label = "Copy my hearts";
+  const btn = h("button", { type: "button", class: "btn small secondary copy-hearts" }, label);
+  let box = null;
+  btn.addEventListener("click", async () => {
+    const text = heartsText(entries);
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = label; }, 2000);
+    } catch {
+      // No clipboard (blocked or older browser): the text, selected, to copy by hand.
+      if (!box) {
+        box = h("textarea", { class: "copy-hearts-box", readonly: true, rows: 6, "aria-label": "Your hearts" });
+        btn.closest(".controls").after(box);
+      }
+      box.value = text;
+      box.focus(); box.select();
+    }
+  });
+  return btn;
 }
 
 // ---------- Notes (shared reviews): the look is here, posting opens later ----------

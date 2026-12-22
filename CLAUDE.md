@@ -80,6 +80,8 @@ It's a place where people come to:
 - Header waffle (app.js `waffle()`) links every section; add new sections to `WAFFLE_ITEMS`.
 - DOM helper `h(tag, props, ...kids)` skips null kids, but `replaceChildren(null)` prints "null":
   pass `""` there.
+- "Copy my hearts" (My listenography) copies `id | hearts | ★ | Title — Artist` lines for pasting into chat; they go into
+  `sources/community/hearts.json` by hand, then re-rank with `--from-metrics`.
 - Log: localStorage `listenography:v1`, `{ version: 2, albums: { id: entry } }`; entry has rating 1–5
   (or null = just "Listened"), `starred`, `favTracks[]`, `review`, `listenedOn`. `upgrade()` migrates v1 (scores out of 10).
 - Previews: Deezer search via JSONP (iTunes as fallback). Album titles must match exactly or differ only by

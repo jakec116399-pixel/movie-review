@@ -229,6 +229,8 @@ textarea { resize: vertical; }
 /* Listenography controls */
 .controls { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
 .controls input { flex: 1 1 240px; }
+.copy-hearts { white-space: nowrap; }
+.copy-hearts-box { display: block; width: 100%; margin: -.5rem 0 1.25rem; font: .8rem/1.4 ui-monospace, monospace; resize: vertical; }
 
 /* Log dialog */
 dialog {
