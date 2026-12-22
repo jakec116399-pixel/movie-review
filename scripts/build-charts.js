@@ -889,8 +889,12 @@ const without = (w, key) => {
 const heartsFile = path.join(__dirname, "..", "sources", "community", "hearts.json");
 const HEARTS = fs.existsSync(heartsFile) ? JSON.parse(fs.readFileSync(heartsFile, "utf8")) : {};
 const heartsOf = a => (HEARTS[a.id] || []).filter(x => typeof x === "number" && x >= 0.5 && x <= 5);
-// 0–1: average hearts out of 5. Albums nobody has rated are unknown, not marked down.
-const iLoveMusic = a => { const xs = heartsOf(a); return xs.length ? xs.reduce((t, x) => t + x, 0) / xs.length / 5 : null; };
+// 0–1: hearts out of 5, softened: every album counts as if it already had
+// HEART_PRIOR ratings of 2.5 hearts (50/100) besides the real ones, so a few
+// fans can't carry an album; the real hearts take over as more people rate it.
+const HEART_PRIOR = 5;
+const heartsAvg = a => { const xs = heartsOf(a); return xs.length ? xs.reduce((t, x) => t + x, 0) / xs.length : null; };
+const iLoveMusic = a => { const xs = heartsOf(a); return xs.length ? (xs.reduce((t, x) => t + x, 0) / 5 + HEART_PRIOR * 0.5) / (xs.length + HEART_PRIOR) : null; };
 
 // Longevity needs time. Albums 9 years old or younger get none; from 10 years
 // old it rises in equal yearly steps from 10% to 20% for the oldest year
@@ -981,7 +985,7 @@ function publicAlbum(a) {
   if (a.criticCount) m.critics = { value: round1(a.critics), count: a.criticCount, rank: a._rank.critics };
   if (a._rank.lists) m.lists = { value: listPoints(a), rank: a._rank.lists };
   if (salesUnits(a)) m.sales = { value: salesUnits(a), rank: a._rank.sales };
-  if (heartsOf(a).length) m.iLoveMusic = { hearts: round1(iLoveMusic(a) * 5), count: heartsOf(a).length };
+  if (heartsOf(a).length) m.iLoveMusic = { hearts: round1(heartsAvg(a)), count: heartsOf(a).length };
   if (listenbrainz(a)) m.listenbrainz = { listeners: listenbrainz(a), rank: a._rank.listenbrainz };
   if (a.yearEnd) m.charts = { ...(m.charts || {}), yearEnd: a.yearEnd };
   m.parts = Object.fromEntries(Object.entries(a.parts).map(([k, v]) => [k, Math.round(v * 100)]));

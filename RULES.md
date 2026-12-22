@@ -76,8 +76,10 @@ a percentile against the strongest albums of that year.
     2016) to 20% (the oldest year, 1950); I ♥ Music gets the rest of the 40% (30% down to 20%).
 - **Recognition** on album pages (honours and best-of lists) is a section to read, not a score.
 - **I ♥ Music** is the average hearts this site's listeners give an album (`sources/community/hearts.json`,
-  filled by hand until accounts exist). An album nobody has rated counts as average (50/100), and its
-  page says "No hearts yet (counted as average)".
+  filled by hand until accounts exist). Hearts are softened: every album counts as if it
+  already had 5 ratings of 2.5 hearts besides the real ones (HEART_PRIOR), so one listener's 4.5 gives
+  about 57/100, not 90. An album nobody has rated counts as average (50/100), and its page says
+  "No hearts yet (counted as average)"; pages show the real average hearts.
 - **Critics:** review scores from Wikipedia's "Professional ratings" box, averaged. Albums with few
   reviews are pulled toward a typical score (7.5 out of 10); albums with none get 7.5 ("unknown,
   not bad").

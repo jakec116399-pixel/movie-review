@@ -56,7 +56,7 @@ the site reads. **It has no schedule**: run it from the repo's **Actions** tab �
    lists published 10+ years after release count, each worth 1/√(1 + rank ÷ years the list covers),
    unranked lists counting as their middle place, added up on a curve that flattens out; sales count less for albums under 18 years old and none under 3).
    **I ♥ Music** 10% is the average hearts listeners here give the album (`sources/community/hearts.json`).
-   Missing figures count as unknown, not zero: an album with no hearts counts as average (50/100) for I ♥ Music. **Awards** (Grammys, Mercury and every other
+   Missing figures count as unknown, not zero: an album with no hearts counts as average (50/100) for I ♥ Music, and hearts are softened as if every album already had 5 ratings of 2.5 hearts. **Awards** (Grammys, Mercury and every other
    award) don't count in the score: they only order albums within 2% of each other.  Percentiles are
    taken against everyone near the top of any dimension that year. One artist can take at most 2–3
    places per list. An album appears in every genre it belongs to. Compilations, live albums,
