@@ -129,7 +129,7 @@ a percentile against the strongest albums of that year.
 
 - **No money:** no paid APIs, keys or hosting. Hosting is GitHub Pages.
 - **Free, keyless sources only:** MusicBrainz, Cover Art Archive, Deezer/iTunes previews (via
-  JSONP), and for the charts ListenBrainz, Wikidata and Wikipedia. Last.fm is out (its API now
+  JSONP), Deezer covers when the Cover Art Archive is slow (1.5 s on screen) or has none (same artist and title only), and for the charts ListenBrainz, Wikidata and Wikipedia. Last.fm is out (its API now
   needs a paid subscription).
 - Plain HTML, CSS and JavaScript, with no build step.
 - **Workflows run by hand only** (the "Run workflow" button in GitHub Actions), never on a schedule.

@@ -226,7 +226,7 @@ function chartsNotBuilt() {
 // Album art that opens the album's own page (tracklist, ranking, scores, honours).
 function coverArt(album, year, size = 250) {
   return h("a", { href: `#/album/${album.id}/${year}`, class: "cover-art", title: `Open “${album.title}”`, "aria-label": `Open “${album.title}”` },
-    cover(album.id, album.title, size));
+    cover(album.id, album.title, size, album.artist));
 }
 
 function spotifyButton(album) {

@@ -385,5 +385,50 @@ const Preview = (() => {
   // Leaving the page stops the music.
   window.addEventListener("hashchange", () => { taps++; stopCurrent(); });
 
-  return { button, trackButton, stop: stopCurrent };
+  // Cover fallback: when the Cover Art Archive is slow or has nothing, the
+  // album's cover from Deezer, only for the same artist and title (edition
+  // words aside). Remembered between visits; two look-ups at a time.
+  const COVER_KEY = "coverFallback:v1";
+  let coverStore = null;
+  const covers = () => { if (!coverStore) { try { coverStore = JSON.parse(localStorage.getItem(COVER_KEY)) || {}; } catch { coverStore = {}; } } return coverStore; };
+  const coverJobs = new Map(); // album id -> Promise<{ small, big } | null>
+  const coverQueue = [];
+  let coverBusy = 0;
+  function pumpCovers() {
+    while (coverBusy < 2 && coverQueue.length) {
+      const job = coverQueue.shift();
+      coverBusy++;
+      job().finally(() => { coverBusy--; pumpCovers(); });
+    }
+  }
+  async function lookUpCover(album) {
+    for (const q of searches(album).slice(0, 2)) {
+      const res = await jsonp(`https://api.deezer.com/search/album?q=${encodeURIComponent(q)}&limit=25&output=jsonp`).catch(() => null);
+      const hits = (res?.data || []).filter(a => a.cover_medium && sameAlbum(a.title, album.title) && sameArtist(a.artist?.name, album.artist)
+        && !(a.record_type === "single" && boxed(a.title)));
+      hits.sort((x, y) => (boxed(x.title) - boxed(y.title)) || (sameAlbum(y.title, album.title) - sameAlbum(x.title, album.title)));
+      if (hits.length) return { small: hits[0].cover_medium, big: hits[0].cover_xl || hits[0].cover_big || hits[0].cover_medium };
+      if (!res) return undefined; // couldn't ask: try again another visit
+    }
+    return null;
+  }
+  function coverFor(album) {
+    if (!album?.id || !album.title || !album.artist) return Promise.resolve(null);
+    const saved = covers()[album.id];
+    if (saved !== undefined) return Promise.resolve(saved);
+    if (!coverJobs.has(album.id)) coverJobs.set(album.id, new Promise(resolve => {
+      coverQueue.push(() => lookUpCover(album).then(found => {
+        if (found !== undefined) {
+          const all = covers(); all[album.id] = found;
+          const ids = Object.keys(all); if (ids.length > 3000) for (const id of ids.slice(0, 500)) delete all[id];
+          try { localStorage.setItem(COVER_KEY, JSON.stringify(all)); } catch {}
+        }
+        resolve(found || null);
+      }, () => resolve(null)));
+      pumpCovers();
+    }));
+    return coverJobs.get(album.id);
+  }
+
+  return { button, trackButton, stop: stopCurrent, coverFor };
 })();

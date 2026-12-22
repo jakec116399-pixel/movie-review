@@ -51,14 +51,39 @@ function toAlbum(rg, artist) {
   };
 }
 
-function cover(id, title, size = 250) {
+// How long a cover on screen waits for the Cover Art Archive before asking Deezer.
+const COVER_WAIT_MS = 1500;
+const coverWatch = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) { coverWatch.unobserve(e.target); e.target._onScreen?.(); }
+}, { rootMargin: "200px" }) : null;
+
+function cover(id, title, size = 250, artist = null) {
   const wrap = h("div", { class: "cover" }, h("div", { class: "cover-ph", "aria-hidden": "true" }, initials(title)));
   // Big covers start from the 250px image (usually already cached from the charts),
   // then swap to the sharper one once it has downloaded.
   const img = h("img", { src: API.coverUrl(id, Math.min(size, 250)), alt: `Cover of ${title}`, loading: size > 250 ? "eager" : "lazy" });
+  let fellBack = false;
+  // Slow or missing on the Cover Art Archive: Deezer's cover of the same album.
+  const fallback = () => {
+    if (fellBack || wrap.classList.contains("loaded") || !artist || typeof Preview === "undefined") return;
+    fellBack = true;
+    Preview.coverFor({ id, title, artist }).then(found => {
+      if (!found || wrap.classList.contains("loaded")) return;
+      const alt = new Image();
+      alt.onload = () => {
+        if (wrap.classList.contains("loaded")) return;
+        img.src = alt.src; if (!img.isConnected) wrap.append(img); wrap.classList.add("loaded");
+      };
+      alt.src = size > 250 ? found.big : found.small;
+    });
+  };
   img.addEventListener("load", () => wrap.classList.add("loaded"));
-  img.addEventListener("error", () => { if (!wrap.classList.contains("loaded")) img.remove(); });
+  img.addEventListener("error", () => { if (!wrap.classList.contains("loaded")) { img.remove(); fallback(); } });
   wrap.append(img);
+  if (artist) {
+    const start = () => setTimeout(fallback, COVER_WAIT_MS);
+    if (coverWatch) { wrap._onScreen = start; coverWatch.observe(wrap); } else start();
+  }
   if (size > 250) {
     const hi = new Image();
     hi.onload = () => { img.src = hi.src; wrap.classList.add("loaded"); };
@@ -108,7 +133,7 @@ const albumHref = album => `#/album/${album.id}${/^\d{4}$/.test(String(album.yea
 function albumCard(album, { showArtist = true, showReview = false } = {}) {
   const entry = Store.get(album.id);
   return h("article", { class: "album-card" + (entry ? " logged" : "") },
-    h("a", { href: albumHref(album), class: "cover-link" }, cover(album.id, album.title)),
+    h("a", { href: albumHref(album), class: "cover-link" }, cover(album.id, album.title, 250, album.artist)),
     h("div", { class: "album-info" },
       h("a", { href: albumHref(album), class: "album-title" }, album.title),
       showArtist && album.artist
@@ -255,7 +280,7 @@ function homePage() {
       .sort((a, b) => (b.honors?.length || 0) - (a.honors?.length || 0) || (b.score || 0) - (a.score || 0))
       .slice(0, 48);
     for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
-    collage.replaceChildren(...ids.map(a => cover(a.id, a.title, 250)));
+    collage.replaceChildren(...ids.map(a => cover(a.id, a.title, 250, a.artist)));
     pickLoop(collage);
   }).catch(() => {});
 
@@ -434,7 +459,7 @@ function howToSection() {
   const page = h("div", { class: "demo-page" });
   stage.append(h("div", { class: "demo-bar" }, h("span", { class: "demo-logo" }), h("span", { class: "demo-search" })), page, cursor);
 
-  const coverFor = key => cover(DEMO_ALBUMS[key].id, DEMO_ALBUMS[key].title, 120);
+  const coverFor = key => cover(DEMO_ALBUMS[key].id, DEMO_ALBUMS[key].title, 120, DEMO_ALBUMS[key].artist);
   const row = (key, i) => {
     const a = DEMO_ALBUMS[key];
     return h("div", { class: "demo-row", "data-key": key },
@@ -750,7 +775,7 @@ async function albumPage(id, t, yearParam) {
 
   app.replaceChildren(
     h("section", { class: "album-header" },
-      cover(id, album.title, 500),
+      cover(id, album.title, 500, album.artist),
       h("div", { class: "album-header-info" },
         h("p", { class: "muted eyebrow" }, album.type || "Album", rankSlot),
         h("h1", { class: "album-title-row" }, album.title, starButton(album, () => render({ keepScroll: true }))),
@@ -1005,7 +1030,7 @@ function activityItem(a, person) {
             a.rating != null ? h("span", { class: "heart-row act-hearts", title: heartText(a.rating) }, hearts(a.rating)) : null)
         : null,
       a.text && a.type === "thoughts" ? h("blockquote", { class: "act-quote" }, a.text) : null),
-    al.id ? h("a", { href: `#/album/${al.id}${al.year ? "/" + al.year : ""}`, class: "act-cover", tabindex: "-1", "aria-hidden": "true" }, cover(al.id, al.title, 250)) : h("span"),
+    al.id ? h("a", { href: `#/album/${al.id}${al.year ? "/" + al.year : ""}`, class: "act-cover", tabindex: "-1", "aria-hidden": "true" }, cover(al.id, al.title, 250, al.artist)) : h("span"),
     h("time", { class: "act-time", datetime: a.at }, timeAgo(a.at)));
 }
 
@@ -1232,7 +1257,7 @@ function openLog(album) {
   const entry = Store.get(album.id);
   document.getElementById("log-title").textContent = album.title;
   document.getElementById("log-artist").textContent = [album.artist, album.year].filter(Boolean).join(" · ");
-  document.getElementById("log-cover").replaceChildren(cover(album.id, album.title));
+  document.getElementById("log-cover").replaceChildren(cover(album.id, album.title, 250, album.artist));
   const rating = entry?.rating != null ? String(entry.rating) : "";
   logForm.querySelector(`input[name=rating][value="${rating}"]`).checked = true;
   paintHearts(chosenHearts());

@@ -100,5 +100,4 @@ reports/        Coverage report from the last chart build
 ## Ideas for later
 
 - Accounts and a shared database (e.g. Supabase) so the log syncs across devices and friends can see each other's ratings
-- Real play counts via Last.fm
 - Listening stats over time

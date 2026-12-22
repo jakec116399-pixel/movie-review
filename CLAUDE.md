@@ -57,7 +57,8 @@ It's a place where people come to:
 ## Practical constraints
 
 - **No money.** No paid APIs, keys or hosting (Last.fm's API now needs a paid subscription, so it's out). GitHub Pages and free, keyless sources only
-  (MusicBrainz, Cover Art Archive, Deezer/iTunes previews via JSONP).
+  (MusicBrainz, Cover Art Archive, Deezer/iTunes previews via JSONP; Deezer covers stand in when the Cover Art Archive
+  takes over 1.5s on screen or has none, same artist and title only: `Preview.coverFor`, remembered in localStorage `coverFallback:v1`).
 - Chart-building workflows run only by hand (workflow_dispatch), never on a schedule.
 - Plain HTML/CSS/JS, no build step. **Bump the `?v=` cache tag in index.html (7 places) on every change.**
 
