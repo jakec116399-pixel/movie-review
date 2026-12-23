@@ -98,6 +98,10 @@ a percentile against the strongest albums of that year.
     Time's All-TIME 100, Apple Music 100, Pitchfork's decade lists); a setting
     (`LIST_SCOPE=all`) can include every list an article names;
   - only lists published **10 or more years after release** count (hindsight, not hype);
+  - Rolling Stone 500 placings are read per edition (2003, 2012, 2020) from the article's text, not its
+    references. A placing with no edition named counts only if the article dates none, filed under 2003;
+    a number that belongs to another list in the same sentence ("number 1 on its 50 Greatest Pop-Punk
+    Albums") doesn't count. Checked against 16 articles with known placings;
   - higher places count more; lists add up on a curve that flattens out;
   - they are a **full third of longevity**, with certified sales and ListenBrainz listeners: an album
     on no list scores 0 for that part (unless nothing else about its longevity is known).

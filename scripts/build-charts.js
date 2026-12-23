@@ -488,7 +488,7 @@ const ranksIn = s => [...wordRanksIn(s), ...[...s.matchAll(/\b(?:number|no\.?|#)
   .sort((a, b) => a.at - b.at);
 // For list editions, also bare numbers that name a place: "221 in a 2012
 // revised list and 73 in another revised list published in 2020".
-const editionRanksIn = s => [...ranksIn(s), ...[...s.matchAll(/(?<![\d,.$£€-]|(?:number|no\.?|#)\s*)\b(\d{1,3})(?=\s+(?:in|on)\s+(?:a|an|another|the|its|their|\d{4})\b)/gi)]
+const editionRanksIn = s => [...ranksIn(s), ...[...s.matchAll(/(?<![\d,.$£€-]|(?:number|no\.?|#)\s*)\b(\d{1,3})(?=\s+(?:in|on)\s+(?:a|an|another|the|its|their|\d{4}|Rolling Stone)\b)/gi)]
   .map(m => ({ at: m.index, rank: Number(m[1]) }))].filter(x => x.rank >= 1 && x.rank <= 500)
   .sort((a, b) => a.at - b.at).filter((x, i, all) => !i || all[i - 1].at !== x.at);
 const yearsIn = s => [...s.matchAll(/\b(19[5-9]\d|20[0-3]\d)\b/g)].map(m => ({ at: m.index, year: Number(m[1]) }));
@@ -534,13 +534,19 @@ function listsFromWikitext(text, albumYear) {
   }
   // 2. Sentences about the big lists.
   for (const s of proseSentences(text)) {
+    if (/\{\{\s*cite|\burl\s*=/i.test(s)) continue; // a reference, not the article's text
     for (const L of KNOWN_LISTS) {
       if (!L.re.test(s) || (L.not && L.not.test(s.replace(L.re, "")) && !/Rolling Stone/i.test(s))) continue;
       const ranks = L.unranked ? [] : ranksIn(s.replace(/\b(?:500|1001|100|200|150|250)\b(?=\s+(?:greatest|best|albums))/gi, "")).map(x => x.rank);
       if (L.editions) {
         // Each edition year takes the rank said just after "In 2003, …", else
         // the last rank before it ("ranked 17 …, keeping it in the 2012 list").
-        const rk = editionRanksIn(s.replace(/\b(?:500|100)\b(?=\s+(?:greatest|best|albums))/gi, m => " ".repeat(m.length)));
+        const masked = s.replace(/\b(?:500|100)\b(?=\s+(?:greatest|best|albums))/gi, m => " ".repeat(m.length));
+        // A place followed by another numbered list ("number 1 on its "The 50
+        // Greatest Pop-Punk Albums" list") belongs to that list.
+        const rk = editionRanksIn(masked).filter(x => !/^\S*\s+(?:on|in)\s+(?:its|their|the)\s+(?:\d{4}\s+)?["“']?(?:the\s+)?\d{1,4}\s+(?!greatest albums of all time)(?:greatest|best|top|most|essential|great)\b/i.test(masked.slice(x.at))
+          // "number 6 by PopMatters in "The 50 Best Post-Punk Albums Ever"": a quoted numbered list just after.
+          && !/^[^"“.;]{0,40}["“](?:the\s+)?\d{1,4}\s+(?:greatest|best|top|most|essential|great)\b(?!\s+albums of all time)/i.test(masked.slice(x.at)));
         const allYears = yearsIn(s), yrs = allYears.filter(x => L.editions.includes(x.year === 2023 ? 2020 : x.year));
         // Each year prefers a rank no other year has taken ("number 5 in 2020;
         // the 2012 version had it at number 14"), but shares one when there's
@@ -576,11 +582,16 @@ function listsFromWikitext(text, albumYear) {
           found.set(year, rank);
           prevYear = year; prevEnd = y.at + 4;
         }
-        // No edition year named at all: the current (2020) list, which is what
-        // an article updated since then means by "ranked number three".
-        if (rk.length && !yrs.length) found.set(2020, rk[0].rank);
-        if (!found.size) found.set(2020, null);
-        for (const [year, rank] of found) add({ name: L.name, year, rank, size: L.size });
+        // No edition year named at all: the place said nearest the list's name
+        // (not "number 73 in Larkin's list" earlier in the sentence), filed
+        // under the 2003 list. It only counts if the article dates no placing.
+        const undated = !yrs.length;
+        if (rk.length && undated) {
+          const at = s.search(L.re);
+          found.set(2003, [...rk].sort((p, q) => Math.abs(p.at - at) - Math.abs(q.at - at))[0].rank);
+        }
+        if (!found.size) found.set(2003, null);
+        for (const [year, rank] of found) add({ name: L.name, year, rank, size: L.size, ...(undated ? { undated: true } : {}) });
       } else if (L.decade) {
         const d = s.match(/albums of the ((?:19|20)?(\d)0s)/i);
         const decade = d ? (d[1].length === 5 ? Number(d[1].slice(0, 4)) : (Number(d[2]) >= 5 ? 1900 : 2000) + Number(d[2]) * 10) : Math.floor(albumYear / 10) * 10;
@@ -599,8 +610,10 @@ function listsFromWikitext(text, albumYear) {
     const L = KNOWN_LISTS.find(L => L.re.test(e.name) && !(L.not && L.not.test(e.name.replace(L.re, "")) && !/Rolling Stone/i.test(e.name)));
     if (L) { e.major = true; e.size = L.size; if (!L.decade) e.name = L.name; else e.span = e.span || 10; }
   }
+  const dated = new Set(out.filter(e => !e.undated).map(e => e.name));
   const best = new Map();
-  for (const e of out) {
+  for (const e of out.filter(e => !e.undated || !dated.has(e.name))) {
+    delete e.undated;
     const key = `${e.name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()}|${e.year}`;
     const was = best.get(key);
     if (!was || (e.rank && (!was.rank || e.rank < was.rank))) best.set(key, e);
