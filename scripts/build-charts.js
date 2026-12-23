@@ -541,7 +541,7 @@ function listsFromWikitext(text, albumYear) {
         // Each edition year takes the rank said just after "In 2003, …", else
         // the last rank before it ("ranked 17 …, keeping it in the 2012 list").
         const rk = editionRanksIn(s.replace(/\b(?:500|100)\b(?=\s+(?:greatest|best|albums))/gi, m => " ".repeat(m.length)));
-        const yrs = yearsIn(s).filter(x => L.editions.includes(x.year === 2023 ? 2020 : x.year));
+        const allYears = yearsIn(s), yrs = allYears.filter(x => L.editions.includes(x.year === 2023 ? 2020 : x.year));
         // Each year prefers a rank no other year has taken ("number 5 in 2020;
         // the 2012 version had it at number 14"), but shares one when there's
         // only one ("number 2 in 2003, 2012 and 2020").
@@ -550,25 +550,36 @@ function listsFromWikitext(text, albumYear) {
         for (const y of yrs) {
           const year = y.year === 2023 ? 2020 : y.year;
           if (found.has(year)) continue;
-          const between = s.slice(prevEnd, y.at), inBetween = rk.filter(x => !used.has(x) && x.at >= prevEnd && x.at < y.at);
+          // Any other year said before this one (1987, "1967–87") belongs to
+          // another list, so a place before it isn't this edition's.
+          const from = Math.max(prevEnd, ...allYears.filter(z => z.at < y.at && !yrs.includes(z)).map(z => z.at + 4));
+          const between = s.slice(prevEnd, y.at), inBetween = rk.filter(x => !used.has(x) && x.at >= from && x.at < y.at);
           let rank;
           if (prevYear != null && found.get(prevYear) != null && !inBetween.length &&
               (/^\s*(?:,\s*(?:and\s+)?|and\s+)$/i.test(between) || /\b(?:retain|maintain|kept|keep|same (?:position|place|spot|ranking))/i.test(between))) {
             // "the 2003 and 2012 editions", "a ranking it retained in … 2012".
             rank = found.get(prevYear);
           } else {
-            // The nearest place said since the last year ("No. 18 in the 2020
-            // revision"), else the next one after ("In 2003, … ranked it third").
-            const r = inBetween.pop() || rk.find(x => !used.has(x) && x.at > y.at) || null;
+            // "in 2012, ranked it number 23": a year that opens its clause takes
+            // the place said just after it, unless that place leads into the
+            // next year ("…, number 26 in a 2012 revised list").
+            const nextAt = (yrs.find(z => z.at > y.at) || { at: Infinity }).at;
+            const after = rk.find(x => !used.has(x) && x.at > y.at && x.at < y.at + 70 && x.at < nextAt);
+            const opens = /\bin\s+$/i.test(s.slice(Math.max(0, y.at - 4), y.at)) && s[y.at + 4] === ",";
+            const leadsOn = after && nextAt - after.at < 20;
+            // Otherwise the nearest place said since the last year ("No. 18 in
+            // the 2020 revision"), else the next one after.
+            const r = (opens && after && !leadsOn ? after : null) || inBetween.pop() || rk.find(x => !used.has(x) && x.at > y.at) || null;
             if (r) used.add(r);
             rank = r?.rank || null;
           }
           found.set(year, rank);
           prevYear = year; prevEnd = y.at + 4;
         }
-        // No edition year named at all: the original 2003 list.
-        if (rk.length && !yrs.length) found.set(2003, rk[0].rank);
-        if (!found.size) found.set(2003, null);
+        // No edition year named at all: the current (2020) list, which is what
+        // an article updated since then means by "ranked number three".
+        if (rk.length && !yrs.length) found.set(2020, rk[0].rank);
+        if (!found.size) found.set(2020, null);
         for (const [year, rank] of found) add({ name: L.name, year, rank, size: L.size });
       } else if (L.decade) {
         const d = s.match(/albums of the ((?:19|20)?(\d)0s)/i);
