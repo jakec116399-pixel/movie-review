@@ -647,8 +647,17 @@ function listEntryPoints(e, albumYear) {
 }
 // All best-of lists together on a 0–1 curve that flattens out. Only best-of
 // lists count: Halls of Fame and the Recording Registry are shown, not scored.
-const listLongevity = a => 1 - Math.exp(-(
-  (a.listEntries || []).filter(e => LIST_SCOPE === "all" || e.major).reduce((t, e) => t + listEntryPoints(e, a.year), 0)) / 1.5);
+// Each list counts once: several editions of one list (Rolling Stone's 2003,
+// 2012 and 2020) are averaged into one entry, so no magazine counts triple.
+const listLongevity = a => {
+  const byList = new Map();
+  for (const e of (a.listEntries || []).filter(e => LIST_SCOPE === "all" || e.major)) {
+    const k = e.name.toLowerCase();
+    byList.set(k, [...(byList.get(k) || []), listEntryPoints(e, a.year)]);
+  }
+  const points = [...byList.values()].reduce((t, xs) => t + xs.reduce((u, x) => u + x, 0) / xs.length, 0);
+  return 1 - Math.exp(-points / 1.5);
+};
 
 // ---------- 4c. Wikipedia: chart peaks and sales certifications ----------
 // Album articles have a "Charts" section ({{Album chart|Billboard200|1}} or a

@@ -98,6 +98,8 @@ a percentile against the strongest albums of that year.
     Time's All-TIME 100, Apple Music 100, Pitchfork's decade lists); a setting
     (`LIST_SCOPE=all`) can include every list an article names;
   - only lists published **10 or more years after release** count (hindsight, not hype);
+  - **each list counts once**: several editions of one list (Rolling Stone's 2003, 2012 and 2020) are averaged
+    into one entry, so no magazine counts more than any other;
   - Rolling Stone 500 placings are read per edition (2003, 2012, 2020) from the article's text, not its
     references. A placing with no edition named counts only if the article dates none, filed under 2003;
     a number that belongs to another list in the same sentence ("number 1 on its 50 Greatest Pop-Punk
