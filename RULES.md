@@ -162,7 +162,7 @@ a percentile against the strongest albums of that year.
 - `#/alltime`, built with the year charts into `data/charts/alltime.json` (build-charts.js `allTimeChart`, `ALL_TIME`).
 - Pool: albums **10+ years old** with **5+ critic reviews** that appear in a year's chart (about 9,800).
 - Scored against the **whole pool**, not within each year, so an album in a thin year gets no lift:
-  best-of lists **40** (the same list points as longevity, each list counted once), critics **30** (average with the
-  7.5 shrink, on a fixed 7–10/10 scale), chart peaks **15** (percentile across the pool), certified sales **5**
+  best-of lists **40** (the same list points as longevity, each list counted once), critics **30** (on a fixed 7–10/10 scale;
+  the pull toward 7.5 fades from 2 extra average reviews at 5 reviews to none from 10 reviews), chart peaks **15** (percentile across the pool), certified sales **5**
   (percentile; none found = unknown, chart peaks take its share), I ♥ Music **10** (hearts, softened; none = 50/100).
 - Top **100**. An album in it shows "#N of all time" beside its year rank on its page; Discover links to the list.

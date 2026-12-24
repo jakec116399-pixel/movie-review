@@ -965,7 +965,8 @@ function weightsFor(year) {
 // ---------- All time ----------
 // One list across every year, scored against the whole pool, not within each
 // year, so an album in a thin year gets no lift. Albums 10+ years old with 5+
-// reviews that are in a year's chart. Lists 40, critics 30 (7–10/10 scale),
+// reviews that are in a year's chart. Lists 40, critics 30 (7–10/10 scale; the
+// pull toward 7.5 fades from 2 extra average reviews at 5 reviews to none at 10),
 // chart peaks 15, certified sales 5, I ♥ Music 10.
 const ALL_TIME = { n: 100, minAge: 10, minReviews: 5, weights: { lists: 0.40, critics: 0.30, charts: 0.15, sales: 0.05, iLoveMusic: 0.10 } };
 function allTimeChart(yearFiles, byYear) {
@@ -975,7 +976,10 @@ function allTimeChart(yearFiles, byYear) {
     for (const a of byYear.get(Number(year)) || []) if (file.albums[a.id] && (a.criticCount || 0) >= ALL_TIME.minReviews) pool.push(a);
   }
   const pChart = percentile(pool.map(popularity)), pSales = percentile(pool.map(salesUnits));
-  const crit = a => Math.max(0, Math.min(1, ((a.critics * a.criticCount + 7.5 * 2) / (a.criticCount + 2) - 7) / 3));
+  // The pull toward 7.5 fades as reviews add up: 2 extra average reviews at 5
+  // reviews, none from 10, so a well-reviewed album isn't held back by its count.
+  const prior = n => 2 * Math.max(0, Math.min(1, (10 - n) / 5));
+  const crit = a => Math.max(0, Math.min(1, ((a.critics * a.criticCount + 7.5 * prior(a.criticCount)) / (a.criticCount + prior(a.criticCount)) - 7) / 3));
   const scored = pool.map(a => {
     const parts = { lists: listLongevity(a), critics: crit(a), charts: pChart(popularity(a)), sales: pSales(salesUnits(a)), iLoveMusic: iLoveMusic(a) ?? 0.5 };
     // No certifications found means unknown, not zero: charts take sales' share.

@@ -30,7 +30,7 @@ It's a place where people come to:
   and only lists from 10+ years after release, each list counted once (editions averaged) (main lists only by default: LIST_SCOPE=major|all in build-charts.js). Year-end chart
   positions are collected (`yearEnd`) but not scored: only ~40% of articles have them.
 - **All time** (`#/alltime`, `data/charts/alltime.json`, build-charts.js `allTimeChart`): top 100 of every album 10+ years old with
-  5+ reviews that's in a year chart, scored against that whole pool, not within its year: lists 40, critics 30 (7–10/10 scale),
+  5+ reviews that's in a year chart, scored against that whole pool, not within its year: lists 40, critics 30 (7–10/10 scale; the 7.5 pull fades to none at 10 reviews),
   chart peaks 15, certified sales 5 (no certifications = unknown, charts take its share), I ♥ Music 10. Album pages show "#N of all time".
 - **Learning is part of loving.** About panels and honours spark curiosity, not show off.
 - **Show, don't tell.** No instructions on the page: no "Try it", "How it works", "Step 1", "Click
