@@ -221,6 +221,7 @@ async function render({ keepScroll = false } = {}) {
     else if (page === "album" && a) await albumPage(a, t, b);
     else if (page === "charts") await chartsPage(a || "all", b || "all", t);
     else if (page === "year" && a) await yearPage(a, b || "all", t);
+    else if (page === "alltime") await allTimePage(t);
     else if (page === "me") mePage();
     else if (page === "people") peoplePage();
     else if (page === "activity") await activityPage(a, t);
@@ -804,7 +805,7 @@ async function albumPage(id, t, yearParam) {
 
   const tracks = h("section", { class: "tracklist" }, h("h2", null, "Tracklist"), h("p", { class: "muted" }, "Loading tracks from MusicBrainz…"));
   const chartSlot = chart ? albumChartSection(chart, chartYear, rank, topN, lists) : h("div");
-  const rankSlot = h("span", { class: "eyebrow-rank" }, chart ? [" · ", albumRankLink(chartYear, rank, topN)] : null);
+  const rankSlot = h("span", { class: "eyebrow-rank" }, chart ? [" · ", albumRankLink(chartYear, rank, topN, chart.allTime)] : null);
 
   app.replaceChildren(
     h("section", { class: "album-header" },
@@ -870,7 +871,7 @@ async function albumPage(id, t, yearParam) {
     const found = await findInCharts([y, y + 1, y - 1]);
     if (t !== token || !found) return;
     chartSlot.replaceWith(albumChartSection(found.chart, found.year, found.rank, found.topN, found.lists));
-    rankSlot.replaceChildren(" · ", albumRankLink(found.year, found.rank, found.topN));
+    rankSlot.replaceChildren(" · ", albumRankLink(found.year, found.rank, found.topN, found.chart.allTime));
   }
 }
 
@@ -1190,6 +1191,7 @@ function personRow(p) {
 const WAFFLE_ITEMS = [
   ["#/", "Home"],
   ["#/charts/all/all", "Discover"],
+  ["#/alltime", "All time"],
   ["#/me", "My listenography"],
   ["#/activity/you", "Activity"],
   ["#/friends", "Friends"],

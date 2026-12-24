@@ -29,6 +29,9 @@ It's a place where people come to:
   Only best-of lists (from articles' text and Accolades tables) are the third part of longevity, in full, alongside certified sales and ListenBrainz listeners (Hall of Fame and Registry are shown, not scored; there's no Awards & recognition bar),
   and only lists from 10+ years after release, each list counted once (editions averaged) (main lists only by default: LIST_SCOPE=major|all in build-charts.js). Year-end chart
   positions are collected (`yearEnd`) but not scored: only ~40% of articles have them.
+- **All time** (`#/alltime`, `data/charts/alltime.json`, build-charts.js `allTimeChart`): top 100 of every album 10+ years old with
+  5+ reviews that's in a year chart, scored against that whole pool, not within its year: lists 40, critics 30 (7–10/10 scale),
+  chart peaks 15, certified sales 5 (no certifications = unknown, charts take its share), I ♥ Music 10. Album pages show "#N of all time".
 - **Learning is part of loving.** About panels and honours spark curiosity, not show off.
 - **Show, don't tell.** No instructions on the page: no "Try it", "How it works", "Step 1", "Click
   here", no explainer lines under charts. A button on a wall doesn't say "push this button". Demos are
@@ -76,7 +79,7 @@ It's a place where people come to:
   `js/store.js` (your log) · `js/preview.js` (20s clips) · `js/charts.js` (decade/year charts,
   honours, album "In the charts") · `js/app.js` (router, pages, helpers) · `css/style.css` · `data/charts/` (built by workflows).
 - Hash routes: `#/`, `#/charts/<decade|all>/<genre>`, `#/year/<y>/<filter>`, `#/album/<id>/<year>`,
-  `#/artist/<id>`, `#/search/all/<q>`, `#/me`, `#/people`, `#/activity/<you|friends>`, `#/friends`.
+  `#/artist/<id>`, `#/alltime`, `#/search/all/<q>`, `#/me`, `#/people`, `#/activity/<you|friends>`, `#/friends`.
 - Header waffle (app.js `waffle()`) links every section; add new sections to `WAFFLE_ITEMS`.
 - DOM helper `h(tag, props, ...kids)` skips null kids, but `replaceChildren(null)` prints "null":
   pass `""` there.

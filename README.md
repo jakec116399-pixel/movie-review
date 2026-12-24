@@ -90,7 +90,7 @@ css/style.css   Styles
 js/api.js       MusicBrainz / Cover Art Archive client (rate-limited to ~1 req/sec, cached)
 js/store.js     Your log in localStorage
 js/charts.js    Decade timeline, year charts and flip cards
-js/app.js       Routing (#/search, #/artist, #/album, #/charts, #/year, #/me), pages, and the log dialog
+js/app.js       Routing (#/search, #/artist, #/album, #/charts, #/year, #/alltime, #/me), pages, and the log dialog
 scripts/        build-charts.js: MusicBrainz dump + ListenBrainz + Wikidata -> data/charts/
 docs/           chart-data.md: the chart and description file formats
 reports/        Coverage report from the last chart build

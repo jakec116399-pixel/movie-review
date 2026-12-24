@@ -37,7 +37,13 @@ const Charts = (() => {
     return descCache.get(year);
   }
 
-  return { DECADES, getTimeline, getYear, getDescriptions };
+  let allTime = null;
+  async function getAllTime() {
+    if (!allTime) allTime = await loadJson(`${BASE}/alltime.json`);
+    return allTime;
+  }
+
+  return { DECADES, getTimeline, getYear, getDescriptions, getAllTime };
 })();
 
 const spotifyUrl = album => `https://open.spotify.com/search/${encodeURIComponent(`${album.title} ${album.artist}`)}`;
@@ -354,6 +360,7 @@ async function chartsPage(decadeParam, genreParam, t) {
     h("h1", null, title),
     chartNote(tl),
     chartFilters(tl, { decade, filter }),
+    decade === "all" && isAllGenres(filter) ? h("p", { class: "alltime-link" }, h("a", { href: "#/alltime" }, "Top 100 albums of all time →")) : "",
     years.length ? timelineView(tl, years, filter) : h("p", { class: "empty" }, "No rated albums for this decade yet."),
   );
 }
@@ -539,6 +546,27 @@ async function yearPage(yearParam, genreParam, t) {
   }
 }
 
+// ---------- All time ----------
+// The top 100 across every year, scored against the whole pool (build-charts.js
+// allTimeChart), not within each year.
+async function allTimePage(t) {
+  showLoading("Loading the all-time list…");
+  const data = await Charts.getAllTime();
+  if (t !== token) return;
+  if (!data) return chartsNotBuilt();
+  setHeaderDecade("");
+  app.replaceChildren(
+    h("p", { class: "crumbs" }, h("a", { href: "#/charts/all/all" }, "← Every year")),
+    h("h1", null, `Top ${data.albums.length} albums of all time`),
+    h("ol", { class: "year-list" }, data.albums.map(album => {
+      const row = yearRow(album, album.year);
+      const rank = row.querySelector(".rank");
+      rank.title = `#${album.rank} of all time`;
+      return row;
+    })),
+  );
+}
+
 // "1971-03-05" -> "March"; just a year (or nothing) -> "Date unknown".
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthOf = date => MONTHS[Number(String(date || "").slice(5, 7)) - 1] || "Date unknown";
@@ -599,9 +627,10 @@ function genreRanks(lists, album) {
 }
 
 // The album's place in its year, shown beside the album type at the top of its page.
-function albumRankLink(year, rank, topN) {
-  return h("a", { href: `#/year/${year}`, class: "rank-link" },
+function albumRankLink(year, rank, topN, allTime) {
+  const yearLink = h("a", { href: `#/year/${year}`, class: "rank-link" },
     rank ? `#${rank} of the Top ${topN} albums of ${year}` : `In ${year}'s genre charts (outside the main Top ${topN})`);
+  return allTime ? [yearLink, " · ", h("a", { href: "#/alltime", class: "rank-link" }, `#${allTime} of all time`)] : yearLink;
 }
 
 function albumChartSection(album, year, rank, topN, lists) {

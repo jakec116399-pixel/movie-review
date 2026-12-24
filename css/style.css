@@ -1018,3 +1018,8 @@ a.yp-year:hover { background: var(--surface-2); color: var(--text); }
 
 /* Rank beside the album type: in normal case, in the accent colour. */
 .eyebrow .rank-link { text-transform: none; letter-spacing: 0; font-size: .85rem; font-weight: 600; }
+
+/* Way in to the all-time list from Discover: small print, like a sleeve credit. */
+.alltime-link { margin: .25rem 0 1.25rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+.alltime-link a { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); padding-bottom: 2px; }
+.alltime-link a:hover { border-color: var(--accent); }

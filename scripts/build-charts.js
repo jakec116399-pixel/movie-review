@@ -962,6 +962,31 @@ function weightsFor(year) {
   return w;
 }
 
+// ---------- All time ----------
+// One list across every year, scored against the whole pool, not within each
+// year, so an album in a thin year gets no lift. Albums 10+ years old with 5+
+// reviews that are in a year's chart. Lists 40, critics 30 (7–10/10 scale),
+// chart peaks 15, certified sales 5, I ♥ Music 10.
+const ALL_TIME = { n: 100, minAge: 10, minReviews: 5, weights: { lists: 0.40, critics: 0.30, charts: 0.15, sales: 0.05, iLoveMusic: 0.10 } };
+function allTimeChart(yearFiles, byYear) {
+  const pool = [];
+  for (const [year, file] of Object.entries(yearFiles)) {
+    if (LAST_YEAR - Number(year) < ALL_TIME.minAge) continue;
+    for (const a of byYear.get(Number(year)) || []) if (file.albums[a.id] && (a.criticCount || 0) >= ALL_TIME.minReviews) pool.push(a);
+  }
+  const pChart = percentile(pool.map(popularity)), pSales = percentile(pool.map(salesUnits));
+  const crit = a => Math.max(0, Math.min(1, ((a.critics * a.criticCount + 7.5 * 2) / (a.criticCount + 2) - 7) / 3));
+  const scored = pool.map(a => {
+    const parts = { lists: listLongevity(a), critics: crit(a), charts: pChart(popularity(a)), sales: pSales(salesUnits(a)), iLoveMusic: iLoveMusic(a) ?? 0.5 };
+    // No certifications found means unknown, not zero: charts take sales' share.
+    const w = { ...ALL_TIME.weights };
+    if (!salesUnits(a)) { w.charts += w.sales; w.sales = 0; }
+    const score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * parts[k], 0));
+    return { a, score, parts };
+  }).sort((x, y) => y.score - x.score).slice(0, ALL_TIME.n);
+  return { pool: pool.length, top: scored };
+}
+
 function scoreYear(list, year) {
   for (const a of list) a._rank = {};
   const ref = referenceGroup(list, topNFor(year));
@@ -1247,6 +1272,12 @@ async function main() {
     report.push(yearReport(year, list, lists.all));
   }
   timeline.genres = GENRES.filter(g => genreYears[g] >= 5 || (SAMPLE_YEARS && genreYears[g] > 0));
+  const allTime = allTimeChart(yearFiles, byYear);
+  const allTimeFile = { generatedAt: timeline.generatedAt, pool: allTime.pool, weights: ALL_TIME.weights, albums: allTime.top.map(({ a, score, parts }, i) => {
+    const pub = yearFiles[a.year].albums[a.id];
+    pub.allTime = i + 1; // shown on the album page
+    return { ...pub, year: a.year, rank: i + 1, score, parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, Math.round(100 * v)])) };
+  }) };
 
   const unique = new Set(Object.values(yearFiles).flatMap(f => Object.keys(f.albums)));
   const inMain = new Set(Object.values(yearFiles).flatMap(f => f.lists.all));
@@ -1273,6 +1304,7 @@ async function main() {
   fs.mkdirSync(path.join(outDir, "years"), { recursive: true });
   for (const [year, file] of Object.entries(yearFiles)) fs.writeFileSync(path.join(outDir, "years", `${year}.json`), JSON.stringify(file));
   fs.writeFileSync(path.join(outDir, "timeline.json"), JSON.stringify(timeline));
+  fs.writeFileSync(path.join(outDir, "alltime.json"), JSON.stringify(allTimeFile));
   console.error(`Done: ${years.length} years, genres: ${timeline.genres.join(", ")} (${mins(started)} min)`);
 }
 
