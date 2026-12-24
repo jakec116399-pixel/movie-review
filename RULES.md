@@ -95,7 +95,8 @@ a percentile against the strongest albums of that year.
 - **Best-of lists** feed longevity (the Grammy Hall of Fame and National Recording Registry are shown
   under Honours but don't count):
   - only the **main lists** by default (Rolling Stone 500; NME's all-time lists of 1985, 2003 and 2013,
-    counted as one; Colin Larkin's All Time Top 1000 Albums, editions 1994/1998/2000; The Guardian's 100 Best
+    counted as one; Colin Larkin's All Time Top 1000 Albums, editions 1994/1998/2000, counted but never shown
+    (charts.js HIDDEN_HONOR); The Guardian's 100 Best
     Albums Ever, 1997; 1001 Albums You Must Hear, Time's All-TIME 100, Apple Music 100, Pitchfork's
     decade lists); a setting
     (`LIST_SCOPE=all`) can include every list an article names;

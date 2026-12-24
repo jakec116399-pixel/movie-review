@@ -129,6 +129,10 @@ const HONOR_PRIORITY = ["registry", "hall-of-fame", "award", "list"];
 // Short catalogue-style kind labels for the album page's honours list (no emoji).
 const HONOR_KIND = { award: "Won", registry: "Registry", "hall-of-fame": "Hall of Fame", list: "List", nomination: "Nominated", certification: "Certified" };
 
+// Lists that count in the scores but aren't shown (Colin Larkin's Top 1000).
+const HIDDEN_HONOR = /Larkin|All Time Top 1000 Albums/i;
+const shownHonors = album => (album.honors || []).filter(x => !HIDDEN_HONOR.test(x.label || ""));
+
 function shortHonor(honor) {
   const label = honor.label || "";
   if (honor.kind === "registry") return "National Recording Registry";
@@ -150,7 +154,7 @@ function honorBadge(honor) {
 // Front of a card: at most two notable honors (registry, hall of fame, award, list),
 // plus "+N more" for the rest (nominations and certifications are only on the back).
 function frontHonors(album) {
-  const all = album.honors || [];
+  const all = shownHonors(album);
   const shown = all.filter(x => HONOR_PRIORITY.includes(x.kind))
     .sort((a, b) => HONOR_PRIORITY.indexOf(a.kind) - HONOR_PRIORITY.indexOf(b.kind))
     .slice(0, 2);
@@ -162,7 +166,7 @@ function frontHonors(album) {
 }
 
 function honorsList(album) {
-  const all = album.honors || [];
+  const all = shownHonors(album);
   if (!all.length) return null;
   const order = [...HONOR_PRIORITY, "nomination", "certification"];
   const sorted = all.slice().sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
