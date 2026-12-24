@@ -483,7 +483,7 @@ const CARDINALS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7
 // "number one" … "number twenty" in words, as in "placed it at number one".
 const wordRanksIn = s => [...s.matchAll(/\b(?:number|no\.)\s+(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b(?!-)/gi)]
   .map(m => ({ at: m.index, rank: CARDINALS[m[1].toLowerCase()] }));
-const ranksIn = s => [...wordRanksIn(s), ...[...s.matchAll(/\b(?:number|no\.?|#)\s*(\d{1,4})\b|\b(\d{1,4})(?:st|nd|rd|th)\b|\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth)\b(?! (?:edition|time|album|studio|single))/gi)]
+const ranksIn = s => [...wordRanksIn(s), ...[...s.matchAll(/\b(?:number|no\.?|#)\s*(\d{1,4})\b|\b(\d{1,4})(?:st|nd|rd|th)\b(?! (?:edition|time|anniversary|annual|century))|\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth)\b(?! (?:edition|time|album|studio|single))/gi)]
   .map(m => ({ at: m.index, rank: Number(m[1] || m[2]) || ORDINALS[(m[3] || "").toLowerCase()] }))].filter(x => x.rank >= 1 && x.rank <= 1001)
   .sort((a, b) => a.at - b.at);
 // For list editions, also bare numbers that name a place: "221 in a 2012
@@ -495,7 +495,12 @@ const yearsIn = s => [...s.matchAll(/\b(19[5-9]\d|20[0-3]\d)\b/g)].map(m => ({ a
 
 // The big lists, found in the article's sentences.
 const KNOWN_LISTS = [
-  { name: "NME's 500 Greatest Albums of All Time", re: /NME[^.]{0,150}(500 )?greatest albums of all time|greatest albums of all time[^.]{0,80}NME/i, size: 500, year: 2013 },
+  // NME's all-time lists (1985, 2003, 2013) are one list: `group` averages them.
+  { name: "NME's All Time Top 100 Albums", group: "NME", re: /\bNME\b[^.]{0,120}(?:All[- ]Times? Top 100 Albums|Top 100 Albums of All Time)/i, size: 100, year: 1985 },
+  { name: "NME's 100 Best Albums of All Time", group: "NME", re: /\bNME\b[^.]{0,120}\b100 (?:Best|Greatest) Albums(?: of All Time| Ever)?\b(?! of (?:the )?(?:19|20)?\d0s| of \d{4})/i, not: /British|Metal|decade|Nineties|Eighties|Seventies|Sixties|Debut|Indie|of the Year/i, size: 100, year: 2003 },
+  { name: "NME's 500 Greatest Albums of All Time", group: "NME", re: /\bNME\b[^.]{0,150}(?<!\b100 )(500 )?greatest albums of all time|greatest albums of all time[^.]{0,80}\bNME\b/i, size: 500, year: 2013 },
+  { name: "Colin Larkin's All Time Top 1000 Albums", re: /Top 1000 Albums/i, not: /worst/i, size: 1000, year: 2000, years: [1994, 1998, 2000] },
+  { name: "The Guardian's 100 Best Albums Ever", re: /Guardian[^.]{0,120}100 Best Albums Ever|100 Best Albums Ever[^.]{0,60}Guardian/i, size: 100, year: 1997 },
   { name: "Rolling Stone's 500 Greatest Albums of All Time", re: /500 Greatest Albums of All Time/i, not: /NME|Rock Hard|Metal|Spin/i, size: 500, editions: [2003, 2012, 2020] },
   { name: "1001 Albums You Must Hear Before You Die", re: /1001 Albums You Must Hear/i, size: 1001, year: 2005, unranked: true },
   { name: "Time's All-TIME 100 Albums", re: /All-?TIME 100 Albums|Time'?s? (list of the )?100 (best|greatest) albums/i, size: 100, year: 2006, unranked: true },
@@ -537,7 +542,18 @@ function listsFromWikitext(text, albumYear) {
     if (/\{\{\s*cite|\burl\s*=/i.test(s)) continue; // a reference, not the article's text
     for (const L of KNOWN_LISTS) {
       if (!L.re.test(s) || (L.not && L.not.test(s.replace(L.re, "")) && !/Rolling Stone/i.test(s))) continue;
-      const ranks = L.unranked ? [] : ranksIn(s.replace(/\b(?:500|1001|100|200|150|250)\b(?=\s+(?:greatest|best|albums))/gi, "")).map(x => x.rank);
+      // The place said nearest this list's name, before it first ("voted number
+      // 228 in Colin Larkin's All Time Top 1000 Albums"): another list's number
+      // in the same sentence isn't this one's.
+      // A place inside the mention ("Greatest Albums of All Time; … number 63 on
+      // NME's") comes first.
+      const mm = s.match(L.re), at = mm ? mm.index : 0, end = at + (mm ? mm[0].length : 0);
+      const gap = x => (x.at >= at && x.at < end ? -1 : x.at < at ? at - x.at : 4 * (x.at - end));
+      const ranks = L.unranked ? [] : ranksIn(s.replace(/\b(?:500|1001|1000|100|200|150|250)\b(?=\s+(?:greatest|best|albums))/gi, m => " ".repeat(m.length)))
+        // A place after the name that leads into another list ("… and third in
+        // the 2003 edition of Rolling Stone's list") is that list's.
+        .filter(x => x.at < end || !KNOWN_LISTS.some(K => K !== L && K.re.test(s.slice(x.at))))
+        .sort((p, q) => gap(p) - gap(q)).map(x => x.rank);
       if (L.editions) {
         // Each edition year takes the rank said just after "In 2003, …", else
         // the last rank before it ("ranked 17 …, keeping it in the 2012 list").
@@ -598,7 +614,9 @@ function listsFromWikitext(text, albumYear) {
         const year = Number(yearsIn(s).map(x => x.year).find(y => y >= decade + 10)) || decade + 13;
         add({ name: L.name.replace("the decade", `the ${decade}s`), year, rank: ranks[0] || null, size: L.size, span: 10 });
       } else {
-        const year = Number(yearsIn(s).map(x => x.year).find(y => y >= L.year - 1)) || L.year;
+        // The year said nearest the list's name ("In the 1994 edition of …").
+        const near = yearsIn(s).filter(x => (L.years ? L.years.includes(x.year) : x.year >= L.year - 1)).sort((p, q) => Math.abs(p.at - at) - Math.abs(q.at - at));
+        const year = near.length ? near[0].year : L.year;
         add({ name: L.name, year, rank: L.unranked ? null : ranks[0] || null, size: L.size });
       }
     }
@@ -608,7 +626,7 @@ function listsFromWikitext(text, albumYear) {
   // list and year, keeping the best rank.
   for (const e of out) {
     const L = KNOWN_LISTS.find(L => L.re.test(e.name) && !(L.not && L.not.test(e.name.replace(L.re, "")) && !/Rolling Stone/i.test(e.name)));
-    if (L) { e.major = true; e.size = L.size; if (!L.decade) e.name = L.name; else e.span = e.span || 10; }
+    if (L) { e.major = true; e.size = L.size; if (L.group) e.group = L.group; if (!L.decade) e.name = L.name; else e.span = e.span || 10; }
   }
   const dated = new Set(out.filter(e => !e.undated).map(e => e.name));
   const best = new Map();
@@ -652,7 +670,7 @@ function listEntryPoints(e, albumYear) {
 const listLongevity = a => {
   const byList = new Map();
   for (const e of (a.listEntries || []).filter(e => LIST_SCOPE === "all" || e.major)) {
-    const k = e.name.toLowerCase();
+    const k = (e.group || e.name).toLowerCase();
     byList.set(k, [...(byList.get(k) || []), listEntryPoints(e, a.year)]);
   }
   const points = [...byList.values()].reduce((t, xs) => t + xs.reduce((u, x) => u + x, 0) / xs.length, 0);

@@ -27,7 +27,7 @@ It's a place where people come to:
   Listener counts count but are never shown. Re-recordings (Taylor's Version) are left out.
   Awards (all of them, Grammys included) only break near-ties (within 2%); no award adds points.
   Only best-of lists (from articles' text and Accolades tables) are the third part of longevity, in full, alongside certified sales and ListenBrainz listeners (Hall of Fame and Registry are shown, not scored; there's no Awards & recognition bar),
-  and only lists from 10+ years after release (main lists only by default: LIST_SCOPE=major|all in build-charts.js). Year-end chart
+  and only lists from 10+ years after release, each list counted once (editions averaged) (main lists only by default: LIST_SCOPE=major|all in build-charts.js). Year-end chart
   positions are collected (`yearEnd`) but not scored: only ~40% of articles have them.
 - **Learning is part of loving.** About panels and honours spark curiosity, not show off.
 - **Show, don't tell.** No instructions on the page: no "Try it", "How it works", "Step 1", "Click
