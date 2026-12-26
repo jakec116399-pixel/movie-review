@@ -96,7 +96,7 @@ a percentile against the strongest albums of that year.
   under Honours but don't count):
   - only the **main lists** by default (Rolling Stone 500; NME's all-time lists of 1985, 2003 and 2013,
     counted as one; Colin Larkin's All Time Top 1000 Albums, editions 1994/1998/2000, counted but never shown
-    (charts.js HIDDEN_HONOR); The Guardian's 100 Best
+    (album pages show only Rolling Stone, Pitchfork and NME lists, NME's three as one entry: charts.js SHOWN_LIST); The Guardian's 100 Best
     Albums Ever, 1997; Acclaimed Music's all-time top 163 and its 1980s, 1990s, 2000s and 2010s decade lists (2026, typed in
     by hand: `sources/lists/acclaimed-music*.json`, counted as one list "Acclaimed Music", an album on both
     averaged; any `sources/lists/*.json` is added the same way); 1001 Albums You Must Hear, Time's All-TIME 100, Apple Music 100, Pitchfork's

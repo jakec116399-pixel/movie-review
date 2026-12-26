@@ -130,8 +130,19 @@ const HONOR_PRIORITY = ["registry", "hall-of-fame", "award", "list"];
 const HONOR_KIND = { award: "Won", registry: "Registry", "hall-of-fame": "Hall of Fame", list: "List", nomination: "Nominated", certification: "Certified" };
 
 // Lists that count in the scores but aren't shown (Colin Larkin's Top 1000).
-const HIDDEN_HONOR = /Larkin|All Time Top 1000 Albums/i;
-const shownHonors = album => (album.honors || []).filter(x => !HIDDEN_HONOR.test(x.label || ""));
+// Best-of lists shown on album pages: only Rolling Stone, Pitchfork and NME.
+// Every main list still counts in the scores (RULES.md); the rest just aren't shown.
+const SHOWN_LIST = /Rolling Stone's 500|Pitchfork|\bNME\b/i;
+const NME_LABEL = "NME's Greatest Albums of All Time";
+function shownHonors(album) {
+  const all = (album.honors || []).filter(x => x.kind !== "list" || SHOWN_LIST.test(x.label || ""));
+  // NME's three all-time lists (1985, 2003, 2013) show as one entry, like Rolling Stone's editions.
+  const nme = all.filter(x => x.kind === "list" && /\bNME\b/.test(x.label || ""));
+  if (nme.length < 2) return all;
+  const ranks = nme.flatMap(x => x.ranks || []).sort((a, b) => b.year - a.year);
+  const merged = { label: NME_LABEL, kind: "list", ...(ranks.length ? { ranks } : {}) };
+  return [...all.filter(x => !nme.includes(x)), merged];
+}
 
 function shortHonor(honor) {
   const label = honor.label || "";
