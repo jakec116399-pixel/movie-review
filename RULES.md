@@ -117,7 +117,9 @@ a percentile against the strongest albums of that year.
   - a list named only in a sentence's footnote counts when the sentence names the publication and gives a
     place ("…and Pitchfork fourth", footnote "The 200 Best Albums of the 2010s"); other footnotes are ignored;
   - Rolling Stone 500 placings are read per edition (2003, 2012, 2020) from the article's text (and, as above,
-    a footnote naming the list). A placing with no edition named counts only if the article dates none, filed under 2003;
+    a footnote naming the list). A placing with no edition named counts only if the article dates none, and
+    is filed under the first edition from the album's release on (2003, 2012 or 2020); Rolling Stone's 2023 update
+    counts as its own edition only for albums released after 2020 (SOS, Renaissance), and for older albums repeats 2020;
     a number that belongs to another list in the same sentence ("number 1 on its 50 Greatest Pop-Punk
     Albums") doesn't count. Checked against 16 articles with known placings;
   - higher places count more; lists add up on a curve that flattens out;

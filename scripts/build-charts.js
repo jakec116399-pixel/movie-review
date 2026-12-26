@@ -603,14 +603,14 @@ function listsFromWikitext(text, albumYear) {
         const rk = editionRanksIn(masked).filter(x => !/^\S*\s+(?:on|in)\s+(?:its|their|the)\s+(?:\d{4}\s+)?["“']?(?:the\s+)?\d{1,4}\s+(?!greatest albums of all time)(?:greatest|best|top|most|essential|great)\b/i.test(masked.slice(x.at))
           // "number 6 by PopMatters in "The 50 Best Post-Punk Albums Ever"": a quoted numbered list just after.
           && !/^[^"“.;]{0,40}["“](?:the\s+)?\d{1,4}\s+(?:greatest|best|top|most|essential|great)\b(?!\s+albums of all time)/i.test(masked.slice(x.at)));
-        const allYears = yearsIn(s), yrs = allYears.filter(x => L.editions.includes(x.year === 2023 ? 2020 : x.year));
+        const allYears = yearsIn(s), yrs = allYears.filter(x => (L.editions.includes(x.year === 2023 && albumYear <= 2020 ? 2020 : x.year) || (x.year === 2023 && albumYear > 2020)));
         // Each year prefers a rank no other year has taken ("number 5 in 2020;
         // the 2012 version had it at number 14"), but shares one when there's
         // only one ("number 2 in 2003, 2012 and 2020").
         const found = new Map(), used = new Set();
         let prevYear = null, prevEnd = 0;
         for (const y of yrs) {
-          const year = y.year === 2023 ? 2020 : y.year;
+          const year = y.year === 2023 && albumYear <= 2020 ? 2020 : y.year;
           if (found.has(year)) continue;
           // Any other year said before this one (1987, "1967–87") belongs to
           // another list, so a place before it isn't this edition's.
@@ -640,13 +640,16 @@ function listsFromWikitext(text, albumYear) {
         }
         // No edition year named at all: the place said nearest the list's name
         // (not "number 73 in Larkin's list" earlier in the sentence), filed
-        // under the 2003 list. It only counts if the article dates no placing.
+        // under its first edition (below). It only counts if the article dates no placing.
         const undated = !yrs.length;
+        // An undated placing is filed under the first edition the album could be on
+        // (2003 for older albums, 2020 for Back to Black or Lemonade).
+        const firstEdition = L.editions.find(y => y >= albumYear) || (albumYear > 2020 ? 2023 : L.editions[L.editions.length - 1]);
         if (rk.length && undated) {
           const at = s.search(L.re);
-          found.set(2003, [...rk].sort((p, q) => Math.abs(p.at - at) - Math.abs(q.at - at))[0].rank);
+          found.set(firstEdition, [...rk].sort((p, q) => Math.abs(p.at - at) - Math.abs(q.at - at))[0].rank);
         }
-        if (!found.size) found.set(2003, null);
+        if (!found.size) found.set(firstEdition, null);
         for (const [year, rank] of found) add({ name: L.name, year, rank, size: L.size, ...(undated ? { undated: true } : {}) });
       } else if (L.decade) {
         const d = s.match(/albums of the ((?:19|20)?(\d)0s)/i);
@@ -671,7 +674,9 @@ function listsFromWikitext(text, albumYear) {
   for (const e of out) {
     const L = KNOWN_LISTS.find(L => L.re.test(e.name) && !(L.not && L.not.test(e.name.replace(L.re, "")) && !/Rolling Stone/i.test(e.name)));
     // A list with known editions (Rolling Stone 2003/2012/2020) counts only in those years.
-    if (L && L.editions && e.year && !L.editions.includes(e.year)) continue;
+    // Rolling Stone's 2023 update counts as its own edition only for albums
+    // too new for the 2020 list (SOS, Renaissance); for older ones it repeats 2020.
+    if (L && L.editions && e.year && !L.editions.includes(e.year) && !(e.year === 2023 && albumYear > 2020)) continue;
     if (L) { e.major = true; e.size = L.size; if (L.group) e.group = L.group; if (!L.decade) e.name = L.name; else e.span = e.span || 10; }
     // One decade's Pitchfork lists ("…of the 1990s" 1999/2003/2022, "…of the Decade So Far" 2014)
     // are editions of one list: averaged, not counted twice.
@@ -1252,6 +1257,8 @@ const WIKIPEDIA_FIXES = {
   "The_Beatles:_50th_Anniversary_Edition": "The_Beatles_(album)",
   "Born_This_Way_The_Tenth_Anniversary": "Born_This_Way_(album)",
   "Deutsches_Album": "Peter_Gabriel_(1982_album)",
+  "Thriller_25": "Thriller_(album)",
+  "Bad_25": "Bad_(album)",
 };
 function fixWikipedia(url) {
   const [base, title] = String(url).split("/wiki/");

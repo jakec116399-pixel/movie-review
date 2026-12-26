@@ -1036,18 +1036,18 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Michael Jackson — Thriller | 79.9 | Australia 2, Netherlands 2, France 1, Germany 2, UK 3, Canada 2, US 2 | 8.3 (8) |  | 80M | 8 | 100 / 88 / 82 |
-| 2 | Iron Maiden — The Number of the Beast | 81.4 | Canada 11, Netherlands 6, Germany 11, UK 1, US 33, France 4, Australia 8, Japan 28 | 9 (9) | 4 | 2M |  | 93 / 98 / 76 |
-| 3 | ABC — The Lexicon of Love | 80.9 | Canada 3, Netherlands 16, Germany 23, UK 1, US 24, Australia 9, Japan 17 | 8.8 (11) | 4 | 940k |  | 91 / 97 / 77 |
-| 4 | Prince — 1999 | 80.3 | Canada 23, Netherlands 15, UK 28, US 7, Australia 35, Germany 37 | 9.1 (11) | 15 | 4.3M |  | 79 / 99 / 83 |
-| 5 | Roxy Music — Avalon | 79.9 | Canada 1, Netherlands 1, Germany 4, UK 1, US 53, Australia 1 | 8.5 (10) | 4 | 1.7M |  | 97 / 90 / 80 |
+| 1 | Michael Jackson — Thriller | 86.6 | Canada 1, Netherlands 1, UK 1, US 1, Australia 1, France 1, Germany 2, Japan 1 | 9.1 (17) |  | 80M | 8 | 100 / 99 / 96 |
+| 2 | Iron Maiden — The Number of the Beast | 81.2 | Canada 11, Netherlands 6, Germany 11, UK 1, US 33, France 4, Australia 8, Japan 28 | 9 (9) | 4 | 2M |  | 93 / 97 / 76 |
+| 3 | ABC — The Lexicon of Love | 80.7 | Canada 3, Netherlands 16, Germany 23, UK 1, US 24, Australia 9, Japan 17 | 8.8 (11) | 4 | 940k |  | 91 / 96 / 77 |
+| 4 | Prince — 1999 | 80.1 | Canada 23, Netherlands 15, UK 28, US 7, Australia 35, Germany 37 | 9.1 (11) | 15 | 4.3M |  | 79 / 98 / 83 |
+| 5 | Roxy Music — Avalon | 79.7 | Canada 1, Netherlands 1, Germany 4, UK 1, US 53, Australia 1 | 8.5 (10) | 4 | 1.7M |  | 97 / 90 / 80 |
 | 6 | Elvis Costello & The Attractions — Imperial Bedroom | 74.4 | Australia 49, Netherlands 45, UK 6, US 30 | 9.2 (15) | 8 |  |  | 64 / 100 / 61 |
-| 7 | Scorpions — Blackout | 73.9 | Canada 11, Netherlands 45, Germany 10, UK 11, US 10, Japan 47 | 8.8 (4) |  | 1.2M |  | 82 / 91 / 59 |
+| 7 | Scorpions — Blackout | 73.7 | Canada 11, Netherlands 45, Germany 10, UK 11, US 10, Japan 47 | 8.8 (4) |  | 1.2M |  | 82 / 90 / 59 |
 | 8 | Dexys Midnight Runners & Kevin Rowland — Too-Rye-Ay | 73.1 | Canada 10, Netherlands 9, Germany 29, UK 2, US 14, Australia 2 | 8.3 (7) |  | 85k |  | 89 / 87 / 53 |
 | 9 | Marvin Gaye — Midnight Love | 73 | Canada 7, Netherlands 8, Germany 20, UK 10, US 7, Australia 23 | 8.3 (6) |  | 3.2M |  | 85 / 85 / 63 |
 | 10 | Men at Work — Cargo | 72.8 | Netherlands 11, Germany 7, UK 8, US 3, Australia 1, Canada 3 | 8.2 (4) |  | 3.5M |  | 95 / 80 / 60 |
-| 11 | Judas Priest — Screaming for Vengeance | 72.8 | Canada 17, Germany 23, UK 11, US 17, Australia 81, Japan 72 | 8.4 (7) |  | 2.1M |  | 76 / 90 / 62 |
-| 12 | Donald Fagen — The Nightfly | 72.5 | Netherlands 16, UK 44, US 11, Australia 19, Canada 25 | 8.3 (10) | 4 | 1.3M |  | 70 / 88 / 71 |
+| 11 | Judas Priest — Screaming for Vengeance | 72.7 | Canada 17, Germany 23, UK 11, US 17, Australia 81, Japan 72 | 8.4 (7) |  | 2.1M |  | 76 / 89 / 62 |
+| 12 | Donald Fagen — The Nightfly | 72.3 | Netherlands 16, UK 44, US 11, Australia 19, Canada 25 | 8.3 (10) | 4 | 1.3M |  | 70 / 88 / 71 |
 | 13 | Bruce Springsteen — Nebraska | 72.2 | Netherlands 3, Canada 3, France 18, Germany 3, Japan 10, UK 3, US 3, Australia 8 | 7.7 (19) | 12 | 1.3M |  | 98 / 69 / 85 |
 | 14 | Peter Gabriel — Peter Gabriel | 70.4 | Canada 2, Netherlands 14, UK 6, US 28, Australia 66, France 5 | 8.3 (8) |  | 730k |  | 82 / 85 / 51 |
 | 15 | Robert Plant — Pictures at Eleven | 70 | Germany 49, UK 2, US 5, Australia 6 | 8.4 (5) |  | 1.2M |  | 88 / 87 / 35 |
@@ -1059,8 +1059,8 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 21 | Dire Straits — Love Over Gold | 65.2 | Netherlands 1, Germany 4, UK 1, US 19, Australia 1 | 7.5 (10) |  | 2M |  | 95 / 62 / 60 |
 | 22 | Haircut One Hundred — Pelican West | 65.2 | UK 2, US 31, Australia 27 | 8.2 (9) | 4 | 300k |  | 73 / 84 / 32 |
 | 23 | Billy Joel — The Nylon Curtain | 64.9 | Australia 4, Canada 12, Netherlands 1, Japan 2, UK 27, US 7, Germany 34 | 7.6 (3) |  | 2.2M |  | 94 / 62 / 58 |
-| 24 | Descendents — Milo Goes to College | 64.8 | US 23 | 8.7 (6) |  |  |  | 47 / 91 / 43 |
-| 25 | Lou Reed — The Blue Mask | 64.3 | Netherlands 28, US 169, Germany 52, France 15 | 8.8 (9) |  |  |  | 50 / 96 / 23 |
+| 24 | Descendents — Milo Goes to College | 64.6 | US 23 | 8.7 (6) |  |  |  | 47 / 91 / 43 |
+| 25 | Lou Reed — The Blue Mask | 64.1 | Netherlands 28, US 169, Germany 52, France 15 | 8.8 (9) |  |  |  | 50 / 96 / 23 |
 
 ## 1983
 
@@ -1192,35 +1192,35 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 ## 1987
 
-1231 candidates. Of the top 80: chart peaks 85%, critic scores 100%, best-of lists 28%, certifications/sales 70%, awards 5%, English Wikipedia article 100%. Weights: critics 40%, popularity 20%, longevity 14%, iLoveMusic 26%; awards break ties within 2%.
+1231 candidates. Of the top 80: chart peaks 85%, critic scores 100%, best-of lists 28%, certifications/sales 69%, awards 5%, English Wikipedia article 100%. Weights: critics 40%, popularity 20%, longevity 14%, iLoveMusic 26%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | U2 — The Joshua Tree | 86.1 | Canada 1, Netherlands 1, France 23, Germany 1, UK 1, US 1, Australia 3 | 9.2 (12) | 25 | 15.5M | 8 | 99 / 99 / 97 |
-| 2 | Prince — Sign “☮︎” the Times | 84.7 | Netherlands 2, Germany 3, UK 4, US 6, Australia 20, Canada 25, France 4, Japan 13 | 9.9 (11) | 15 | 1.6M |  | 94 / 100 / 90 |
-| 3 | Guns N' Roses — Appetite for Destruction | 84.4 | Australia 7, Canada 2, Netherlands 3, France 25, Germany 2, UK 5, US 1 | 9 (19) | 19 | 23.2M |  | 98 / 98 / 90 |
-| 4 | Def Leppard — Hysteria | 81.7 | Australia 1, Canada 5, Netherlands 14, Germany 10, UK 1, US 1, Japan 12 | 9.1 (10) | 4 | 14M |  | 98 / 98 / 71 |
-| 5 | Bruce Springsteen — Tunnel of Love | 81.4 | Australia 5, Canada 1, Netherlands 4, France 5, Japan 3, UK 1, US 1, Germany 3 | 9.2 (10) | 4 | 4.1M |  | 99 / 99 / 65 |
-| 6 | George Michael — Faith | 80.7 | Canada 1, Netherlands 1, Germany 2, UK 1, US 1, Australia 3, France 5, Japan 11 | 8.7 (15) | 4 | 12.9M |  | 100 / 92 / 77 |
-| 7 | Whitesnake — Whitesnake | 78.9 | Canada 5, Netherlands 27, Germany 13, UK 8, US 1, Australia 23, Japan 19 | 8.9 (8) |  | 8.8M |  | 95 / 95 / 63 |
-| 8 | Michael Jackson — Bad | 76.1 | Australia 14, Netherlands 1, France 5, Germany 4, Japan 8, UK 6, US 23 | 9.1 (4) |  | 300k |  | 93 / 93 / 53 |
-| 9 | Eric B. & Rakim — Paid in Full | 76.1 | UK 85, US 8 | 9.2 (10) | 8 | 1M |  | 65 / 98 / 76 |
+| 1 | U2 — The Joshua Tree | 86 | Canada 1, Netherlands 1, France 23, Germany 1, UK 1, US 1, Australia 3 | 9.2 (12) | 25 | 15.5M | 8 | 98 / 99 / 96 |
+| 2 | Prince — Sign “☮︎” the Times | 84.6 | Netherlands 2, Germany 3, UK 4, US 6, Australia 20, Canada 25, France 4, Japan 13 | 9.9 (11) | 15 | 1.6M |  | 94 / 100 / 90 |
+| 3 | Guns N' Roses — Appetite for Destruction | 84.3 | Australia 7, Canada 2, Netherlands 3, France 25, Germany 2, UK 5, US 1 | 9 (19) | 19 | 23.2M |  | 97 / 98 / 90 |
+| 4 | Def Leppard — Hysteria | 81.6 | Australia 1, Canada 5, Netherlands 14, Germany 10, UK 1, US 1, Japan 12 | 9.1 (10) | 4 | 14M |  | 98 / 98 / 71 |
+| 5 | Bruce Springsteen — Tunnel of Love | 81.3 | Australia 5, Canada 1, Netherlands 4, France 5, Japan 3, UK 1, US 1, Germany 3 | 9.2 (10) | 4 | 4.1M |  | 99 / 99 / 64 |
+| 6 | George Michael — Faith | 80.7 | Canada 1, Netherlands 1, Germany 2, UK 1, US 1, Australia 3, France 5, Japan 11 | 8.7 (15) | 4 | 12.9M |  | 99 / 93 / 77 |
+| 7 | Whitesnake — Whitesnake | 78.8 | Canada 5, Netherlands 27, Germany 13, UK 8, US 1, Australia 23, Japan 19 | 8.9 (8) |  | 8.8M |  | 95 / 95 / 63 |
+| 8 | Eric B. & Rakim — Paid in Full | 76.1 | UK 85, US 8 | 9.2 (10) | 8 | 1M |  | 65 / 98 / 76 |
+| 9 | Michael Jackson — Bad | 75.8 | Canada 1, Netherlands 1, Germany 1, UK 1, Australia 2, France 1, Japan 1, US 1 | 8 (18) |  | 19M |  | 100 / 77 / 86 |
 | 10 | R.E.M. — Document | 75.6 | Australia 47, Canada 13, UK 28, US 10 | 8.9 (10) | 4 | 1.2M |  | 71 / 95 / 72 |
-| 11 | Midnight Oil — Diesel and Dust | 75 | Canada 1, Germany 13, Netherlands 14, UK 19, US 21, Australia 1 | 8.6 (8) |  | 2.4M |  | 89 / 90 / 60 |
-| 12 | Sting — …Nothing Like the Sun | 74.6 | Australia 3, Canada 3, Netherlands 3, France 3, Germany 4, Japan 1, UK 1, US 9 | 8.3 (9) |  | 3M |  | 98 / 84 / 61 |
-| 13 | The Cure — Kiss Me Kiss Me Kiss Me | 73.4 | Canada 30, Netherlands 3, Germany 4, UK 6, US 35, Australia 9 | 8.3 (10) |  | 1.2M |  | 85 / 85 / 68 |
-| 14 | Suzanne Vega — Solitude Standing | 72.8 | Canada 5, Netherlands 14, Germany 6, UK 2, US 11, Australia 7, France 18 | 8.3 (8) |  | 1.7M |  | 92 / 83 / 59 |
-| 15 | Depeche Mode — Music for the Masses | 72 | Canada 26, Netherlands 52, Germany 2, UK 10, US 35, Australia 60, France 7 | 8.2 (10) | 4 | 1.3M |  | 86 / 81 / 66 |
-| 16 | Pet Shop Boys — Actually | 71.7 | Canada 16, Netherlands 5, Germany 2, UK 2, US 25, Australia 16, France 19 | 7.9 (10) | 8 | 1.8M |  | 91 / 74 / 77 |
-| 17 | INXS — Kick | 71.6 | France 3, Netherlands 4, UK 9, US 3, Germany 11, Australia 2, Canada 1 | 8 (10) |  | 8.5M |  | 95 / 76 / 65 |
-| 18 | Whitney Houston — Whitney | 68.1 | Canada 1, Netherlands 1, Germany 1, UK 1, US 1, Australia 1, France 6, Japan 1 | 7.6 (3) |  | 13.6M | 5 | 100 / 65 / 65 |
+| 11 | Midnight Oil — Diesel and Dust | 75.2 | Canada 1, Germany 13, Netherlands 14, UK 19, US 21, Australia 1 | 8.6 (8) |  | 2.4M |  | 89 / 90 / 60 |
+| 12 | Sting — …Nothing Like the Sun | 74.7 | Australia 3, Canada 3, Netherlands 3, France 3, Germany 4, Japan 1, UK 1, US 9 | 8.3 (9) |  | 3M |  | 98 / 84 / 61 |
+| 13 | The Cure — Kiss Me Kiss Me Kiss Me | 73.5 | Canada 30, Netherlands 3, Germany 4, UK 6, US 35, Australia 9 | 8.3 (10) |  | 1.2M |  | 85 / 85 / 67 |
+| 14 | Suzanne Vega — Solitude Standing | 73 | Canada 5, Netherlands 14, Germany 6, UK 2, US 11, Australia 7, France 18 | 8.3 (8) |  | 1.7M |  | 92 / 83 / 59 |
+| 15 | Depeche Mode — Music for the Masses | 72.2 | Canada 26, Netherlands 52, Germany 2, UK 10, US 35, Australia 60, France 7 | 8.2 (10) | 4 | 1.3M |  | 86 / 82 / 66 |
+| 16 | Pet Shop Boys — Actually | 71.7 | Canada 16, Netherlands 5, Germany 2, UK 2, US 25, Australia 16, France 19 | 7.9 (10) | 8 | 1.8M |  | 91 / 74 / 76 |
+| 17 | INXS — Kick | 71.5 | France 3, Netherlands 4, UK 9, US 3, Germany 11, Australia 2, Canada 1 | 8 (10) |  | 8.5M |  | 94 / 76 / 65 |
+| 18 | Whitney Houston — Whitney | 68 | Canada 1, Netherlands 1, Germany 1, UK 1, US 1, Australia 1, France 6, Japan 1 | 7.6 (3) |  | 13.6M | 5 | 100 / 65 / 65 |
 | 19 | Helloween — Keeper of the Seven Keys, Part I | 68.6 | Germany 15, US 104, Japan 58 | 9 (7) |  | 100k |  | 54 / 97 / 44 |
 | 20 | George Harrison — Cloud Nine | 68.5 | Australia 4, Canada 5, Netherlands 30, Japan 27, UK 10, US 4, Germany 15 | 7.9 (10) |  | 1.2M |  | 92 / 73 / 56 |
-| 21 | Dolly Parton, Linda Ronstadt & Emmylou Harris — Trio | 68.4 | Canada 4, Netherlands 22, UK 60, US 6, Australia 4 | 8.3 (3) | 7 | 1M |  | 83 / 78 / 53 |
-| 22 | Deep Purple — The House of Blue Light | 68 | Canada 51, Netherlands 11, Germany 1, UK 10, US 34, Australia 39, Japan 9 | 8.3 (3) |  | 610k |  | 90 / 80 / 37 |
-| 23 | John Cougar Mellencamp — The Lonesome Jubilee | 67.8 | Australia 2, Canada 1, Germany 41, Netherlands 24, UK 31, US 6 | 8.2 (3) |  | 3.6M |  | 90 / 78 / 41 |
-| 24 | Anthrax — Among the Living | 67.6 | Netherlands 46, Germany 46, UK 18, US 62 | 8.4 (9) | 4 | 560k |  | 57 / 88 / 58 |
-| 25 | Black — Wonderful Life | 67.5 | Australia 34, Canada 74, Netherlands 11, Germany 9, UK 3, France 4 | 8.3 (3) |  | 490k |  | 80 / 80 / 48 |
+| 21 | Dolly Parton, Linda Ronstadt & Emmylou Harris — Trio | 68.5 | Canada 4, Netherlands 22, UK 60, US 6, Australia 4 | 8.3 (3) | 7 | 1M |  | 83 / 79 / 53 |
+| 22 | Deep Purple — The House of Blue Light | 68.1 | Canada 51, Netherlands 11, Germany 1, UK 10, US 34, Australia 39, Japan 9 | 8.3 (3) |  | 610k |  | 90 / 80 / 37 |
+| 23 | John Cougar Mellencamp — The Lonesome Jubilee | 67.9 | Australia 2, Canada 1, Germany 41, Netherlands 24, UK 31, US 6 | 8.2 (3) |  | 3.6M |  | 90 / 78 / 41 |
+| 24 | Anthrax — Among the Living | 67.7 | Netherlands 46, Germany 46, UK 18, US 62 | 8.4 (9) | 4 | 560k |  | 57 / 88 / 57 |
+| 25 | Black — Wonderful Life | 67.6 | Australia 34, Canada 74, Netherlands 11, Germany 9, UK 3, France 4 | 8.3 (3) |  | 490k |  | 80 / 80 / 48 |
 
 ## 1988
 
@@ -1806,7 +1806,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 |---|---|---|---|---|---|---|---|---|
 | 1 | My Chemical Romance — The Black Parade | 81.4 | Australia 3, Canada 2, Netherlands 33, France 69, Germany 7, UK 1, US 1, Japan 10 | 8.8 (11) | 4 | 6.1M |  | 97 / 99 / 73 |
 | 2 | Bob Dylan — Modern Times | 79.4 | Australia 1, Canada 1, Netherlands 2, France 17, Germany 2, UK 3, US 1 | 9 (11) | 4 | 1.6M |  | 97 / 100 / 51 |
-| 3 | Amy Winehouse — Back to Black | 76.4 | Australia 4, Canada 4, Netherlands 1, France 1, Germany 1, UK 1, US 2, Japan 23 | 8.2 (11) | 18 | 10.3M | 3 | 98 / 84 / 78 |
+| 3 | Amy Winehouse — Back to Black | 76.9 | Australia 4, Canada 4, Netherlands 1, France 1, Germany 1, UK 1, US 2, Japan 23 | 8.2 (11) | 18 | 10.3M | 3 | 98 / 84 / 83 |
 | 4 | Gnarls Barkley — St. Elsewhere | 77.2 | Australia 6, Canada 8, Netherlands 7, France 4, Germany 6, UK 1, US 4, Japan 37 | 8.3 (11) |  | 3M |  | 94 / 91 / 69 |
 | 5 | Johnny Cash — American V: A Hundred Highways | 76.7 | Australia 25, Canada 4, Netherlands 17, France 96, Germany 7, UK 9, US 1 | 8.6 (11) |  | 808k |  | 93 / 95 / 51 |
 | 6 | TV on the Radio — Return to Cookie Mountain | 70.4 | Australia 50, France 60, Germany 61, UK 90, US 41 | 8.8 (11) |  |  |  | 52 / 99 / 56 |
@@ -2124,7 +2124,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Beyoncé — Lemonade | 81.7 | Australia 1, Canada 1, Netherlands 1, France 7, Germany 3, UK 1, US 1, Japan 17 | 9.3 (12) | 4 | 5.2M |  | 99 / 100 / 71 |
+| 1 | Beyoncé — Lemonade | 82 | Australia 1, Canada 1, Netherlands 1, France 7, Germany 3, UK 1, US 1, Japan 17 | 9.3 (12) | 4 | 5.2M |  | 99 / 100 / 74 |
 | 2 | David Bowie — ★ | 80.1 | Canada 1, Germany 1, UK 1, Australia 1, Netherlands 1, France 1, Japan 5, US 1 | 8.5 (12) | 4 | 1.6M |  | 100 / 96 / 67 |
 | 3 | Radiohead — A Moon Shaped Pool | 79.7 | Australia 2, Canada 2, Netherlands 2, France 5, Germany 3, Japan 6, UK 1, US 3 | 8.6 (12) |  | 990k |  | 95 / 98 / 66 |
 | 4 | Frank Ocean — Blonde | 78.5 | Australia 1, Canada 2, Netherlands 2, UK 1, US 1 | 8.4 (12) | 4 | 1.8M |  | 93 / 93 / 75 |
