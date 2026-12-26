@@ -1098,6 +1098,23 @@ function withListRanks(a) {
   return [...kept, ...[...groups.values()].map(g => g.ranks.length ? g : { label: g.label, kind: "list" })];
 }
 
+// Lists typed in by hand (sources/lists/*.json: { name, year, size, albums:
+// [{ rank, id }] }), added to each album's best-of lists like any other.
+function addFixedLists(byYear) {
+  const dir = path.join(root, "sources", "lists");
+  if (!fs.existsSync(dir)) return;
+  const byId = new Map([...byYear.values()].flat().map(a => [a.id, a]));
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith(".json"))) {
+    const L = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    for (const { rank, id } of L.albums) {
+      const a = byId.get(id);
+      if (!a) continue;
+      a.listEntries = (a.listEntries || []).filter(e => e.name !== L.name);
+      a.listEntries.push({ name: L.name, year: L.year, rank, size: L.size, major: true });
+    }
+  }
+}
+
 // Top n of a ranked list, with at most a few albums per artist.
 function pick(list, n) {
   const cap = artistCapFor(n), perArtist = new Map(), out = [];
@@ -1242,6 +1259,7 @@ async function main() {
   } else {
     ({ byYear, summary } = await collect(started));
   }
+  addFixedLists(byYear);
   const years = [...byYear.keys()].sort((a, b) => a - b);
 
   const timeline = { generatedAt: new Date().toISOString(), dump: dumpName, method: "fusion", topN: TOP_N, genres: [], years: {}, pool: {}, albums: {} };

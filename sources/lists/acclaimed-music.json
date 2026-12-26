@@ -1,0 +1,1114 @@
+{
+ "name": "Acclaimed Music Top 3000 Albums",
+ "source": "acclaimedmusic.net, all-time albums list (Henrik Franzon), typed in from screenshots",
+ "year": 2026,
+ "size": 3000,
+ "albums": [
+  {
+   "rank": 1,
+   "id": "fdd96703-7b21-365e-bdea-38029fbeb84e",
+   "title": "Pet Sounds",
+   "artist": "The Beach Boys",
+   "year": 1966
+  },
+  {
+   "rank": 2,
+   "id": "1b022e01-4da6-387b-8658-8678046e4cef",
+   "title": "Nevermind",
+   "artist": "Nirvana",
+   "year": 1991
+  },
+  {
+   "rank": 3,
+   "id": "72d15666-99a7-321e-b1f3-a3f8c09dff9f",
+   "title": "Revolver",
+   "artist": "The Beatles",
+   "year": 1966
+  },
+  {
+   "rank": 4,
+   "id": "5cbd9d7b-597a-3c5e-bfd1-c2b364215560",
+   "title": "The Velvet Underground & Nico",
+   "artist": "The Velvet Underground & Nico",
+   "year": 1967
+  },
+  {
+   "rank": 5,
+   "id": "c1fa4d2c-ec62-37d5-b01d-6df7f8fd2c90",
+   "title": "What’s Going On",
+   "artist": "Marvin Gaye",
+   "year": 1971
+  },
+  {
+   "rank": 6,
+   "id": "9f7a4c28-8fa2-3113-929c-c47a9f7982c3",
+   "title": "Sgt. Pepper’s Lonely Hearts Club Band",
+   "artist": "The Beatles",
+   "year": 1967
+  },
+  {
+   "rank": 7,
+   "id": "8d73e45e-7ca1-3cb4-ae28-6da76196c17c",
+   "title": "London Calling",
+   "artist": "The Clash",
+   "year": 1979
+  },
+  {
+   "rank": 8,
+   "id": "b1392450-e666-3926-a536-22c65f834433",
+   "title": "OK Computer",
+   "artist": "Radiohead",
+   "year": 1997
+  },
+  {
+   "rank": 9,
+   "id": "329fb554-2a81-3d8a-8e22-ec2c66810019",
+   "title": "Blonde on Blonde",
+   "artist": "Bob Dylan",
+   "year": 1966
+  },
+  {
+   "rank": 10,
+   "id": "4838a3c9-fd2b-30a5-83eb-e32545b5d7fc",
+   "title": "Exile on Main St.",
+   "artist": "The Rolling Stones",
+   "year": 1972
+  },
+  {
+   "rank": 11,
+   "id": "fb48b1dc-412f-36aa-8820-1023c08c46c6",
+   "title": "Highway 61 Revisited",
+   "artist": "Bob Dylan",
+   "year": 1965
+  },
+  {
+   "rank": 12,
+   "id": "e959a4b3-6306-3c45-9df6-e7241dae9ea3",
+   "title": "Never Mind the Bollocks Here’s the Sex Pistols",
+   "artist": "Sex Pistols",
+   "year": 1977
+  },
+  {
+   "rank": 13,
+   "id": "055be730-dcad-31bf-b550-45ba9c202aa3",
+   "title": "The Beatles",
+   "artist": "The Beatles",
+   "year": 1968
+  },
+  {
+   "rank": 14,
+   "id": "da40e720-2097-3730-8a7f-0c2ddbff4a96",
+   "title": "Are You Experienced",
+   "artist": "The Jimi Hendrix Experience",
+   "year": 1967
+  },
+  {
+   "rank": 15,
+   "id": "7d568f14-d86e-3584-97d0-c1824599de04",
+   "title": "Astral Weeks",
+   "artist": "Van Morrison",
+   "year": 1968
+  },
+  {
+   "rank": 16,
+   "id": "39b22944-7503-3937-8bba-09b17281cc6a",
+   "title": "Born to Run",
+   "artist": "Bruce Springsteen",
+   "year": 1975
+  },
+  {
+   "rank": 17,
+   "id": "d9103c72-3807-4378-9ce7-b6f3e8fdd547",
+   "title": "To Pimp a Butterfly",
+   "artist": "Kendrick Lamar",
+   "year": 2015
+  },
+  {
+   "rank": 18,
+   "id": "01921d99-9d15-3fce-8734-46e58327cfb7",
+   "title": "It Takes a Nation of Millions to Hold Us Back",
+   "artist": "Public Enemy",
+   "year": 1988
+  },
+  {
+   "rank": 19,
+   "id": "6c9ae3dd-32ad-472c-96be-69d0a3536261",
+   "title": "The Rise and Fall of Ziggy Stardust and the Spiders From Mars",
+   "artist": "David Bowie",
+   "year": 1972
+  },
+  {
+   "rank": 20,
+   "id": "9162580e-5df4-32de-80cc-f45a8d8a9b1d",
+   "title": "Abbey Road",
+   "artist": "The Beatles",
+   "year": 1969
+  },
+  {
+   "rank": 21,
+   "id": "f5093c06-23e3-404f-aeaa-40f72885ee3a",
+   "title": "The Dark Side of the Moon",
+   "artist": "Pink Floyd",
+   "year": 1973
+  },
+  {
+   "rank": 22,
+   "id": "9c1b8072-eb1d-33d2-af8c-984d46e40902",
+   "title": "Blood on the Tracks",
+   "artist": "Bob Dylan",
+   "year": 1975
+  },
+  {
+   "rank": 23,
+   "id": "f32fab67-77dd-3937-addc-9062e28e4c37",
+   "title": "Thriller",
+   "artist": "Michael Jackson",
+   "year": 1982
+  },
+  {
+   "rank": 24,
+   "id": "05affa96-5959-32da-8d75-1c9eb985ca59",
+   "title": "Funeral",
+   "artist": "Arcade Fire",
+   "year": 2004
+  },
+  {
+   "rank": 25,
+   "id": "ff8f533c-3cb3-3877-9209-11f433edaad2",
+   "title": "Horses",
+   "artist": "Patti Smith",
+   "year": 1975
+  },
+  {
+   "rank": 26,
+   "id": "5d6e21e1-deb5-428e-bb42-c2a567f3619b",
+   "title": "My Beautiful Dark Twisted Fantasy",
+   "artist": "Kanye West",
+   "year": 2010
+  },
+  {
+   "rank": 27,
+   "id": "d8dde278-482c-3cc8-a530-fea70476f3a5",
+   "title": "The Queen Is Dead",
+   "artist": "The Smiths",
+   "year": 1986
+  },
+  {
+   "rank": 28,
+   "id": "2b9f99d8-becf-3fc3-86a6-2bdd4cef93fe",
+   "title": "Marquee Moon",
+   "artist": "Television",
+   "year": 1977
+  },
+  {
+   "rank": 29,
+   "id": "8e8a594f-2175-38c7-a871-abb68ec363e7",
+   "title": "Kind of Blue",
+   "artist": "Miles Davis",
+   "year": 1959
+  },
+  {
+   "rank": 30,
+   "id": "90718403-7634-3786-84bf-2053a7bd4f4c",
+   "title": "Sign “☮︎” the Times",
+   "artist": "Prince",
+   "year": 1987
+  },
+  {
+   "rank": 31,
+   "id": "47ba2d59-5544-34a4-b108-dc08c0956298",
+   "title": "Electric Ladyland",
+   "artist": "The Jimi Hendrix Experience",
+   "year": 1968
+  },
+  {
+   "rank": 32,
+   "id": "dca03435-8adb-30a5-ba82-5a162267ff38",
+   "title": "Rubber Soul",
+   "artist": "The Beatles",
+   "year": 1965
+  },
+  {
+   "rank": 33,
+   "id": "2e61da88-39e9-3473-81d2-c964cb394952",
+   "title": "[Led Zeppelin IV]",
+   "artist": "Led Zeppelin",
+   "year": 1971
+  },
+  {
+   "rank": 34,
+   "id": "efea26d1-a016-30f6-b8e2-bc8c02336b0a",
+   "title": "Is This It",
+   "artist": "The Strokes",
+   "year": 2001
+  },
+  {
+   "rank": 35,
+   "id": "e75c0549-ad55-39e3-8025-c72c5d4a3c5d",
+   "title": "Kid A",
+   "artist": "Radiohead",
+   "year": 2000
+  },
+  {
+   "rank": 36,
+   "id": "8ebffd15-06c3-3b88-a761-ec18c5513287",
+   "title": "The Doors",
+   "artist": "The Doors",
+   "year": 1967
+  },
+  {
+   "rank": 37,
+   "id": "f6b1b900-6108-32f0-abbd-2855af9151eb",
+   "title": "Remain in Light",
+   "artist": "Talking Heads",
+   "year": 1980
+  },
+  {
+   "rank": 38,
+   "id": "9584e28b-66a7-3846-8d52-b3008a283539",
+   "title": "Who’s Next",
+   "artist": "The Who",
+   "year": 1971
+  },
+  {
+   "rank": 39,
+   "id": "6e672bbd-7c7f-32f8-8335-c603be99d13b",
+   "title": "Beggars Banquet",
+   "artist": "The Rolling Stones",
+   "year": 1968
+  },
+  {
+   "rank": 40,
+   "id": "6f3e9fa6-be7a-3de8-a2b2-2072ece8a54d",
+   "title": "The Joshua Tree",
+   "artist": "U2",
+   "year": 1987
+  },
+  {
+   "rank": 41,
+   "id": "7de1e321-4a53-3feb-b83e-f1dab88bf952",
+   "title": "Ramones",
+   "artist": "Ramones",
+   "year": 1976
+  },
+  {
+   "rank": 42,
+   "id": "784c0edd-0f37-33a2-9ca5-dff87b4f999c",
+   "title": "Let It Bleed",
+   "artist": "The Rolling Stones",
+   "year": 1969
+  },
+  {
+   "rank": 43,
+   "id": "8b6f133a-2fdf-3cc2-b84d-1c889adc0939",
+   "title": "Blue Lines",
+   "artist": "Massive Attack",
+   "year": 1991
+  },
+  {
+   "rank": 45,
+   "id": "ea88b09b-fd34-33cf-a3e5-25a3a2fb4c6f",
+   "title": "Songs in the Key of Life",
+   "artist": "Stevie Wonder",
+   "year": 1976
+  },
+  {
+   "rank": 46,
+   "id": "c86c6af9-d10e-3079-b34b-30b682a797eb",
+   "title": "Automatic for the People",
+   "artist": "R.E.M.",
+   "year": 1992
+  },
+  {
+   "rank": 48,
+   "id": "e626b377-74c5-3b97-8f16-8cef5e1c04ea",
+   "title": "Innervisions",
+   "artist": "Stevie Wonder",
+   "year": 1973
+  },
+  {
+   "rank": 49,
+   "id": "42d725fb-a8b7-388c-8866-3b02789af326",
+   "title": "Blue",
+   "artist": "Joni Mitchell",
+   "year": 1971
+  },
+  {
+   "rank": 50,
+   "id": "df0bfd42-78a9-40c3-a45f-a12e10d446f8",
+   "title": "Odelay",
+   "artist": "Beck",
+   "year": 1996
+  },
+  {
+   "rank": 51,
+   "id": "1aa41b19-5a72-341b-bd91-4cf61d1dab6b",
+   "title": "Doolittle",
+   "artist": "Pixies",
+   "year": 1989
+  },
+  {
+   "rank": 52,
+   "id": "77cf47ba-58cd-3f3d-a5f9-79bf89860421",
+   "title": "A Love Supreme",
+   "artist": "John Coltrane",
+   "year": 1965
+  },
+  {
+   "rank": 53,
+   "id": "4a4213d0-f224-3d51-bcca-476f61162681",
+   "title": "Sticky Fingers",
+   "artist": "The Rolling Stones",
+   "year": 1971
+  },
+  {
+   "rank": 54,
+   "id": "cb76227e-3ac0-3002-9a10-615a5b73cc59",
+   "title": "Loveless",
+   "artist": "my bloody valentine",
+   "year": 1991
+  },
+  {
+   "rank": 55,
+   "id": "852f9715-24b3-37d5-b8a5-456f5e19b41e",
+   "title": "Closer",
+   "artist": "Joy Division",
+   "year": 1980
+  },
+  {
+   "rank": 56,
+   "id": "c7035bc6-6101-326f-992c-401d451c1716",
+   "title": "Forever Changes",
+   "artist": "Love",
+   "year": 1967
+  },
+  {
+   "rank": 57,
+   "id": "ea337405-285f-3846-9049-5e3addf149fc",
+   "title": "The Band",
+   "artist": "The Band",
+   "year": 1969
+  },
+  {
+   "rank": 58,
+   "id": "ea29c347-696f-3165-986d-7bad1394b178",
+   "title": "Grace",
+   "artist": "Jeff Buckley",
+   "year": 1994
+  },
+  {
+   "rank": 59,
+   "id": "416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6",
+   "title": "Rumours",
+   "artist": "Fleetwood Mac",
+   "year": 1977
+  },
+  {
+   "rank": 60,
+   "id": "b6a3952b-9977-351c-a80a-73e023143858",
+   "title": "After the Gold Rush",
+   "artist": "Neil Young",
+   "year": 1970
+  },
+  {
+   "rank": 61,
+   "id": "d8b8448a-2634-3e92-ac86-cf55e018f825",
+   "title": "There’s a Riot Goin’ On",
+   "artist": "Sly & the Family Stone",
+   "year": 1971
+  },
+  {
+   "rank": 62,
+   "id": "48140466-cff6-3222-bd55-63c27e43190d",
+   "title": "Dummy",
+   "artist": "Portishead",
+   "year": 1994
+  },
+  {
+   "rank": 63,
+   "id": "a0b94d0a-210b-4b15-bd1d-93be2196c14a",
+   "title": "Appetite for Destruction",
+   "artist": "Guns N' Roses",
+   "year": 1987
+  },
+  {
+   "rank": 64,
+   "id": "24769a99-8189-3d8c-947e-dbc8574dad5c",
+   "title": "Daydream Nation",
+   "artist": "Sonic Youth",
+   "year": 1988
+  },
+  {
+   "rank": 65,
+   "id": "95f2ba4b-2dd9-38d1-8158-a416a391489c",
+   "title": "Yankee Hotel Foxtrot",
+   "artist": "Wilco",
+   "year": 2002
+  },
+  {
+   "rank": 66,
+   "id": "f8f4167d-897c-4b25-a171-638374d1dfa4",
+   "title": "channel ORANGE",
+   "artist": "Frank Ocean",
+   "year": 2012
+  },
+  {
+   "rank": 67,
+   "id": "88b86fe0-26f5-3949-817a-8082145e704d",
+   "title": "The Stone Roses",
+   "artist": "The Stone Roses",
+   "year": 1989
+  },
+  {
+   "rank": 68,
+   "id": "ca91cb5a-7ecc-3c46-84a0-0d4951889374",
+   "title": "The Clash",
+   "artist": "The Clash",
+   "year": 1977
+  },
+  {
+   "rank": 69,
+   "id": "6e4f39e6-3403-39d7-81c6-8e61a990d509",
+   "title": "Tapestry",
+   "artist": "Carole King",
+   "year": 1971
+  },
+  {
+   "rank": 70,
+   "id": "de790d3d-a35c-364c-a8fb-adfb73084a45",
+   "title": "Murmur",
+   "artist": "R.E.M.",
+   "year": 1983
+  },
+  {
+   "rank": 71,
+   "id": "19847822-1430-3380-9cf1-bc45545b34ac",
+   "title": "Graceland",
+   "artist": "Paul Simon",
+   "year": 1986
+  },
+  {
+   "rank": 72,
+   "id": "1fd18f5b-9a92-41fd-a590-da6b5cc60d85",
+   "title": "★",
+   "artist": "David Bowie",
+   "year": 2016
+  },
+  {
+   "rank": 73,
+   "id": "5243f39c-c344-3989-a0f6-2a2f75a9d827",
+   "title": "3 Feet High and Rising",
+   "artist": "De La Soul",
+   "year": 1989
+  },
+  {
+   "rank": 74,
+   "id": "2c8fd4f3-1523-3604-97dd-18ba222e2f3b",
+   "title": "Otis Blue / Otis Redding Sings Soul",
+   "artist": "Otis Redding",
+   "year": 1965
+  },
+  {
+   "rank": 75,
+   "id": "743b0b2e-a23a-3182-950e-232f8cb0dfb7",
+   "title": "Hunky Dory",
+   "artist": "David Bowie",
+   "year": 1971
+  },
+  {
+   "rank": 76,
+   "id": "e6a580bd-5d29-3acd-a959-0bfab002ee6f",
+   "title": "Trout Mask Replica",
+   "artist": "Captain Beefheart & His Magic Band",
+   "year": 1969
+  },
+  {
+   "rank": 77,
+   "id": "8be83468-4917-390d-82b6-d890f058cd22",
+   "title": "John Lennon/Plastic Ono Band",
+   "artist": "John Lennon / Plastic Ono Band",
+   "year": 1970
+  },
+  {
+   "rank": 78,
+   "id": "42352def-1aab-3000-b548-895ebd869cb6",
+   "title": "Unknown Pleasures",
+   "artist": "Joy Division",
+   "year": 1979
+  },
+  {
+   "rank": 79,
+   "id": "4b2186f5-ff00-3227-ae11-783ba93e1089",
+   "title": "Endtroducing.....",
+   "artist": "DJ Shadow",
+   "year": 1996
+  },
+  {
+   "rank": 80,
+   "id": "a9e30282-5b37-3f92-b897-b9659a1a312b",
+   "title": "Bitches Brew",
+   "artist": "Miles Davis",
+   "year": 1970
+  },
+  {
+   "rank": 81,
+   "id": "d85b9684-4277-3565-b89b-115c8b4b7fd3",
+   "title": "Elephant",
+   "artist": "The White Stripes",
+   "year": 2003
+  },
+  {
+   "rank": 82,
+   "id": "744c7a1b-ac79-35c4-bd92-7e2c6a24c8d8",
+   "title": "Achtung Baby",
+   "artist": "U2",
+   "year": 1991
+  },
+  {
+   "rank": 83,
+   "id": "cc7e6348-cc55-31fa-aeb2-748a46a81cb3",
+   "title": "(What’s the Story) Morning Glory?",
+   "artist": "Oasis",
+   "year": 1995
+  },
+  {
+   "rank": 84,
+   "id": "b8048f24-c026-3398-b23a-b5e50716cbc7",
+   "title": "The Bends",
+   "artist": "Radiohead",
+   "year": 1994
+  },
+  {
+   "rank": 85,
+   "id": "6cadda7c-fbd0-3b19-9546-56915e3305d8",
+   "title": "Bringing It All Back Home",
+   "artist": "Bob Dylan",
+   "year": 1965
+  },
+  {
+   "rank": 86,
+   "id": "7534461f-d5ed-3ab0-b5a8-48d7f9b49c70",
+   "title": "Psychocandy",
+   "artist": "The Jesus and Mary Chain",
+   "year": 1985
+  },
+  {
+   "rank": 87,
+   "id": "7d8f07a7-4c64-3afb-8daf-8f1d4df89a78",
+   "title": "I Never Loved a Man the Way I Love You",
+   "artist": "Aretha Franklin",
+   "year": 1967
+  },
+  {
+   "rank": 88,
+   "id": "33b4653d-006e-3cc1-8afb-386b15a6cd6e",
+   "title": "Led Zeppelin II",
+   "artist": "Led Zeppelin",
+   "year": 1969
+  },
+  {
+   "rank": 89,
+   "id": "ba53dcbd-9328-3cf7-bc72-179b4512867e",
+   "title": "Layla and Other Assorted Love Songs",
+   "artist": "Derek and the Dominos",
+   "year": 1970
+  },
+  {
+   "rank": 90,
+   "id": "b534aa01-d621-31ba-9278-38a500e3cdca",
+   "title": "Paul’s Boutique",
+   "artist": "Beastie Boys",
+   "year": 1989
+  },
+  {
+   "rank": 91,
+   "id": "6e335887-60ba-38f0-95af-fae7774336bf",
+   "title": "In Rainbows",
+   "artist": "Radiohead",
+   "year": 2007
+  },
+  {
+   "rank": 92,
+   "id": "5e8117f4-a87f-3732-be5f-313c7e5b308d",
+   "title": "This Year’s Model",
+   "artist": "Elvis Costello",
+   "year": 1978
+  },
+  {
+   "rank": 93,
+   "id": "466fddac-8006-3e71-bbe7-7aa0f587aa88",
+   "title": "Music From Big Pink",
+   "artist": "The Band",
+   "year": 1968
+  },
+  {
+   "rank": 94,
+   "id": "869f9eac-2a40-3a41-80a3-6bf2297a7cbc",
+   "title": "Slanted and Enchanted",
+   "artist": "Pavement",
+   "year": 1992
+  },
+  {
+   "rank": 95,
+   "id": "1fb75447-c513-38c4-ad8f-1bfc441aa74c",
+   "title": "Illinois",
+   "artist": "Sufjan Stevens",
+   "year": 2005
+  },
+  {
+   "rank": 96,
+   "id": "610fb60f-900a-3c42-ac7d-f6b6aa8035f9",
+   "title": "Enter the Wu‐Tang (36 Chambers)",
+   "artist": "Wu‐Tang Clan",
+   "year": 1993
+  },
+  {
+   "rank": 97,
+   "id": "fed1608d-80b7-38d2-aeb8-c6357f0d4c23",
+   "title": "Straight Outta Compton",
+   "artist": "N.W.A",
+   "year": 1988
+  },
+  {
+   "rank": 98,
+   "id": "aac8700b-8f62-30fc-ac2a-23b6cb37e3c3",
+   "title": "Dusty in Memphis",
+   "artist": "Dusty Springfield",
+   "year": 1969
+  },
+  {
+   "rank": 99,
+   "id": "6c8345df-f822-33af-b64a-eff2e46941b9",
+   "title": "Transformer",
+   "artist": "Lou Reed",
+   "year": 1972
+  },
+  {
+   "rank": 100,
+   "id": "2a0981fb-9593-3019-864b-ce934d97a16e",
+   "title": "In Utero",
+   "artist": "Nirvana",
+   "year": 1993
+  },
+  {
+   "rank": 101,
+   "id": "16506432-d133-3b2f-a504-dc88966dad2a",
+   "title": "Moondance",
+   "artist": "Van Morrison",
+   "year": 1970
+  },
+  {
+   "rank": 102,
+   "id": "b25419cf-71bf-3a54-8cd4-2161c61056a0",
+   "title": "Harvest",
+   "artist": "Neil Young",
+   "year": 1972
+  },
+  {
+   "rank": 103,
+   "id": "ee749c63-5699-38e0-b565-7e84414648d9",
+   "title": "Off the Wall",
+   "artist": "Michael Jackson",
+   "year": 1979
+  },
+  {
+   "rank": 104,
+   "id": "edd57263-df77-3f1a-8803-8beb5d5b1a64",
+   "title": "Fun House",
+   "artist": "The Stooges",
+   "year": 1970
+  },
+  {
+   "rank": 105,
+   "id": "fb25a883-2270-3ec4-8c62-85c7ed857e6f",
+   "title": "Rain Dogs",
+   "artist": "Tom Waits",
+   "year": 1985
+  },
+  {
+   "rank": 106,
+   "id": "f242f304-0f1f-33a5-81a2-7a965b30e3b5",
+   "title": "Imagine",
+   "artist": "John Lennon",
+   "year": 1971
+  },
+  {
+   "rank": 107,
+   "id": "48a1839c-f4e0-3223-831f-fc36ca6ff7cf",
+   "title": "Screamadelica",
+   "artist": "Primal Scream",
+   "year": 1991
+  },
+  {
+   "rank": 108,
+   "id": "836f349a-0434-3e8b-a0bc-261f77a9f99c",
+   "title": "Hotel California",
+   "artist": "Eagles",
+   "year": 1976
+  },
+  {
+   "rank": 109,
+   "id": "00d2cd53-21c9-3738-b683-56847b7b0040",
+   "title": "Stankonia",
+   "artist": "OutKast",
+   "year": 2000
+  },
+  {
+   "rank": 110,
+   "id": "1a021034-95d1-3a2d-bdca-73b25e455e49",
+   "title": "The Soft Bulletin",
+   "artist": "The Flaming Lips",
+   "year": 1999
+  },
+  {
+   "rank": 111,
+   "id": "451dca98-c118-32e1-9244-c47ca9c3c0f9",
+   "title": "Definitely Maybe",
+   "artist": "Oasis",
+   "year": 1994
+  },
+  {
+   "rank": 112,
+   "id": "0c1a4d70-5926-3ae8-aa25-466fe65639fe",
+   "title": "Parallel Lines",
+   "artist": "Blondie",
+   "year": 1978
+  },
+  {
+   "rank": 113,
+   "id": "8691d12c-abd8-385c-b1eb-d841190124f7",
+   "title": "The Miseducation of Lauryn Hill",
+   "artist": "Lauryn Hill",
+   "year": 1998
+  },
+  {
+   "rank": 114,
+   "id": "0da340a0-6ad7-4fc2-a272-6f94393a7831",
+   "title": "Blonde",
+   "artist": "Frank Ocean",
+   "year": 2016
+  },
+  {
+   "rank": 115,
+   "id": "21666540-83c8-4c54-9be1-0363a0848f33",
+   "title": "Carrie & Lowell",
+   "artist": "Sufjan Stevens",
+   "year": 2015
+  },
+  {
+   "rank": 116,
+   "id": "d3bc1a64-7561-3787-b680-0003aa50f8f1",
+   "title": "Back in Black",
+   "artist": "AC/DC",
+   "year": 1980
+  },
+  {
+   "rank": 117,
+   "id": "33101a28-ae05-3a69-873c-684e336fe2df",
+   "title": "Trans Europa Express",
+   "artist": "Kraftwerk",
+   "year": 1977
+  },
+  {
+   "rank": 118,
+   "id": "b613123b-a234-3f48-9c45-e05bf4e6b9e7",
+   "title": "Darkness on the Edge of Town",
+   "artist": "Bruce Springsteen",
+   "year": 1978
+  },
+  {
+   "rank": 119,
+   "id": "5cbcdd9f-4b7d-3b3c-b9f2-6b0e75971157",
+   "title": "Sound of Silver",
+   "artist": "LCD Soundsystem",
+   "year": 2007
+  },
+  {
+   "rank": 120,
+   "id": "bf306022-c851-449d-a619-7864caddf5c7",
+   "title": "The Suburbs",
+   "artist": "Arcade Fire",
+   "year": 2010
+  },
+  {
+   "rank": 121,
+   "id": "ad444843-7160-33d7-b0c9-fc99f2c14a99",
+   "title": "The Chronic",
+   "artist": "Dr. Dre",
+   "year": 1992
+  },
+  {
+   "rank": 122,
+   "id": "f6a51281-56c4-3538-b915-65a9d4eb29b5",
+   "title": "Low",
+   "artist": "David Bowie",
+   "year": 1977
+  },
+  {
+   "rank": 123,
+   "id": "74e36cbc-a747-3ebf-a60e-51e656c87741",
+   "title": "Surfer Rosa",
+   "artist": "Pixies",
+   "year": 1988
+  },
+  {
+   "rank": 124,
+   "id": "11ae8c9c-27c1-3308-9761-edb87c8f54ea",
+   "title": "The Blueprint",
+   "artist": "Jay‐Z",
+   "year": 2001
+  },
+  {
+   "rank": 125,
+   "id": "c1f22e07-7bdf-4a4f-8b50-7747c1091ef6",
+   "title": "Lemonade",
+   "artist": "Beyoncé",
+   "year": 2016
+  },
+  {
+   "rank": 126,
+   "id": "156cbf68-eaea-3f6a-852e-aa6afbd779db",
+   "title": "Raw Power",
+   "artist": "Iggy and The Stooges",
+   "year": 1973
+  },
+  {
+   "rank": 127,
+   "id": "6eac2e57-ee50-36f8-b0c4-c4c847a2c098",
+   "title": "Back to Black",
+   "artist": "Amy Winehouse",
+   "year": 2006
+  },
+  {
+   "rank": 128,
+   "id": "499c19c8-0dab-4824-884b-6191d145e95b",
+   "title": "good kid, m.A.A.d city",
+   "artist": "Kendrick Lamar",
+   "year": 2012
+  },
+  {
+   "rank": 129,
+   "id": "88f69eab-8f07-343b-847c-b944ad33dfcf",
+   "title": "Different Class",
+   "artist": "Pulp",
+   "year": 1995
+  },
+  {
+   "rank": 130,
+   "id": "13cf2244-c850-304d-bc46-b30e3f10e0cc",
+   "title": "Fear of a Black Planet",
+   "artist": "Public Enemy",
+   "year": 1990
+  },
+  {
+   "rank": 131,
+   "id": "c7a4740f-2729-3895-8498-08c521886a95",
+   "title": "My Aim Is True",
+   "artist": "Elvis Costello",
+   "year": 1977
+  },
+  {
+   "rank": 132,
+   "id": "0e587339-406a-3d21-8678-73e46e250379",
+   "title": "Tommy",
+   "artist": "The Who",
+   "year": 1969
+  },
+  {
+   "rank": 133,
+   "id": "2ebeec96-6ef7-3d4d-943c-0b4a2af1d7cc",
+   "title": "Elvis Presley",
+   "artist": "Elvis Presley",
+   "year": 1956
+  },
+  {
+   "rank": 135,
+   "id": "3c39a076-8e52-38f2-8076-260d0672fb23",
+   "title": "Born in the U.S.A.",
+   "artist": "Bruce Springsteen",
+   "year": 1984
+  },
+  {
+   "rank": 136,
+   "id": "116c9490-6af4-3827-8261-2d5b1f508fe7",
+   "title": "Physical Graffiti",
+   "artist": "Led Zeppelin",
+   "year": 1975
+  },
+  {
+   "rank": 137,
+   "id": "72fd9993-17b8-3402-9f8d-c39cb3d2c27e",
+   "title": "For Your Pleasure",
+   "artist": "Roxy Music",
+   "year": 1973
+  },
+  {
+   "rank": 138,
+   "id": "c39f7f80-d42f-3669-9653-230f8e922083",
+   "title": "Bridge Over Troubled Water",
+   "artist": "Simon and Garfunkel",
+   "year": 1970
+  },
+  {
+   "rank": 139,
+   "id": "324aee0c-36ec-35c1-9c93-b67a1d428037",
+   "title": "Nebraska",
+   "artist": "Bruce Springsteen",
+   "year": 1982
+  },
+  {
+   "rank": 140,
+   "id": "6792b6d1-4e65-3c3c-9d20-d08aa1dcfc60",
+   "title": "The Piper at the Gates of Dawn",
+   "artist": "Pink Floyd",
+   "year": 1967
+  },
+  {
+   "rank": 141,
+   "id": "a159e102-18bb-42ca-a59e-5f96a7eff241",
+   "title": "Siamese Dream",
+   "artist": "Smashing Pumpkins",
+   "year": 1993
+  },
+  {
+   "rank": 142,
+   "id": "cea5d18a-1924-3cda-bebc-38933834b25d",
+   "title": "Ten",
+   "artist": "Pearl Jam",
+   "year": 1991
+  },
+  {
+   "rank": 143,
+   "id": "05571372-5b11-39b7-89c5-1c02589a27c8",
+   "title": "Lady Soul",
+   "artist": "Aretha Franklin",
+   "year": 1968
+  },
+  {
+   "rank": 144,
+   "id": "c791b365-0400-3926-be67-d1d9c71fc37e",
+   "title": "Swordfishtrombones",
+   "artist": "Tom Waits",
+   "year": 1983
+  },
+  {
+   "rank": 146,
+   "id": "58c6d809-bfa7-3b25-acf3-a99d53402b08",
+   "title": "Talking Book",
+   "artist": "Stevie Wonder",
+   "year": 1972
+  },
+  {
+   "rank": 147,
+   "id": "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd",
+   "title": "A Night at the Opera",
+   "artist": "Queen",
+   "year": 1975
+  },
+  {
+   "rank": 148,
+   "id": "0f18ec88-aa87-38a9-8a65-f03d81763560",
+   "title": "Led Zeppelin",
+   "artist": "Led Zeppelin",
+   "year": 1969
+  },
+  {
+   "rank": 149,
+   "id": "34291a49-8df9-304e-bd39-16b11d829d5f",
+   "title": "Songs of Leonard Cohen",
+   "artist": "Leonard Cohen",
+   "year": 1967
+  },
+  {
+   "rank": 150,
+   "id": "80df0f1b-4ce7-348a-aa1b-0d31ebff111a",
+   "title": "Goodbye Yellow Brick Road",
+   "artist": "Elton John",
+   "year": 1973
+  },
+  {
+   "rank": 151,
+   "id": "b0bf2b77-b8cf-32f6-8893-9741d757b400",
+   "title": "Moon Safari",
+   "artist": "Air",
+   "year": 1998
+  },
+  {
+   "rank": 152,
+   "id": "eb143c5a-9a85-4bce-a78c-f7faf72c0169",
+   "title": "Modern Vampires of the City",
+   "artist": "Vampire Weekend",
+   "year": 2013
+  },
+  {
+   "rank": 153,
+   "id": "448c8d23-3118-397f-9b81-a560c799f27a",
+   "title": "Pretenders",
+   "artist": "Pretenders",
+   "year": 1980
+  },
+  {
+   "rank": 154,
+   "id": "a50636b5-5233-3329-a7f3-dba3d0e00ef7",
+   "title": "In the Court of the Crimson King",
+   "artist": "King Crimson",
+   "year": 1969
+  },
+  {
+   "rank": 155,
+   "id": "26987c39-5914-483b-a897-d43ce6aad9b1",
+   "title": "Aftermath",
+   "artist": "The Rolling Stones",
+   "year": 1966
+  },
+  {
+   "rank": 156,
+   "id": "63a3ac2f-5d63-3132-98d3-b00385d9a3a2",
+   "title": "Catch a Fire",
+   "artist": "The Wailers",
+   "year": 1973
+  },
+  {
+   "rank": 157,
+   "id": "3412fd44-c6e6-3a3b-b91a-964a055192ec",
+   "title": "Déjà vu",
+   "artist": "Crosby, Stills, Nash & Young",
+   "year": 1970
+  },
+  {
+   "rank": 158,
+   "id": "a710c7c7-46e6-36ca-9c3c-87c8e79f8daf",
+   "title": "Rust Never Sleeps",
+   "artist": "Neil Young & Crazy Horse",
+   "year": 1979
+  },
+  {
+   "rank": 159,
+   "id": "6891a28c-5865-36e2-9e5f-c9fac1d3595f",
+   "title": "Debut",
+   "artist": "Björk",
+   "year": 1993
+  },
+  {
+   "rank": 160,
+   "id": "cc053745-c447-3566-8f27-bed5438c9133",
+   "title": "Paranoid",
+   "artist": "Black Sabbath",
+   "year": 1970
+  },
+  {
+   "rank": 162,
+   "id": "7c4cab8d-dead-3870-b501-93c90fd0a580",
+   "title": "The Downward Spiral",
+   "artist": "Nine Inch Nails",
+   "year": 1994
+  },
+  {
+   "rank": 163,
+   "id": "017f2a37-a78f-3578-9611-fa40408e5d90",
+   "title": "Hounds of Love",
+   "artist": "Kate Bush",
+   "year": 1985
+  }
+ ]
+}
