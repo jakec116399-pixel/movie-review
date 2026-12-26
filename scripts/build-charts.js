@@ -450,6 +450,12 @@ function honorsFromWikitext(text) {
 // All-TIME 100, Apple Music 100). Returns [{ name, year, rank|null, size, span }].
 
 // Rows of a wikitable as arrays of cell text, carrying "rowspan" cells down.
+// Formatting templates around a table cell's text ({{center|17}}, {{nts|5}},
+// {{sort|key|text}}) keep their text; any other template is dropped.
+const unwrapCellTemplates = c => c
+  .replace(/\{\{\s*(?:center|centre|nts|ntsh|nowrap|small|big|left|right)\s*\|\s*([^{}|]*?)\s*\}\}/gi, "$1")
+  .replace(/\{\{\s*(?:sort|sortname)\s*\|[^{}|]*\|\s*([^{}|]*?)\s*\}\}/gi, "$1");
+
 function wikiTableRows(table) {
   const rows = [], carry = [];
   for (const raw of table.split(/\n\|-[^\n]*/).slice(1)) {
@@ -458,8 +464,8 @@ function wikiTableRows(table) {
       c = c.replace(/^[|!]/, "");
       if (!c.trim() && !cells.length) continue;
       const span = c.match(/^\s*(?:[a-z-]+="?[^|"]*"?\s*)*rowspan="?(\d+)"?[^|]*\|(?!\|)/i);
-      const attrs = c.match(/^\s*(?:(?:scope|style|class|align|rowspan|colspan|data-sort-value)="?[^|"]*"?\s*)+\|(?!\|)/i);
-      const text = cleanWiki((attrs ? c.slice(attrs[0].length) : c).replace(/\{\{[^{}]*\}\}/g, " ")).replace(/\s+/g, " ").trim();
+      const attrs = c.match(/^\s*(?:[a-z-]+=(?:"[^"]*"|[^\s|]*)\s*)+\|(?!\|)/i);
+      const text = cleanWiki(unwrapCellTemplates(attrs ? c.slice(attrs[0].length) : c).replace(/\{\{[^{}]*\}\}/g, " ")).replace(/\s+/g, " ").trim();
       cells.push({ text, span: span ? Number(span[1]) : 1 });
     }
     const row = [];
@@ -497,6 +503,8 @@ const yearsIn = s => [...s.matchAll(/\b(19[5-9]\d|20[0-3]\d)\b/g)].map(m => ({ a
 // edition gets the first one; a decade with no list yet gets its last year.
 const PITCHFORK_DECADE_EDITIONS = { 1960: [2017], 1970: [2004], 1980: [2002, 2018], 1990: [1999, 2003, 2022], 2000: [2009], 2010: [2019] };
 const decadeListYear = decade => (PITCHFORK_DECADE_EDITIONS[decade] || [decade + 9])[0];
+// When the article names no year, the list as it stands now: its latest edition.
+const latestDecadeListYear = decade => (PITCHFORK_DECADE_EDITIONS[decade] || [decade + 9]).filter(y => y <= new Date().getFullYear()).pop() || decade + 9;
 
 // The big lists, found in the article's sentences.
 const KNOWN_LISTS = [
@@ -510,11 +518,28 @@ const KNOWN_LISTS = [
   { name: "1001 Albums You Must Hear Before You Die", re: /1001 Albums You Must Hear/i, size: 1001, year: 2005, unranked: true },
   { name: "Time's All-TIME 100 Albums", re: /All-?TIME 100 Albums|Time'?s? (list of the )?100 (best|greatest) albums/i, size: 100, year: 2006, unranked: true },
   { name: "Apple Music 100 Best Albums", re: /Apple Music'?s? 100 Best Albums/i, size: 100, year: 2024 },
-  { name: "Pitchfork's best albums of the decade", re: /Pitchfork[^.]{0,150}(albums of the (?:19|20)?\d0s|of the decade)/i, size: 200, decade: true },
+  { name: "Pitchfork's best albums of the decade", re: /Pitchfork[^.]{0,150}(albums of the (?:19|20)?\d0s|of the decade)|albums of the (?:19|20)?\d0s[^.]{0,30}\bby (?:the music (?:website|publication) )?Pitchfork/i, size: 200, decade: true },
 ];
 
+// A footnote that cites one of the big lists ("…and Pitchfork fourth.<ref>{{cite
+// web|title=The 200 Best Albums of the 2010s|work=Pitchfork}}</ref>") puts that
+// list's name in the sentence as ⟦Pitchfork: The 200 Best Albums of the 2010s⟧,
+// before the full stop, so a sentence that names only the publication still
+// says which list. Other footnotes are dropped as before.
+function refListNotes(text) {
+  // A field's value runs to the next "|" outside a link ("publisher=[[Orion|Cassell]]").
+  const field = (body, name) => cleanWiki((body.match(new RegExp(`\\|\\s*(?:${name})\\s*=\\s*((?:\\[\\[[^\\]]*\\]\\]|[^|}])*)`, "i")) || [])[1] || "").replace(/["“”\[\]{}]/g, "").trim();
+  return text.replace(/([.,;:])?(\s*)<ref(?:\s[^>]*)?(?<!\/)>([\s\S]*?)<\/ref>/gi, (m, punct, sp, body) => {
+    const title = field(body, "title");
+    const work = field(body, "work|website|magazine|newspaper|publisher");
+    const note = `${work ? work + ": " : ""}${title}`;
+    const known = title && KNOWN_LISTS.some(L => L.re.test(note) && !(L.not && L.not.test(note.replace(L.re, "")) && !/Rolling Stone/i.test(note)));
+    return known ? ` ⟦${note.replace(/[.⟦⟧]/g, "")}⟧${punct || ""}${sp}` : `${punct || ""}${sp}`;
+  });
+}
+
 function proseSentences(text) {
-  const prose = cleanWiki(text.replace(/\{\{[^{}]*\}\}/g, " ").replace(/\{\|[\s\S]*?\n\|\}/g, " ")).replace(/&nbsp;|\u00a0/g, " ");
+  const prose = cleanWiki(refListNotes(text).replace(/\{\{[^{}]*\}\}/g, " ").replace(/\{\|[\s\S]*?\n\|\}/g, " ")).replace(/&nbsp;|\u00a0/g, " ");
   // A paragraph is one line in wikitext, so a sentence never runs on into a
   // heading, track listing or the next paragraph.
   return prose.split(/\n+/).flatMap(p => p.split(/(?<=[.!?]["”']?)\s+(?=[A-Z"'(])/)).filter(x => x.trim());
@@ -529,9 +554,9 @@ function listsFromWikitext(text, albumYear) {
     for (const table of body.match(/\{\|[\s\S]*?\n\|\}/g) || []) {
       // Column names: the first block of "!" header cells (not row headers).
       const headBlock = table.split(/\n\|-[^\n]*/).find(b => /^\s*!(?!\s*scope="?row)/m.test(b) && !/^\s*\|(?!\+)/m.test(b)) || "";
-      const head = headBlock.split(/\n!|!!/).slice(1).map(h => cleanWiki(h.replace(/^\s*(?:(?:scope|style|class|rowspan|colspan)="?[^|"]*"?\s*)*\|(?!\|)/i, "").replace(/\{\{[^{}]*\}\}/g, "")).trim().toLowerCase());
+      const head = headBlock.split(/\n!|!!/).slice(1).map(h => cleanWiki(unwrapCellTemplates(h.replace(/^\s*(?:[a-z-]+=(?:"[^"]*"|[^\s|]*)\s*)*\|(?!\|)/i, "")).replace(/\{\{[^{}]*\}\}/g, "")).trim().toLowerCase());
       const yi = head.findIndex(h => /^year|date/.test(h)), ri = head.findIndex(h => /rank|position|place/.test(h));
-      const ni = head.findIndex(h => /accolade|list|title|award/.test(h)), pi = head.findIndex(h => /publication|source|publisher|critic|magazine/.test(h));
+      const ni = head.findIndex(h => /accolade|list|title|award/.test(h)), pi = head.findIndex(h => /publication|source|publisher|critic|magazine|organi[sz]ation|outlet|website|^work|writer|author/.test(h));
       if (yi < 0 || ri < 0 || ni < 0) continue;
       for (const row of wikiTableRows(table)) {
         if (row.length < head.length - 1) continue;
@@ -543,9 +568,19 @@ function listsFromWikitext(text, albumYear) {
     }
   }
   // 2. Sentences about the big lists.
-  for (const s of proseSentences(text)) {
-    if (/\{\{\s*cite|\burl\s*=/i.test(s)) continue; // a reference, not the article's text
+  for (const withNotes of proseSentences(text)) {
+    if (/\{\{\s*cite|\burl\s*=/i.test(withNotes)) continue; // a reference, not the article's text
+    const bare = withNotes.replace(/\s*⟦[^⟧]*⟧/g, ""), notes = [...withNotes.matchAll(/⟦([^⟧]*)⟧/g)].map(m => m[1]);
     for (const L of KNOWN_LISTS) {
+      // A list named only in a footnote counts when the sentence itself names
+      // the publication and gives a place ("…and Pitchfork fourth").
+      let s = bare;
+      if (!L.re.test(bare)) {
+        const note = notes.find(n => L.re.test(n));
+        const work = note && note.includes(": ") ? note.split(": ")[0].replace(/^the\s+/i, "").trim() : "";
+        if (!work || !bare.toLowerCase().includes(work.toLowerCase()) || !ranksIn(bare).length) continue;
+        s = withNotes.replace(/⟦([^⟧]*)⟧/g, (m, n) => (n === note ? `(${n})` : "")).replace(/\s+([.,;:])/g, "$1");
+      }
       if (!L.re.test(s) || (L.not && L.not.test(s.replace(L.re, "")) && !/Rolling Stone/i.test(s))) continue;
       // The place said nearest this list's name, before it first ("voted number
       // 228 in Colin Larkin's All Time Top 1000 Albums"): another list's number
@@ -617,8 +652,11 @@ function listsFromWikitext(text, albumYear) {
         const d = s.match(/albums of the ((?:19|20)?(\d)0s)/i);
         const decade = d ? (d[1].length === 5 ? Number(d[1].slice(0, 4)) : (Number(d[2]) >= 5 ? 1900 : 2000) + Number(d[2]) * 10) : Math.floor(albumYear / 10) * 10;
         // The year the article gives, else the decade list's real (first) edition.
-        const year = Number(yearsIn(s).map(x => x.year).find(y => y >= decade + 9)) || decadeListYear(decade);
-        add({ name: L.name.replace("the decade", `the ${decade}s`), year, rank: ranks[0] || null, size: L.size, span: 10 });
+        // Each edition the article names (1999 and 2003 for the 1990s), else the first one.
+        const eds = PITCHFORK_DECADE_EDITIONS[decade];
+        const said = [...new Set(yearsIn(s).map(x => x.year).filter(y => eds ? eds.includes(y) : y >= decade + 9))];
+        (said.length ? said : [latestDecadeListYear(decade)]).forEach((year, i) =>
+          add({ name: L.name.replace("the decade", `the ${decade}s`), year, rank: ranks[i] || ranks[0] || null, size: L.size, span: 10 }));
       } else {
         // The year said nearest the list's name ("In the 1994 edition of …").
         const near = yearsIn(s).filter(x => (L.years ? L.years.includes(x.year) : x.year >= L.year - 1)).sort((p, q) => Math.abs(p.at - at) - Math.abs(q.at - at));
@@ -632,13 +670,27 @@ function listsFromWikitext(text, albumYear) {
   // list and year, keeping the best rank.
   for (const e of out) {
     const L = KNOWN_LISTS.find(L => L.re.test(e.name) && !(L.not && L.not.test(e.name.replace(L.re, "")) && !/Rolling Stone/i.test(e.name)));
+    // A list with known editions (Rolling Stone 2003/2012/2020) counts only in those years.
+    if (L && L.editions && e.year && !L.editions.includes(e.year)) continue;
     if (L) { e.major = true; e.size = L.size; if (L.group) e.group = L.group; if (!L.decade) e.name = L.name; else e.span = e.span || 10; }
+    // One decade's Pitchfork lists ("…of the 1990s" 1999/2003/2022, "…of the Decade So Far" 2014)
+    // are editions of one list: averaged, not counted twice.
+    if (L && L.decade) {
+      const d = e.name.match(/(?:\b(19|20)|['’]|\b)(\d)0s\b/);
+      const decade = d ? (d[1] ? Number(d[1] + d[2]) * 10 : (Number(d[2]) >= 5 ? 1900 : 2000) + Number(d[2]) * 10) : e.year ? Math.floor((e.year - 1) / 10) * 10 : null;
+      if (decade) e.group = `Pitchfork ${decade}s`;
+      // A year before the list's first edition is the album's own (1989 for a
+      // 1980s album): the first edition. A list not out yet doesn't count.
+      const eds = PITCHFORK_DECADE_EDITIONS[decade];
+      if (eds && e.year && !eds.includes(e.year) && !/so far/i.test(e.name)) e.year = [...eds].reverse().find(y => y <= e.year) || eds[0];
+      if (!e.year || e.year > new Date().getFullYear()) e.drop = true;
+    }
   }
   const dated = new Set(out.filter(e => !e.undated).map(e => e.name));
   const best = new Map();
-  for (const e of out.filter(e => !e.undated || !dated.has(e.name))) {
+  for (const e of out.filter(e => !e.drop && (!e.undated || !dated.has(e.name)))) {
     delete e.undated;
-    const key = `${e.name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()}|${e.year}`;
+    const key = `${(e.group && e.group.startsWith("Pitchfork") ? e.group : e.name).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()}|${e.year}`;
     const was = best.get(key);
     if (!was || (e.rank && (!was.rank || e.rank < was.rank))) best.set(key, e);
   }

@@ -105,12 +105,19 @@ a percentile against the strongest albums of that year.
   - **hindsight, not hype:** a list counts nothing in the first 2 years after release, then a little more each
     year, fully from 10 years on (7 years after: 62.5%);
   - decade lists count against that decade only (a #7 of the 1970s is worth about #49 of all time). Pitchfork's
-    decade lists use their real dates when the article gives none (1960s 2017, 1970s 2004, 1980s 2002,
-    1990s 1999, 2000s 2009, 2010s 2019);
+    decade lists use their real editions (1960s 2017, 1970s 2004, 1980s 2002/2018, 1990s 1999/2003/2022,
+    2000s 2009, 2010s 2019): each edition the article names counts (averaged as one list), else the latest
+    edition; a year that isn't an edition (the album's own release year) moves to the edition before it, else
+    the first; a list not out yet (2020s) doesn't count; "…Decade So Far" (2014) is an edition of the 2010s list;
   - **each list counts once**: several editions of one list (Rolling Stone's 2003, 2012 and 2020) are averaged
     into one entry, so no magazine counts more than any other;
-  - Rolling Stone 500 placings are read per edition (2003, 2012, 2020) from the article's text, not its
-    references. A placing with no edition named counts only if the article dates none, filed under 2003;
+  - Accolades tables: the publication column may be called Publication, Source, Publisher, Critic, Magazine,
+    Organization, Outlet, Website, Work or Writer; any cell or header attribute (align=, data-sort-type=…) and
+    wrappers like {{center|…}} or {{sort|…|…}} are stripped first;
+  - a list named only in a sentence's footnote counts when the sentence names the publication and gives a
+    place ("…and Pitchfork fourth", footnote "The 200 Best Albums of the 2010s"); other footnotes are ignored;
+  - Rolling Stone 500 placings are read per edition (2003, 2012, 2020) from the article's text (and, as above,
+    a footnote naming the list). A placing with no edition named counts only if the article dates none, filed under 2003;
     a number that belongs to another list in the same sentence ("number 1 on its 50 Greatest Pop-Punk
     Albums") doesn't count. Checked against 16 articles with known placings;
   - higher places count more; lists add up on a curve that flattens out;

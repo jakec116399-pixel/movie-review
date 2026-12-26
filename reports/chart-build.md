@@ -172,7 +172,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Frank Sinatra — In the Wee Small Hours | 67.7 |  | 10 (4) | 19 | 560k |  | 0 / 100 / 90 |
+| 1 | Frank Sinatra — In the Wee Small Hours | 67.8 |  | 10 (4) | 19 | 560k |  | 0 / 100 / 90 |
 | 2 | Julie London — Julie Is Her Name | 62.4 | US 1 | 8 (1) |  |  |  | 100 / 46 / 50 |
 | 3 | Frank Sinatra — The Voice | 59 | US 1 | 8 (1) |  |  |  | 100 / 46 / 36 |
 | 4 | Horace Silver and The Jazz Messengers — Horace Silver and the Jazz Messengers | 58.5 |  | 9.6 (3) |  |  |  | 0 / 98 / 45 |
@@ -335,8 +335,8 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 1 | John Coltrane — Giant Steps | 81.5 | UK 14 | 9.9 (7) | 21 |  |  | 89 / 100 / 70 |
 | 2 | Elvis Presley — Elvis Is Back! | 78.3 | UK 1, US 2 | 8.4 (10) | 4 | 500k |  | 100 / 86 / 71 |
 | 3 | Joan Baez — Joan Baez | 75.7 | Germany 38, UK 9, US 20 | 8.7 (3) | 14 | 560k |  | 95 / 84 / 67 |
-| 4 | Miles Davis — Sketches of Spain | 63.8 |  | 9.6 (11) | 4 | 1.1M |  | 0 / 99 / 72 |
-| 5 | Etta James — At Last! | 62.9 |  | 9.8 (4) | 4 | 35k |  | 0 / 96 / 74 |
+| 4 | Etta James — At Last! | 63.9 |  | 9.8 (4) | 4 | 35k |  | 0 / 96 / 79 |
+| 5 | Miles Davis — Sketches of Spain | 63.8 |  | 9.6 (11) | 4 | 1.1M |  | 0 / 99 / 72 |
 | 6 | Frank Sinatra — Nice ’n’ Easy | 60.3 |  | 9.3 (3) |  | 500k |  | 0 / 92 / 70 |
 | 7 | Bill Evans Trio — Portrait in Jazz | 58.4 |  | 9.6 (6) |  |  |  | 0 / 98 / 47 |
 | 8 | Wes Montgomery — The Incredible Jazz Guitar of Wes Montgomery | 58.1 |  | 10 (3) | 17 |  |  | 0 / 96 / 48 |
@@ -382,13 +382,13 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 16 | Miles Davis Quintet — Steamin’ With the Miles Davis Quintet | 53.8 |  | 9 (5) |  |  |  | 0 / 89 / 40 |
 | 17 | The Gil Evans Orchestra — Out of the Cool | 53.7 |  | 9.5 (4) |  |  |  | 0 / 95 / 25 |
 | 18 | Ella Fitzgerald — Ella Fitzgerald Sings the Harold Arlen Song Book | 53.6 |  | 9 (3) |  |  |  | 0 / 86 / 46 |
-| 19 | Bobby Bland — Two Steps From the Blues | 53 |  | 9.2 (3) | 4 |  |  | 0 / 88 / 37 |
-| 20 | Lee Konitz — Motion | 52.9 |  | 9.3 (3) |  |  |  | 0 / 91 / 31 |
-| 21 | The Ornette Coleman Double Quartet — Free Jazz | 52.8 |  | 10 (4) |  |  |  | 0 / 100 / 11 |
-| 22 | The Brothers Four — B.M.O.C. (Best Music On/Off Campus) | 52.7 | US 4 | 8 (1) |  |  |  | 99 / 27 / 12 |
-| 23 | Stan Getz — Focus | 52.7 |  | 9.5 (4) |  |  |  | 0 / 95 / 20 |
-| 24 | Roy Orbison — Lonely and Blue | 52.2 | UK 14 | 5.5 (2) |  |  |  | 82 / 27 / 27 |
-| 25 | Frank Sinatra — Ring-a-Ding Ding! | 52.1 |  | 8.8 (4) |  |  |  | 0 / 84 / 42 |
+| 19 | Max Roach — We Insist! Max Roach’s Freedom Now Suite | 53.5 |  | 9.3 (3) | 10 |  |  | 0 / 91 / 34 |
+| 20 | Bobby Bland — Two Steps From the Blues | 53 |  | 9.2 (3) | 4 |  |  | 0 / 88 / 37 |
+| 21 | Lee Konitz — Motion | 52.9 |  | 9.3 (3) |  |  |  | 0 / 91 / 31 |
+| 22 | The Ornette Coleman Double Quartet — Free Jazz | 52.8 |  | 10 (4) |  |  |  | 0 / 100 / 11 |
+| 23 | The Brothers Four — B.M.O.C. (Best Music On/Off Campus) | 52.7 | US 4 | 8 (1) |  |  |  | 99 / 27 / 12 |
+| 24 | Stan Getz — Focus | 52.7 |  | 9.5 (4) |  |  |  | 0 / 95 / 20 |
+| 25 | Roy Orbison — Lonely and Blue | 52.2 | UK 14 | 5.5 (2) |  |  |  | 82 / 27 / 27 |
 
 ## 1962
 
@@ -525,8 +525,8 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | The Beatles — Revolver | 87.6 | Australia 1, Canada 1, UK 1, US 1, Germany 1, Netherlands 57, Japan 4 | 9.9 (9) | 11 | 6.2M |  | 100 / 99 / 95 |
-| 2 | The Beach Boys — Pet Sounds | 86.8 | UK 2, US 8, Germany 16, Canada 40, Netherlands 72, France 185, Japan 56 | 10 (10) | 21 | 2.6M |  | 95 / 100 / 94 |
-| 3 | The Rolling Stones — Aftermath | 84.5 | Germany 1, US 1, Australia 2, Canada 1, UK 1 | 8.9 (10) | 12 | 1.2M |  | 99 / 94 / 90 |
+| 2 | The Beach Boys — Pet Sounds | 87.4 | UK 2, US 8, Germany 16, Canada 40, Netherlands 72, France 185, Japan 56 | 10 (10) | 21 | 2.6M |  | 95 / 100 / 97 |
+| 3 | The Rolling Stones — Aftermath | 84.5 | Germany 1, US 1, Australia 2, Canada 1, UK 1 | 8.9 (10) | 12 | 1.2M |  | 99 / 94 / 91 |
 | 4 | Bob Dylan — Blonde on Blonde | 81.8 | UK 3 | 9.8 (7) | 15 | 2.3M |  | 74 / 99 / 93 |
 | 5 | The Kinks — Face to Face | 76.4 | UK 8, US 57, Germany 12 | 9.2 (5) | 4 |  |  | 86 / 95 / 57 |
 | 6 | John Mayall & the Bluesbreakers — Blues Breakers With Eric Clapton | 76.4 | UK 6 | 9.8 (6) | 8 | 150k |  | 67 / 98 / 71 |
@@ -536,9 +536,9 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 10 | The Who — A Quick One | 68.6 | Australia 163, Canada 13, UK 3, US 35, Germany 15 | 7.7 (6) | 4 |  |  | 92 / 74 / 55 |
 | 11 | Simon and Garfunkel — Parsley, Sage, Rosemary and Thyme | 68 | Australia 14, US 4, UK 13, Canada 8 | 9 (1) | 15 | 3.1M |  | 93 / 40 / 79 |
 | 12 | The Lovin’ Spoonful — Daydream | 67.8 | UK 8, US 10 | 7.8 (6) |  |  |  | 88 / 76 / 49 |
-| 13 | The Supremes — I Hear a Symphony | 65 | US 8 | 7.7 (3) |  | 60k |  | 83 / 72 / 49 |
-| 14 | Judy Collins — In My Life | 63.7 | US 46 | 8.3 (3) |  | 500k |  | 63 / 81 / 42 |
-| 15 | Ike & Tina Turner — River Deep – Mountain High | 63.6 | Australia 29, UK 27, US 102 | 8.1 (3) |  |  |  | 72 / 78 / 40 |
+| 13 | Ike & Tina Turner — River Deep – Mountain High | 65.9 | Australia 29, UK 27, US 102 | 8.1 (3) |  |  |  | 72 / 78 / 52 |
+| 14 | The Supremes — I Hear a Symphony | 65 | US 8 | 7.7 (3) |  | 60k |  | 83 / 72 / 49 |
+| 15 | Judy Collins — In My Life | 63.7 | US 46 | 8.3 (3) |  | 500k |  | 63 / 81 / 42 |
 | 16 | The Mamas & the Papas — The Mamas & the Papas | 61.5 | Canada 8, UK 24, US 4, Germany 14 | 8 (1) |  | 500k |  | 94 / 40 / 52 |
 | 17 | The Supremes — The Supremes A’ Go‐Go | 60.7 | UK 15, US 1 | 6.5 (2) |  |  |  | 97 / 40 / 45 |
 | 18 | Sérgio Mendes & Brasil ’66 — Herb Alpert Presents Sergio Mendes & Brasil ’66 | 60.3 | US 7 | 9 (1) | 14 | 500k |  | 84 / 40 / 57 |
@@ -546,9 +546,9 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 20 | Nancy Sinatra — Boots | 59.1 | UK 12, US 5 | 6 (2) |  |  |  | 90 / 40 / 46 |
 | 21 | Barbra Streisand — Color Me Barbra | 57.9 | Germany 33, US 1 | 6 (1) |  | 500k |  | 97 / 40 / 35 |
 | 22 | Simon & Garfunkel — Sounds of Silence | 57.6 | UK 13, US 21 | 6.5 (2) | 10 |  |  | 82 / 40 / 48 |
-| 23 | The Monks — Black Monk Time | 57.4 |  | 9 (5) | 8 |  |  | 0 / 92 / 53 |
-| 24 | The Rascals — The Young Rascals | 57.2 | US 10 | 9 (1) |  | 500k |  | 79 / 40 / 50 |
-| 25 | Otis Redding — Complete & Unbelievable: The Otis Redding Dictionary of Soul | 57.1 |  | 8.5 (4) | 4 |  |  | 0 / 87 / 64 |
+| 23 | The Rascals — The Young Rascals | 57.2 | US 10 | 9 (1) |  | 500k |  | 79 / 40 / 50 |
+| 24 | Otis Redding — Complete & Unbelievable: The Otis Redding Dictionary of Soul | 57.1 |  | 8.5 (4) | 4 |  |  | 0 / 87 / 64 |
+| 25 | The Monks — Black Monk Time | 57 |  | 9 (5) | 8 |  |  | 0 / 92 / 50 |
 
 ## 1967
 
@@ -578,7 +578,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 20 | The Mamas & the Papas — Deliver | 63.4 | Canada 1, UK 4, US 1, Germany 30 | 8 (1) |  | 500k |  | 97 / 38 / 56 |
 | 21 | Otis Redding & Carla Thomas — King & Queen | 63 | UK 18, US 36 | 8.4 (4) |  |  |  | 71 / 79 / 35 |
 | 22 | Four Tops — Reach Out | 62.5 | US 5, UK 4, Canada 25 | 8 (2) | 4 | 60k |  | 89 / 38 / 61 |
-| 23 | The Beach Boys — Wild Honey | 61.1 | UK 7, US 24 | 7.6 (9) | 4 |  |  | 78 / 67 / 42 |
+| 23 | The Beach Boys — Wild Honey | 62.4 | UK 7, US 24 | 7.6 (9) | 4 |  |  | 78 / 67 / 49 |
 | 24 | The Young Rascals — Groovin’ | 60.3 | Canada 2, US 5 | 9 (1) |  | 500k |  | 88 / 38 / 53 |
 | 25 | Moby Grape — Moby Grape | 59.2 |  | 9.7 (4) | 4 |  |  | 0 / 96 / 54 |
 
@@ -608,9 +608,9 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 18 | Iron Butterfly — In‐A‐Gadda‐Da‐Vida | 64.9 | Netherlands 5, Germany 11, Australia 14, Canada 8, US 1 | 8.5 (2) |  | 4.4M |  | 96 / 37 / 63 |
 | 19 | Jethro Tull — This Was | 64.1 | UK 10, US 62, Germany 28 | 7.8 (4) |  |  |  | 76 / 75 / 44 |
 | 20 | The Velvet Underground — White Light/White Heat | 63.6 |  | 9.3 (11) | 12 | 60k |  | 0 / 95 / 82 |
-| 21 | Judy Collins — Who Knows Where the Time Goes | 62.3 | Canada 12, US 26 | 8 (4) |  | 500k |  | 69 / 78 / 35 |
-| 22 | Jeff Beck — Truth | 61.7 | Canada 37, US 15 | 7.6 (5) |  | 500k |  | 72 / 66 / 55 |
-| 23 | The Zombies — Odessey and Oracle | 61.5 |  | 9.2 (6) | 8 |  |  | 0 / 93 / 76 |
+| 21 | The Zombies — Odessey and Oracle | 63.5 |  | 9.2 (6) | 8 |  |  | 0 / 93 / 87 |
+| 22 | Judy Collins — Who Knows Where the Time Goes | 62.3 | Canada 12, US 26 | 8 (4) |  | 500k |  | 69 / 78 / 35 |
+| 23 | Jeff Beck — Truth | 61.7 | Canada 37, US 15 | 7.6 (5) |  | 500k |  | 72 / 66 / 55 |
 | 24 | The Byrds — The Notorious Byrd Brothers | 60.7 |  | 9.3 (4) | 4 |  |  | 0 / 91 / 74 |
 | 25 | The Foundations — Build Me Up Buttercup | 59.9 | Australia 1, Netherlands 9, US 1, Germany 24 |  |  |  |  | 97 / 37 / 43 |
 
@@ -653,7 +653,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | George Harrison — All Things Must Pass | 83.8 | Canada 1, Germany 2, UK 1, Australia 1, Netherlands 1, Japan 4, US 1, France 68 | 9.6 (9) | 19 | 7.2M | 1 | 99 / 97 / 82 |
-| 2 | Neil Young — After the Gold Rush | 83.5 | Australia 13, US 7, UK 7, Canada 5, Netherlands 1, Japan 82 | 10 (5) | 23 | 2.6M |  | 87 / 99 / 88 |
+| 2 | Neil Young — After the Gold Rush | 83.9 | Australia 13, US 7, UK 7, Canada 5, Netherlands 1, Japan 82 | 10 (5) | 23 | 2.6M |  | 87 / 99 / 90 |
 | 3 | John Lennon / Plastic Ono Band — John Lennon/Plastic Ono Band | 83.3 | Australia 3, Canada 2, Japan 5, Netherlands 1, UK 8, US 6, Germany 7 | 9.5 (10) | 8 | 560k |  | 94 / 97 / 82 |
 | 4 | Simon and Garfunkel — Bridge Over Troubled Water | 81.6 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, Japan 1, UK 1, US 1 | 8.6 (10) | 8 | 12M |  | 100 / 87 / 91 |
 | 5 | Crosby, Stills, Nash & Young — Déjà vu | 81.1 | Canada 1, Netherlands 1, UK 5, Germany 12, Australia 1, France 3, Japan 36, US 1 | 9 (5) | 21 | 7.4M |  | 97 / 88 / 87 |
@@ -665,7 +665,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 11 | Cat Stevens — Tea for the Tillerman | 76 | Germany 22, UK 20, US 8, Australia 2 | 9.1 (3) | 15 | 3.5M |  | 82 / 87 / 78 |
 | 12 | James Taylor — Sweet Baby James | 75.7 | Australia 7, Canada 3, UK 6, US 3 | 8.7 (6) | 11 | 3.1M |  | 88 / 85 / 75 |
 | 13 | Miles Davis — Bitches Brew | 75.1 | UK 71, US 35 | 9.8 (11) | 25 | 1.2M |  | 51 / 100 / 79 |
-| 14 | Van Morrison — Moondance | 75 | Australia 20, Netherlands 9, Germany 56 | 9.6 (10) | 19 | 3.3M |  | 42 / 99 / 92 |
+| 14 | Van Morrison — Moondance | 74.8 | Australia 20, Netherlands 9, Germany 56 | 9.6 (10) | 19 | 3.3M |  | 42 / 99 / 90 |
 | 15 | Elton John — Elton John | 74.5 | Canada 4, Netherlands 2, UK 5, US 4, Australia 2, Japan 40 | 8.9 (3) | 11 | 780k |  | 92 / 84 / 66 |
 | 16 | Grateful Dead — Workingman’s Dead | 73.9 | Canada 17, UK 69, US 26 | 9.7 (6) | 4 | 1M |  | 62 / 96 / 68 |
 | 17 | Deep Purple — Deep Purple in Rock | 73.3 | Germany 1, UK 4, US 143, Australia 1, Japan 68 | 8.8 (4) | 4 | 855k |  | 88 / 83 / 65 |
@@ -685,15 +685,15 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Led Zeppelin — [Led Zeppelin IV] | 88.9 | Canada 1, Netherlands 7, Germany 5, UK 1, US 2, Australia 2, France 14, Japan 2 | 10 (9) | 19 | 29.2M |  | 99 / 100 / 98 |
-| 2 | Carole King — Tapestry | 87.2 | Australia 3, Canada 1, Japan 1, UK 4, US 1 | 9.4 (9) | 29 | 15.3M |  | 98 / 97 / 93 |
+| 2 | Carole King — Tapestry | 87.4 | Australia 3, Canada 1, Japan 1, UK 4, US 1 | 9.4 (9) | 29 | 15.3M |  | 98 / 97 / 94 |
 | 3 | The Rolling Stones — Sticky Fingers | 86.1 | Canada 1, Netherlands 1, Germany 1, UK 1, US 1, Australia 1, France 11, Japan 9 | 9.6 (11) | 11 | 3.5M |  | 100 / 98 / 90 |
-| 4 | The Who — Who’s Next | 84.4 | Canada 5, Netherlands 2, Germany 18, UK 1, US 4, Australia 3 | 9.4 (8) | 15 | 3.4M |  | 93 / 97 / 93 |
-| 5 | Joni Mitchell — Blue | 81.6 | UK 3, US 14, Canada 9 | 9.9 (6) | 15 | 1.7M |  | 78 / 99 / 87 |
+| 4 | The Who — Who’s Next | 84.7 | Canada 5, Netherlands 2, Germany 18, UK 1, US 4, Australia 3 | 9.4 (8) | 15 | 3.4M |  | 93 / 97 / 95 |
+| 5 | Joni Mitchell — Blue | 82.2 | UK 3, US 14, Canada 9 | 9.9 (6) | 15 | 1.7M |  | 78 / 99 / 90 |
 | 6 | David Bowie — Hunky Dory | 81.2 | UK 3, Australia 39, Canada 43, France 62, US 57, Germany 53 | 9.6 (11) | 16 | 343k |  | 77 / 99 / 87 |
 | 7 | Rod Stewart — Every Picture Tells a Story | 80.4 | Canada 1, Germany 23, Netherlands 2, UK 1, US 1, Australia 1, Japan 84 | 9.4 (6) | 4 | 1.2M |  | 98 / 94 / 69 |
 | 8 | Sly & the Family Stone — There’s a Riot Goin’ On | 79.8 | US 1, Canada 4, UK 31 | 9.3 (10) | 11 |  |  | 91 / 96 / 69 |
-| 9 | John Lennon — Imagine | 79.1 | Australia 1, Canada 2, Netherlands 1, Japan 1, UK 1, US 1, Germany 10 | 8.6 (10) | 4 | 2.2M |  | 99 / 84 / 82 |
-| 10 | T. Rex — Electric Warrior | 78.9 | Germany 14, Australia 15, UK 1, US 32 | 9.4 (9) | 8 | 650k |  | 83 / 96 / 75 |
+| 9 | T. Rex — Electric Warrior | 79.8 | Germany 14, Australia 15, UK 1, US 32 | 9.4 (9) | 8 | 650k |  | 83 / 96 / 80 |
+| 10 | John Lennon — Imagine | 79.1 | Australia 1, Canada 2, Netherlands 1, Japan 1, UK 1, US 1, Germany 10 | 8.6 (10) | 4 | 2.2M |  | 99 / 84 / 82 |
 | 11 | Marvin Gaye — What’s Going On | 78.9 | Canada 37, US 6, UK 56 | 9.2 (10) | 21 | 800k |  | 74 / 93 / 91 |
 | 12 | Janis Joplin — Pearl | 75.7 | Canada 1, Netherlands 1, Germany 3, UK 20, US 1, Australia 1 | 8.9 (3) | 11 | 4.5M |  | 96 / 82 / 73 |
 | 13 | The Doors — L.A. Woman | 73.2 | Canada 11, Netherlands 1, Germany 32, UK 28, US 9, France 89 | 8.5 (11) | 4 | 4.2M |  | 82 / 83 / 72 |
@@ -717,7 +717,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | The Rolling Stones — Exile on Main St. | 87.4 | Canada 1, Netherlands 1, Germany 2, UK 1, US 1, Australia 2, France 97, Japan 7 | 9.9 (19) | 23 | 1.4M |  | 100 / 100 / 94 |
-| 2 | David Bowie — The Rise and Fall of Ziggy Stardust and the Spiders From Mars | 83.8 | Netherlands 61, France 45, Australia 10, Canada 22, Germany 12, UK 5, US 21 | 9.7 (12) | 33 | 1.2M |  | 82 / 99 / 96 |
+| 2 | David Bowie — The Rise and Fall of Ziggy Stardust and the Spiders From Mars | 84 | Netherlands 61, France 45, Australia 10, Canada 22, Germany 12, UK 5, US 21 | 9.7 (12) | 33 | 1.2M |  | 82 / 99 / 98 |
 | 3 | Paul Simon — Paul Simon | 81.7 | Australia 5, Canada 2, Netherlands 2, Japan 1, UK 1, US 4, Germany 37 | 9.1 (10) | 4 | 1M |  | 97 / 93 / 80 |
 | 4 | Stevie Wonder — Talking Book | 81.4 | Canada 12, Japan 44, UK 16, US 3 | 9.5 (10) | 4 | 190k |  | 85 / 99 / 79 |
 | 5 | Deep Purple — Machine Head | 79 | Canada 1, Netherlands 1, Germany 1, UK 1, US 7, Australia 1, France 1, Japan 6 | 9.2 (6) |  | 2.4M |  | 99 / 91 / 66 |
@@ -753,13 +753,13 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 3 | Led Zeppelin — Houses of the Holy | 82.6 | Canada 1, Netherlands 3, Germany 8, UK 1, US 1, Australia 1, France 29, Japan 3 | 9 (15) | 4 | 11.7M |  | 99 / 94 / 80 |
 | 4 | Elton John — Goodbye Yellow Brick Road | 80.6 | Canada 1, Germany 41, UK 1, US 1, Australia 1, Japan 22 | 8.8 (6) | 25 | 9.5M |  | 96 / 89 / 87 |
 | 5 | Paul Simon — There Goes Rhymin’ Simon | 80.3 | Australia 7, Canada 3, France 5, Japan 10, UK 4, US 2 | 9.3 (10) | 4 | 1.2M |  | 92 / 97 / 69 |
-| 6 | Marvin Gaye — Let’s Get It On | 80.2 | US 1 | 9.5 (9) | 15 | 150k |  | 86 / 99 / 70 |
+| 6 | Marvin Gaye — Let’s Get It On | 80.2 | US 1 | 9.5 (9) | 15 | 150k |  | 86 / 99 / 71 |
 | 7 | David Bowie — Aladdin Sane | 79.7 | UK 1, Australia 4, Germany 65, Canada 20, Netherlands 4, France 3, Japan 41, US 17 | 8.7 (12) | 16 | 850k |  | 90 / 90 / 85 |
 | 8 | Mike Oldfield — Tubular Bells | 79.2 | Netherlands 2, Germany 22, UK 1, US 1, Australia 1, Canada 1 | 9.3 (5) | 11 | 3.7M |  | 96 / 94 / 64 |
-| 9 | Paul McCartney & Wings — Band on the Run | 77.1 | Australia 1, Canada 1, Netherlands 5, Japan 11, UK 1, US 1, Germany 15 | 8.5 (10) | 15 | 3.4M |  | 98 / 82 / 79 |
+| 9 | Paul McCartney & Wings — Band on the Run | 77 | Australia 1, Canada 1, Netherlands 5, Japan 11, UK 1, US 1, Germany 15 | 8.5 (10) | 15 | 3.4M |  | 98 / 82 / 79 |
 | 10 | The Who — Quadrophenia | 75.4 | Canada 2, Germany 7, UK 2, US 2, Netherlands 87, Australia 7 | 8.7 (7) | 4 | 1.3M |  | 92 / 86 / 67 |
-| 11 | Sly & the Family Stone — Fresh | 71.2 | US 7, Canada 17, Japan 84 | 8.9 (6) | 4 |  |  | 69 / 92 / 54 |
-| 12 | Roxy Music — For Your Pleasure | 71.2 | Germany 12, UK 4, US 193, Australia 41 | 8.7 (9) | 12 | 150k |  | 64 / 89 / 66 |
+| 11 | Roxy Music — For Your Pleasure | 71.5 | Germany 12, UK 4, US 193, Australia 41 | 8.7 (9) | 12 | 150k |  | 64 / 89 / 68 |
+| 12 | Sly & the Family Stone — Fresh | 71.2 | US 7, Canada 17, Japan 84 | 8.9 (6) | 4 |  |  | 69 / 92 / 54 |
 | 13 | Mahavishnu Orchestra — Birds of Fire | 70.9 | Canada 5, Germany 29, UK 20, US 15, Australia 38 | 9.5 (5) |  | 500k |  | 71 / 96 / 40 |
 | 14 | The Isley Brothers — 3+3 | 67.2 | US 8 | 9.1 (3) | 8 |  |  | 52 / 87 / 62 |
 | 15 | Herbie Hancock — Head Hunters | 66.9 | US 13 | 8.8 (9) | 25 |  |  | 43 / 91 / 61 |
@@ -814,14 +814,14 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 |---|---|---|---|---|---|---|---|---|
 | 1 | Bob Dylan — Blood on the Tracks | 86.3 | Netherlands 5, Germany 45, UK 4, US 1, Canada 1 | 9.9 (10) | 19 | 3.4M |  | 96 / 100 / 94 |
 | 2 | Pink Floyd — Wish You Were Here | 85.7 | Canada 14, Netherlands 1, Germany 4, UK 1, US 1, France 34, Japan 18, Australia 1 | 9.8 (10) | 8 | 9.8M |  | 99 / 99 / 89 |
-| 3 | Bruce Springsteen — Born to Run | 83.9 | Netherlands 7, Australia 7, Canada 31, UK 17, US 3 | 9.4 (15) | 18 | 7.7M |  | 88 / 98 / 94 |
+| 3 | Bruce Springsteen — Born to Run | 84.3 | Netherlands 7, Australia 7, Canada 31, UK 17, US 3 | 9.4 (15) | 18 | 7.7M |  | 88 / 98 / 96 |
 | 4 | Led Zeppelin — Physical Graffiti | 83.7 | Canada 1, Netherlands 7, Germany 4, UK 1, US 1, Australia 2, France 23, Japan 13 | 9 (14) | 8 | 17.1M |  | 100 / 93 / 89 |
 | 5 | Queen — A Night at the Opera | 81.8 | Canada 2, Netherlands 1, Germany 5, UK 1, US 4, Australia 1, France 16, Japan 9 | 8.7 (10) | 15 | 4.5M |  | 98 / 88 / 94 |
 | 6 | Fleetwood Mac — Fleetwood Mac | 78.9 | Canada 2, UK 23, US 1, Netherlands 86, Germany 47, Australia 3 | 8.7 (10) | 11 | 9.6M |  | 95 / 90 / 75 |
 | 7 | Neil Young — Tonight’s the Night | 74.7 | Australia 42, Canada 12, Netherlands 10, France 11, Japan 61, UK 48, US 19 | 9.9 (5) | 8 | 95k |  | 74 / 97 / 56 |
-| 8 | Joni Mitchell — The Hissing of Summer Lawns | 74.1 | Canada 7, UK 14, US 4, Australia 62 | 8.7 (9) | 12 | 500k |  | 81 / 91 / 61 |
-| 9 | Aerosmith — Toys in the Attic | 74.1 | Canada 7, US 11, Australia 79, France 7 | 8.9 (7) | 4 | 9.1M |  | 68 / 92 / 73 |
-| 10 | Patti Smith — Horses | 73.8 | Canada 52, Netherlands 18, US 47, UK 157, Australia 80, Japan 200 | 9.8 (10) | 25 | 185k |  | 50 / 99 / 75 |
+| 8 | Patti Smith — Horses | 74.3 | Canada 52, Netherlands 18, US 47, UK 157, Australia 80, Japan 200 | 9.8 (10) | 25 | 185k |  | 50 / 99 / 78 |
+| 9 | Joni Mitchell — The Hissing of Summer Lawns | 74.1 | Canada 7, UK 14, US 4, Australia 62 | 8.7 (9) | 12 | 500k |  | 81 / 91 / 61 |
+| 10 | Aerosmith — Toys in the Attic | 74.1 | Canada 7, US 11, Australia 79, France 7 | 8.9 (7) | 4 | 9.1M |  | 68 / 92 / 73 |
 | 11 | Paul Simon — Still Crazy After All These Years | 71.6 | Australia 39, Canada 8, Netherlands 11, Japan 18, UK 6, US 1 | 8.3 (10) |  | 730k |  | 94 / 79 / 57 |
 | 12 | Roxy Music — Siren | 71.5 | Canada 53, Netherlands 9, UK 4, US 50, Australia 12 | 9.2 (6) | 4 | 150k |  | 67 / 94 / 53 |
 | 13 | Elton John — Captain Fantastic and the Brown Dirt Cowboy | 68.3 | Canada 1, Germany 22, UK 2, US 1, Australia 1, Japan 20 | 7.9 (3) | 4 | 3.4M | 2 | 98 / 64 / 68 |
@@ -835,8 +835,8 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 21 | Rod Stewart — Atlantic Crossing | 63.6 | Canada 21, Netherlands 2, Germany 11, UK 1, US 9, Australia 1, Japan 87 | 7.8 (3) |  | 1.2M |  | 93 / 61 / 54 |
 | 22 | Ted Nugent — Ted Nugent | 63.4 | UK 56, US 28, Australia 37 | 8.7 (3) |  | 2M |  | 46 / 82 / 59 |
 | 23 | Black Sabbath — Sabotage | 62.9 | Canada 33, Germany 17, UK 7, US 28, Australia 124 | 8.1 (9) |  | 560k |  | 67 / 72 / 53 |
-| 24 | Steely Dan — Katy Lied | 62.6 | Canada 12, UK 13, Australia 28, US 13 | 8.3 (10) |  |  |  | 66 / 80 / 34 |
-| 25 | Parliament — Mothership Connection | 61.9 |  | 9.6 (7) | 18 | 1M |  | 0 / 97 / 70 |
+| 24 | Eno — Another Green World | 62.7 |  | 9.7 (10) | 4 |  |  | 0 / 98 / 71 |
+| 25 | Steely Dan — Katy Lied | 62.6 | Canada 12, UK 13, Australia 28, US 13 | 8.3 (10) |  |  |  | 66 / 80 / 34 |
 
 ## 1976
 
@@ -872,19 +872,19 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 ## 1977
 
-857 candidates. Of the top 60: chart peaks 87%, critic scores 98%, best-of lists 38%, certifications/sales 72%, awards 0%, English Wikipedia article 100%. Weights: critics 40%, popularity 20%, longevity 16%, iLoveMusic 24%; awards break ties within 2%.
+857 candidates. Of the top 60: chart peaks 85%, critic scores 98%, best-of lists 40%, certifications/sales 72%, awards 0%, English Wikipedia article 100%. Weights: critics 40%, popularity 20%, longevity 16%, iLoveMusic 24%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Fleetwood Mac — Rumours | 87.2 | Australia 1, Canada 1, Netherlands 1, France 116, Germany 5, UK 1, US 1, Japan 33 | 9.9 (11) | 25 | 29.7M |  | 100 / 99 / 98 |
 | 2 | Sex Pistols — Never Mind the Bollocks Here’s the Sex Pistols | 80.8 | Netherlands 9, UK 1, US 106, France 101, Germany 77, Australia 23 | 9.7 (10) | 11 | 1.7M |  | 79 / 98 / 87 |
-| 3 | David Bowie — Low | 80.4 | UK 2, France 80, Australia 10, Canada 56, Netherlands 6, Japan 35, US 11 | 9.3 (11) | 12 | 190k |  | 88 / 96 / 79 |
+| 3 | David Bowie — Low | 80.5 | UK 2, France 80, Australia 10, Canada 56, Netherlands 6, Japan 35, US 11 | 9.3 (11) | 12 | 190k |  | 88 / 96 / 80 |
 | 4 | Steely Dan — Aja | 79.2 | Canada 3, Netherlands 9, UK 5, US 3, Australia 9 | 8.8 (10) | 25 | 2.3M |  | 91 / 91 / 81 |
 | 5 | Billy Joel — The Stranger | 77.9 | Australia 2, Canada 2, Netherlands 36, France 15, Japan 3, UK 24, US 2 | 8.6 (10) | 11 | 12.8M |  | 97 / 84 / 82 |
-| 6 | Kraftwerk — Trans Europa Express | 76.5 | Germany 32, France 2, UK 49, US 119 | 9.8 (10) | 8 | 60k |  | 68 / 98 / 72 |
+| 6 | Kraftwerk — Trans Europa Express | 76.4 | Germany 32, France 2, UK 49, US 119 | 9.8 (10) | 8 | 60k |  | 68 / 98 / 72 |
 | 7 | David Bowie — “Heroes” | 74.9 | Canada 44, Netherlands 3, Germany 44, UK 3, Australia 6, France 19, Japan 57, US 35 | 8.6 (11) | 12 | 198k |  | 86 / 87 / 70 |
-| 8 | Bob Marley & The Wailers — Exodus | 73.5 | Canada 46, Germany 58, Netherlands 11, UK 8, Australia 88, France 20, US 20 | 8.9 (4) | 4 | 1.4M |  | 76 / 87 / 71 |
-| 9 | Elvis Costello — My Aim Is True | 73.3 | Australia 25, Canada 24, UK 14, US 32 | 8.9 (17) | 15 | 1.1M |  | 59 / 92 / 78 |
+| 8 | Elvis Costello — My Aim Is True | 73.7 | Australia 25, Canada 24, UK 14, US 32 | 8.9 (17) | 15 | 1.1M |  | 59 / 92 / 81 |
+| 9 | Bob Marley & The Wailers — Exodus | 73.5 | Canada 46, Germany 58, Netherlands 11, UK 8, Australia 88, France 20, US 20 | 8.9 (4) | 4 | 1.4M |  | 76 / 87 / 71 |
 | 10 | The Clash — The Clash | 72.5 | UK 12, US 126 | 9.9 (12) | 8 | 650k |  | 40 / 99 / 79 |
 | 11 | Television — Marquee Moon | 72.5 | Australia 92, UK 28 | 9.9 (13) | 8 |  |  | 34 / 100 / 86 |
 | 12 | Eric Clapton — Slowhand | 69.9 | Canada 2, Netherlands 17, UK 23, US 2, Germany 66, Australia 46, Japan 35 | 8.2 (6) | 4 | 3.3M |  | 94 / 69 / 71 |
@@ -908,17 +908,17 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Blondie — Parallel Lines | 83.5 | Canada 2, Netherlands 7, Germany 9, UK 1, US 6, Australia 2 | 9.1 (11) | 18 | 1.8M |  | 95 / 96 / 90 |
-| 2 | Bruce Springsteen — Darkness on the Edge of Town | 78.1 | Netherlands 4, Australia 9, Canada 7, UK 14, US 5 | 8.6 (17) | 8 | 3.3M |  | 85 / 89 / 84 |
-| 3 | Elvis Costello — This Year’s Model | 78.1 | Australia 26, Canada 21, Netherlands 14, UK 4, US 30 | 9.1 (21) | 12 | 690k |  | 71 / 99 / 76 |
+| 1 | Blondie — Parallel Lines | 83.7 | Canada 2, Netherlands 7, Germany 9, UK 1, US 6, Australia 2 | 9.1 (11) | 18 | 1.8M |  | 95 / 96 / 91 |
+| 2 | Bruce Springsteen — Darkness on the Edge of Town | 78.8 | Netherlands 4, Australia 9, Canada 7, UK 14, US 5 | 8.6 (17) | 8 | 3.3M |  | 85 / 89 / 88 |
+| 3 | Elvis Costello — This Year’s Model | 78.4 | Australia 26, Canada 21, Netherlands 14, UK 4, US 30 | 9.1 (21) | 12 | 690k |  | 71 / 99 / 78 |
 | 4 | Van Halen — Van Halen | 76 | Canada 18, Netherlands 10, UK 34, US 19, Australia 17, Japan 44 | 9.2 (7) | 4 | 10.8M |  | 72 / 95 / 73 |
 | 5 | Neil Young — Comes a Time | 75.1 | Australia 6, US 7, UK 42, Canada 4, France 2, Japan 65, Netherlands 3 | 9.3 (5) |  | 890k |  | 91 / 94 / 45 |
 | 6 | Gerry Rafferty — City to City | 73.5 | Canada 1, Netherlands 5, Germany 3, UK 6, US 1, Australia 3 | 8.8 (3) |  | 1.3M |  | 98 / 81 / 59 |
 | 7 | The Jam — All Mod Cons | 73.5 | UK 6, US 4 | 9.1 (9) | 12 | 150k |  | 78 / 94 / 53 |
 | 8 | The Rolling Stones — Some Girls | 71.9 | Canada 1, Netherlands 3, Germany 6, UK 2, US 1, France 61, Australia 3, Japan 11 | 8 (21) | 4 | 6.4M |  | 100 / 69 / 76 |
-| 9 | Talking Heads — More Songs About Buildings and Food | 70.2 | Canada 42, UK 21, US 29, Australia 46 | 9.2 (10) | 4 | 658k |  | 48 / 98 / 58 |
-| 10 | Dire Straits — Dire Straits | 69.4 | Canada 2, Netherlands 3, France 194, Germany 3, UK 5, US 2 | 8.1 (8) |  | 3.4M |  | 96 / 70 / 65 |
-| 11 | Kraftwerk — Die Mensch·Maschine | 69.2 | Netherlands 29, Germany 12, US 130, UK 9, Australia 56, France 14 | 8.7 (10) |  | 150k |  | 67 / 90 / 48 |
+| 9 | Kraftwerk — Die Mensch·Maschine | 71.2 | Netherlands 29, Germany 12, US 130, UK 9, Australia 56, France 14 | 8.7 (10) |  | 150k |  | 67 / 90 / 61 |
+| 10 | Talking Heads — More Songs About Buildings and Food | 70.2 | Canada 42, UK 21, US 29, Australia 46 | 9.2 (10) | 4 | 658k |  | 48 / 98 / 58 |
+| 11 | Dire Straits — Dire Straits | 69.4 | Canada 2, Netherlands 3, France 194, Germany 3, UK 5, US 2 | 8.1 (8) |  | 3.4M |  | 96 / 70 / 65 |
 | 12 | Willie Nelson — Stardust | 69.2 | US 30, Canada 28, Australia 5 | 9.5 (4) | 11 | 5.1M |  | 44 / 97 / 61 |
 | 13 | Chic — C’est Chic | 68.8 | Netherlands 9, Germany 10, US 4 | 8.4 (7) |  | 1.3M |  | 78 / 81 / 56 |
 | 14 | Cheap Trick — Heaven Tonight | 68.6 | Canada 41, US 48, Australia 84, France 28, Japan 11 | 9.1 (4) |  | 1.1M |  | 58 / 91 / 55 |
@@ -941,9 +941,9 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Michael Jackson — Off the Wall | 85.6 | Canada 4, Netherlands 8, France 27, Germany 25, UK 3, US 1, Australia 1, Japan 21 | 9.6 (14) | 15 | 12.5M |  | 96 / 99 / 94 |
-| 2 | The Clash — London Calling | 79.7 | Canada 12, UK 9, US 27, France 36, Australia 16 | 9.8 (15) | 11 | 1.7M |  | 67 / 100 / 91 |
-| 3 | Tom Petty and the Heartbreakers — Damn the Torpedoes | 78.9 | Australia 15, Canada 2, Netherlands 27, UK 57, US 2 | 8.8 (10) | 4 | 3.2M |  | 90 / 94 / 72 |
-| 4 | Neil Young & Crazy Horse — Rust Never Sleeps | 78.9 | Australia 8, US 8, UK 13, Canada 28, Netherlands 19, Germany 59 | 9.6 (11) | 8 | 1.1M |  | 77 / 98 / 77 |
+| 2 | The Clash — London Calling | 80 | Canada 12, UK 9, US 27, France 36, Australia 16 | 9.8 (15) | 11 | 1.7M |  | 67 / 100 / 93 |
+| 3 | Neil Young & Crazy Horse — Rust Never Sleeps | 79 | Australia 8, US 8, UK 13, Canada 28, Netherlands 19, Germany 59 | 9.6 (11) | 8 | 1.1M |  | 77 / 98 / 77 |
+| 4 | Tom Petty and the Heartbreakers — Damn the Torpedoes | 78.9 | Australia 15, Canada 2, Netherlands 27, UK 57, US 2 | 8.8 (10) | 4 | 3.2M |  | 90 / 94 / 72 |
 | 5 | Donna Summer — Bad Girls | 77.3 | Canada 1, Netherlands 24, UK 23, US 1, Australia 6, France 9, Japan 9 | 8.7 (5) | 4 | 2.2M | 3 | 96 / 88 / 69 |
 | 6 | Fleetwood Mac — Tusk | 78 | Canada 11, France 3, Netherlands 3, Germany 3, UK 1, US 2, Australia 2, Japan 27 | 8.5 (10) | 12 | 2.7M |  | 97 / 86 / 77 |
 | 7 | Pink Floyd — The Wall | 77.8 | Canada 1, Netherlands 1, Germany 1, UK 3, US 1, Australia 1, France 12 | 8.4 (9) | 15 | 28.4M |  | 98 / 80 / 89 |
@@ -954,9 +954,9 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 12 | Marianne Faithfull — Broken English | 70.8 | Germany 4, Australia 27, Canada 28, Netherlands 37, France 3, UK 57, US 82 | 8.5 (10) | 12 | 375k |  | 76 / 88 / 54 |
 | 13 | Gary Numan — The Pleasure Principle | 70.2 | Canada 11, UK 1, US 16, Australia 24, Japan 64 | 8.4 (10) |  | 225k |  | 84 / 83 / 51 |
 | 14 | The B‐52’s — The B‐52’s | 70.1 | Canada 14, UK 22, US 59, Australia 7 | 8.6 (11) | 8 | 1.2M |  | 54 / 91 / 70 |
-| 15 | AC/DC — Highway to Hell | 69.4 | Canada 40, Netherlands 14, Germany 2, UK 8, US 17, Australia 13, France 135 | 8.1 (10) | 4 | 9.9M |  | 83 / 72 / 75 |
-| 16 | The Cars — Candy‐O | 67.9 | Canada 4, UK 30, US 3, Australia 7 | 8.3 (7) |  | 4M | 1 | 84 / 76 / 56 |
-| 17 | Gang of Four — Entertainment! | 67.6 | UK 45 | 9.8 (11) | 12 |  |  | 29 / 99 / 62 |
+| 15 | Gang of Four — Entertainment! | 69.5 | UK 45 | 9.8 (11) | 12 |  |  | 29 / 99 / 75 |
+| 16 | AC/DC — Highway to Hell | 69.4 | Canada 40, Netherlands 14, Germany 2, UK 8, US 17, Australia 13, France 135 | 8.1 (10) | 4 | 9.9M |  | 83 / 72 / 75 |
+| 17 | The Cars — Candy‐O | 67.9 | Canada 4, UK 30, US 3, Australia 7 | 8.3 (7) |  | 4M | 1 | 84 / 76 / 56 |
 | 18 | Joe Jackson — Look Sharp! | 66.4 | Netherlands 36, UK 40, US 20, Australia 20, Canada 20 | 8.6 (6) |  | 520k |  | 58 / 87 / 50 |
 | 19 | Public Image Ltd. — Metal Box | 65.8 | UK 18, US 171 | 9.5 (10) | 8 |  |  | 38 / 97 / 46 |
 | 20 | Tubeway Army — Replicas | 65.6 | Germany 45, Netherlands 44, UK 1, US 124, Australia 11 | 8.3 (10) |  | 185k |  | 76 / 79 / 42 |
@@ -975,19 +975,19 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 1 | AC/DC — Back in Black | 85.4 | Canada 1, Netherlands 27, Germany 1, UK 1, Australia 1, France 1, US 4 | 9.2 (10) | 19 | 30.8M |  | 98 / 98 / 93 |
 | 2 | David Bowie — Scary Monsters… and Super Creeps | 81.6 | UK 1, Australia 1, Canada 9, Netherlands 3, France 1, Japan 35, US 12, Germany 8 | 8.9 (13) | 12 | 500k |  | 97 / 95 / 76 |
 | 3 | Pretenders — Pretenders | 81.5 | Netherlands 14, UK 1, US 9, Australia 6 | 9.8 (10) | 11 | 1.3M |  | 89 / 99 / 76 |
-| 4 | Talking Heads — Remain in Light | 79.8 | Australia 25, Canada 6, UK 21, US 19 | 9.9 (10) | 14 | 690k |  | 75 / 100 / 82 |
+| 4 | Talking Heads — Remain in Light | 81.1 | Australia 25, Canada 6, UK 21, US 19 | 9.9 (10) | 14 | 690k |  | 75 / 100 / 90 |
 | 5 | The Police — Zenyattà Mondatta | 77.6 | Canada 1, Netherlands 2, Germany 5, UK 1, US 5, Australia 1, Japan 13 | 8.6 (10) |  | 2.7M |  | 98 / 90 / 64 |
-| 6 | Peter Gabriel — Peter Gabriel | 76.5 | Canada 7, Germany 9, UK 1, US 22, Australia 29, France 1 | 8.8 (10) |  | 395k |  | 93 / 93 / 55 |
-| 7 | Elvis Costello & The Attractions — Get Happy!! | 75.9 | Australia 25, Canada 24, Netherlands 34, UK 2, US 11 | 9.1 (14) |  | 190k |  | 85 / 98 / 50 |
-| 8 | Adam and the Ants — Kings of the Wild Frontier | 75.7 | Canada 21, Netherlands 11, Germany 11, UK 1, US 44, Australia 2, Japan 72 | 8.7 (10) | 4 | 800k |  | 92 / 91 / 56 |
-| 9 | Joy Division — Closer | 75.7 | UK 6, Germany 13 | 9.9 (10) | 12 | 150k |  | 57 / 100 / 78 |
+| 6 | Peter Gabriel — Peter Gabriel | 77.2 | Canada 7, Germany 9, UK 1, US 22, Australia 29, France 1 | 8.8 (10) |  | 395k |  | 93 / 93 / 60 |
+| 7 | Elvis Costello & The Attractions — Get Happy!! | 76.9 | Australia 25, Canada 24, Netherlands 34, UK 2, US 11 | 9.1 (14) |  | 190k |  | 85 / 98 / 56 |
+| 8 | Joy Division — Closer | 76.2 | UK 6, Germany 13 | 9.9 (10) | 12 | 150k |  | 57 / 100 / 81 |
+| 9 | Adam and the Ants — Kings of the Wild Frontier | 75.7 | Canada 21, Netherlands 11, Germany 11, UK 1, US 44, Australia 2, Japan 72 | 8.7 (10) | 4 | 800k |  | 92 / 91 / 56 |
 | 10 | The Jam — Sound Affects | 75.4 | Canada 39, UK 2, US 72, Australia 53 | 9.2 (10) | 12 | 150k |  | 77 / 97 / 58 |
 | 11 | Stevie Wonder — Hotter Than July | 75.2 | Australia 3, Canada 18, Netherlands 4, Japan 29, UK 2, US 3, Germany 12 | 8.5 (6) |  | 1.8M |  | 94 / 88 / 60 |
 | 12 | Barbra Streisand — Guilty | 74.3 | Canada 3, Netherlands 1, Germany 4, UK 1, US 1, Australia 1, France 1, Japan 9 | 8.6 (3) |  | 6.8M |  | 100 / 82 / 59 |
 | 13 | Motörhead — Ace of Spades | 73.8 | Canada 29, UK 4, France 178, Germany 10 | 8.9 (9) | 8 | 150k |  | 70 / 93 / 65 |
 | 14 | Bruce Springsteen — The River | 73.3 | Netherlands 14, UK 49, US 31, Germany 12 | 9.1 (9) |  | 60k |  | 70 / 96 / 57 |
 | 15 | Rush — Permanent Waves | 73 | Canada 3, Netherlands 38, UK 3, US 4, Germany 47 | 8.3 (11) |  | 1.2M |  | 91 / 83 / 60 |
-| 16 | Prince — Dirty Mind | 72.9 | US 45, France 193, UK 61 | 9.8 (10) | 12 | 500k |  | 53 / 99 / 69 |
+| 16 | Prince — Dirty Mind | 73 | US 45, France 193, UK 61 | 9.8 (10) | 12 | 500k |  | 53 / 99 / 69 |
 | 17 | The Jacksons — Triumph | 71.3 | Netherlands 25, US 10, Australia 13, Canada 7, UK 13 | 8.5 (6) |  | 1.2M | 1 | 81 / 86 / 54 |
 | 18 | Diana Ross — Diana | 72.6 | Canada 8, Netherlands 4, Germany 5, UK 12, US 2, Australia 17, France 1 | 8.2 (6) | 4 | 1.3M |  | 95 / 77 / 69 |
 | 19 | Iron Maiden — Iron Maiden | 72.2 | UK 4, France 10, Germany 34 | 8.9 (7) | 4 | 605k |  | 68 / 93 / 61 |
@@ -1004,7 +1004,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | The Human League — Dare | 83.7 | Canada 1, Netherlands 11, Germany 19, UK 1, US 3, Australia 3, Japan 75 | 9.2 (10) | 12 | 1.6M |  | 96 / 99 / 83 |
+| 1 | The Human League — Dare | 84.5 | Canada 1, Netherlands 11, Germany 19, UK 1, US 3, Australia 3, Japan 75 | 9.2 (10) | 12 | 1.6M |  | 96 / 99 / 88 |
 | 2 | The Rolling Stones — Tattoo You | 82.7 | Canada 1, Netherlands 1, Germany 3, UK 2, US 1, Australia 1, Japan 8 | 8.9 (8) | 4 | 4.9M |  | 100 / 97 / 77 |
 | 3 | Rush — Moving Pictures | 80.2 | Canada 1, Netherlands 19, UK 3, Germany 22, Japan 41, US 3 | 8.5 (9) | 12 | 5.5M |  | 93 / 91 / 85 |
 | 4 | Orchestral Manœuvres in the Dark — Architecture & Morality | 78.1 | Canada 18, Netherlands 1, Germany 8, UK 3, Australia 62, US 144 | 9.3 (10) | 4 | 360k |  | 86 / 99 / 57 |
@@ -1014,10 +1014,10 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 8 | Iron Maiden — Killers | 75 | Germany 10, UK 12, US 78, Australia 20, France 1, Japan 28 | 8.5 (8) |  | 1.1M |  | 89 / 90 / 57 |
 | 9 | The Police — Ghost in the Machine | 74.7 | Canada 1, Netherlands 1, Germany 4, UK 1, US 2, Australia 1, Japan 29 | 8 (10) | 8 | 3.6M |  | 99 / 77 / 76 |
 | 10 | Foreigner — 4 | 74.7 | Canada 2, Netherlands 12, Germany 4, UK 5, US 1, Australia 3, France 6, Japan 20 | 8.3 (3) |  | 7M |  | 99 / 82 / 65 |
-| 11 | Grace Jones — Nightclubbing | 74.1 | Netherlands 2, Germany 8, UK 35, US 32, Australia 19, France 5 | 8.3 (10) | 8 | 185k |  | 83 / 88 / 65 |
-| 12 | The J. Geils Band — Freeze‐Frame | 73.7 | Netherlands 11, Germany 13, UK 12, US 1, Australia 21, Canada 1 | 8.7 (3) |  |  |  | 95 / 89 / 45 |
-| 13 | Kraftwerk — Computerwelt | 71.8 | Germany 7, UK 15, US 72, Australia 51 | 8.7 (10) |  | 60k |  | 67 / 93 / 58 |
-| 14 | Brian Eno—David Byrne — My Life in the Bush of Ghosts | 71.4 | UK 29, US 44, Australia 47 | 9 (10) | 4 | 60k |  | 55 / 97 / 61 |
+| 11 | The J. Geils Band — Freeze‐Frame | 73.7 | Netherlands 11, Germany 13, UK 12, US 1, Australia 21, Canada 1 | 8.7 (3) |  |  |  | 95 / 89 / 45 |
+| 12 | Grace Jones — Nightclubbing | 73.1 | Netherlands 2, Germany 8, UK 35, US 32, Australia 19, France 5 | 8.3 (10) | 8 | 185k |  | 83 / 88 / 59 |
+| 13 | Kraftwerk — Computerwelt | 73.1 | Germany 7, UK 15, US 72, Australia 51 | 8.7 (10) |  | 60k |  | 67 / 93 / 66 |
+| 14 | Brian Eno—David Byrne — My Life in the Bush of Ghosts | 71.9 | UK 29, US 44, Australia 47 | 9 (10) | 4 | 60k |  | 55 / 97 / 64 |
 | 15 | Luther Vandross — Never Too Much | 71.1 | US 19, UK 41 | 9 (4) | 4 | 2M |  | 56 / 93 / 67 |
 | 16 | Squeeze — East Side Story | 68.3 | UK 19, US 44 | 9.2 (8) |  |  |  | 54 / 98 / 38 |
 | 17 | King Crimson — Discipline | 68 | Canada 18, Netherlands 43, UK 41, US 45, France 17, Japan 33 | 8.2 (10) | 4 |  |  | 71 / 84 / 51 |
@@ -1048,7 +1048,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 10 | Men at Work — Cargo | 72.8 | Netherlands 11, Germany 7, UK 8, US 3, Australia 1, Canada 3 | 8.2 (4) |  | 3.5M |  | 95 / 80 / 60 |
 | 11 | Judas Priest — Screaming for Vengeance | 72.8 | Canada 17, Germany 23, UK 11, US 17, Australia 81, Japan 72 | 8.4 (7) |  | 2.1M |  | 76 / 90 / 62 |
 | 12 | Donald Fagen — The Nightfly | 72.5 | Netherlands 16, UK 44, US 11, Australia 19, Canada 25 | 8.3 (10) | 4 | 1.3M |  | 70 / 88 / 71 |
-| 13 | Bruce Springsteen — Nebraska | 71.8 | Netherlands 3, Canada 3, France 18, Germany 3, Japan 10, UK 3, US 3, Australia 8 | 7.7 (19) | 12 | 1.3M |  | 98 / 69 / 82 |
+| 13 | Bruce Springsteen — Nebraska | 72.2 | Netherlands 3, Canada 3, France 18, Germany 3, Japan 10, UK 3, US 3, Australia 8 | 7.7 (19) | 12 | 1.3M |  | 98 / 69 / 85 |
 | 14 | Peter Gabriel — Peter Gabriel | 70.4 | Canada 2, Netherlands 14, UK 6, US 28, Australia 66, France 5 | 8.3 (8) |  | 730k |  | 82 / 85 / 51 |
 | 15 | Robert Plant — Pictures at Eleven | 70 | Germany 49, UK 2, US 5, Australia 6 | 8.4 (5) |  | 1.2M |  | 88 / 87 / 35 |
 | 16 | Simple Minds — New Gold Dream (81‐82‐83‐84) | 69.1 | Netherlands 31, UK 3, US 69, Germany 47, Australia 8, Canada 57 | 8.2 (10) | 4 | 465k |  | 75 / 83 / 57 |
@@ -1068,7 +1068,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | The Police — Synchronicity | 82 | Canada 1, Netherlands 2, Germany 3, UK 1, US 1, Australia 1, Japan 17 | 8.4 (10) | 25 | 8.7M | 10 | 100 / 90 / 89 |
+| 1 | The Police — Synchronicity | 82.3 | Canada 1, Netherlands 2, Germany 3, UK 1, US 1, Australia 1, Japan 17 | 8.4 (10) | 25 | 8.7M | 10 | 100 / 90 / 92 |
 | 2 | Culture Club — Colour by Numbers | 80.4 | Australia 1, Canada 1, Netherlands 3, France 4, Japan 1, UK 1, US 2, Germany 6 | 8.5 (10) | 4 | 5.9M |  | 100 / 94 / 69 |
 | 3 | U2 — War | 80.2 | Canada 4, Netherlands 3, France 30, Germany 59, US 12, Australia 9, UK 1 | 8.5 (18) | 4 | 5.4M |  | 92 / 94 / 78 |
 | 4 | Def Leppard — Pyromania | 80.2 | Canada 4, UK 18, US 2, Germany 20, Australia 70, Japan 70 | 8.9 (10) | 4 | 10.7M |  | 91 / 98 / 69 |
@@ -1083,8 +1083,8 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 13 | Billy Idol — Rebel Yell | 72.5 | Canada 8, Netherlands 31, Germany 2, UK 36, US 6, Australia 16 | 8 (10) |  | 2.6M |  | 88 / 83 / 63 |
 | 14 | Tears for Fears — The Hurting | 71.6 | Canada 7, Netherlands 30, Germany 15, UK 1, US 73, Australia 15 | 8.1 (10) |  | 930k |  | 85 / 84 / 57 |
 | 15 | Tom Waits — Swordfishtrombones | 71.4 | Netherlands 48, UK 62, US 167 | 9.6 (10) | 4 | 60k |  | 45 / 100 / 67 |
-| 16 | Iron Maiden — Piece of Mind | 71 | Canada 10, Netherlands 9, Germany 8, UK 3, US 14, Australia 17, Japan 26 | 8 (7) |  | 1.9M |  | 88 / 80 / 61 |
-| 17 | Violent Femmes — Violent Femmes | 70.5 | Australia 31, US 171 | 8.7 (10) | 4 | 1.1M |  | 42 / 96 / 74 |
+| 16 | Violent Femmes — Violent Femmes | 71.2 | Australia 31, US 171 | 8.7 (10) | 4 | 1.1M |  | 42 / 96 / 79 |
+| 17 | Iron Maiden — Piece of Mind | 71 | Canada 10, Netherlands 9, Germany 8, UK 3, US 14, Australia 17, Japan 26 | 8 (7) |  | 1.9M |  | 88 / 80 / 61 |
 | 18 | Billy Joel — An Innocent Man | 70.2 | Canada 12, Netherlands 14, Germany 36, UK 2, US 4, Australia 3, Japan 3 | 7.8 (4) |  | 9.2M |  | 95 / 72 / 65 |
 | 19 | Accept — Balls to the Wall | 69.7 | Canada 43, Germany 59, US 74 | 9.7 (3) |  | 540k |  | 51 / 99 / 50 |
 | 20 | Metallica — Kill ’Em All | 69.6 | Germany 17, France 149, US 66 | 8.4 (10) |  | 4.6M |  | 53 / 93 / 63 |
@@ -1101,7 +1101,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Sade — Diamond Life | 82.5 | Canada 7, Netherlands 1, Germany 1, UK 2, US 5, Australia 6, France 1 | 8.7 (9) | 8 | 6.2M |  | 98 / 96 / 80 |
-| 2 | Bruce Springsteen — Born in the U.S.A. | 81.4 | Canada 1, Netherlands 1, Germany 1, UK 1, US 1, Australia 1, France 2, Japan 6 | 8.3 (15) | 15 | 20.8M |  | 100 / 90 / 87 |
+| 2 | Bruce Springsteen — Born in the U.S.A. | 81.7 | Canada 1, Netherlands 1, Germany 1, UK 1, US 1, Australia 1, France 2, Japan 6 | 8.3 (15) | 15 | 20.8M |  | 100 / 90 / 90 |
 | 3 | Tina Turner — Private Dancer | 79.1 | Canada 1, Netherlands 3, Germany 2, UK 2, US 3, Australia 7 | 8.4 (10) | 14 | 7.2M |  | 97 / 92 / 70 |
 | 4 | U2 — The Unforgettable Fire | 79.1 | Australia 1, Canada 5, UK 1, US 12 | 8.4 (10) |  | 3.9M |  | 92 / 93 / 73 |
 | 5 | Van Halen — 1984 | 76.8 | Canada 1, Netherlands 8, Germany 11, UK 15, US 2, Australia 11, France 5, Japan 4 | 8.2 (6) | 4 | 11M |  | 98 / 85 / 72 |
@@ -1139,16 +1139,16 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 5 | Tom Waits — Rain Dogs | 74.9 | Canada 90, Australia 49, Netherlands 23, UK 29, US 188 | 10 (10) | 12 | 690k |  | 50 / 100 / 83 |
 | 6 | Whitney Houston — Whitney Houston | 74.3 | Canada 1, Netherlands 5, Germany 2, UK 2, US 1, Australia 1, France 13, Japan 4 | 7.8 (9) | 15 | 17.1M |  | 99 / 75 / 80 |
 | 7 | Simply Red — Picture Book | 74.1 | Canada 7, Netherlands 1, Germany 8, UK 2, Australia 6, US 16 | 8.3 (4) | 4 | 3.1M |  | 90 / 84 / 67 |
-| 8 | John Mellencamp — Scarecrow | 73.3 | Canada 2, Netherlands 71, US 2, Australia 2 | 8.7 (5) |  | 5.7M |  | 90 / 90 / 46 |
-| 9 | New Order — Low‐Life | 73.2 | Canada 26, Netherlands 34, UK 7, US 94, Australia 70 | 9.1 (10) | 4 | 100k |  | 62 / 98 / 63 |
-| 10 | Sade — Promise | 73 | Canada 3, Netherlands 1, Germany 2, UK 1, US 1, Australia 9, France 3 | 7.9 (5) |  | 5.3M |  | 98 / 78 / 63 |
-| 11 | The Jesus and Mary Chain — Psychocandy | 72.8 | Canada 92, Netherlands 47, UK 31, US 188, Australia 87 | 9.6 (10) | 8 | 150k |  | 48 / 100 / 72 |
+| 8 | The Jesus and Mary Chain — Psychocandy | 73.4 | Canada 92, Netherlands 47, UK 31, US 188, Australia 87 | 9.6 (10) | 8 | 150k |  | 48 / 100 / 76 |
+| 9 | John Mellencamp — Scarecrow | 73.3 | Canada 2, Netherlands 71, US 2, Australia 2 | 8.7 (5) |  | 5.7M |  | 90 / 90 / 46 |
+| 10 | New Order — Low‐Life | 73.2 | Canada 26, Netherlands 34, UK 7, US 94, Australia 70 | 9.1 (10) | 4 | 100k |  | 62 / 98 / 63 |
+| 11 | Sade — Promise | 73 | Canada 3, Netherlands 1, Germany 2, UK 1, US 1, Australia 9, France 3 | 7.9 (5) |  | 5.3M |  | 98 / 78 / 63 |
 | 12 | The Cure — The Head on the Door | 72.2 | Netherlands 3, Germany 15, UK 7, US 59, Australia 6 | 8.1 (10) |  | 708k |  | 80 / 84 / 68 |
 | 13 | The Style Council — Our Favourite Shop | 71.6 | Canada 53, Netherlands 11, Germany 23, UK 1, US 123, Australia 5, Japan 18 | 8.3 (10) |  | 150k |  | 89 / 87 / 43 |
 | 14 | Barbra Streisand — The Broadway Album | 71.3 | Canada 11, Netherlands 8, UK 3, US 1, Australia 8, Japan 23 | 8.5 (3) |  | 4.5M |  | 96 / 85 / 36 |
-| 15 | Sting — The Dream of the Blue Turtles | 71 | Australia 1, Canada 4, Netherlands 1, Germany 4, Japan 9, UK 3, US 2 | 7.7 (10) |  | 4.1M |  | 98 / 75 / 61 |
-| 16 | Talking Heads — Little Creatures | 71 | Canada 18, Netherlands 4, Germany 9, UK 10, US 20, Australia 2 | 8 (10) |  | 2.3M |  | 85 / 80 / 62 |
-| 17 | The Pogues — Rum Sodomy & the Lash | 70.7 | UK 13, Australia 89 | 9.1 (10) | 8 | 200k |  | 44 / 98 / 67 |
+| 15 | The Pogues — Rum Sodomy & the Lash | 71.2 | UK 13, Australia 89 | 9.1 (10) | 8 | 200k |  | 44 / 98 / 71 |
+| 16 | Sting — The Dream of the Blue Turtles | 71 | Australia 1, Canada 4, Netherlands 1, Germany 4, Japan 9, UK 3, US 2 | 7.7 (10) |  | 4.1M |  | 98 / 75 / 61 |
+| 17 | Talking Heads — Little Creatures | 71 | Canada 18, Netherlands 4, Germany 9, UK 10, US 20, Australia 2 | 8 (10) |  | 2.3M |  | 85 / 80 / 62 |
 | 18 | The Cult — Love | 70.6 | Canada 5, Netherlands 20, UK 4, US 87 | 8.7 (3) |  | 810k |  | 73 / 88 / 57 |
 | 19 | Paul Young — The Secret of Association | 69.9 | Netherlands 1, Germany 6, UK 1, US 19, Australia 6, Canada 4, France 7, Japan 8 | 7.9 (5) |  | 1.7M |  | 95 / 76 / 52 |
 | 20 | Aretha Franklin — Who’s Zoomin’ Who? | 69.2 | Canada 13, Netherlands 50, Germany 46, UK 49, US 13, Australia 15 | 8.5 (3) |  | 1.1M |  | 77 / 85 / 48 |
@@ -1165,10 +1165,10 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Paul Simon — Graceland | 86.5 | Australia 1, Canada 1, Netherlands 1, France 1, Japan 46, UK 1, US 3, Germany 2 | 9.8 (10) | 25 | 8.9M | 10 | 100 / 100 / 95 |
-| 2 | Run‐D.M.C. — Raising Hell | 81.6 | US 3, Australia 50, Canada 32, UK 41 | 9.4 (10) | 18 | 3.1M |  | 86 / 98 / 86 |
-| 3 | The Smiths — The Queen Is Dead | 81.6 | Netherlands 11, Germany 33, Australia 30, Canada 29, UK 2, US 70 | 9.6 (12) | 8 | 1.2M |  | 81 / 100 / 89 |
-| 4 | Janet Jackson — Control | 79.8 | Canada 11, Netherlands 5, Germany 36, Japan 57, UK 8, US 1, Australia 25 | 8.6 (8) | 8 | 5.4M | 4 | 96 / 93 / 75 |
-| 5 | Peter Gabriel — So | 81.4 | Canada 1, Netherlands 1, Germany 2, UK 1, US 2, France 12, Australia 5, Japan 9 | 8.4 (10) | 8 | 6.6M |  | 99 / 90 / 90 |
+| 2 | The Smiths — The Queen Is Dead | 81.9 | Netherlands 11, Germany 33, Australia 30, Canada 29, UK 2, US 70 | 9.6 (12) | 8 | 1.2M |  | 81 / 100 / 91 |
+| 3 | Peter Gabriel — So | 81.6 | Canada 1, Netherlands 1, Germany 2, UK 1, US 2, France 12, Australia 5, Japan 9 | 8.4 (10) | 8 | 6.6M |  | 99 / 90 / 91 |
+| 4 | Run‐D.M.C. — Raising Hell | 81.6 | US 3, Australia 50, Canada 32, UK 41 | 9.4 (10) | 18 | 3.1M |  | 86 / 98 / 86 |
+| 5 | Janet Jackson — Control | 79.8 | Canada 11, Netherlands 5, Germany 36, Japan 57, UK 8, US 1, Australia 25 | 8.6 (8) | 8 | 5.4M | 4 | 96 / 93 / 75 |
 | 6 | Metallica — Master of Puppets | 81.3 | Australia 33, Canada 28, Netherlands 17, France 111, Germany 4, UK 41, US 29, Japan 87 | 9.4 (13) | 18 | 9.3M |  | 83 / 98 / 86 |
 | 7 | Beastie Boys — Licensed to Ill | 80.9 | Canada 5, Netherlands 15, Germany 23, UK 7, US 1, Australia 62 | 8.5 (10) | 12 | 10.3M |  | 95 / 91 / 88 |
 | 8 | Iron Maiden — Somewhere in Time | 77.2 | Canada 15, Netherlands 2, Germany 8, UK 3, US 11, Australia 23, Japan 16 | 8.8 (8) |  | 1.6M |  | 91 / 94 / 59 |
@@ -1196,7 +1196,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | U2 — The Joshua Tree | 85.8 | Canada 1, Netherlands 1, France 23, Germany 1, UK 1, US 1, Australia 3 | 9.2 (12) | 25 | 15.5M | 8 | 99 / 99 / 95 |
+| 1 | U2 — The Joshua Tree | 86.1 | Canada 1, Netherlands 1, France 23, Germany 1, UK 1, US 1, Australia 3 | 9.2 (12) | 25 | 15.5M | 8 | 99 / 99 / 97 |
 | 2 | Prince — Sign “☮︎” the Times | 84.7 | Netherlands 2, Germany 3, UK 4, US 6, Australia 20, Canada 25, France 4, Japan 13 | 9.9 (11) | 15 | 1.6M |  | 94 / 100 / 90 |
 | 3 | Guns N' Roses — Appetite for Destruction | 84.4 | Australia 7, Canada 2, Netherlands 3, France 25, Germany 2, UK 5, US 1 | 9 (19) | 19 | 23.2M |  | 98 / 98 / 90 |
 | 4 | Def Leppard — Hysteria | 81.7 | Australia 1, Canada 5, Netherlands 14, Germany 10, UK 1, US 1, Japan 12 | 9.1 (10) | 4 | 14M |  | 98 / 98 / 71 |
@@ -1204,7 +1204,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 6 | George Michael — Faith | 80.7 | Canada 1, Netherlands 1, Germany 2, UK 1, US 1, Australia 3, France 5, Japan 11 | 8.7 (15) | 4 | 12.9M |  | 100 / 92 / 77 |
 | 7 | Whitesnake — Whitesnake | 78.9 | Canada 5, Netherlands 27, Germany 13, UK 8, US 1, Australia 23, Japan 19 | 8.9 (8) |  | 8.8M |  | 95 / 95 / 63 |
 | 8 | Michael Jackson — Bad | 76.1 | Australia 14, Netherlands 1, France 5, Germany 4, Japan 8, UK 6, US 23 | 9.1 (4) |  | 300k |  | 93 / 93 / 53 |
-| 9 | Eric B. & Rakim — Paid in Full | 75.9 | UK 85, US 8 | 9.2 (10) | 8 | 1M |  | 65 / 98 / 75 |
+| 9 | Eric B. & Rakim — Paid in Full | 76.1 | UK 85, US 8 | 9.2 (10) | 8 | 1M |  | 65 / 98 / 76 |
 | 10 | R.E.M. — Document | 75.6 | Australia 47, Canada 13, UK 28, US 10 | 8.9 (10) | 4 | 1.2M |  | 71 / 95 / 72 |
 | 11 | Midnight Oil — Diesel and Dust | 75 | Canada 1, Germany 13, Netherlands 14, UK 19, US 21, Australia 1 | 8.6 (8) |  | 2.4M |  | 89 / 90 / 60 |
 | 12 | Sting — …Nothing Like the Sun | 74.6 | Australia 3, Canada 3, Netherlands 3, France 3, Germany 4, Japan 1, UK 1, US 9 | 8.3 (9) |  | 3M |  | 98 / 84 / 61 |
@@ -1228,7 +1228,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Public Enemy — It Takes a Nation of Millions to Hold Us Back | 83.6 | Netherlands 40, UK 8, US 1 | 10 (10) | 12 | 1.2M | 1 | 95 / 100 / 83 |
+| 1 | Public Enemy — It Takes a Nation of Millions to Hold Us Back | 84.4 | Netherlands 40, UK 8, US 1 | 10 (10) | 12 | 1.2M | 1 | 95 / 100 / 88 |
 | 2 | Tracy Chapman — Tracy Chapman | 82.6 | Australia 2, Netherlands 1, France 27, Germany 1, UK 1, US 1, Canada 1 | 8.8 (10) | 14 | 11.7M |  | 100 / 96 / 80 |
 | 3 | N.W.A — Straight Outta Compton | 78.9 | France 17, US 4, Australia 8, UK 35 | 8.7 (15) | 21 | 3.3M |  | 81 / 95 / 84 |
 | 4 | Traveling Wilburys — Traveling Wilburys, Vol. 1 | 76.6 | Australia 1, Canada 1, Netherlands 33, Japan 46, UK 16, US 1, Germany 10 | 8.5 (10) |  | 4.3M |  | 98 / 88 / 62 |
@@ -1243,16 +1243,16 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 13 | My Bloody Valentine — Isn’t Anything | 69.8 | Australia 45, Netherlands 63, Japan 29, UK 22 | 8.6 (10) | 12 |  |  | 51 / 92 / 70 |
 | 14 | Roy Orbison — Mystery Girl | 69.6 | Australia 1, Netherlands 1, Germany 4, UK 2, US 5, Canada 1, Japan 89 | 8 (11) |  | 2M |  | 97 / 73 / 58 |
 | 15 | The Proclaimers — Sunshine on Leith | 69.2 | Australia 2, Canada 17, UK 6, US 31 | 8.7 (3) |  | 1.1M |  | 76 / 82 / 58 |
-| 16 | Prince — Lovesexy | 68.6 | Canada 7, Netherlands 1, Germany 4, UK 1, US 11, France 9, Australia 8 | 8.2 (10) |  | 1.1M |  | 95 / 76 / 43 |
-| 17 | Jane’s Addiction — Nothing’s Shocking | 68.3 | US 103, Australia 157 | 8.7 (10) | 4 | 1.1M |  | 39 / 94 / 71 |
+| 16 | Jane’s Addiction — Nothing’s Shocking | 68.8 | US 103, Australia 157 | 8.7 (10) | 4 | 1.1M |  | 39 / 94 / 74 |
+| 17 | Prince — Lovesexy | 68.6 | Canada 7, Netherlands 1, Germany 4, UK 1, US 11, France 9, Australia 8 | 8.2 (10) |  | 1.1M |  | 95 / 76 / 43 |
 | 18 | Siouxsie and the Banshees — Peepshow | 68.2 | Canada 74, Netherlands 98, Germany 64, UK 20, US 68 | 9.3 (3) |  | 60k |  | 57 / 96 / 39 |
 | 19 | R.E.M. — Green | 66.8 | Australia 16, UK 27, US 12 | 8.2 (10) | 8 | 2.5M |  | 66 / 77 / 70 |
-| 20 | EPMD — Strictly Business | 66.3 | US 80 | 9.1 (10) | 4 | 500k |  | 38 / 98 / 48 |
-| 21 | Pet Shop Boys — Introspective | 66.1 | Australia 44, Germany 3, UK 2, US 34, Canada 11, Japan 7 | 7.9 (9) |  | 1.3M |  | 90 / 68 / 56 |
-| 22 | Robert Plant — Now and Zen | 65.2 | Australia 11, Canada 4, Germany 48, UK 10, US 6 | 8.5 (6) |  |  |  | 85 / 83 / 16 |
-| 23 | Cowboy Junkies — The Trinity Session | 65.2 | Canada 28, US 26 | 8.4 (10) | 4 |  |  | 51 / 85 / 55 |
-| 24 | Lucinda Williams — Lucinda Williams | 65 | Australia 117, US 39 | 9.3 (11) | 4 |  |  | 46 / 99 / 24 |
-| 25 | Guy — Guy | 64.6 | US 27 | 8.9 (4) |  | 2M |  | 47 / 92 / 39 |
+| 20 | Cowboy Junkies — The Trinity Session | 66.4 | Canada 28, US 26 | 8.4 (10) | 4 |  |  | 51 / 85 / 64 |
+| 21 | EPMD — Strictly Business | 66.3 | US 80 | 9.1 (10) | 4 | 500k |  | 38 / 98 / 48 |
+| 22 | Pet Shop Boys — Introspective | 66.1 | Australia 44, Germany 3, UK 2, US 34, Canada 11, Japan 7 | 7.9 (9) |  | 1.3M |  | 90 / 68 / 56 |
+| 23 | Robert Plant — Now and Zen | 65.2 | Australia 11, Canada 4, Germany 48, UK 10, US 6 | 8.5 (6) |  |  |  | 85 / 83 / 16 |
+| 24 | Sonic Youth — Daydream Nation | 65.2 |  | 9.9 (11) | 18 |  |  | 0 / 100 / 88 |
+| 25 | Lucinda Williams — Lucinda Williams | 65 | Australia 117, US 39 | 9.3 (11) | 4 |  |  | 46 / 99 / 24 |
 
 ## 1989
 
@@ -1260,13 +1260,13 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Madonna — Like a Prayer | 84 | Australia 4, Canada 1, Netherlands 1, UK 1, US 1, France 1, Japan 1 | 8.7 (14) | 8 | 7.4M |  | 100 / 96 / 90 |
+| 1 | Madonna — Like a Prayer | 84.5 | Australia 4, Canada 1, Netherlands 1, UK 1, US 1, France 1, Japan 1 | 8.7 (14) | 8 | 7.4M |  | 100 / 96 / 93 |
 | 2 | The Cure — Disintegration | 81 | Australia 9, Canada 22, Netherlands 3, Germany 2, UK 3, US 12, France 3 | 8.7 (10) | 8 | 2.5M |  | 91 / 93 / 89 |
-| 3 | De La Soul — 3 Feet High and Rising | 79.1 | Netherlands 20, UK 9, US 15, Germany 22, Australia 129, Japan 95 | 9.2 (10) | 18 | 1.3M |  | 75 / 99 / 83 |
-| 4 | Beastie Boys — Paul’s Boutique | 79.1 | Canada 30, Netherlands 30, Germany 28, UK 44, US 14 | 9.8 (10) | 12 | 2.2M |  | 71 / 100 / 85 |
+| 3 | Beastie Boys — Paul’s Boutique | 79.2 | Canada 30, Netherlands 30, Germany 28, UK 44, US 14 | 9.8 (10) | 12 | 2.2M |  | 71 / 100 / 86 |
+| 4 | De La Soul — 3 Feet High and Rising | 79.1 | Netherlands 20, UK 9, US 15, Germany 22, Australia 129, Japan 95 | 9.2 (10) | 18 | 1.3M |  | 75 / 99 / 83 |
 | 5 | Aerosmith — Pump | 78.2 | Australia 1, Canada 2, Netherlands 33, Germany 13, UK 3, US 5, Japan 10 | 8.5 (10) | 4 | 8.1M |  | 95 / 91 / 70 |
 | 6 | Soul II Soul — Club Classics Vol. One | 77.8 | Australia 38, Canada 7, Netherlands 16, Germany 13, UK 1, US 14 | 8.7 (10) |  | 3M |  | 88 / 95 / 66 |
-| 7 | The Stone Roses — The Stone Roses | 77.5 | Australia 36, Netherlands 44, UK 5, US 86 | 9.7 (10) | 16 | 1.5M |  | 60 / 100 / 90 |
+| 7 | The Stone Roses — The Stone Roses | 77.6 | Australia 36, Netherlands 44, UK 5, US 86 | 9.7 (10) | 16 | 1.5M |  | 60 / 100 / 90 |
 | 8 | Pixies — Doolittle | 76.6 | Netherlands 53, France 66, US 98, UK 8 | 9.2 (18) | 12 | 1.4M |  | 56 / 99 / 90 |
 | 9 | New Order — Technique | 75 | Australia 25, Netherlands 57, Germany 25, UK 1, US 32, Canada 21 | 8.4 (10) | 12 | 710k |  | 83 / 89 / 70 |
 | 10 | Janet Jackson — Rhythm Nation 1814 | 74.6 | Australia 1, Canada 5, Netherlands 28, Germany 39, UK 4, US 1, Japan 8 | 8.1 (10) | 25 | 6.7M |  | 98 / 79 / 73 |
@@ -1279,8 +1279,8 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 17 | Bonnie Raitt — Nick of Time | 71.5 | Canada 4, Netherlands 65, Germany 68, UK 51, US 1, Australia 58 | 8.1 (10) | 18 | 5.2M |  | 93 / 78 / 64 |
 | 18 | Tom Petty — Full Moon Fever | 71.5 | Canada 2, US 3, Australia 13, Netherlands 62, Germany 41, UK 8 | 8 (10) | 11 | 5.6M |  | 89 / 75 / 78 |
 | 19 | Neil Young — Freedom | 70.1 | Canada 16, Netherlands 30, Germany 40, UK 17, US 35 | 8.4 (8) |  | 600k |  | 66 / 86 / 68 |
-| 20 | Faith No More — The Real Thing | 67.7 | Australia 2, Canada 10, Netherlands 56, Germany 37, UK 30, US 11 | 7.9 (10) | 8 | 1.1M |  | 79 / 72 / 72 |
-| 21 | Marillion — Seasons End | 67.2 | Netherlands 20, Germany 11, UK 7 | 9.4 (3) |  | 150k |  | 57 / 98 / 27 |
+| 20 | Marillion — Seasons End | 67.2 | Netherlands 20, Germany 11, UK 7 | 9.4 (3) |  | 150k |  | 57 / 98 / 27 |
+| 21 | Faith No More — The Real Thing | 66.5 | Australia 2, Canada 10, Netherlands 56, Germany 37, UK 30, US 11 | 7.9 (10) | 8 | 1.1M |  | 79 / 72 / 63 |
 | 22 | Tears for Fears — The Seeds of Love | 64.6 | Australia 18, Canada 5, Netherlands 7, Germany 5, UK 1, US 8, France 3, Japan 13 | 7.7 (10) |  | 1.8M |  | 97 / 60 / 59 |
 | 23 | Richard Marx — Repeat Offender | 64.5 | Australia 1, Canada 1, Netherlands 18, Germany 9, UK 8, US 1 | 6 (2) |  | 4.9M |  | 98 / 39 / 60 |
 | 24 | Julee Cruise — Floating Into the Night | 64.5 | Australia 21, Canada 27, US 74 | 8.3 (10) | 4 | 60k |  | 50 / 85 / 53 |
@@ -1292,13 +1292,13 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Public Enemy — Fear of a Black Planet | 82.5 | Australia 30, Netherlands 17, Germany 30, UK 4, US 10, Canada 15 | 9.2 (14) | 18 | 1.2M | 1 | 88 / 100 / 86 |
+| 1 | Public Enemy — Fear of a Black Planet | 82.8 | Australia 30, Netherlands 17, Germany 30, UK 4, US 10, Canada 15 | 9.2 (14) | 18 | 1.2M | 1 | 88 / 100 / 88 |
 | 2 | Depeche Mode — Violator | 83.9 | Australia 42, Canada 5, Netherlands 17, Germany 2, UK 2, US 7, France 1, Japan 46 | 8.9 (10) | 12 | 3.8M |  | 97 / 99 / 85 |
 | 3 | Sinéad O’Connor — I Do Not Want What I Haven’t Got | 81.3 | Australia 1, Canada 1, Netherlands 1, UK 1, US 1, France 4 | 8.4 (10) | 4 | 7M | 5 | 99 / 94 / 77 |
 | 4 | Megadeth — Rust in Peace | 78.9 | Australia 47, Canada 70, Netherlands 72, Germany 21, UK 8, US 23, Japan 29 | 8.9 (9) | 4 | 1.4M |  | 85 / 99 / 68 |
 | 5 | Ice Cube — AmeriKKKa’s Most Wanted | 75.2 | Australia 49, UK 48, US 19 | 8.6 (14) | 8 | 1.1M | 1 | 66 / 98 / 70 |
 | 6 | Garth Brooks — No Fences | 75.6 | Australia 11, US 3, Canada 49 | 8.8 (4) |  | 18.7M |  | 87 / 96 / 50 |
-| 7 | Cocteau Twins — Heaven or Las Vegas | 74.9 | UK 7, US 99, Australia 130 | 8.6 (9) | 8 |  |  | 64 / 96 / 77 |
+| 7 | Cocteau Twins — Heaven or Las Vegas | 75.5 | UK 7, US 99, Australia 130 | 8.6 (9) | 8 |  |  | 64 / 96 / 82 |
 | 8 | Neil Young & Crazy Horse — Ragged Glory | 74 | Canada 20, Netherlands 19, Germany 42, UK 15, Australia 62, US 31 | 8.5 (10) | 4 | 100k |  | 78 / 95 / 51 |
 | 9 | Pixies — Bossanova | 73.9 | Netherlands 30, Germany 27, UK 3, US 70, Australia 68 | 8.3 (10) | 4 | 200k |  | 80 / 91 / 60 |
 | 10 | Paul Simon — The Rhythm of the Saints | 73.3 | Australia 3, Canada 1, Netherlands 2, France 22, Japan 87, UK 1, US 4 | 8 (10) |  | 3M |  | 97 / 82 / 58 |
@@ -1331,7 +1331,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 5 | Red Hot Chili Peppers — Blood Sugar Sex Magik | 77.2 | Australia 1, Canada 1, Netherlands 2, France 76, Germany 12, US 3, UK 25 | 8.3 (10) | 8 | 9.3M |  | 93 / 85 / 84 |
 | 6 | Massive Attack — Blue Lines | 77.1 | Netherlands 39, France 31, Germany 31, UK 13, Australia 69 | 9.5 (10) | 12 | 1M |  | 65 / 100 / 81 |
 | 7 | Public Enemy — Apocalypse 91… The Enemy Strikes Black | 76.6 | Australia 11, Canada 12, Netherlands 62, Germany 38, UK 8, US 4 | 8.7 (10) | 4 | 1.1M |  | 87 / 94 / 60 |
-| 8 | A Tribe Called Quest — The Low End Theory | 76.4 | UK 21, US 45 | 8.9 (14) | 22 | 1.2M |  | 61 / 98 / 86 |
+| 8 | A Tribe Called Quest — The Low End Theory | 76.5 | UK 21, US 45 | 8.9 (14) | 22 | 1.2M |  | 61 / 98 / 86 |
 | 9 | Pearl Jam — Ten | 76.2 | Australia 11, Netherlands 14, Germany 15, UK 18, US 1, Canada 2 | 8.1 (10) | 15 | 15.3M |  | 94 / 78 / 86 |
 | 10 | Guns N’ Roses — Use Your Illusion II | 75.6 | Australia 1, Netherlands 2, France 11, Germany 2, UK 1, US 1, Japan 15 | 8.3 (10) |  | 10.3M |  | 98 / 85 / 65 |
 | 11 | Guns N’ Roses — Use Your Illusion I | 75.5 | Australia 2, Netherlands 2, France 13, Germany 4, UK 2, US 2, Japan 14 | 8.3 (10) |  | 10.3M |  | 96 / 85 / 65 |
@@ -1358,14 +1358,14 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 |---|---|---|---|---|---|---|---|---|
 | 1 | R.E.M. — Automatic for the People | 85.4 | Australia 2, Canada 4, Netherlands 2, Germany 2, UK 1, US 2, France 135, Japan 27 | 9.4 (11) | 8 | 8.3M |  | 98 / 100 / 92 |
 | 2 | Dr. Dre — The Chronic | 78.8 | Germany 35, UK 43, US 3, Australia 91 | 8.3 (18) | 22 | 3.4M |  | 87 / 90 / 89 |
-| 3 | Beastie Boys — Check Your Head | 76.4 | US 10, Australia 74, Canada 32 | 8.8 (10) | 4 | 2.2M | 1 | 73 / 96 / 74 |
+| 3 | Beastie Boys — Check Your Head | 77 | US 10, Australia 74, Canada 32 | 8.8 (10) | 4 | 2.2M | 1 | 73 / 96 / 78 |
 | 4 | Rage Against the Machine — Rage Against the Machine | 77.6 | Australia 12, Netherlands 5, France 8, UK 17, US 45, Canada 49 | 8.4 (17) | 8 | 4.9M |  | 81 / 92 / 83 |
 | 5 | The Black Crowes — The Southern Harmony and Musical Companion | 76.9 | Australia 6, Canada 2, Netherlands 17, Germany 30, UK 2, US 1 | 8.6 (10) |  | 2.1M |  | 97 / 93 / 53 |
 | 6 | Arrested Development — 3 Years, 5 Months and 2 Days in the Life Of… | 75.1 | Australia 4, Netherlands 30, Germany 32, UK 3, US 7, Canada 3 | 8.3 (10) | 4 | 4.5M |  | 90 / 88 / 65 |
-| 7 | Pantera — Vulgar Display of Power | 74.2 | Germany 69, UK 64, US 44, Australia 56, Japan 54 | 8.7 (10) | 4 | 2.6M |  | 68 / 95 / 68 |
-| 8 | Tom Waits — Bone Machine | 73.3 | Australia 41, Canada 48, Netherlands 31, Germany 42, UK 26, US 176 | 9 (10) | 4 |  |  | 65 / 98 / 58 |
-| 9 | Pavement — Slanted and Enchanted | 73.3 | UK 72, Australia 178 | 9.2 (10) | 4 |  |  | 44 / 100 / 84 |
-| 10 | Morrissey — Your Arsenal | 72.8 | Australia 12, Canada 28, Netherlands 76, UK 4, US 21 | 8.4 (10) | 4 |  |  | 81 / 92 / 49 |
+| 7 | Tom Waits — Bone Machine | 74.4 | Australia 41, Canada 48, Netherlands 31, Germany 42, UK 26, US 176 | 9 (10) | 4 |  |  | 65 / 98 / 66 |
+| 8 | Pantera — Vulgar Display of Power | 74.2 | Germany 69, UK 64, US 44, Australia 56, Japan 54 | 8.7 (10) | 4 | 2.6M |  | 68 / 95 / 68 |
+| 9 | Morrissey — Your Arsenal | 72.8 | Australia 12, Canada 28, Netherlands 76, UK 4, US 21 | 8.4 (10) | 4 |  |  | 81 / 92 / 49 |
+| 10 | Pavement — Slanted and Enchanted | 72.8 | UK 72, Australia 178 | 9.2 (10) | 4 |  |  | 44 / 100 / 79 |
 | 11 | Sonic Youth — Dirty | 72.4 | Canada 36, Netherlands 90, Australia 22, Germany 59, US 83 | 9 (10) | 4 |  |  | 62 / 98 / 55 |
 | 12 | Aphex Twin — Selected Ambient Works 85–92 | 71.8 | UK 19 | 9 (10) | 12 | 60k |  | 47 / 99 / 72 |
 | 13 | Faith No More — Angel Dust | 71.2 | Australia 4, Canada 12, Netherlands 22, Germany 8, UK 2, US 10 | 8.1 (10) |  | 873k |  | 90 / 80 / 58 |
@@ -1375,10 +1375,10 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 17 | The Prodigy — Experience | 70.3 | Netherlands 20, France 59, Germany 75, UK 12, Australia 163 | 8.7 (8) |  | 310k |  | 61 / 94 / 53 |
 | 18 | Sugar — Copper Blue | 68.9 | Australia 92, UK 10 | 8.7 (10) | 4 | 60k |  | 52 / 96 / 50 |
 | 19 | Das EFX — Dead Serious | 68.4 | US 16 | 9 (3) |  | 1M |  | 60 / 93 / 43 |
-| 20 | Redman — Whut? Thee Album | 68.2 | US 49 | 9 (6) |  | 500k |  | 50 / 97 / 46 |
-| 21 | Lemonheads — It’s a Shame About Ray | 67.7 | Australia 23, UK 33, US 36 | 8.3 (10) |  | 685k |  | 63 / 86 / 54 |
-| 22 | The Cure — Wish | 67.6 | Australia 1, Canada 12, Netherlands 18, Germany 4, UK 1, US 1 | 7.7 (10) |  | 1.3M |  | 99 / 65 / 65 |
-| 23 | Ride — Going Blank Again | 67.5 | UK 5, Australia 56 | 8.4 (10) |  | 150k |  | 58 / 91 / 45 |
+| 20 | Ride — Going Blank Again | 68.4 | UK 5, Australia 56 | 8.4 (10) |  | 150k |  | 58 / 91 / 52 |
+| 21 | Redman — Whut? Thee Album | 68.2 | US 49 | 9 (6) |  | 500k |  | 50 / 97 / 46 |
+| 22 | Lemonheads — It’s a Shame About Ray | 67.7 | Australia 23, UK 33, US 36 | 8.3 (10) |  | 685k |  | 63 / 86 / 54 |
+| 23 | The Cure — Wish | 67.6 | Australia 1, Canada 12, Netherlands 18, Germany 4, UK 1, US 1 | 7.7 (10) |  | 1.3M |  | 99 / 65 / 65 |
 | 24 | Prince and The New Power Generation — [Love Symbol] | 65.9 | Australia 1, Netherlands 6, Germany 5, UK 1, US 5 | 7.8 (10) |  | 1.5M | 1 | 94 / 68 / 48 |
 | 25 | Carter the Unstoppable Sex Machine — 1992 The Love Album | 66.9 | UK 1, Australia 89 | 8.5 (4) |  | 150k |  | 77 / 87 / 26 |
 
@@ -1389,20 +1389,20 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Nirvana — In Utero | 85.4 | Australia 2, Canada 2, Netherlands 4, Germany 14, UK 1, US 1, France 2, Japan 13 | 9.3 (13) | 12 | 8.3M |  | 99 / 100 / 92 |
-| 2 | Smashing Pumpkins — Siamese Dream | 81.6 | Australia 7, Netherlands 22, Germany 28, UK 4, US 10, Canada 3 | 8.9 (19) | 8 | 7.7M |  | 87 / 99 / 84 |
+| 2 | Smashing Pumpkins — Siamese Dream | 82.2 | Australia 7, Netherlands 22, Germany 28, UK 4, US 10, Canada 3 | 8.9 (19) | 8 | 7.7M |  | 87 / 99 / 89 |
 | 3 | Pet Shop Boys — Very | 79.6 | Australia 2, Canada 9, Netherlands 18, Germany 1, UK 1, US 20, France 19, Japan 14 | 8.7 (10) | 4 | 1.5M |  | 95 / 97 / 63 |
 | 4 | Suede — Suede | 77.4 | Australia 23, Canada 73, France 34, Germany 50, Japan 31, Netherlands 77, UK 1 | 8.6 (11) | 12 | 160k | 5 | 83 / 96 / 69 |
 | 5 | Wu‐Tang Clan — Enter the Wu‐Tang (36 Chambers) | 77.8 | UK 83, Japan 24, US 41 | 9.1 (13) | 18 | 4.7M |  | 63 / 99 / 90 |
 | 6 | U2 — Zooropa | 74.4 | Australia 1, Canada 1, Netherlands 1, Germany 1, UK 1, US 1, France 1, Japan 5 | 8.2 (13) |  | 3.3M | 4 | 100 / 83 / 59 |
-| 7 | Take That — Everything Changes | 75.1 | Australia 24, Netherlands 3, UK 1, Germany 4, Japan 25 | 8.8 (4) |  | 1.6M |  | 87 / 94 / 50 |
-| 8 | The Breeders — Last Splash | 74.6 | Australia 22, Canada 44, Netherlands 41, Germany 68, UK 5, US 33 | 8.3 (22) | 8 | 1.2M |  | 75 / 90 / 77 |
-| 9 | A Tribe Called Quest — Midnight Marauders | 72.9 | Canada 48, UK 70, US 8, Australia 181 | 8.3 (17) | 4 | 1.1M |  | 70 / 89 / 74 |
-| 10 | PJ Harvey — Rid of Me | 72.8 | UK 3, Germany 58 | 8.7 (10) | 4 | 60k |  | 63 / 97 / 61 |
-| 11 | Liz Phair — Exile in Guyville | 72.6 | US 63, UK 87 | 9.2 (10) | 4 | 500k |  | 55 / 100 / 63 |
+| 7 | The Breeders — Last Splash | 75.2 | Australia 22, Canada 44, Netherlands 41, Germany 68, UK 5, US 33 | 8.3 (22) | 8 | 1.2M |  | 75 / 90 / 81 |
+| 8 | Take That — Everything Changes | 75.1 | Australia 24, Netherlands 3, UK 1, Germany 4, Japan 25 | 8.8 (4) |  | 1.6M |  | 87 / 94 / 50 |
+| 9 | Liz Phair — Exile in Guyville | 73 | US 63, UK 87 | 9.2 (10) | 4 | 500k |  | 55 / 100 / 66 |
+| 10 | A Tribe Called Quest — Midnight Marauders | 72.9 | Canada 48, UK 70, US 8, Australia 181 | 8.3 (17) | 4 | 1.1M |  | 70 / 89 / 74 |
+| 11 | PJ Harvey — Rid of Me | 72.8 | UK 3, Germany 58 | 8.7 (10) | 4 | 60k |  | 63 / 97 / 61 |
 | 12 | Snoop Doggy Dogg — Doggystyle | 69.8 | Australia 24, Netherlands 34, Germany 21, UK 38, US 1, Canada 10 | 7.8 (11) | 8 | 4.4M | 3 | 93 / 66 / 84 |
 | 13 | Pearl Jam — Vs. | 71.2 | Australia 1, Canada 1, Netherlands 1, Germany 8, UK 2, US 1, France 12, Japan 42 | 8 (10) |  | 8M |  | 98 / 74 / 64 |
-| 14 | Paul Weller — Wild Wood | 70.2 | UK 2, Australia 135 | 8.7 (10) | 4 |  |  | 64 / 96 / 41 |
-| 15 | Sarah McLachlan — Fumbling Towards Ecstasy | 70.1 | Canada 5, US 50, Australia 102 | 8.4 (10) |  | 3.4M |  | 60 / 92 / 60 |
+| 14 | Sarah McLachlan — Fumbling Towards Ecstasy | 70.7 | Canada 5, US 50, Australia 102 | 8.4 (10) |  | 3.4M |  | 60 / 92 / 65 |
+| 15 | Paul Weller — Wild Wood | 70.2 | UK 2, Australia 135 | 8.7 (10) | 4 |  |  | 64 / 96 / 41 |
 | 16 | Underworld — Dubnobasswithmyheadman | 69.6 | Netherlands 71, UK 12 | 8.8 (17) |  | 150k |  | 52 / 98 / 49 |
 | 17 | Gloria Estefan — Mi tierra | 68.1 | Netherlands 9, UK 11, US 26, Australia 81, Germany 59 | 8.5 (6) |  | 16.7M | 3 | 70 / 89 / 40 |
 | 18 | Digable Planets — Reachin’ (A New Refutation of Time and Space) | 69 | US 15, Canada 40 | 8.5 (10) |  |  |  | 62 / 94 / 43 |
@@ -1422,7 +1422,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 |---|---|---|---|---|---|---|---|---|
 | 1 | Green Day — Dookie | 82.8 | Australia 1, Canada 1, Netherlands 5, Germany 4, UK 13, US 2, Japan 32 | 8.9 (10) | 18 | 23.1M |  | 96 / 97 / 86 |
 | 2 | Oasis — Definitely Maybe | 82.5 | Australia 10, Netherlands 12, Germany 5, UK 1, US 58, France 20, Japan 34 | 9.1 (18) | 8 | 4.7M |  | 91 / 99 / 86 |
-| 3 | Portishead — Dummy | 80.9 | Australia 23, Canada 16, Netherlands 15, Germany 45, UK 2, US 79, France 52 | 8.9 (11) | 20 | 1.6M |  | 84 / 97 / 90 |
+| 3 | Portishead — Dummy | 81 | Australia 23, Canada 16, Netherlands 15, Germany 45, UK 2, US 79, France 52 | 8.9 (11) | 20 | 1.6M |  | 84 / 97 / 90 |
 | 4 | Blur — Parklife | 80.3 | Australia 45, Canada 41, UK 1, Japan 36 | 9 (11) | 12 | 1.2M |  | 83 / 98 / 83 |
 | 5 | Nas — Illmatic | 80.2 | US 12, France 151, UK 57, Netherlands 35, Japan 48 | 9.1 (20) | 26 | 2.4M |  | 74 / 99 / 92 |
 | 6 | Pearl Jam — Vitalogy | 78.8 | Germany 8, Australia 1, Netherlands 7, France 22, Japan 28, UK 4, US 1, Canada 2 | 8.6 (10) | 4 | 5.9M |  | 98 / 92 / 69 |
@@ -1454,7 +1454,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 |---|---|---|---|---|---|---|---|---|
 | 1 | Björk — Post | 80.6 | Australia 2, Canada 4, Netherlands 5, Germany 6, UK 2, US 26, France 6, Japan 26 | 8.6 (14) | 4 | 1.6M |  | 94 / 95 / 81 |
 | 2 | Pulp — Different Class | 80.2 | Australia 44, Canada 36, Netherlands 69, Germany 71, UK 1, Japan 91 | 8.9 (12) | 12 | 1.2M |  | 82 / 98 / 86 |
-| 3 | Blur — The Great Escape | 78.3 | Australia 10, Canada 24, Netherlands 28, Germany 35, UK 1, US 150, France 14, Japan 5 | 8.7 (11) |  | 1.2M |  | 92 / 96 / 61 |
+| 3 | Blur — The Great Escape | 79.2 | Australia 10, Canada 24, Netherlands 28, Germany 35, UK 1, US 150, France 14, Japan 5 | 8.7 (11) |  | 1.2M |  | 92 / 96 / 68 |
 | 4 | Raekwon — Only Built 4 Cuban Linx… | 78.3 | UK 85, US 4 | 9.2 (14) | 8 | 1.1M |  | 78 / 100 / 72 |
 | 5 | PJ Harvey — To Bring You My Love | 76.6 | Germany 39, Australia 38, Canada 39, Netherlands 69, France 23, UK 12, US 40 | 9.3 (10) | 4 | 160k | 1 | 76 / 99 / 63 |
 | 6 | 2Pac — Me Against the World | 76.3 | Canada 20, Germany 23, UK 90, US 1, Australia 93 | 8.3 (14) | 4 | 3.2M |  | 93 / 88 / 69 |
@@ -1467,9 +1467,9 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 13 | Oasis — (What’s the Story) Morning Glory? | 73 | UK 1, Australia 1, Canada 1, Netherlands 4, Germany 3, US 3, France 8, Japan 8 | 7.9 (17) | 8 | 22M |  | 98 / 70 / 90 |
 | 14 | Leftfield — Leftism | 72.9 | UK 3, Australia 119 | 8.9 (11) | 4 |  |  | 59 / 98 / 66 |
 | 15 | D’Angelo — Brown Sugar | 72.2 | Netherlands 66, UK 57, US 22, Australia 158 | 8.7 (10) | 4 | 1.2M |  | 62 / 95 / 64 |
-| 16 | Foo Fighters — Foo Fighters | 69.8 | Australia 3, Canada 5, Netherlands 22, Germany 33, UK 3, US 23 | 8.1 (10) |  | 1.5M | 1 | 88 / 77 / 60 |
-| 17 | Supergrass — I Should Coco | 71.2 | Netherlands 73, Germany 70, UK 1, Australia 57 | 8.3 (12) | 4 |  |  | 77 / 87 / 57 |
-| 18 | Alanis Morissette — Jagged Little Pill | 70.9 | Australia 1, Canada 1, Netherlands 1, France 6, Germany 3, UK 1, US 1 | 7.8 (10) | 12 | 24.1M |  | 99 / 66 / 86 |
+| 16 | Alanis Morissette — Jagged Little Pill | 71.3 | Australia 1, Canada 1, Netherlands 1, France 6, Germany 3, UK 1, US 1 | 7.8 (10) | 12 | 24.1M |  | 99 / 66 / 90 |
+| 17 | Foo Fighters — Foo Fighters | 69.8 | Australia 3, Canada 5, Netherlands 22, Germany 33, UK 3, US 23 | 8.1 (10) |  | 1.5M | 1 | 88 / 77 / 60 |
+| 18 | Supergrass — I Should Coco | 71.2 | Netherlands 73, Germany 70, UK 1, Australia 57 | 8.3 (12) | 4 |  |  | 77 / 87 / 57 |
 | 19 | Everclear — Sparkle and Fade | 69.1 | Australia 9, Canada 39, US 25 | 8.5 (8) |  | 1.2M |  | 63 / 90 / 56 |
 | 20 | Prince — The Gold Experience | 68.1 | Australia 13, Netherlands 3, Germany 24, UK 4, US 6, Japan 33 | 8.1 (10) |  | 660k |  | 91 / 78 / 40 |
 | 21 | Bone Thugs‐n‐Harmony — E. 1999 Eternal | 66.7 | Australia 48, Canada 14, Netherlands 13, Germany 29, UK 39, US 1 | 7.8 (10) |  | 4.2M |  | 95 / 66 / 59 |
@@ -1485,23 +1485,23 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Fugees (Refugee Camp) — The Score | 82.1 | Australia 5, Canada 1, Netherlands 1, France 1, Germany 1, UK 2, US 1 | 8.7 (10) | 8 | 10.2M |  | 99 / 96 / 81 |
-| 2 | Beck — Odelay | 79.5 | Australia 20, Netherlands 27, France 39, Germany 30, UK 17, US 16 | 9.1 (10) | 8 | 2.8M | 5 | 76 / 100 / 84 |
+| 2 | Beck — Odelay | 79.9 | Australia 20, Netherlands 27, France 39, Germany 30, UK 17, US 16 | 9.1 (10) | 8 | 2.8M | 5 | 76 / 100 / 87 |
 | 3 | R.E.M. — New Adventures in Hi‐Fi | 77.5 | Australia 1, Canada 1, Netherlands 1, France 6, Germany 1, UK 1, US 2, Japan 26 | 8.5 (10) |  | 1.6M |  | 99 / 92 / 58 |
 | 4 | 2Pac — All Eyez on Me | 76.1 | Australia 19, Canada 11, Netherlands 11, Germany 16, UK 32, US 1, France 99 | 8.3 (14) | 4 | 10.6M |  | 94 / 86 / 74 |
 | 5 | Ghostface Killah — Ironman | 74.2 | Canada 4, UK 38, US 2, Germany 43 | 8.4 (10) |  | 1.1M |  | 90 / 88 / 58 |
 | 6 | Weezer — Pinkerton | 73.4 | Australia 38, Canada 15, Netherlands 94, Germany 65, Japan 47, UK 43, US 19 | 8.3 (18) | 4 | 1.2M |  | 73 / 88 / 77 |
 | 7 | Manic Street Preachers — Everything Must Go | 73.4 | Netherlands 63, UK 2, Australia 55 | 8.9 (10) | 8 | 900k |  | 63 / 98 / 62 |
 | 8 | Toni Braxton — Secrets | 72.8 | Australia 11, Canada 4, Netherlands 1, France 22, Germany 2, UK 10, US 2, Japan 65 | 8.1 (10) |  | 10.1M |  | 97 / 81 / 59 |
-| 9 | DJ Shadow — Endtroducing..... | 72.7 | Netherlands 75, UK 17 | 9.4 (10) | 12 | 340k |  | 47 / 100 / 75 |
+| 9 | DJ Shadow — Endtroducing..... | 72.8 | Netherlands 75, UK 17 | 9.4 (10) | 12 | 340k |  | 47 / 100 / 76 |
 | 10 | Jaÿ‐Z — Reasonable Doubt | 71.6 | US 23 | 8.8 (10) | 11 | 1.2M |  | 53 / 97 / 69 |
 | 11 | Sublime — Sublime | 70.2 | US 13 | 8.5 (8) |  | 10.1M |  | 59 / 91 / 66 |
 | 12 | Underworld — Second Toughest in the Infants | 70 | Netherlands 43, UK 9 | 8.9 (17) | 4 | 150k |  | 49 / 99 / 55 |
-| 13 | Belle and Sebastian — If You’re Feeling Sinister | 69.7 | UK 191 | 8.9 (10) | 12 |  |  | 38 / 97 / 74 |
+| 13 | Belle and Sebastian — If You’re Feeling Sinister | 69.8 | UK 191 | 8.9 (10) | 12 |  |  | 38 / 97 / 75 |
 | 14 | Maxwell — Maxwell’s Urban Hang Suite | 69.5 | Netherlands 52, France 33, UK 39, US 37, Australia 100 | 8.5 (10) | 4 | 2.2M |  | 62 / 92 / 52 |
 | 15 | A Tribe Called Quest — Beats, Rhymes and Life | 67.9 | Canada 7, UK 28, US 1, Australia 136 | 8 (10) |  | 1M | 1 | 92 / 72 / 55 |
 | 16 | OutKast — ATLiens | 69 | Germany 82, US 2, Canada 16 | 8.1 (12) |  | 2M |  | 85 / 77 / 59 |
 | 17 | UGK — Ridin’ Dirty | 68.3 | US 15 | 9.5 (3) |  | 500k |  | 56 / 98 / 32 |
-| 18 | Stereolab — Emperor Tomato Ketchup | 67.8 | UK 27 | 8.8 (10) | 4 |  |  | 43 / 97 / 55 |
+| 18 | Stereolab — Emperor Tomato Ketchup | 68.2 | UK 27 | 8.8 (10) | 4 |  |  | 43 / 97 / 59 |
 | 19 | Sheryl Crow — Sheryl Crow | 67.2 | Australia 14, Canada 12, Netherlands 23, France 38, Germany 17, UK 5, US 6, Japan 24 | 7.9 (10) | 4 | 4.5M |  | 91 / 67 / 68 |
 | 20 | The Cardigans — First Band on the Moon | 67 | Germany 83, UK 18, US 35, Australia 52, Canada 41, Japan 4 | 8 (10) |  | 1.7M |  | 81 / 74 / 61 |
 | 21 | Everything but the Girl — Walking Wounded | 65.7 | Australia 11, Canada 19, Netherlands 52, France 48, UK 4, US 37 | 8.1 (10) | 4 | 343k |  | 78 / 76 / 49 |
@@ -1512,11 +1512,11 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 ## 1997
 
-1610 candidates. Of the top 100: chart peaks 86%, critic scores 100%, best-of lists 31%, certifications/sales 67%, awards 6%, English Wikipedia article 100%. Weights: critics 40%, popularity 20%, longevity 13%, iLoveMusic 27%; awards break ties within 2%.
+1610 candidates. Of the top 100: chart peaks 85%, critic scores 100%, best-of lists 31%, certifications/sales 66%, awards 6%, English Wikipedia article 100%. Weights: critics 40%, popularity 20%, longevity 13%, iLoveMusic 27%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Radiohead — OK Computer | 83.6 | Australia 7, Canada 2, Netherlands 2, France 3, Germany 13, UK 1, US 21, Japan 16 | 9.2 (22) | 25 | 4.6M |  | 93 / 100 / 89 |
+| 1 | Radiohead — OK Computer | 83.7 | Australia 7, Canada 2, Netherlands 2, France 3, Germany 13, UK 1, US 21, Japan 16 | 9.2 (22) | 25 | 4.6M |  | 93 / 100 / 90 |
 | 2 | Prodigy — The Fat of the Land | 80 | Australia 1, Canada 1, Netherlands 1, France 2, Germany 1, UK 1, US 1 | 8.6 (10) | 4 | 4.5M | 1 | 99 / 93 / 75 |
 | 3 | The Notorious B.I.G. — Life After Death | 80.4 | Canada 3, Netherlands 16, UK 23, US 1, Australia 59 | 8.7 (14) | 4 | 11.5M |  | 91 / 98 / 73 |
 | 4 | Björk — Homogenic | 79.5 | Australia 6, Canada 20, Netherlands 12, France 2, Germany 10, UK 4, US 28, Japan 16 | 8.5 (18) | 4 | 835k |  | 87 / 96 / 80 |
@@ -1529,14 +1529,14 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 11 | The Verve — Urban Hymns | 74.8 | Australia 9, Canada 15, Netherlands 16, France 9, Germany 11, UK 1, US 23 | 8.2 (18) | 12 | 5.5M |  | 87 / 83 / 83 |
 | 12 | Wu‐Tang Clan — Wu‐Tang Forever | 74 | Australia 8, Canada 1, Netherlands 9, France 8, Germany 8, UK 1, US 1 | 8.3 (10) |  | 4.3M |  | 97 / 83 / 62 |
 | 13 | Erykah Badu — Baduizm | 73.6 | Canada 25, Netherlands 32, UK 17, US 2, Australia 100 | 8.3 (10) | 4 | 3.4M |  | 83 / 85 / 74 |
-| 14 | Spiritualized — Ladies and Gentlemen We Are Floating in Space | 72.5 | UK 4 | 8.6 (9) | 16 |  |  | 56 / 95 / 76 |
+| 14 | Spiritualized — Ladies and Gentlemen We Are Floating in Space | 72.9 | UK 4 | 8.6 (9) | 16 |  |  | 56 / 95 / 79 |
 | 15 | Nick Cave & the Bad Seeds — The Boatman’s Call | 71.9 | Australia 5, Netherlands 58, France 26, Germany 19, UK 22, US 155 | 8.6 (10) | 4 | 170k |  | 66 / 94 / 59 |
 | 16 | Hanson — Middle of Nowhere | 71 | Australia 1, Netherlands 5, France 15, Germany 1, UK 1, US 2, Canada 4, Japan 10 | 8 (10) |  | 5.6M |  | 98 / 76 / 58 |
 | 17 | Blur — Blur | 70.2 | Australia 22, Canada 26, Netherlands 49, France 12, Germany 23, UK 1, US 61, Japan 7 | 8 (10) | 12 | 1.2M |  | 86 / 75 / 72 |
 | 18 | Primal Scream — Vanishing Point | 70.2 | Germany 97, UK 2, Australia 64 | 8.6 (10) | 4 | 125k |  | 63 / 96 / 42 |
 | 19 | Usher — My Way | 68.4 | Australia 37, Canada 13, Netherlands 30, France 38, UK 16, US 4 | 8.2 (6) |  | 7.4M |  | 79 / 80 / 55 |
 | 20 | Mase — Harlem World | 66.7 | Canada 1, Netherlands 59, UK 53, US 1, Australia 91 | 7.9 (8) |  | 4.2M | 1 | 92 / 68 / 59 |
-| 21 | Daft Punk — Homework | 67.4 | Australia 37, Canada 15, Netherlands 25, France 3, Germany 44, UK 8, US 150 | 8 (10) | 4 | 1.1M |  | 74 / 75 / 70 |
+| 21 | Daft Punk — Homework | 67.7 | Australia 37, Canada 15, Netherlands 25, France 3, Germany 44, UK 8, US 150 | 8 (10) | 4 | 1.1M |  | 74 / 75 / 73 |
 | 22 | Creed — My Own Prison | 67.2 | Canada 13, Netherlands 62, Germany 50, Australia 75, US 22 | 8.4 (5) |  | 6.3M |  | 65 / 83 / 57 |
 | 23 | Cornershop — When I Was Born for the 7th Time | 66.2 | UK 17, Australia 81 | 8.5 (10) | 4 | 150k |  | 49 / 92 / 48 |
 | 24 | Third Eye Blind — Third Eye Blind | 65.3 | Canada 34, US 25, Australia 51 | 8.2 (6) |  | 6.1M |  | 60 / 79 / 64 |
@@ -1548,9 +1548,9 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Lauryn Hill — The Miseducation of Lauryn Hill | 84.6 | Australia 2, Canada 1, Netherlands 11, France 3, Germany 9, US 1, Japan 6, UK 2 | 9 (17) | 25 | 12.6M |  | 99 / 99 / 91 |
+| 1 | Lauryn Hill — The Miseducation of Lauryn Hill | 85.1 | Australia 2, Canada 1, Netherlands 11, France 3, Germany 9, US 1, Japan 6, UK 2 | 9 (17) | 25 | 12.6M |  | 99 / 99 / 95 |
 | 2 | Massive Attack — Mezzanine | 81.4 | Australia 1, Canada 51, Netherlands 17, France 3, Germany 6, UK 1, US 60, Japan 72 | 8.9 (10) | 8 | 1.1M | 1 | 94 / 98 / 78 |
-| 3 | OutKast — Aquemini | 81.3 | Canada 17, Germany 66, US 2 | 9.1 (10) | 8 | 3.1M |  | 86 / 99 / 86 |
+| 3 | OutKast — Aquemini | 81.5 | Canada 17, Germany 66, US 2 | 9.1 (10) | 8 | 3.1M |  | 86 / 99 / 88 |
 | 4 | Beastie Boys — Hello Nasty | 78.3 | Australia 1, Canada 2, Netherlands 2, France 5, Germany 1, UK 1, US 1 | 8.5 (10) |  | 3.9M | 5 | 100 / 92 / 63 |
 | 5 | Fatboy Slim — You’ve Come a Long Way, Baby | 75.7 | Australia 2, Canada 19, France 10, Germany 15, UK 1, US 34 | 8.3 (10) | 4 | 2.8M |  | 91 / 87 / 72 |
 | 6 | Madonna — Ray of Light | 73.8 | Australia 1, Canada 1, Netherlands 1, France 2, Germany 1, UK 1, US 2, Japan 7 | 8 (16) | 12 | 9.1M | 6 | 100 / 75 / 81 |
@@ -1567,7 +1567,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 17 | Hole — Celebrity Skin | 67.8 | Australia 4, Canada 3, Netherlands 62, France 24, Germany 21, UK 11, US 9, Japan 23 | 7.9 (10) | 12 | 1.4M |  | 90 / 67 / 72 |
 | 18 | Underworld — Beaucoup Fish | 67.1 | Australia 7, Canada 18, Netherlands 32, France 34, UK 3, US 93 | 8.1 (14) |  | 305k |  | 77 / 80 / 47 |
 | 19 | UNKLE — Psyence Fiction | 67.1 | Australia 15, Netherlands 60, France 39, Germany 77, UK 4, US 107 | 8.1 (10) |  | 150k |  | 72 / 81 / 51 |
-| 20 | Boards of Canada — Music Has the Right to Children | 66.4 | UK 193 | 8.5 (10) | 8 | 150k |  | 37 / 93 / 65 |
+| 20 | Boards of Canada — Music Has the Right to Children | 66.9 | UK 193 | 8.5 (10) | 8 | 150k |  | 37 / 93 / 69 |
 | 21 | Nightwish — Oceanborn | 65.6 | Germany 74 | 9 (5) |  | 20k |  | 38 / 97 / 44 |
 | 22 | Death — The Sound of Perseverance | 65.5 | Netherlands 93, Germany 60 | 8.8 (6) |  |  |  | 41 / 96 / 41 |
 | 23 | Marilyn Manson — Mechanical Animals | 65.3 | Australia 1, Canada 1, Netherlands 42, France 14, Germany 7, UK 8, US 1, Japan 25 | 7.7 (10) |  | 1.4M |  | 98 / 62 / 57 |
@@ -1586,15 +1586,15 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 4 | The Chemical Brothers — Surrender | 71.8 | Australia 5, Canada 8, Netherlands 14, France 8, UK 1, US 32, Japan 14 | 8.2 (10) |  | 1.1M |  | 87 / 84 / 56 |
 | 5 | Beck — Midnite Vultures | 69.8 | Australia 34, Netherlands 88, France 19, Germany 46, UK 19, US 34, Canada 8 | 8.3 (11) | 8 | 890k | 2 | 69 / 88 / 57 |
 | 6 | Dr. Dre — 2001 | 70 | Australia 4, Canada 3, Netherlands 17, France 15, Germany 20, UK 4, US 2 | 7.9 (10) |  | 8.6M |  | 93 / 74 / 65 |
-| 7 | Dixie Chicks — Fly | 69.5 | Canada 6, US 1 | 8 (8) | 4 | 11.7M |  | 89 / 78 / 56 |
-| 8 | Tom Waits — Mule Variations | 67.9 | Australia 13, Netherlands 12, France 22, Germany 4, UK 9, Canada 17, US 30 | 8.1 (10) | 4 | 580k | 3 | 80 / 79 / 52 |
-| 9 | The Magnetic Fields — 69 Love Songs | 68.9 | UK 170 | 8.9 (11) | 8 |  |  | 36 / 100 / 66 |
+| 7 | The Magnetic Fields — 69 Love Songs | 69.9 | UK 170 | 8.9 (11) | 8 |  |  | 36 / 100 / 73 |
+| 8 | The Flaming Lips — The Soft Bulletin | 69.6 | UK 39 | 8.7 (11) | 8 |  |  | 38 / 98 / 73 |
+| 9 | Dixie Chicks — Fly | 69.5 | Canada 6, US 1 | 8 (8) | 4 | 11.7M |  | 89 / 78 / 56 |
 | 10 | Santana — Supernatural | 67.5 | Australia 1, Netherlands 1, France 1, Germany 1, UK 1, US 1, Canada 1, Japan 11 | 7.8 (3) | 7 | 18.7M | 15 | 100 / 64 / 66 |
-| 11 | Macy Gray — On How Life Is | 68.8 | Australia 1, Canada 1, Netherlands 28, France 24, Germany 19, UK 3, US 4, Japan 61 | 7.9 (11) |  | 5M |  | 94 / 73 / 57 |
-| 12 | Wilco — Summerteeth | 68.6 | UK 38, US 78, Australia 62 | 8.6 (10) | 4 |  |  | 54 / 94 / 51 |
-| 13 | The Flaming Lips — The Soft Bulletin | 68.5 | UK 39 | 8.7 (11) | 8 |  |  | 38 / 98 / 65 |
-| 14 | Eminem — The Slim Shady LP | 68.4 | Australia 7, Canada 9, Netherlands 20, France 52, Germany 51, UK 10, US 2, Japan 39 | 7.7 (11) | 8 | 7M |  | 90 / 66 / 83 |
-| 15 | Basement Jaxx — Remedy | 68.2 | Netherlands 56, France 71, UK 4, Australia 65 | 8.4 (11) | 4 | 300k |  | 60 / 92 / 46 |
+| 11 | Tom Waits — Mule Variations | 67.9 | Australia 13, Netherlands 12, France 22, Germany 4, UK 9, Canada 17, US 30 | 8.1 (10) | 4 | 580k | 3 | 80 / 79 / 52 |
+| 12 | Macy Gray — On How Life Is | 68.8 | Australia 1, Canada 1, Netherlands 28, France 24, Germany 19, UK 3, US 4, Japan 61 | 7.9 (11) |  | 5M |  | 94 / 73 / 57 |
+| 13 | Eminem — The Slim Shady LP | 68.4 | Australia 7, Canada 9, Netherlands 20, France 52, Germany 51, UK 10, US 2, Japan 39 | 7.7 (11) | 8 | 7M |  | 90 / 66 / 83 |
+| 14 | Basement Jaxx — Remedy | 68.2 | Netherlands 56, France 71, UK 4, Australia 65 | 8.4 (11) | 4 | 300k |  | 60 / 92 / 46 |
+| 15 | Wilco — Summerteeth | 68 | UK 38, US 78, Australia 62 | 8.6 (10) | 4 |  |  | 54 / 94 / 46 |
 | 16 | Mary J. Blige — Mary | 67.5 | Canada 9, Netherlands 20, France 51, Germany 38, UK 5, US 2, Australia 66, Japan 13 | 8 (10) |  | 2.4M |  | 91 / 78 / 35 |
 | 17 | Dream Theater — Metropolis, Pt. 2: Scenes From a Memory | 67 | Netherlands 28, France 40, Germany 8, US 73, Japan 19 | 9 (4) |  |  |  | 65 / 98 / 11 |
 | 18 | American Football — American Football | 66.5 | US 68 | 8.6 (9) |  |  |  | 47 / 95 / 44 |
@@ -1612,12 +1612,12 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | OutKast — Stankonia | 85.4 | Australia 5, Canada 4, Netherlands 20, France 26, Germany 6, UK 10, US 2 | 9.5 (11) | 12 | 5.7M |  | 92 / 100 / 88 |
-| 2 | Eminem — The Marshall Mathers LP | 85.3 | Australia 1, Canada 1, Netherlands 2, France 2, Germany 3, UK 1, US 1, Japan 52 | 8.7 (20) | 8 | 16.7M |  | 98 / 99 / 84 |
-| 3 | D’Angelo — Voodoo | 82.2 | Canada 7, Netherlands 28, France 57, Germany 68, UK 21, US 1, Australia 139 | 8.7 (10) | 8 | 1.2M |  | 92 / 98 / 77 |
-| 4 | Radiohead — Kid A | 80.3 | Australia 2, Canada 1, Netherlands 4, France 1, Germany 4, UK 1, US 1, Japan 3 | 8.2 (19) | 12 | 1.9M | 3 | 100 / 88 / 90 |
+| 1 | Eminem — The Marshall Mathers LP | 85.6 | Australia 1, Canada 1, Netherlands 2, France 2, Germany 3, UK 1, US 1, Japan 52 | 8.7 (20) | 8 | 16.7M |  | 98 / 99 / 86 |
+| 2 | OutKast — Stankonia | 85.4 | Australia 5, Canada 4, Netherlands 20, France 26, Germany 6, UK 10, US 2 | 9.5 (11) | 12 | 5.7M |  | 92 / 100 / 88 |
+| 3 | Radiohead — Kid A | 80.2 | Australia 2, Canada 1, Netherlands 4, France 1, Germany 4, UK 1, US 1, Japan 3 | 8.2 (19) | 12 | 1.9M | 3 | 100 / 88 / 89 |
+| 4 | D’Angelo — Voodoo | 81.8 | Canada 7, Netherlands 28, France 57, Germany 68, UK 21, US 1, Australia 139 | 8.7 (10) | 8 | 1.2M |  | 92 / 98 / 73 |
 | 5 | U2 — All That You Can’t Leave Behind | 76.2 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, UK 1, US 3, Japan 6 | 8.1 (11) |  | 7.3M | 3 | 99 / 84 / 71 |
-| 6 | PJ Harvey — Stories From the City, Stories From the Sea | 73.9 | Australia 20, Canada 37, Netherlands 42, France 7, Germany 24, UK 23, US 42 | 8.4 (11) | 8 | 430k | 6 | 70 / 94 / 67 |
+| 6 | PJ Harvey — Stories From the City, Stories From the Sea | 74.2 | Australia 20, Canada 37, Netherlands 42, France 7, Germany 24, UK 23, US 42 | 8.4 (11) | 8 | 430k | 6 | 70 / 94 / 70 |
 | 7 | The Avalanches — Since I Left You | 73.1 | Australia 5, France 79, UK 8, Germany 74 | 8.5 (11) | 8 | 290k |  | 62 / 95 / 71 |
 | 8 | Guano Apes — Don’t Give Me Names | 71.1 | Netherlands 27, Germany 1 | 9.3 (3) |  | 110k |  | 66 / 99 / 35 |
 | 9 | Primal Scream — XTRMNTR | 71.1 | Australia 17, Germany 95, UK 3 | 8.5 (11) | 12 | 125k |  | 63 / 96 / 50 |
@@ -1645,16 +1645,16 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Jay‐Z — The Blueprint | 80.2 | Canada 3, Netherlands 51, France 73, Germany 55, UK 30, US 1 | 8.5 (11) | 22 | 3.2M | 4 | 88 / 95 / 86 |
-| 2 | The Strokes — Is This It | 79.4 | Australia 5, Netherlands 54, France 19, Germany 28, US 33, Canada 50, UK 2 | 9.1 (11) | 4 | 2.3M |  | 77 / 99 / 85 |
+| 2 | The Strokes — Is This It | 79.7 | Australia 5, Netherlands 54, France 19, Germany 28, US 33, Canada 50, UK 2 | 9.1 (11) | 4 | 2.3M |  | 77 / 99 / 88 |
 | 3 | System of a Down — Toxicity | 77.9 | Australia 6, Canada 1, Netherlands 17, France 23, Germany 23, UK 13, US 1, Japan 49 | 8.4 (11) |  | 8.5M |  | 93 / 91 / 73 |
 | 4 | Björk — Vespertine | 77 | Australia 9, Canada 2, Netherlands 20, France 1, Germany 3, UK 8, US 19, Japan 6 | 8.5 (11) | 4 | 395k |  | 89 / 93 / 67 |
 | 5 | Missy Elliott — Miss E …So Addictive | 76 | Canada 8, Netherlands 14, France 22, UK 10, Japan 42, US 2 | 8.5 (11) |  | 1.4M |  | 85 / 93 / 64 |
 | 6 | Bob Dylan — “Love and Theft” | 75 | Australia 6, Netherlands 16, France 13, UK 3, US 5 | 9 (11) | 4 | 678k |  | 81 / 99 / 44 |
 | 7 | The White Stripes — White Blood Cells | 74.5 | Australia 36, France 114, UK 55, US 61, Germany 57, Canada 98 | 8.7 (11) | 8 | 1.4M |  | 59 / 97 / 82 |
-| 8 | Radiohead — Amnesiac | 72.5 | Australia 2, Canada 1, Netherlands 3, France 2, Germany 2, UK 1, US 2, Japan 6 | 8 (11) | 8 | 1.1M |  | 98 / 74 / 76 |
+| 8 | Radiohead — Amnesiac | 72.9 | Australia 2, Canada 1, Netherlands 3, France 2, Germany 2, UK 1, US 2, Japan 6 | 8 (11) | 8 | 1.1M |  | 98 / 74 / 79 |
 | 9 | Alicia Keys — Songs in A Minor | 70.2 | Australia 1, Canada 2, Netherlands 1, France 12, Germany 2, UK 6, US 1, Japan 44 | 7.9 (19) | 10 | 9.3M |  | 98 / 73 / 62 |
-| 10 | Opeth — Blackwater Park | 66.5 | Germany 58 | 9.2 (8) |  | 60k |  | 37 / 100 / 44 |
-| 11 | Daft Punk — Discovery | 66.3 | Australia 7, Canada 2, Netherlands 11, France 2, Germany 5, UK 2, US 23 | 7.8 (11) | 4 | 1.9M |  | 86 / 63 / 81 |
+| 10 | Daft Punk — Discovery | 66.9 | Australia 7, Canada 2, Netherlands 11, France 2, Germany 5, UK 2, US 23 | 7.8 (11) | 4 | 1.9M |  | 86 / 63 / 86 |
+| 11 | Opeth — Blackwater Park | 66.5 | Germany 58 | 9.2 (8) |  | 60k |  | 37 / 100 / 44 |
 | 12 | Röyksopp — Melody A.M. | 66.1 | Netherlands 69, France 84, UK 9 | 8.3 (11) | 4 | 360k |  | 52 / 89 / 53 |
 | 13 | Aaliyah — Aaliyah | 65.9 | Australia 7, Canada 6, Netherlands 9, France 9, Germany 9, Japan 17, UK 5, US 1 | 7.8 (15) |  | 2.8M |  | 94 / 66 / 56 |
 | 14 | Mary J. Blige — No More Drama | 65.4 | Australia 4, Canada 5, Netherlands 9, France 8, Germany 13, UK 4, US 2, Japan 18 | 7.8 (11) |  | 3.8M |  | 91 / 66 / 58 |
@@ -1691,7 +1691,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 13 | Beck — Sea Change | 67.4 | Australia 15, Canada 5, Netherlands 53, France 13, Germany 38, UK 20, US 8 | 8 (11) | 4 | 635k |  | 78 / 75 / 65 |
 | 14 | Red Hot Chili Peppers — By the Way | 67 | Australia 1, Canada 1, Netherlands 1, France 2, Germany 1, UK 1, US 2, Japan 4 | 7.7 (11) | 4 | 6M |  | 99 / 63 / 65 |
 | 15 | Tom Waits — Alice | 65.5 | Australia 26, Netherlands 16, France 27, UK 20, US 33 | 8.3 (11) |  | 20k |  | 61 / 89 / 30 |
-| 16 | The Libertines — Up the Bracket | 65 | France 120, Japan 49, UK 35 | 8.2 (11) | 4 | 300k |  | 49 / 87 / 53 |
+| 16 | The Libertines — Up the Bracket | 65.3 | France 120, Japan 49, UK 35 | 8.2 (11) | 4 | 300k |  | 49 / 87 / 55 |
 | 17 | Talib Kweli — Quality | 64.8 | US 21 | 8.2 (11) |  | 500k |  | 52 / 87 / 48 |
 | 18 | Doves — The Last Broadcast | 64.6 | Australia 17, France 94, Germany 93, UK 1, US 83 | 8 (11) |  | 315k |  | 73 / 77 / 43 |
 | 19 | Boards of Canada — Geogaddi | 64.6 | France 78, UK 21 | 8.3 (11) |  | 60k |  | 44 / 88 / 54 |
@@ -1708,13 +1708,13 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | OutKast — Speakerboxxx / The Love Below | 83.2 | Australia 2, Canada 4, Netherlands 15, France 13, Germany 21, UK 8, US 1, Japan 32 | 8.9 (11) | 8 | 14.4M |  | 96 / 99 / 89 |
+| 1 | OutKast — Speakerboxxx / The Love Below | 82.7 | Australia 2, Canada 4, Netherlands 15, France 13, Germany 21, UK 8, US 1, Japan 32 | 8.9 (11) | 8 | 14.4M |  | 96 / 99 / 85 |
 | 2 | The White Stripes — Elephant | 81 | Australia 4, Canada 5, Netherlands 24, France 21, Germany 19, UK 1, US 6 | 8.9 (11) | 12 | 3.5M |  | 87 / 99 / 84 |
-| 3 | Jay‐Z — The Black Album | 75.8 | Netherlands 66, France 66, Germany 47, UK 34, US 1, Canada 12 | 8.4 (11) | 4 | 4.4M |  | 88 / 88 / 75 |
+| 3 | Jay‐Z — The Black Album | 76.1 | Netherlands 66, France 66, Germany 47, UK 34, US 1, Canada 12 | 8.4 (11) | 4 | 4.4M |  | 88 / 88 / 77 |
 | 4 | blink‐182 — blink‐182 | 74.6 | Australia 7, Canada 1, Netherlands 71, France 26, UK 22, US 3, Japan 16 | 8.4 (11) |  | 1.8M |  | 86 / 90 / 60 |
 | 5 | Alicia Keys — The Diary of Alicia Keys | 74.5 | Australia 3, Netherlands 2, France 5, Germany 10, UK 13, US 1, Canada 15, Japan 27 | 8.2 (11) | 4 | 6.2M |  | 96 / 82 / 71 |
-| 6 | Radiohead — Hail to the Thief | 71.1 | Australia 2, Canada 1, Netherlands 4, France 1, Germany 3, UK 1, US 3, Japan 2 | 8.1 (11) |  | 1.1M |  | 98 / 74 / 65 |
-| 7 | Yeah Yeah Yeahs — Fever to Tell | 71 | France 70, UK 13, US 55, Australia 80 | 8.5 (13) | 8 | 650k |  | 58 / 92 / 71 |
+| 6 | Yeah Yeah Yeahs — Fever to Tell | 71.3 | France 70, UK 13, US 55, Australia 80 | 8.5 (13) | 8 | 650k |  | 58 / 92 / 74 |
+| 7 | Radiohead — Hail to the Thief | 71.1 | Australia 2, Canada 1, Netherlands 4, France 1, Germany 3, UK 1, US 3, Japan 2 | 8.1 (11) |  | 1.1M |  | 98 / 74 / 65 |
 | 8 | Iron Maiden — Dance of Death | 69.3 | Australia 12, Canada 5, Netherlands 10, France 3, Germany 2, Japan 11, UK 2, US 18 | 8.4 (4) |  | 335k |  | 91 / 80 / 41 |
 | 9 | Dizzee Rascal — Boy in da Corner | 68.4 | UK 23 | 9 (11) | 4 | 300k |  | 42 / 99 / 51 |
 | 10 | Opeth — Damnation | 67.5 | Australia 54, Netherlands 97, France 112, UK 181, US 192 | 8.9 (5) |  |  |  | 50 / 97 / 39 |
@@ -1731,7 +1731,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 21 | Brand New — Deja Entendu | 62.1 | Australia 16, Canada 75, UK 105, US 63 | 8.2 (8) |  | 560k |  | 56 / 78 / 48 |
 | 22 | Blur — Think Tank | 61.8 | Australia 30, Netherlands 52, France 11, Germany 8, UK 1, US 56, Canada 31, Japan 14 | 7.9 (11) |  | 150k |  | 83 / 64 / 46 |
 | 23 | Fountains of Wayne — Welcome Interstate Managers | 61.8 | US 115, Australia 198, UK 160 | 8.3 (11) |  |  |  | 47 / 83 / 45 |
-| 24 | M83 — Dead Cities, Red Seas & Lost Ghosts | 61.1 | France 116 | 8.4 (11) | 4 |  |  | 36 / 88 / 39 |
+| 24 | M83 — Dead Cities, Red Seas & Lost Ghosts | 60.7 | France 116 | 8.4 (11) | 4 |  |  | 36 / 88 / 35 |
 | 25 | Nevermore — Enemies of Reality | 60.6 | Netherlands 87, France 130 | 9 (4) |  |  |  | 37 / 96 / 5 |
 
 ## 2004
@@ -1746,9 +1746,9 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 4 | The Streets — A Grand Don’t Come for Free | 73.8 | Australia 11, Netherlands 45, France 38, Germany 25, UK 1, US 82 | 8.6 (11) | 8 | 1.3M |  | 73 / 95 / 60 |
 | 5 | James Blunt — Back to Bedlam | 73.7 | Australia 1, Canada 1, Netherlands 2, France 2, Germany 1, UK 1, US 2, Japan 7 | 8.2 (7) |  | 10.1M |  | 98 / 82 / 63 |
 | 6 | U2 — How to Dismantle an Atomic Bomb | 71.8 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, UK 1, US 1, Japan 4 | 8 (11) |  | 6.4M | 8 | 100 / 76 / 61 |
-| 7 | Brian Wilson — SMiLE | 72.8 | Australia 17, Canada 44, Netherlands 21, France 29, Germany 22, UK 7, US 13 | 9.3 (11) | 8 |  |  | 70 / 100 / 41 |
-| 8 | Madvillain — Madvillainy | 70.9 | Canada 64, France 116, Germany 75, UK 58, US 73 | 8.5 (11) | 8 | 650k |  | 54 / 93 / 74 |
-| 9 | Nick Cave & the Bad Seeds — Abattoir Blues / The Lyre of Orpheus | 70.4 | Australia 5, Netherlands 7, France 19, US 126, Germany 7, UK 11 | 8.5 (11) | 4 | 200k |  | 65 / 93 / 51 |
+| 7 | Brian Wilson — SMiLE | 72.9 | Australia 17, Canada 44, Netherlands 21, France 29, Germany 22, UK 7, US 13 | 9.3 (11) | 8 |  |  | 70 / 100 / 42 |
+| 8 | Madvillain — Madvillainy | 71.1 | Canada 64, France 116, Germany 75, UK 58, US 73 | 8.5 (11) | 8 | 650k |  | 54 / 93 / 76 |
+| 9 | Nick Cave & the Bad Seeds — Abattoir Blues / The Lyre of Orpheus | 70.6 | Australia 5, Netherlands 7, France 19, US 126, Germany 7, UK 11 | 8.5 (11) | 4 | 200k |  | 65 / 93 / 53 |
 | 10 | Björk — Medúlla | 69.6 | Australia 17, Canada 6, Netherlands 20, France 1, Germany 5, UK 9, US 14, Japan 10 | 8.2 (11) | 4 | 125k |  | 88 / 83 / 40 |
 | 11 | Jill Scott — Beautifully Human: Words and Sounds Vol. 2 | 69.4 | Netherlands 31, France 56, UK 27, US 3, Canada 36 | 8.4 (11) |  | 560k |  | 73 / 92 / 34 |
 | 12 | Bloc Party — Silent Alarm | 69.2 | Australia 30, Canada 63, Netherlands 51, France 14, Germany 22, Japan 23, UK 3, US 114 | 8.2 (11) |  | 680k |  | 70 / 84 / 64 |
@@ -1772,7 +1772,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Kanye West — Late Registration | 82.8 | Australia 3, Canada 1, Netherlands 24, France 36, Germany 14, UK 2, US 1, Japan 10 | 9.1 (11) | 4 | 6.4M | 6 | 97 / 100 / 81 |
+| 1 | Kanye West — Late Registration | 83 | Australia 3, Canada 1, Netherlands 24, France 36, Germany 14, UK 2, US 1, Japan 10 | 9.1 (11) | 4 | 6.4M | 6 | 97 / 100 / 83 |
 | 2 | Arctic Monkeys — Whatever People Say I Am, That’s What I’m Not | 81.3 | Australia 1, Canada 16, Netherlands 8, France 17, Germany 20, Japan 9, UK 1, US 24 | 8.8 (11) | 12 | 3.8M |  | 88 / 99 / 87 |
 | 3 | Bruce Springsteen — Devils & Dust | 76.6 | Australia 10, Netherlands 1, France 3, Germany 1, UK 1, US 1 | 8.7 (11) |  | 900k |  | 98 / 98 / 32 |
 | 4 | Franz Ferdinand — You Could Have It So Much Better | 73.9 | Australia 5, Canada 3, Netherlands 9, France 5, Germany 2, UK 1, US 8, Japan 7 | 8.3 (11) |  | 1.1M |  | 92 / 87 / 55 |
@@ -1836,7 +1836,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Radiohead — In Rainbows | 83 | Australia 2, Canada 1, Netherlands 7, France 1, Germany 8, UK 1, US 1, Japan 11 | 8.9 (11) | 8 | 1.4M |  | 99 / 99 / 81 |
+| 1 | Radiohead — In Rainbows | 82.9 | Australia 2, Canada 1, Netherlands 7, France 1, Germany 8, UK 1, US 1, Japan 11 | 8.9 (11) | 8 | 1.4M |  | 99 / 99 / 80 |
 | 2 | Arcade Fire — Neon Bible | 78.5 | Australia 7, Canada 1, Netherlands 13, France 9, Germany 11, UK 2, US 2 | 8.7 (11) |  | 445k |  | 92 / 97 / 61 |
 | 3 | M.I.A. — Kala | 74.8 | Australia 6, Netherlands 44, France 117, Germany 93, UK 39, US 18, Canada 16, Japan 23 | 8.8 (11) | 12 | 745k |  | 64 / 98 / 74 |
 | 4 | Bruce Springsteen — Magic | 74.1 | Australia 2, Canada 1, Netherlands 2, France 3, Germany 3, UK 1, US 1 | 8.3 (11) |  | 1.6M |  | 98 / 89 / 39 |
@@ -1902,9 +1902,9 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 |---|---|---|---|---|---|---|---|---|
 | 1 | The xx — xx | 73.4 | Australia 40, Canada 91, Netherlands 29, France 35, Germany 54, UK 3, US 92 | 8.5 (12) | 4 | 1.4M |  | 62 / 96 / 73 |
 | 2 | Alice in Chains — Black Gives Way to Blue | 72 | Australia 12, Canada 4, Netherlands 34, France 46, Germany 21, UK 19, US 5 | 8.3 (11) |  | 540k |  | 80 / 90 / 48 |
-| 3 | Brad Paisley — American Saturday Night | 71 | Canada 6, US 2, Australia 67 | 8.5 (9) |  | 540k |  | 76 / 95 / 29 |
-| 4 | Mastodon — Crack the Skye | 70.9 | Germany 36, Australia 19, Canada 13, Netherlands 56, France 106, UK 34, US 11 | 8.5 (10) |  | 60k |  | 66 / 96 / 44 |
-| 5 | Maxwell — BLACKsummers’night | 70.2 | Canada 25, Netherlands 31, France 147, UK 66, US 1, Australia 16 | 8.2 (12) |  | 1M |  | 88 / 86 / 34 |
+| 3 | Maxwell — BLACKsummers’night | 71 | Canada 25, Netherlands 31, France 147, UK 66, US 1, Australia 16 | 8.2 (12) |  | 1M |  | 88 / 86 / 42 |
+| 4 | Brad Paisley — American Saturday Night | 71 | Canada 6, US 2, Australia 67 | 8.5 (9) |  | 540k |  | 76 / 95 / 29 |
+| 5 | Mastodon — Crack the Skye | 70.9 | Germany 36, Australia 19, Canada 13, Netherlands 56, France 106, UK 34, US 11 | 8.5 (10) |  | 60k |  | 66 / 96 / 44 |
 | 6 | Yeah Yeah Yeahs — It’s Blitz! | 70 | Australia 8, Canada 18, France 160, Germany 71, UK 9, US 22, Japan 62 | 8.3 (13) | 4 | 693k |  | 67 / 89 / 59 |
 | 7 | Bob Dylan — Together Through Life | 69 | Australia 5, Canada 1, Netherlands 3, France 9, Germany 2, UK 1, US 1 | 8.1 (13) |  | 158k |  | 97 / 80 / 27 |
 | 8 | Grizzly Bear — Veckatimest | 68.3 | Australia 41, Netherlands 49, France 73, UK 24, US 8 | 8.2 (12) |  |  |  | 62 / 88 / 57 |
@@ -1922,7 +1922,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 20 | Baroness — Blue Record | 63.6 | US 117 | 8.7 (10) |  |  |  | 40 / 98 / 17 |
 | 21 | Kreator — Hordes of Chaos | 63.5 | Netherlands 66, France 85, Germany 16, Japan 163 | 8.8 (5) |  |  |  | 46 / 97 / 10 |
 | 22 | Miranda Lambert — Revolution | 63.3 | US 8 | 8.2 (9) |  | 2M |  | 56 / 84 / 38 |
-| 23 | Animal Collective — Merriweather Post Pavilion | 62.8 | Australia 63, UK 26, US 13 | 8 (13) | 8 |  |  | 57 / 76 / 60 |
+| 23 | Animal Collective — Merriweather Post Pavilion | 63 | Australia 63, UK 26, US 13 | 8 (13) | 8 |  |  | 57 / 76 / 62 |
 | 24 | Karnivool — Sound Awake | 62.7 | Australia 2, UK 23 | 8.3 (5) |  | 35k |  | 49 / 87 / 32 |
 | 25 | Napalm Death — Time Waits for No Slave | 62.2 | France 178, Germany 95 | 9 (7) |  |  |  | 36 / 100 / 6 |
 
@@ -1932,16 +1932,16 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Kanye West — My Beautiful Dark Twisted Fantasy | 83.7 | Australia 2, Canada 1, Netherlands 17, Germany 19, UK 16, US 1, France 2, Japan 29 | 9.3 (12) | 8 | 6.1M |  | 95 / 100 / 80 |
+| 1 | Kanye West — My Beautiful Dark Twisted Fantasy | 85 | Australia 2, Canada 1, Netherlands 17, Germany 19, UK 16, US 1, France 2, Japan 29 | 9.3 (12) | 8 | 6.1M |  | 95 / 100 / 91 |
 | 2 | Arcade Fire — The Suburbs | 80.9 | Australia 6, Canada 1, Netherlands 4, France 3, UK 1, US 1 | 8.8 (12) | 4 | 1.2M |  | 96 / 98 / 72 |
 | 3 | Shakira — Sale el sol | 76.1 | Canada 11, Netherlands 10, France 1, Germany 6, US 7, Japan 103 | 8.7 (7) |  | 12.1M |  | 81 / 97 / 61 |
 | 4 | Vampire Weekend — Contra | 74.1 | Australia 2, Canada 1, Netherlands 31, France 15, Germany 15, UK 3, US 1, Japan 29 | 8.3 (12) |  | 725k |  | 95 / 87 / 53 |
 | 5 | Zac Brown Band — You Get What You Give | 72.4 | Canada 12, US 1 | 8.5 (6) |  | 3M |  | 83 / 90 / 50 |
 | 6 | Janelle Monáe — The ArchAndroid | 72.2 | Netherlands 65, France 155, Germany 12, UK 51, US 17 | 8.9 (12) | 4 | 60k |  | 58 / 99 / 60 |
 | 7 | The National — High Violet | 72 | Australia 29, Canada 2, Netherlands 23, France 29, Germany 10, UK 5, US 3 | 8.2 (12) | 8 | 720k |  | 85 / 84 / 64 |
-| 8 | Gorillaz — Plastic Beach | 70.9 | Australia 1, Canada 3, Netherlands 8, France 2, Germany 3, UK 2, US 2, Japan 7 | 8.1 (12) |  | 673k |  | 97 / 76 / 60 |
-| 9 | Big Boi — Sir Lucious Left Foot… The Son of Chico Dusty | 70.8 | Australia 33, Canada 20, UK 80, US 3 | 8.5 (12) |  |  |  | 68 / 95 / 43 |
-| 10 | LCD Soundsystem — This Is Happening | 70 | Australia 11, Netherlands 47, France 37, UK 7, US 10 | 8.3 (12) | 4 | 150k |  | 64 / 90 / 62 |
+| 8 | Big Boi — Sir Lucious Left Foot… The Son of Chico Dusty | 71.8 | Australia 33, Canada 20, UK 80, US 3 | 8.5 (12) |  |  |  | 68 / 95 / 52 |
+| 9 | Gorillaz — Plastic Beach | 70.9 | Australia 1, Canada 3, Netherlands 8, France 2, Germany 3, UK 2, US 2, Japan 7 | 8.1 (12) |  | 673k |  | 97 / 76 / 60 |
+| 10 | LCD Soundsystem — This Is Happening | 70.5 | Australia 11, Netherlands 47, France 37, UK 7, US 10 | 8.3 (12) | 4 | 150k |  | 64 / 90 / 66 |
 | 11 | The Roots — How I Got Over | 69.1 | Canada 14, Netherlands 33, France 117, Germany 70, US 6, Australia 71 | 8.4 (12) |  |  |  | 63 / 93 / 44 |
 | 12 | Neil Young — Le Noise | 66.1 | Australia 41, Netherlands 18, France 23, Germany 22, Canada 2, UK 18, US 14 | 8.4 (11) |  |  | 5 | 69 / 92 / 8 |
 | 13 | Tom Jones — Praise & Blame | 66.8 | Australia 32, Netherlands 16, Germany 37, UK 2, US 79 | 8.5 (8) |  | 150k |  | 61 / 94 / 21 |
@@ -1949,18 +1949,18 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 15 | Flying Lotus — Cosmogramma | 66.5 | UK 60, US 88 | 8.5 (12) |  |  |  | 39 / 95 / 57 |
 | 16 | Blind Guardian — At the Edge of Time | 66.4 | France 48, Germany 2, Japan 29, US 108 | 8.6 (7) |  |  |  | 60 / 95 / 17 |
 | 17 | Jamey Johnson — The Guitar Song | 66.4 | US 4 | 9 (9) |  |  |  | 59 / 99 / 3 |
-| 18 | Rumer — Seasons of My Soul | 66 | Australia 35, Netherlands 2, France 34, Germany 13, UK 3, US 46, Japan 40 | 8.2 (11) |  | 615k |  | 72 / 85 / 29 |
-| 19 | Robyn — Body Talk | 65.8 | UK 168, US 142 | 8.4 (12) | 8 | 20k |  | 35 / 93 / 64 |
-| 20 | CeeLo Green — The Lady Killer | 65.4 | Australia 24, Netherlands 34, France 90, UK 3, US 9, Germany 77 | 8.1 (12) |  | 615k |  | 68 / 78 / 53 |
-| 21 | Beach House — Teen Dream | 65.3 | UK 78, US 43, Canada 87 | 8.2 (12) | 16 | 560k |  | 46 / 83 / 76 |
-| 22 | Deerhunter — Halcyon Digest | 65.2 | Netherlands 99, France 156, US 37 | 8.4 (12) | 4 |  |  | 44 / 91 / 52 |
-| 23 | Elton John / Leon Russell — The Union | 65.1 | Australia 28, Canada 7, Netherlands 60, France 51, Germany 23, UK 12, US 3 | 8.2 (12) |  | 100k |  | 79 / 80 / 25 |
-| 24 | Grinderman — Grinderman 2 | 65.1 | Australia 9, Netherlands 16, France 38, Germany 26, UK 14, US 38 | 8.4 (12) |  |  |  | 60 / 92 / 17 |
-| 25 | Lecrae — Rehab | 64.8 | US 17 | 9.2 (6) |  |  |  | 49 / 99 / 9 |
+| 18 | Deerhunter — Halcyon Digest | 66.2 | Netherlands 99, France 156, US 37 | 8.4 (12) | 4 |  |  | 44 / 91 / 61 |
+| 19 | Rumer — Seasons of My Soul | 66 | Australia 35, Netherlands 2, France 34, Germany 13, UK 3, US 46, Japan 40 | 8.2 (11) |  | 615k |  | 72 / 85 / 29 |
+| 20 | Robyn — Body Talk | 65.8 | UK 168, US 142 | 8.4 (12) | 8 | 20k |  | 35 / 93 / 64 |
+| 21 | CeeLo Green — The Lady Killer | 65.4 | Australia 24, Netherlands 34, France 90, UK 3, US 9, Germany 77 | 8.1 (12) |  | 615k |  | 68 / 78 / 53 |
+| 22 | Elton John / Leon Russell — The Union | 65.1 | Australia 28, Canada 7, Netherlands 60, France 51, Germany 23, UK 12, US 3 | 8.2 (12) |  | 100k |  | 79 / 80 / 25 |
+| 23 | Grinderman — Grinderman 2 | 65.1 | Australia 9, Netherlands 16, France 38, Germany 26, UK 14, US 38 | 8.4 (12) |  |  |  | 60 / 92 / 17 |
+| 24 | Lecrae — Rehab | 64.8 | US 17 | 9.2 (6) |  |  |  | 49 / 99 / 9 |
+| 25 | Beach House — Teen Dream | 64.8 | UK 78, US 43, Canada 87 | 8.2 (12) | 16 | 560k |  | 46 / 83 / 71 |
 
 ## 2011
 
-1740 candidates. Of the top 100: chart peaks 83%, critic scores 100%, best-of lists 13%, certifications/sales 44%, awards 5%, English Wikipedia article 100%. Weights: critics 40%, popularity 20%, longevity 11%, iLoveMusic 29%; awards break ties within 2%.
+1740 candidates. Of the top 100: chart peaks 82%, critic scores 100%, best-of lists 13%, certifications/sales 44%, awards 5%, English Wikipedia article 100%. Weights: critics 40%, popularity 20%, longevity 11%, iLoveMusic 29%; awards break ties within 2%.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
@@ -1996,12 +1996,12 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Frank Ocean — channel ORANGE | 80.8 | Australia 9, Canada 3, Netherlands 13, France 17, Germany 28, UK 2, US 2, Japan 86 | 8.9 (12) | 12 | 1.3M |  | 89 / 99 / 80 |
+| 1 | Frank Ocean — channel ORANGE | 81.3 | Australia 9, Canada 3, Netherlands 13, France 17, Germany 28, UK 2, US 2, Japan 86 | 8.9 (12) | 12 | 1.3M |  | 89 / 99 / 85 |
 | 2 | Kendrick Lamar — good kid, m.A.A.d city | 80.8 | Australia 23, Canada 2, Netherlands 16, France 57, UK 16, US 2, Germany 47 | 8.8 (12) | 16 | 4.3M |  | 84 / 99 / 92 |
 | 3 | Jack White — Blunderbuss | 78.3 | Germany 3, Australia 2, Canada 1, Netherlands 4, France 5, Japan 13, UK 1, US 1 | 8.6 (12) | 4 | 765k |  | 98 / 97 / 50 |
 | 4 | Fiona Apple — The Idler Wheel Is Wiser Than the Driver of the Screw and Whipping Cords Will Serve You More Than Ropes Will Ever Do | 73 | Australia 23, Canada 13, Netherlands 62, France 54, Germany 56, Japan 68, UK 68, US 3 | 8.5 (12) | 8 |  |  | 74 / 93 / 59 |
-| 5 | Stone Sour — House of Gold & Bones, Part 1 | 72.6 | Australia 13, Canada 9, Netherlands 30, France 58, Germany 7, Japan 14, UK 13, US 7 | 8.7 (9) |  |  |  | 78 / 98 / 30 |
-| 6 | Tame Impala — Lonerism | 72.4 | Australia 1, France 106, UK 14, US 34, Netherlands 45 | 8.7 (12) |  | 275k |  | 59 / 98 / 63 |
+| 5 | Tame Impala — Lonerism | 72.8 | Australia 1, France 106, UK 14, US 34, Netherlands 45 | 8.7 (12) |  | 275k |  | 59 / 98 / 67 |
+| 6 | Stone Sour — House of Gold & Bones, Part 1 | 72.6 | Australia 13, Canada 9, Netherlands 30, France 58, Germany 7, Japan 14, UK 13, US 7 | 8.7 (9) |  |  |  | 78 / 98 / 30 |
 | 7 | Leonard Cohen — Old Ideas | 72.3 | Australia 2, Canada 1, Netherlands 1, France 3, UK 2, US 3 | 8.4 (12) |  | 493k |  | 91 / 91 / 29 |
 | 8 | Bob Dylan — Tempest | 71.2 | Australia 8, Canada 4, Netherlands 1, France 6, Germany 2, UK 3, US 3 | 8.4 (12) |  | 170k |  | 90 / 89 / 26 |
 | 9 | Deftones — Koi no Yokan | 70.4 | Australia 16, Canada 13, Netherlands 28, France 30, Germany 17, UK 30, US 11 | 8.5 (12) |  | 68k |  | 64 / 95 / 48 |
@@ -2029,7 +2029,7 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Daft Punk — Random Access Memories | 82.1 | Australia 1, Canada 1, Netherlands 2, France 1, Germany 1, UK 1, US 1, Japan 3 | 8.8 (12) | 8 | 5.1M |  | 100 / 98 / 77 |
-| 2 | Kanye West — Yeezus | 81 | Australia 1, Canada 1, Netherlands 16, France 12, Germany 15, UK 1, US 1, Japan 25 | 8.7 (12) | 4 | 3.2M |  | 96 / 98 / 75 |
+| 2 | Kanye West — Yeezus | 81.4 | Australia 1, Canada 1, Netherlands 16, France 12, Germany 15, UK 1, US 1, Japan 25 | 8.7 (12) | 4 | 3.2M |  | 96 / 98 / 79 |
 | 3 | Vampire Weekend — Modern Vampires of the City | 77.7 | Australia 7, Canada 2, Netherlands 20, France 18, Germany 21, UK 3, US 1, Japan 13 | 8.6 (12) | 4 | 710k |  | 91 / 94 / 67 |
 | 4 | Arctic Monkeys — AM | 74.7 | Australia 1, Canada 3, Netherlands 1, France 4, Germany 3, UK 1, US 6, Japan 10 | 8.3 (12) | 8 | 7.6M |  | 93 / 84 / 76 |
 | 5 | Queens of the Stone Age — …Like Clockwork | 74 | Australia 1, Canada 2, Netherlands 3, France 8, UK 2, US 1 | 8.3 (12) | 8 | 270k |  | 92 / 89 / 49 |
@@ -2043,9 +2043,9 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 13 | Steven Wilson — The Raven That Refused to Sing (and Other Stories) | 64.4 | Netherlands 16, France 69, Germany 3, UK 28, US 57 | 8.4 (11) |  |  |  | 58 / 90 / 18 |
 | 14 | Laura Marling — Once I Was an Eagle | 64.3 | Australia 12, Netherlands 14, UK 3, US 49 | 8.4 (12) |  |  |  | 57 / 91 / 16 |
 | 15 | The Wonder Years — The Greatest Generation | 64.3 | US 20 | 9.4 (7) |  |  |  | 41 / 100 / 14 |
-| 16 | Deafheaven — Sunbather | 64.2 | US 130 | 8.7 (12) |  |  |  | 32 / 97 / 41 |
-| 17 | Drake — Nothing Was the Same | 64 | Australia 2, Canada 1, Netherlands 8, France 11, Germany 14, UK 2, US 1, Japan 83 | 7.7 (12) |  | 8M |  | 94 / 59 / 64 |
-| 18 | Earl Sweatshirt — Doris | 64 | Australia 23, Canada 4, UK 23, US 5 | 8.2 (12) |  | 500k |  | 63 / 77 / 55 |
+| 16 | Drake — Nothing Was the Same | 64 | Australia 2, Canada 1, Netherlands 8, France 11, Germany 14, UK 2, US 1, Japan 83 | 7.7 (12) |  | 8M |  | 94 / 59 / 64 |
+| 17 | Earl Sweatshirt — Doris | 64 | Australia 23, Canada 4, UK 23, US 5 | 8.2 (12) |  | 500k |  | 63 / 77 / 55 |
+| 18 | Deafheaven — Sunbather | 64 | US 130 | 8.7 (12) |  |  |  | 32 / 97 / 39 |
 | 19 | Arcade Fire — Reflektor | 63.8 | Australia 3, Canada 1, Netherlands 6, France 3, Germany 6, UK 1, US 1 | 7.8 (12) |  | 520k |  | 96 / 62 / 47 |
 | 20 | Sarah Brightman — Dreamchaser | 63.8 | Australia 98, Canada 5, Netherlands 50, Germany 50, Japan 16, UK 58, US 17 | 8.6 (5) |  |  |  | 62 / 91 / 1 |
 | 21 | Danny Brown — Old | 63.7 | US 18, Australia 61 | 8.3 (12) |  |  |  | 46 / 88 / 45 |
@@ -2092,15 +2092,15 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Kendrick Lamar — To Pimp a Butterfly | 82.8 | Australia 1, Canada 1, Netherlands 9, France 17, Germany 7, UK 1, US 1, Japan 37 | 9.4 (12) | 4 | 1.8M |  | 98 / 100 / 81 |
+| 1 | Kendrick Lamar — To Pimp a Butterfly | 83 | Australia 1, Canada 1, Netherlands 9, France 17, Germany 7, UK 1, US 1, Japan 37 | 9.4 (12) | 4 | 1.8M |  | 98 / 100 / 83 |
 | 2 | Bring Me the Horizon — That’s the Spirit | 77.4 | Australia 1, Canada 1, Netherlands 5, France 30, Germany 6, Japan 53, UK 2, US 2 | 8.7 (10) |  | 1.1M |  | 94 / 96 / 52 |
 | 3 | Jamie xx — In Colour | 75.5 | Australia 2, Netherlands 4, France 26, Germany 15, UK 3, US 21, Japan 50 | 8.7 (12) | 4 | 190k |  | 75 / 97 / 66 |
 | 4 | Chris Stapleton — Traveller | 74.8 | Australia 47, Canada 4, Germany 53, UK 67, US 1 | 8.8 (7) |  | 7.5M |  | 84 / 97 / 41 |
 | 5 | Sufjan Stevens — Carrie & Lowell | 74.5 | Australia 11, Netherlands 6, France 50, Germany 51, UK 6, US 10 | 9 (14) |  | 660k |  | 66 / 99 / 67 |
 | 6 | Tame Impala — Currents | 73.3 | Australia 1, Canada 2, Netherlands 1, France 16, Germany 25, UK 3, US 4, Japan 71 | 8.2 (12) | 4 | 1.8M |  | 90 / 82 / 72 |
 | 7 | Courtney Barnett — Sometimes I Sit and Think, and Sometimes I Just Sit | 71.3 | Australia 4, Netherlands 26, France 91, UK 16, US 20 | 9 (12) |  | 95k |  | 56 / 100 / 51 |
-| 8 | Father John Misty — I Love You, Honeybear | 69.4 | Australia 38, Canada 17, Netherlands 27, France 104, UK 14, US 17 | 8.7 (12) |  | 60k |  | 57 / 97 / 44 |
-| 9 | Björk — Vulnicura | 69.3 | Australia 26, Canada 12, Netherlands 10, France 10, Germany 11, UK 11, US 20, Japan 30 | 8.4 (12) |  |  |  | 70 / 93 / 33 |
+| 8 | Björk — Vulnicura | 69.4 | Australia 26, Canada 12, Netherlands 10, France 10, Germany 11, UK 11, US 20, Japan 30 | 8.4 (12) |  |  |  | 70 / 93 / 33 |
+| 9 | Father John Misty — I Love You, Honeybear | 69.4 | Australia 38, Canada 17, Netherlands 27, France 104, UK 14, US 17 | 8.7 (12) |  | 60k |  | 57 / 97 / 44 |
 | 10 | Steven Wilson — Hand. Cannot. Erase. | 69 | Canada 24, Netherlands 2, France 47, Germany 3, UK 13, US 39 | 9 (11) |  |  |  | 65 / 99 / 12 |
 | 11 | Miguel — Wildheart | 68.7 | Australia 8, Canada 10, Netherlands 88, UK 31, US 2 | 8.3 (12) |  | 8k |  | 76 / 90 / 26 |
 | 12 | Blur — The Magic Whip | 67.3 | Australia 5, Canada 15, Netherlands 4, France 3, Germany 3, UK 1, US 24, Japan 5 | 8.1 (12) |  | 150k |  | 90 / 77 / 36 |
@@ -2127,12 +2127,12 @@ Weights for albums 18+ years old: critics 40%, popularity 20%, longevity 20%, iL
 | 1 | Beyoncé — Lemonade | 81.7 | Australia 1, Canada 1, Netherlands 1, France 7, Germany 3, UK 1, US 1, Japan 17 | 9.3 (12) | 4 | 5.2M |  | 99 / 100 / 71 |
 | 2 | David Bowie — ★ | 80.1 | Canada 1, Germany 1, UK 1, Australia 1, Netherlands 1, France 1, Japan 5, US 1 | 8.5 (12) | 4 | 1.6M |  | 100 / 96 / 67 |
 | 3 | Radiohead — A Moon Shaped Pool | 79.7 | Australia 2, Canada 2, Netherlands 2, France 5, Germany 3, Japan 6, UK 1, US 3 | 8.6 (12) |  | 990k |  | 95 / 98 / 66 |
-| 4 | Frank Ocean — Blonde | 78.1 | Australia 1, Canada 2, Netherlands 2, UK 1, US 1 | 8.4 (12) | 4 | 1.8M |  | 93 / 93 / 71 |
-| 5 | A Tribe Called Quest — We got it from Here… Thank You 4 Your service | 77.5 | Australia 13, Canada 3, Netherlands 16, France 75, Germany 14, UK 24, US 1 | 8.8 (12) |  | 560k |  | 90 / 99 / 51 |
+| 4 | Frank Ocean — Blonde | 78.5 | Australia 1, Canada 2, Netherlands 2, UK 1, US 1 | 8.4 (12) | 4 | 1.8M |  | 93 / 93 / 75 |
+| 5 | A Tribe Called Quest — We got it from Here… Thank You 4 Your service | 77.6 | Australia 13, Canada 3, Netherlands 16, France 75, Germany 14, UK 24, US 1 | 8.8 (12) |  | 560k |  | 90 / 99 / 52 |
 | 6 | Leonard Cohen — You Want It Darker | 77.1 | Australia 2, Canada 1, Netherlands 1, France 3, Germany 2, UK 4, US 7 | 8.7 (12) |  | 758k |  | 92 / 98 / 44 |
 | 7 | Nick Cave & the Bad Seeds — Skeleton Tree | 75.7 | Australia 1, Canada 22, Netherlands 2, Germany 3, UK 2, US 27, France 7 | 9.3 (12) |  | 115k |  | 84 / 100 / 39 |
-| 8 | Solange — A Seat at the Table | 75.4 | Australia 21, Canada 10, Netherlands 17, UK 17, US 1, France 74 | 8.3 (12) | 4 | 570k |  | 87 / 90 / 70 |
-| 9 | Bon Iver — 22, a Million | 74.7 | Australia 2, Canada 1, Netherlands 8, France 31, Germany 7, UK 2, US 2 | 8.4 (12) |  | 160k |  | 92 / 91 / 51 |
+| 8 | Solange — A Seat at the Table | 75.6 | Australia 21, Canada 10, Netherlands 17, UK 17, US 1, France 74 | 8.3 (12) | 4 | 570k |  | 87 / 90 / 71 |
+| 9 | Bon Iver — 22, a Million | 74.7 | Australia 2, Canada 1, Netherlands 8, France 31, Germany 7, UK 2, US 2 | 8.4 (12) |  | 160k |  | 92 / 91 / 50 |
 | 10 | Michael Kiwanuka — Love & Hate | 71.3 | Australia 35, Netherlands 8, Germany 6, UK 1, US 170, France 5 | 8.4 (12) |  | 20k |  | 73 / 94 / 39 |
 | 11 | The Rolling Stones — Blue & Lonesome | 70.7 | Australia 1, Canada 2, Netherlands 1, Germany 1, Japan 1, UK 1, US 4, France 2 | 8.2 (12) |  | 1.1M |  | 99 / 83 / 27 |
 | 12 | Run the Jewels — Run the Jewels 3 | 69.9 | Australia 36, Canada 34, Netherlands 49, France 126, Germany 59, UK 38, US 13 | 8.5 (12) |  |  |  | 60 / 96 / 47 |
