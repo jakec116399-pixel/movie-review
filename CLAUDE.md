@@ -27,7 +27,7 @@ It's a place where people come to:
   Listener counts count but are never shown. Re-recordings (Taylor's Version) are left out.
   Awards (all of them, Grammys included) only break near-ties (within 2%); no award adds points.
   Only best-of lists (from articles' text and Accolades tables) are the third part of longevity, in full, alongside certified sales and ListenBrainz listeners (Hall of Fame and Registry are shown, not scored; there's no Awards & recognition bar),
-  and only lists from 10+ years after release, each list counted once (editions averaged) (main lists only by default: LIST_SCOPE=major|all in build-charts.js). Year-end chart
+  counted gradually by hindsight (nothing at 2 years after release, full at 10), each list counted once (editions averaged) (main lists only by default: LIST_SCOPE=major|all in build-charts.js). Year-end chart
   positions are collected (`yearEnd`) but not scored: only ~40% of articles have them.
 - **All time** (`#/alltime`, `data/charts/alltime.json`, build-charts.js `allTimeChart`): top 100 of every album 10+ years old with
   5+ reviews that's in a year chart, scored against that whole pool, not within its year: lists 40, critics 30 (7–10/10 scale; the 7.5 pull fades to none at 10 reviews),

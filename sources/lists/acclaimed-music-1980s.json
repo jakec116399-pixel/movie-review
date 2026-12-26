@@ -1,0 +1,696 @@
+{
+ "name": "Acclaimed Music Top Albums of the 1980s",
+ "group": "Acclaimed Music",
+ "source": "acclaimedmusic.net, 1980s albums list, typed in from screenshots",
+ "year": 2026,
+ "size": 1000,
+ "span": 10,
+ "albums": [
+  {
+   "rank": 1,
+   "id": "01921d99-9d15-3fce-8734-46e58327cfb7",
+   "title": "It Takes a Nation of Millions to Hold Us Back",
+   "artist": "Public Enemy",
+   "year": 1988
+  },
+  {
+   "rank": 2,
+   "id": "f32fab67-77dd-3937-addc-9062e28e4c37",
+   "title": "Thriller",
+   "artist": "Michael Jackson",
+   "year": 1982
+  },
+  {
+   "rank": 3,
+   "id": "d8dde278-482c-3cc8-a530-fea70476f3a5",
+   "title": "The Queen Is Dead",
+   "artist": "The Smiths",
+   "year": 1986
+  },
+  {
+   "rank": 4,
+   "id": "90718403-7634-3786-84bf-2053a7bd4f4c",
+   "title": "Sign “☮︎” the Times",
+   "artist": "Prince",
+   "year": 1987
+  },
+  {
+   "rank": 5,
+   "id": "f6b1b900-6108-32f0-abbd-2855af9151eb",
+   "title": "Remain in Light",
+   "artist": "Talking Heads",
+   "year": 1980
+  },
+  {
+   "rank": 6,
+   "id": "6f3e9fa6-be7a-3de8-a2b2-2072ece8a54d",
+   "title": "The Joshua Tree",
+   "artist": "U2",
+   "year": 1987
+  },
+  {
+   "rank": 8,
+   "id": "1aa41b19-5a72-341b-bd91-4cf61d1dab6b",
+   "title": "Doolittle",
+   "artist": "Pixies",
+   "year": 1989
+  },
+  {
+   "rank": 9,
+   "id": "852f9715-24b3-37d5-b8a5-456f5e19b41e",
+   "title": "Closer",
+   "artist": "Joy Division",
+   "year": 1980
+  },
+  {
+   "rank": 10,
+   "id": "a0b94d0a-210b-4b15-bd1d-93be2196c14a",
+   "title": "Appetite for Destruction",
+   "artist": "Guns N' Roses",
+   "year": 1987
+  },
+  {
+   "rank": 11,
+   "id": "24769a99-8189-3d8c-947e-dbc8574dad5c",
+   "title": "Daydream Nation",
+   "artist": "Sonic Youth",
+   "year": 1988
+  },
+  {
+   "rank": 12,
+   "id": "88b86fe0-26f5-3949-817a-8082145e704d",
+   "title": "The Stone Roses",
+   "artist": "The Stone Roses",
+   "year": 1989
+  },
+  {
+   "rank": 13,
+   "id": "de790d3d-a35c-364c-a8fb-adfb73084a45",
+   "title": "Murmur",
+   "artist": "R.E.M.",
+   "year": 1983
+  },
+  {
+   "rank": 14,
+   "id": "19847822-1430-3380-9cf1-bc45545b34ac",
+   "title": "Graceland",
+   "artist": "Paul Simon",
+   "year": 1986
+  },
+  {
+   "rank": 15,
+   "id": "5243f39c-c344-3989-a0f6-2a2f75a9d827",
+   "title": "3 Feet High and Rising",
+   "artist": "De La Soul",
+   "year": 1989
+  },
+  {
+   "rank": 16,
+   "id": "7534461f-d5ed-3ab0-b5a8-48d7f9b49c70",
+   "title": "Psychocandy",
+   "artist": "The Jesus and Mary Chain",
+   "year": 1985
+  },
+  {
+   "rank": 17,
+   "id": "b534aa01-d621-31ba-9278-38a500e3cdca",
+   "title": "Paul’s Boutique",
+   "artist": "Beastie Boys",
+   "year": 1989
+  },
+  {
+   "rank": 18,
+   "id": "fed1608d-80b7-38d2-aeb8-c6357f0d4c23",
+   "title": "Straight Outta Compton",
+   "artist": "N.W.A",
+   "year": 1988
+  },
+  {
+   "rank": 19,
+   "id": "fb25a883-2270-3ec4-8c62-85c7ed857e6f",
+   "title": "Rain Dogs",
+   "artist": "Tom Waits",
+   "year": 1985
+  },
+  {
+   "rank": 20,
+   "id": "d3bc1a64-7561-3787-b680-0003aa50f8f1",
+   "title": "Back in Black",
+   "artist": "AC/DC",
+   "year": 1980
+  },
+  {
+   "rank": 21,
+   "id": "74e36cbc-a747-3ebf-a60e-51e656c87741",
+   "title": "Surfer Rosa",
+   "artist": "Pixies",
+   "year": 1988
+  },
+  {
+   "rank": 22,
+   "id": "3c39a076-8e52-38f2-8076-260d0672fb23",
+   "title": "Born in the U.S.A.",
+   "artist": "Bruce Springsteen",
+   "year": 1984
+  },
+  {
+   "rank": 23,
+   "id": "324aee0c-36ec-35c1-9c93-b67a1d428037",
+   "title": "Nebraska",
+   "artist": "Bruce Springsteen",
+   "year": 1982
+  },
+  {
+   "rank": 24,
+   "id": "c791b365-0400-3926-be67-d1d9c71fc37e",
+   "title": "Swordfishtrombones",
+   "artist": "Tom Waits",
+   "year": 1983
+  },
+  {
+   "rank": 25,
+   "id": "448c8d23-3118-397f-9b81-a560c799f27a",
+   "title": "Pretenders",
+   "artist": "Pretenders",
+   "year": 1980
+  },
+  {
+   "rank": 26,
+   "id": "017f2a37-a78f-3578-9611-fa40408e5d90",
+   "title": "Hounds of Love",
+   "artist": "Kate Bush",
+   "year": 1985
+  },
+  {
+   "rank": 27,
+   "id": "3d00fb45-f8ab-3436-a8e1-b4bfc4d66913",
+   "title": "Master of Puppets",
+   "artist": "Metallica",
+   "year": 1986
+  },
+  {
+   "rank": 28,
+   "id": "91811b68-aa6e-35b3-a5e1-6a2733eb6ae9",
+   "title": "The Smiths",
+   "artist": "The Smiths",
+   "year": 1984
+  },
+  {
+   "rank": 29,
+   "id": "57f5e7c8-2a6e-34a0-b4cd-0e77695bc36f",
+   "title": "Licensed to Ill",
+   "artist": "Beastie Boys",
+   "year": 1986
+  },
+  {
+   "rank": 30,
+   "id": "2c644807-3b5d-39d4-8c65-dec603bf3f3a",
+   "title": "Let It Be",
+   "artist": "The Replacements",
+   "year": 1984
+  },
+  {
+   "rank": 31,
+   "id": "561be5b7-a39c-3866-859d-d86f30816ae7",
+   "title": "1999",
+   "artist": "Prince",
+   "year": 1982
+  },
+  {
+   "rank": 32,
+   "id": "ce6f4b2d-a51a-35ac-992f-3657e7c531d5",
+   "title": "Zen Arcade",
+   "artist": "Hüsker Dü",
+   "year": 1984
+  },
+  {
+   "rank": 33,
+   "id": "a209c0a5-e9b2-37ff-a76d-df5bc405a0e8",
+   "title": "Raising Hell",
+   "artist": "Run‐D.M.C.",
+   "year": 1986
+  },
+  {
+   "rank": 34,
+   "id": "be3cc3e7-bdb0-3c13-a60b-a985b30eb603",
+   "title": "So",
+   "artist": "Peter Gabriel",
+   "year": 1986
+  },
+  {
+   "rank": 35,
+   "id": "494bf606-d2f7-36d0-8340-eadad8601d2b",
+   "title": "Disintegration",
+   "artist": "The Cure",
+   "year": 1989
+  },
+  {
+   "rank": 36,
+   "id": "e8e7999e-0b87-3298-947d-2ad22717fc27",
+   "title": "Dare",
+   "artist": "The Human League",
+   "year": 1981
+  },
+  {
+   "rank": 37,
+   "id": "f6df6292-fd40-37c3-bd61-22c53abfe773",
+   "title": "Synchronicity",
+   "artist": "The Police",
+   "year": 1983
+  },
+  {
+   "rank": 38,
+   "id": "0bcb9f3e-e341-3ed5-ac5b-8ed5e17f9a7e",
+   "title": "Double Nickels on the Dime",
+   "artist": "Minutemen",
+   "year": 1984
+  },
+  {
+   "rank": 39,
+   "id": "8a6f6ede-b60a-3cad-b3b9-cfb57e9e1dbd",
+   "title": "The River",
+   "artist": "Bruce Springsteen",
+   "year": 1980
+  },
+  {
+   "rank": 40,
+   "id": "e124668d-731c-3d2f-bd38-facf91df5e27",
+   "title": "Paid in Full",
+   "artist": "Eric B. & Rakim",
+   "year": 1987
+  },
+  {
+   "rank": 41,
+   "id": "616a1d80-83d0-3234-bf71-fe3de8109f99",
+   "title": "Violent Femmes",
+   "artist": "Violent Femmes",
+   "year": 1983
+  },
+  {
+   "rank": 42,
+   "id": "8c7bf795-c1b7-3d84-8034-45fa568e1916",
+   "title": "Imperial Bedroom",
+   "artist": "Elvis Costello & The Attractions",
+   "year": 1982
+  },
+  {
+   "rank": 43,
+   "id": "ba1f6641-9085-36a0-8962-65ad6e48afd1",
+   "title": "Rum Sodomy & the Lash",
+   "artist": "The Pogues",
+   "year": 1985
+  },
+  {
+   "rank": 44,
+   "id": "7cd79fc6-5c15-3aa7-85af-87ea206712ca",
+   "title": "Steve McQueen",
+   "artist": "Prefab Sprout",
+   "year": 1985
+  },
+  {
+   "rank": 45,
+   "id": "dbf1b3c0-1efb-4e5f-9fe1-4c42b144aa24",
+   "title": "Reign in Blood",
+   "artist": "Slayer",
+   "year": 1986
+  },
+  {
+   "rank": 46,
+   "id": "1f75a8df-176c-3d23-8f1f-b0c8935682ec",
+   "title": "Like a Prayer",
+   "artist": "Madonna",
+   "year": 1989
+  },
+  {
+   "rank": 47,
+   "id": "c6b36664-7e60-3b3e-a24d-d096c67a11e9",
+   "title": "War",
+   "artist": "U2",
+   "year": 1983
+  },
+  {
+   "rank": 48,
+   "id": "0dd5a352-6ae0-3e0d-bf18-bec30e27807d",
+   "title": "My Life in the Bush of Ghosts",
+   "artist": "Brian Eno—David Byrne",
+   "year": 1981
+  },
+  {
+   "rank": 49,
+   "id": "16cc9dfc-594d-3fb9-b789-3e1bfcb6f9f8",
+   "title": "Power, Corruption & Lies",
+   "artist": "New Order",
+   "year": 1983
+  },
+  {
+   "rank": 50,
+   "id": "2cf40300-0f67-3136-9b84-57104f1f7a50",
+   "title": "Damaged",
+   "artist": "Black Flag",
+   "year": 1981
+  },
+  {
+   "rank": 51,
+   "id": "e4256ddc-fa26-3e7f-933b-4de77b05f519",
+   "title": "Sister",
+   "artist": "Sonic Youth",
+   "year": 1987
+  },
+  {
+   "rank": 52,
+   "id": "5bc5e6a3-4c24-33c3-9022-4b815d0c48d5",
+   "title": "The Lexicon of Love",
+   "artist": "ABC",
+   "year": 1982
+  },
+  {
+   "rank": 53,
+   "id": "137385b2-b4cc-385e-9d59-781e7674f5bc",
+   "title": "Document",
+   "artist": "R.E.M.",
+   "year": 1987
+  },
+  {
+   "rank": 54,
+   "id": "fd29e2cd-9bd7-32c6-adf9-ce80ab1cadfc",
+   "title": "Spirit of Eden",
+   "artist": "Talk Talk",
+   "year": 1988
+  },
+  {
+   "rank": 55,
+   "id": "4f19b946-6ecb-3801-9248-cc44e9e9a284",
+   "title": "Dirty Mind",
+   "artist": "Prince",
+   "year": 1980
+  },
+  {
+   "rank": 56,
+   "id": "eba92674-43f2-31f9-9a6c-ba7d3604da95",
+   "title": "Searching for the Young Soul Rebels",
+   "artist": "Dexys Midnight Runners",
+   "year": 1980
+  },
+  {
+   "rank": 57,
+   "id": "3495fca0-ce60-3342-93f2-23fd525d8069",
+   "title": "Fresh Fruit for Rotting Vegetables",
+   "artist": "Dead Kennedys",
+   "year": 1980
+  },
+  {
+   "rank": 58,
+   "id": "a738bdf1-f610-30aa-9ae7-9a4f90d6f2d7",
+   "title": "Tracy Chapman",
+   "artist": "Tracy Chapman",
+   "year": 1988
+  },
+  {
+   "rank": 59,
+   "id": "4ebfe175-e7ed-34cd-8e91-67c7e4a53579",
+   "title": "The Number of the Beast",
+   "artist": "Iron Maiden",
+   "year": 1982
+  },
+  {
+   "rank": 60,
+   "id": "5ae570d2-65c1-3da5-9a1b-dbb98ca7c3d2",
+   "title": "New Day Rising",
+   "artist": "Hüsker Dü",
+   "year": 1985
+  },
+  {
+   "rank": 61,
+   "id": "2e58b620-cf80-3b07-a5bc-edabd69ba285",
+   "title": "Computerwelt",
+   "artist": "Kraftwerk",
+   "year": 1981
+  },
+  {
+   "rank": 62,
+   "id": "a0902fc4-e3d9-3b2b-bc94-cd4d0e59db29",
+   "title": "Technique",
+   "artist": "New Order",
+   "year": 1989
+  },
+  {
+   "rank": 63,
+   "id": "a0f2615e-aebd-3300-99e3-626c4ea7bcae",
+   "title": "The Nightfly",
+   "artist": "Donald Fagen",
+   "year": 1982
+  },
+  {
+   "rank": 64,
+   "id": "ff729e76-b7c5-3877-bf7d-bbad4fde43cb",
+   "title": "Sandinista!",
+   "artist": "The Clash",
+   "year": 1980
+  },
+  {
+   "rank": 65,
+   "id": "700da083-bd95-3301-91f1-af571a001414",
+   "title": "Los Angeles",
+   "artist": "X",
+   "year": 1980
+  },
+  {
+   "rank": 66,
+   "id": "bf543d9f-f0de-3f46-87b4-f9cddf58806b",
+   "title": "New York",
+   "artist": "Lou Reed",
+   "year": 1989
+  },
+  {
+   "rank": 67,
+   "id": "97b7e291-8714-3e54-ac24-480be535ee8d",
+   "title": "Nothing’s Shocking",
+   "artist": "Jane’s Addiction",
+   "year": 1988
+  },
+  {
+   "rank": 68,
+   "id": "11924310-19a3-3e49-8738-2be47f2e8be8",
+   "title": "Shoot Out the Lights",
+   "artist": "Richard & Linda Thompson",
+   "year": 1982
+  },
+  {
+   "rank": 69,
+   "id": "ecbe6d07-c2e4-37fe-9a99-8484dd7f9a20",
+   "title": "Ocean Rain",
+   "artist": "Echo & the Bunnymen",
+   "year": 1984
+  },
+  {
+   "rank": 70,
+   "id": "bb13cb45-254c-3a61-89a5-15d22a97e6d6",
+   "title": "Scary Monsters… and Super Creeps",
+   "artist": "David Bowie",
+   "year": 1980
+  },
+  {
+   "rank": 71,
+   "id": "fcb872a2-7ef9-3ed0-bd4a-7c55c78179b6",
+   "title": "Pretty Hate Machine",
+   "artist": "Nine Inch Nails",
+   "year": 1989
+  },
+  {
+   "rank": 72,
+   "id": "5d4f8f19-23cf-34cf-b225-8cd0339c37de",
+   "title": "Pornography",
+   "artist": "The Cure",
+   "year": 1982
+  },
+  {
+   "rank": 73,
+   "id": "4b51d75c-ca0e-3ea7-9950-639eda1f7d1a",
+   "title": "Avalon",
+   "artist": "Roxy Music",
+   "year": 1982
+  },
+  {
+   "rank": 74,
+   "id": "40f8a16c-568b-3b94-9682-863c4dc7ab66",
+   "title": "You’re Living All Over Me",
+   "artist": "Dinosaur",
+   "year": 1987
+  },
+  {
+   "rank": 75,
+   "id": "c84d00f4-afd3-3184-be62-6ae5f135aa38",
+   "title": "The Unforgettable Fire",
+   "artist": "U2",
+   "year": 1984
+  },
+  {
+   "rank": 76,
+   "id": "768857a3-99bf-36c2-b39e-9e16be5673f1",
+   "title": "Get Happy!!",
+   "artist": "Elvis Costello & The Attractions",
+   "year": 1980
+  },
+  {
+   "rank": 77,
+   "id": "ecae37b3-42f2-396d-a2d6-b614c1c41da3",
+   "title": "Tim",
+   "artist": "The Replacements",
+   "year": 1985
+  },
+  {
+   "rank": 78,
+   "id": "0e1245bc-b370-32ec-b39d-ec746be808fc",
+   "title": "Crazy Rhythms",
+   "artist": "The Feelies",
+   "year": 1980
+  },
+  {
+   "rank": 79,
+   "id": "69be20bc-189f-3e40-8486-6fba8459f6a0",
+   "title": "Low‐Life",
+   "artist": "New Order",
+   "year": 1985
+  },
+  {
+   "rank": 80,
+   "id": "e163ed54-842b-3114-9e98-a2d376029abd",
+   "title": "This Nation’s Saving Grace",
+   "artist": "The Fall",
+   "year": 1985
+  },
+  {
+   "rank": 81,
+   "id": "507d4ab2-03f0-3b8a-a076-cb37d0f970c7",
+   "title": "Skylarking",
+   "artist": "XTC",
+   "year": 1986
+  },
+  {
+   "rank": 83,
+   "id": "55a73423-bf7d-3969-b1b2-c34c43140e1a",
+   "title": "Isn’t Anything",
+   "artist": "My Bloody Valentine",
+   "year": 1988
+  },
+  {
+   "rank": 84,
+   "id": "11dfe59e-068b-3390-8148-c0c08bfb0675",
+   "title": "Rattlesnakes",
+   "artist": "Lloyd Cole and the Commotions",
+   "year": 1984
+  },
+  {
+   "rank": 85,
+   "id": "4e61585f-f341-3174-85cf-afad8df46fbe",
+   "title": "Faith",
+   "artist": "George Michael",
+   "year": 1987
+  },
+  {
+   "rank": 86,
+   "id": "7f073c9c-f64f-3a79-bbd8-5aa7668e5cd8",
+   "title": "I’m Your Man",
+   "artist": "Leonard Cohen",
+   "year": 1988
+  },
+  {
+   "rank": 87,
+   "id": "8b6b2628-7bd4-3fed-9d65-cf4e5dc45939",
+   "title": "Lifes Rich Pageant",
+   "artist": "R.E.M.",
+   "year": 1986
+  },
+  {
+   "rank": 88,
+   "id": "420e3df4-6322-3399-8144-29ef7eb62e42",
+   "title": "Criminal Minded",
+   "artist": "Boogie Down Productions",
+   "year": 1987
+  },
+  {
+   "rank": 89,
+   "id": "b02f651e-32a1-30ae-bc23-070b59170278",
+   "title": "Brothers in Arms",
+   "artist": "Dire Straits",
+   "year": 1985
+  },
+  {
+   "rank": 90,
+   "id": "6de9a233-13dd-30b5-ad30-61c5814774c5",
+   "title": "Actually",
+   "artist": "Pet Shop Boys",
+   "year": 1987
+  },
+  {
+   "rank": 91,
+   "id": "cf5d6187-e43b-3848-ba51-8ec1df3d97e3",
+   "title": "The Head on the Door",
+   "artist": "The Cure",
+   "year": 1985
+  },
+  {
+   "rank": 92,
+   "id": "f0357e17-33b3-34d9-b926-d1c69366b471",
+   "title": "Juju Music",
+   "artist": "King Sunny Adé and His African Beats",
+   "year": 1982
+  },
+  {
+   "rank": 93,
+   "id": "eec55734-1387-3aa3-af3d-ff0ae8083806",
+   "title": "Reckoning",
+   "artist": "R.E.M.",
+   "year": 1984
+  },
+  {
+   "rank": 94,
+   "id": "53bcf9cf-db1e-3887-80f5-9f23c87a0f64",
+   "title": "Strangeways, Here We Come",
+   "artist": "The Smiths",
+   "year": 1987
+  },
+  {
+   "rank": 95,
+   "id": "2db1887d-64b4-3868-af26-e6b48654d856",
+   "title": "Colossal Youth",
+   "artist": "Young Marble Giants",
+   "year": 1980
+  },
+  {
+   "rank": 97,
+   "id": "fe9f06cd-a160-3114-85fd-102726dddc0b",
+   "title": "Peter Gabriel",
+   "artist": "Peter Gabriel",
+   "year": 1980
+  },
+  {
+   "rank": 98,
+   "id": "cdc4e3e5-8366-3985-aa28-b23b836d2bcc",
+   "title": "Club Classics Vol. One",
+   "artist": "Soul II Soul",
+   "year": 1989
+  },
+  {
+   "rank": 99,
+   "id": "46d415e9-39b7-3978-9e3d-d9d8a32c6751",
+   "title": "She’s So Unusual",
+   "artist": "Cyndi Lauper",
+   "year": 1983
+  },
+  {
+   "rank": 101,
+   "id": "b23d3137-df51-3047-a6a5-b5efbde50f22",
+   "title": "Control",
+   "artist": "Janet Jackson",
+   "year": 1986
+  },
+  {
+   "rank": 102,
+   "id": "0d56a04c-045a-37db-bcc3-6c7099e94f16",
+   "title": "Meat Is Murder",
+   "artist": "The Smiths",
+   "year": 1985
+  }
+ ]
+}

@@ -493,6 +493,11 @@ const editionRanksIn = s => [...ranksIn(s), ...[...s.matchAll(/(?<![\d,.$£€-]
   .sort((a, b) => a.at - b.at).filter((x, i, all) => !i || all[i - 1].at !== x.at);
 const yearsIn = s => [...s.matchAll(/\b(19[5-9]\d|20[0-3]\d)\b/g)].map(m => ({ at: m.index, year: Number(m[1]) }));
 
+// When Pitchfork published its decade lists. An article that doesn't say which
+// edition gets the first one; a decade with no list yet gets its last year.
+const PITCHFORK_DECADE_EDITIONS = { 1960: [2017], 1970: [2004], 1980: [2002, 2018], 1990: [1999, 2003, 2022], 2000: [2009], 2010: [2019] };
+const decadeListYear = decade => (PITCHFORK_DECADE_EDITIONS[decade] || [decade + 9])[0];
+
 // The big lists, found in the article's sentences.
 const KNOWN_LISTS = [
   // NME's all-time lists (1985, 2003, 2013) are one list: `group` averages them.
@@ -611,7 +616,8 @@ function listsFromWikitext(text, albumYear) {
       } else if (L.decade) {
         const d = s.match(/albums of the ((?:19|20)?(\d)0s)/i);
         const decade = d ? (d[1].length === 5 ? Number(d[1].slice(0, 4)) : (Number(d[2]) >= 5 ? 1900 : 2000) + Number(d[2]) * 10) : Math.floor(albumYear / 10) * 10;
-        const year = Number(yearsIn(s).map(x => x.year).find(y => y >= decade + 10)) || decade + 13;
+        // The year the article gives, else the decade list's real (first) edition.
+        const year = Number(yearsIn(s).map(x => x.year).find(y => y >= decade + 9)) || decadeListYear(decade);
         add({ name: L.name.replace("the decade", `the ${decade}s`), year, rank: ranks[0] || null, size: L.size, span: 10 });
       } else {
         // The year said nearest the list's name ("In the 1994 edition of …").
@@ -653,15 +659,18 @@ const listSize = e => e.size || Number((e.name.match(/\b(\d{2,4})\b(?!\s*(?:–|
 
 // Points for one list: 1 / sqrt(1 + rank per year), where rank per year is
 // the rank divided by the years the list covers (unranked = the middle).
-// Only lists from 10+ years after the album count: hindsight, not hype.
-const RETROSPECTIVE_YEARS = 10;
+// Hindsight, not hype: a list counts nothing in the first 2 years after the
+// album, then more each year, fully from 10 years on (7 years: 62.5%).
+const RETROSPECTIVE_YEARS = 10, RETROSPECTIVE_START = 2;
+const hindsight = gap => Math.max(0, Math.min(1, (gap - RETROSPECTIVE_START) / (RETROSPECTIVE_YEARS - RETROSPECTIVE_START)));
 // "all": every list the article names (accolades tables too); "major": only the
 // big lists in KNOWN_LISTS, which every album's article is equally likely to mention.
 const LIST_SCOPE = process.env.LIST_SCOPE || "major";
 function listEntryPoints(e, albumYear) {
-  if (!e.year || e.year - albumYear < RETROSPECTIVE_YEARS) return 0;
+  const weight = e.year ? hindsight(e.year - albumYear) : 0;
+  if (!weight) return 0;
   const size = listSize(e), rank = e.rank && e.rank <= Math.max(size, 1001) ? e.rank : size / 2;
-  return 1 / Math.sqrt(1 + rank / listSpan(e));
+  return weight / Math.sqrt(1 + rank / listSpan(e));
 }
 // All best-of lists together on a 0–1 curve that flattens out. Only best-of
 // lists count: Halls of Fame and the Recording Registry are shown, not scored.
@@ -1098,7 +1107,7 @@ function withListRanks(a) {
   return [...kept, ...[...groups.values()].map(g => g.ranks.length ? g : { label: g.label, kind: "list" })];
 }
 
-// Lists typed in by hand (sources/lists/*.json: { name, year, size, albums:
+// Lists typed in by hand (sources/lists/*.json: { name, year, size, group?, span?, albums:
 // [{ rank, id }] }), added to each album's best-of lists like any other.
 function addFixedLists(byYear) {
   const dir = path.join(root, "sources", "lists");
@@ -1110,7 +1119,7 @@ function addFixedLists(byYear) {
       const a = byId.get(id);
       if (!a) continue;
       a.listEntries = (a.listEntries || []).filter(e => e.name !== L.name);
-      a.listEntries.push({ name: L.name, year: L.year, rank, size: L.size, major: true });
+      a.listEntries.push({ name: L.name, year: L.year, rank, size: L.size, major: true, ...(L.group ? { group: L.group } : {}), ...(L.span ? { span: L.span } : {}) });
     }
   }
 }

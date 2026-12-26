@@ -1,0 +1,710 @@
+{
+ "name": "Acclaimed Music Top Albums of the 2010s",
+ "group": "Acclaimed Music",
+ "source": "acclaimedmusic.net, 2010s albums list, typed in from screenshots",
+ "year": 2026,
+ "size": 1000,
+ "span": 10,
+ "albums": [
+  {
+   "rank": 1,
+   "id": "d9103c72-3807-4378-9ce7-b6f3e8fdd547",
+   "title": "To Pimp a Butterfly",
+   "artist": "Kendrick Lamar",
+   "year": 2015
+  },
+  {
+   "rank": 2,
+   "id": "5d6e21e1-deb5-428e-bb42-c2a567f3619b",
+   "title": "My Beautiful Dark Twisted Fantasy",
+   "artist": "Kanye West",
+   "year": 2010
+  },
+  {
+   "rank": 3,
+   "id": "f8f4167d-897c-4b25-a171-638374d1dfa4",
+   "title": "channel ORANGE",
+   "artist": "Frank Ocean",
+   "year": 2012
+  },
+  {
+   "rank": 4,
+   "id": "1fd18f5b-9a92-41fd-a590-da6b5cc60d85",
+   "title": "★",
+   "artist": "David Bowie",
+   "year": 2016
+  },
+  {
+   "rank": 5,
+   "id": "0da340a0-6ad7-4fc2-a272-6f94393a7831",
+   "title": "Blonde",
+   "artist": "Frank Ocean",
+   "year": 2016
+  },
+  {
+   "rank": 6,
+   "id": "21666540-83c8-4c54-9be1-0363a0848f33",
+   "title": "Carrie & Lowell",
+   "artist": "Sufjan Stevens",
+   "year": 2015
+  },
+  {
+   "rank": 7,
+   "id": "bf306022-c851-449d-a619-7864caddf5c7",
+   "title": "The Suburbs",
+   "artist": "Arcade Fire",
+   "year": 2010
+  },
+  {
+   "rank": 8,
+   "id": "c1f22e07-7bdf-4a4f-8b50-7747c1091ef6",
+   "title": "Lemonade",
+   "artist": "Beyoncé",
+   "year": 2016
+  },
+  {
+   "rank": 9,
+   "id": "499c19c8-0dab-4824-884b-6191d145e95b",
+   "title": "good kid, m.A.A.d city",
+   "artist": "Kendrick Lamar",
+   "year": 2012
+  },
+  {
+   "rank": 10,
+   "id": "eb143c5a-9a85-4bce-a78c-f7faf72c0169",
+   "title": "Modern Vampires of the City",
+   "artist": "Vampire Weekend",
+   "year": 2013
+  },
+  {
+   "rank": 11,
+   "id": "331a7ba1-fae2-4881-b434-554f46c13746",
+   "title": "A Seat at the Table",
+   "artist": "Solange",
+   "year": 2016
+  },
+  {
+   "rank": 12,
+   "id": "b88655ba-7469-48b8-a296-b9011ab73ef3",
+   "title": "DAMN.",
+   "artist": "Kendrick Lamar",
+   "year": 2017
+  },
+  {
+   "rank": 13,
+   "id": "5d4d0f2d-9be7-4922-bc9a-cbd2880b12c2",
+   "title": "Yeezus",
+   "artist": "Kanye West",
+   "year": 2013
+  },
+  {
+   "rank": 14,
+   "id": "9d504fde-1b02-4c14-b484-bcf94570153a",
+   "title": "Let England Shake",
+   "artist": "PJ Harvey",
+   "year": 2011
+  },
+  {
+   "rank": 15,
+   "id": "943b191f-616f-4091-8516-0979987b5eef",
+   "title": "Lost in the Dream",
+   "artist": "The War on Drugs",
+   "year": 2014
+  },
+  {
+   "rank": 16,
+   "id": "668e80e0-b35e-4471-9788-0a3d797fe42c",
+   "title": "Melodrama",
+   "artist": "Lorde",
+   "year": 2017
+  },
+  {
+   "rank": 17,
+   "id": "8898e5eb-48aa-4eea-8569-d3a2e9adaf02",
+   "title": "This Is Happening",
+   "artist": "LCD Soundsystem",
+   "year": 2010
+  },
+  {
+   "rank": 18,
+   "id": "4114f899-a9d2-48a8-b597-8a5ca8bb6847",
+   "title": "Teen Dream",
+   "artist": "Beach House",
+   "year": 2010
+  },
+  {
+   "rank": 19,
+   "id": "b3d96626-4d46-4012-b6cb-e8d8b192a4f1",
+   "title": "Black Messiah",
+   "artist": "D’Angelo and The Vanguard",
+   "year": 2014
+  },
+  {
+   "rank": 20,
+   "id": "24fd0887-9e83-42e3-b27e-e7f89ead4c03",
+   "title": "Norman Fucking Rockwell!",
+   "artist": "Lana Del Rey",
+   "year": 2019
+  },
+  {
+   "rank": 21,
+   "id": "2cb36662-3560-4b90-a0a5-7924ac039490",
+   "title": "Bon Iver, Bon Iver",
+   "artist": "Bon Iver",
+   "year": 2011
+  },
+  {
+   "rank": 22,
+   "id": "bbce0087-d386-4246-a51d-dbcdfdbe8fb2",
+   "title": "A Moon Shaped Pool",
+   "artist": "Radiohead",
+   "year": 2016
+  },
+  {
+   "rank": 23,
+   "id": "08aa7a6c-3e43-4459-87b2-e47faf3a088a",
+   "title": "Currents",
+   "artist": "Tame Impala",
+   "year": 2015
+  },
+  {
+   "rank": 24,
+   "id": "1e151a63-e906-4903-b108-b3ecf21218b4",
+   "title": "Body Talk",
+   "artist": "Robyn",
+   "year": 2010
+  },
+  {
+   "rank": 25,
+   "id": "99fc75a4-3ff2-4248-9ae2-65d7026c7296",
+   "title": "Ghosteen",
+   "artist": "Nick Cave and the Bad Seeds",
+   "year": 2019
+  },
+  {
+   "rank": 26,
+   "id": "aa997ea0-2936-40bd-884d-3af8a0e064dc",
+   "title": "Random Access Memories",
+   "artist": "Daft Punk",
+   "year": 2013
+  },
+  {
+   "rank": 27,
+   "id": "c390b47b-71c0-461d-b563-e5344b4f84e5",
+   "title": "LP1",
+   "artist": "FKA twigs",
+   "year": 2014
+  },
+  {
+   "rank": 28,
+   "id": "6086062c-f943-4b85-b1cb-43558425ec1c",
+   "title": "The Idler Wheel Is Wiser Than the Driver of the Screw and Whipping Cords Will Serve You More Than Ropes Will Ever Do",
+   "artist": "Fiona Apple",
+   "year": 2012
+  },
+  {
+   "rank": 30,
+   "id": "d03a3ae3-4a33-4c50-8501-00710070549c",
+   "title": "Halcyon Digest",
+   "artist": "Deerhunter",
+   "year": 2010
+  },
+  {
+   "rank": 31,
+   "id": "136815ec-7b75-4477-9f35-8e6adb926700",
+   "title": "Sometimes I Sit and Think, and Sometimes I Just Sit",
+   "artist": "Courtney Barnett",
+   "year": 2015
+  },
+  {
+   "rank": 32,
+   "id": "49339024-c6b4-4345-b521-6349463513cb",
+   "title": "Skeleton Tree",
+   "artist": "Nick Cave & the Bad Seeds",
+   "year": 2016
+  },
+  {
+   "rank": 33,
+   "id": "a348ba2f-f8b3-4686-b928-e63d8d94d543",
+   "title": "AM",
+   "artist": "Arctic Monkeys",
+   "year": 2013
+  },
+  {
+   "rank": 34,
+   "id": "45003bef-d379-441d-b246-358f0b78985c",
+   "title": "Joy as an Act of Resistance.",
+   "artist": "IDLES",
+   "year": 2018
+  },
+  {
+   "rank": 35,
+   "id": "a903a977-5932-4cc2-a064-57a596658b3d",
+   "title": "In Colour",
+   "artist": "Jamie xx",
+   "year": 2015
+  },
+  {
+   "rank": 36,
+   "id": "b0864c80-2726-4761-bf66-a97610162a2c",
+   "title": "Lonerism",
+   "artist": "Tame Impala",
+   "year": 2012
+  },
+  {
+   "rank": 37,
+   "id": "1ce57f6a-62c8-4017-ad38-3339f542faae",
+   "title": "High Violet",
+   "artist": "The National",
+   "year": 2010
+  },
+  {
+   "rank": 38,
+   "id": "3f3a6d95-326e-4384-80b0-0744f20f24ff",
+   "title": "Visions",
+   "artist": "Grimes",
+   "year": 2012
+  },
+  {
+   "rank": 39,
+   "id": "e2c51226-996b-4f7c-9bdf-d52d63c46a26",
+   "title": "James Blake",
+   "artist": "James Blake",
+   "year": 2011
+  },
+  {
+   "rank": 40,
+   "id": "8f892c1b-0709-4cf4-9711-493892a9eb9b",
+   "title": "Ctrl",
+   "artist": "SZA",
+   "year": 2017
+  },
+  {
+   "rank": 41,
+   "id": "56713bde-f9de-4097-bbe3-41d9d7af32c4",
+   "title": "Golden Hour",
+   "artist": "Kacey Musgraves",
+   "year": 2018
+  },
+  {
+   "rank": 42,
+   "id": "581d7ac8-8f1d-4d4a-a224-de9c9cd76b39",
+   "title": "Run the Jewels 2",
+   "artist": "Run the Jewels",
+   "year": 2014
+  },
+  {
+   "rank": 43,
+   "id": "b30447b9-8e32-4e98-a128-9c18d9378e8d",
+   "title": "Titanic Rising",
+   "artist": "Weyes Blood",
+   "year": 2019
+  },
+  {
+   "rank": 44,
+   "id": "4262c677-2646-461a-93f2-80526ae2bb1a",
+   "title": "All Mirrors",
+   "artist": "Angel Olsen",
+   "year": 2019
+  },
+  {
+   "rank": 45,
+   "id": "5d78819e-18b5-4d1a-a286-d816ce868044",
+   "title": "MAGDALENE",
+   "artist": "FKA twigs",
+   "year": 2019
+  },
+  {
+   "rank": 46,
+   "id": "87c49a7f-04e5-4fe4-b904-86db4388d311",
+   "title": "I Love You, Honeybear",
+   "artist": "Father John Misty",
+   "year": 2015
+  },
+  {
+   "rank": 47,
+   "id": "0c482acd-35a2-466b-b833-ef5f2f1297d4",
+   "title": "ANTI",
+   "artist": "Rihanna",
+   "year": 2016
+  },
+  {
+   "rank": 48,
+   "id": "72375978-a9a1-4254-b957-85565c716b7e",
+   "title": "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?",
+   "artist": "Billie Eilish",
+   "year": 2019
+  },
+  {
+   "rank": 49,
+   "id": "b445860f-edd9-4160-841c-fccf5533ecbd",
+   "title": "We got it from Here… Thank You 4 Your service",
+   "artist": "A Tribe Called Quest",
+   "year": 2016
+  },
+  {
+   "rank": 50,
+   "id": "cac0be2c-509f-40a9-b1ac-a70aa2243a54",
+   "title": "Art Angels",
+   "artist": "Grimes",
+   "year": 2015
+  },
+  {
+   "rank": 51,
+   "id": "37889165-4443-4248-abd0-3c1703d9c02a",
+   "title": "St. Vincent",
+   "artist": "St. Vincent",
+   "year": 2014
+  },
+  {
+   "rank": 52,
+   "id": "ef53005d-918f-49c1-9e65-4c595d5939ae",
+   "title": "A Crow Looked at Me",
+   "artist": "Mount Eerie",
+   "year": 2017
+  },
+  {
+   "rank": 53,
+   "id": "7c5bb286-ac24-443c-81cc-4f5f6261c343",
+   "title": "The ArchAndroid",
+   "artist": "Janelle Monáe",
+   "year": 2010
+  },
+  {
+   "rank": 54,
+   "id": "09425c87-54fa-4438-b13e-3e35b70a7953",
+   "title": "Have One on Me",
+   "artist": "Joanna Newsom",
+   "year": 2010
+  },
+  {
+   "rank": 55,
+   "id": "c3b6435c-2698-4909-9879-d80439e180fe",
+   "title": "Dirty Computer",
+   "artist": "Janelle Monáe",
+   "year": 2018
+  },
+  {
+   "rank": 56,
+   "id": "a9c80acf-5017-4301-8da0-2d6dfb502400",
+   "title": "Strange Mercy",
+   "artist": "St. Vincent",
+   "year": 2011
+  },
+  {
+   "rank": 57,
+   "id": "47809021-4515-4215-beea-db3f5dfb6267",
+   "title": "Take Care",
+   "artist": "Drake",
+   "year": 2011
+  },
+  {
+   "rank": 58,
+   "id": "fffaa737-94cb-42b9-b1f1-44698110ea8a",
+   "title": "The Epic",
+   "artist": "Kamasi Washington",
+   "year": 2015
+  },
+  {
+   "rank": 59,
+   "id": "73efadfc-07db-42bd-81ab-7a35a2601990",
+   "title": "Vulnicura",
+   "artist": "Björk",
+   "year": 2015
+  },
+  {
+   "rank": 60,
+   "id": "9ff8a8fe-6aa7-473a-ae93-8488051e3f2d",
+   "title": "E•MO•TION",
+   "artist": "Carly Rae Jepsen",
+   "year": 2015
+  },
+  {
+   "rank": 61,
+   "id": "145e5f9c-7be0-4728-80ed-c5e020b362f1",
+   "title": "Kaputt",
+   "artist": "Destroyer",
+   "year": 2011
+  },
+  {
+   "rank": 62,
+   "id": "d24e94ad-80e2-405d-b20a-8fd6927213dd",
+   "title": "Double Negative",
+   "artist": "Low",
+   "year": 2018
+  },
+  {
+   "rank": 63,
+   "id": "ce0c3be2-5d01-4640-9bb8-9ced890ea989",
+   "title": "Summertime ’06",
+   "artist": "Vince Staples",
+   "year": 2015
+  },
+  {
+   "rank": 64,
+   "id": "18564a20-d557-4f7c-81e7-8d1d40a1be55",
+   "title": "Be the Cowboy",
+   "artist": "Mitski",
+   "year": 2018
+  },
+  {
+   "rank": 65,
+   "id": "c51761fc-9f1b-486e-9ff2-74aafb5b70ea",
+   "title": "DAYTONA",
+   "artist": "Pusha T",
+   "year": 2018
+  },
+  {
+   "rank": 66,
+   "id": "c9db1003-a83a-49b7-b04c-237e05260969",
+   "title": "MY WOMAN",
+   "artist": "Angel Olsen",
+   "year": 2016
+  },
+  {
+   "rank": 67,
+   "id": "c2ecdec7-d970-4fbe-bb72-7edb92939fcf",
+   "title": "Kill for Love",
+   "artist": "Chromatics",
+   "year": 2012
+  },
+  {
+   "rank": 68,
+   "id": "ae8faaeb-9134-400d-819b-773e20a7d4e4",
+   "title": "Push the Sky Away",
+   "artist": "Nick Cave & the Bad Seeds",
+   "year": 2013
+  },
+  {
+   "rank": 69,
+   "id": "bb525db3-81e4-4c05-b529-23fa05f35c12",
+   "title": "EL MAL QUERER",
+   "artist": "ROSALÍA",
+   "year": 2018
+  },
+  {
+   "rank": 70,
+   "id": "8a061d0e-fa0c-4571-91ff-8bc3911b6428",
+   "title": "Sunbather",
+   "artist": "Deafheaven",
+   "year": 2013
+  },
+  {
+   "rank": 71,
+   "id": "99599db8-0e36-4a93-b0e8-350e9d7502a9",
+   "title": "You Want It Darker",
+   "artist": "Leonard Cohen",
+   "year": 2016
+  },
+  {
+   "rank": 72,
+   "id": "e4174758-d333-4a8e-a31f-dd0edd51518e",
+   "title": "21",
+   "artist": "Adele",
+   "year": 2011
+  },
+  {
+   "rank": 73,
+   "id": "4d9ec1c2-58ec-48a4-aa0a-916718adead0",
+   "title": "1989",
+   "artist": "Taylor Swift",
+   "year": 2014
+  },
+  {
+   "rank": 74,
+   "id": "ddae2c76-1433-4a9a-be05-3447bda75eee",
+   "title": "Cosmogramma",
+   "artist": "Flying Lotus",
+   "year": 2010
+  },
+  {
+   "rank": 75,
+   "id": "4b16a1bc-8644-48ae-9b3e-8ae36aa30cfc",
+   "title": "Born to Die",
+   "artist": "Lana Del Rey",
+   "year": 2012
+  },
+  {
+   "rank": 76,
+   "id": "3cdb557c-f143-4db9-a49a-a8781a26a247",
+   "title": "Have You in My Wilderness",
+   "artist": "Julia Holter",
+   "year": 2015
+  },
+  {
+   "rank": 77,
+   "id": "0f1b9e07-b38b-4bba-9794-55e0924d7177",
+   "title": "IGOR",
+   "artist": "Tyler, The Creator",
+   "year": 2019
+  },
+  {
+   "rank": 78,
+   "id": "62cc7255-7e38-4214-badc-ce418a805414",
+   "title": "Remind Me Tomorrow",
+   "artist": "Sharon Van Etten",
+   "year": 2019
+  },
+  {
+   "rank": 79,
+   "id": "94d6a299-c6f1-45d0-bf70-bf84220660b2",
+   "title": "Purple Mountains",
+   "artist": "Purple Mountains",
+   "year": 2019
+  },
+  {
+   "rank": 80,
+   "id": "0d8562eb-7f72-427b-8a0b-984cc5ee7766",
+   "title": "An Awesome Wave",
+   "artist": "alt‐J",
+   "year": 2012
+  },
+  {
+   "rank": 81,
+   "id": "8cb480c5-404f-4f65-ad88-ba77e19ef33c",
+   "title": "Burn Your Fire for No Witness",
+   "artist": "Angel Olsen",
+   "year": 2014
+  },
+  {
+   "rank": 82,
+   "id": "06448e12-18d8-4d52-a51f-d4c83d07ec09",
+   "title": "Shaking the Habitual",
+   "artist": "The Kniфe",
+   "year": 2013
+  },
+  {
+   "rank": 83,
+   "id": "46211613-b2c8-4a00-a5ac-c6a8c8226119",
+   "title": "m b v",
+   "artist": "my bloody valentine",
+   "year": 2013
+  },
+  {
+   "rank": 84,
+   "id": "32f90db3-467a-4a31-b36b-e4b73dc0cc78",
+   "title": "Celebration Rock",
+   "artist": "Japandroids",
+   "year": 2012
+  },
+  {
+   "rank": 85,
+   "id": "f480ab60-a5c1-4472-8789-393d0b0e4a7a",
+   "title": "U.F.O.F.",
+   "artist": "Big Thief",
+   "year": 2019
+  },
+  {
+   "rank": 86,
+   "id": "cefd427e-185e-4a94-a6a9-a03d8a53b60a",
+   "title": "Settle",
+   "artist": "Disclosure",
+   "year": 2013
+  },
+  {
+   "rank": 87,
+   "id": "5f898a60-acc5-48fc-a11b-2926084c0924",
+   "title": "Hurry Up, We’re Dreaming",
+   "artist": "M83",
+   "year": 2011
+  },
+  {
+   "rank": 88,
+   "id": "1ef3260d-2f15-4bbf-8c2b-cf6088ba81e6",
+   "title": "Arca",
+   "artist": "Arca",
+   "year": 2017
+  },
+  {
+   "rank": 89,
+   "id": "7413db7e-163c-4e48-bd8e-c41fd466b2c1",
+   "title": "Teens of Denial",
+   "artist": "Car Seat Headrest",
+   "year": 2016
+  },
+  {
+   "rank": 90,
+   "id": "e11aa3a6-9820-483c-98f8-603b5823178b",
+   "title": "OIL OF EVERY PEARL’S UN‐INSIDES",
+   "artist": "SOPHIE",
+   "year": 2018
+  },
+  {
+   "rank": 91,
+   "id": "a5a2875f-41cb-4c48-9a72-e845d224db96",
+   "title": "Trouble Will Find Me",
+   "artist": "The National",
+   "year": 2013
+  },
+  {
+   "rank": 92,
+   "id": "4be291f2-4faf-4fe5-b60f-4515e08ada99",
+   "title": "Malibu",
+   "artist": "Anderson .Paak",
+   "year": 2016
+  },
+  {
+   "rank": 93,
+   "id": "eedd18ba-2729-432a-b6ce-f520050f86c0",
+   "title": "The Seer",
+   "artist": "Swans",
+   "year": 2012
+  },
+  {
+   "rank": 94,
+   "id": "f0e8f425-a941-48df-b5d7-2ceeaaf77c71",
+   "title": "22, a Million",
+   "artist": "Bon Iver",
+   "year": 2016
+  },
+  {
+   "rank": 95,
+   "id": "a08e02b3-f076-42c2-9a6a-374e15eda4fe",
+   "title": "A Deeper Understanding",
+   "artist": "The War on Drugs",
+   "year": 2017
+  },
+  {
+   "rank": 96,
+   "id": "45c6de75-bea5-4dd9-a912-55fb9497c3fc",
+   "title": "Invasion of Privacy",
+   "artist": "Cardi B",
+   "year": 2018
+  },
+  {
+   "rank": 97,
+   "id": "9e14617c-3842-4d5f-bef4-16b38f2c9f4e",
+   "title": "Benji",
+   "artist": "Sun Kil Moon",
+   "year": 2014
+  },
+  {
+   "rank": 99,
+   "id": "2d7c4c68-1e99-41b2-b200-5a6ae41a5a51",
+   "title": "Replica",
+   "artist": "Oneohtrix Point Never",
+   "year": 2011
+  },
+  {
+   "rank": 100,
+   "id": "60cbb40c-1db0-4e5b-81a7-b693a67dff0a",
+   "title": "Are We There",
+   "artist": "Sharon Van Etten",
+   "year": 2014
+  },
+  {
+   "rank": 102,
+   "id": "f1390eec-a192-4d96-9943-bbc42a819588",
+   "title": "Bloom",
+   "artist": "Beach House",
+   "year": 2012
+  },
+  {
+   "rank": 103,
+   "id": "53dd291e-372f-4f76-844b-1b5b42df6832",
+   "title": "MASSEDUCTION",
+   "artist": "St. Vincent",
+   "year": 2017
+  }
+ ]
+}

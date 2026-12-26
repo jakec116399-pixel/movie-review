@@ -97,11 +97,16 @@ a percentile against the strongest albums of that year.
   - only the **main lists** by default (Rolling Stone 500; NME's all-time lists of 1985, 2003 and 2013,
     counted as one; Colin Larkin's All Time Top 1000 Albums, editions 1994/1998/2000, counted but never shown
     (charts.js HIDDEN_HONOR); The Guardian's 100 Best
-    Albums Ever, 1997; Acclaimed Music's all-time top 163 (2026, typed in by hand: `sources/lists/acclaimed-music.json`,
-    any `sources/lists/*.json` is added the same way); 1001 Albums You Must Hear, Time's All-TIME 100, Apple Music 100, Pitchfork's
+    Albums Ever, 1997; Acclaimed Music's all-time top 163 and its 1980s, 1990s, 2000s and 2010s decade lists (2026, typed in
+    by hand: `sources/lists/acclaimed-music*.json`, counted as one list "Acclaimed Music", an album on both
+    averaged; any `sources/lists/*.json` is added the same way); 1001 Albums You Must Hear, Time's All-TIME 100, Apple Music 100, Pitchfork's
     decade lists); a setting
     (`LIST_SCOPE=all`) can include every list an article names;
-  - only lists published **10 or more years after release** count (hindsight, not hype);
+  - **hindsight, not hype:** a list counts nothing in the first 2 years after release, then a little more each
+    year, fully from 10 years on (7 years after: 62.5%);
+  - decade lists count against that decade only (a #7 of the 1970s is worth about #49 of all time). Pitchfork's
+    decade lists use their real dates when the article gives none (1960s 2017, 1970s 2004, 1980s 2002,
+    1990s 1999, 2000s 2009, 2010s 2019);
   - **each list counts once**: several editions of one list (Rolling Stone's 2003, 2012 and 2020) are averaged
     into one entry, so no magazine counts more than any other;
   - Rolling Stone 500 placings are read per edition (2003, 2012, 2020) from the article's text, not its

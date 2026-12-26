@@ -1,0 +1,752 @@
+{
+ "name": "Acclaimed Music Top Albums of the 1990s",
+ "group": "Acclaimed Music",
+ "source": "acclaimedmusic.net, 1990s albums list, typed in from screenshots",
+ "year": 2026,
+ "size": 1000,
+ "span": 10,
+ "albums": [
+  {
+   "rank": 1,
+   "id": "1b022e01-4da6-387b-8658-8678046e4cef",
+   "title": "Nevermind",
+   "artist": "Nirvana",
+   "year": 1991
+  },
+  {
+   "rank": 2,
+   "id": "b1392450-e666-3926-a536-22c65f834433",
+   "title": "OK Computer",
+   "artist": "Radiohead",
+   "year": 1997
+  },
+  {
+   "rank": 3,
+   "id": "8b6f133a-2fdf-3cc2-b84d-1c889adc0939",
+   "title": "Blue Lines",
+   "artist": "Massive Attack",
+   "year": 1991
+  },
+  {
+   "rank": 4,
+   "id": "c86c6af9-d10e-3079-b34b-30b682a797eb",
+   "title": "Automatic for the People",
+   "artist": "R.E.M.",
+   "year": 1992
+  },
+  {
+   "rank": 5,
+   "id": "df0bfd42-78a9-40c3-a45f-a12e10d446f8",
+   "title": "Odelay",
+   "artist": "Beck",
+   "year": 1996
+  },
+  {
+   "rank": 6,
+   "id": "cb76227e-3ac0-3002-9a10-615a5b73cc59",
+   "title": "Loveless",
+   "artist": "my bloody valentine",
+   "year": 1991
+  },
+  {
+   "rank": 7,
+   "id": "ea29c347-696f-3165-986d-7bad1394b178",
+   "title": "Grace",
+   "artist": "Jeff Buckley",
+   "year": 1994
+  },
+  {
+   "rank": 8,
+   "id": "48140466-cff6-3222-bd55-63c27e43190d",
+   "title": "Dummy",
+   "artist": "Portishead",
+   "year": 1994
+  },
+  {
+   "rank": 9,
+   "id": "4b2186f5-ff00-3227-ae11-783ba93e1089",
+   "title": "Endtroducing.....",
+   "artist": "DJ Shadow",
+   "year": 1996
+  },
+  {
+   "rank": 10,
+   "id": "744c7a1b-ac79-35c4-bd92-7e2c6a24c8d8",
+   "title": "Achtung Baby",
+   "artist": "U2",
+   "year": 1991
+  },
+  {
+   "rank": 11,
+   "id": "cc7e6348-cc55-31fa-aeb2-748a46a81cb3",
+   "title": "(What’s the Story) Morning Glory?",
+   "artist": "Oasis",
+   "year": 1995
+  },
+  {
+   "rank": 12,
+   "id": "b8048f24-c026-3398-b23a-b5e50716cbc7",
+   "title": "The Bends",
+   "artist": "Radiohead",
+   "year": 1994
+  },
+  {
+   "rank": 13,
+   "id": "869f9eac-2a40-3a41-80a3-6bf2297a7cbc",
+   "title": "Slanted and Enchanted",
+   "artist": "Pavement",
+   "year": 1992
+  },
+  {
+   "rank": 14,
+   "id": "610fb60f-900a-3c42-ac7d-f6b6aa8035f9",
+   "title": "Enter the Wu‐Tang (36 Chambers)",
+   "artist": "Wu‐Tang Clan",
+   "year": 1993
+  },
+  {
+   "rank": 15,
+   "id": "2a0981fb-9593-3019-864b-ce934d97a16e",
+   "title": "In Utero",
+   "artist": "Nirvana",
+   "year": 1993
+  },
+  {
+   "rank": 16,
+   "id": "48a1839c-f4e0-3223-831f-fc36ca6ff7cf",
+   "title": "Screamadelica",
+   "artist": "Primal Scream",
+   "year": 1991
+  },
+  {
+   "rank": 17,
+   "id": "1a021034-95d1-3a2d-bdca-73b25e455e49",
+   "title": "The Soft Bulletin",
+   "artist": "The Flaming Lips",
+   "year": 1999
+  },
+  {
+   "rank": 18,
+   "id": "451dca98-c118-32e1-9244-c47ca9c3c0f9",
+   "title": "Definitely Maybe",
+   "artist": "Oasis",
+   "year": 1994
+  },
+  {
+   "rank": 19,
+   "id": "8691d12c-abd8-385c-b1eb-d841190124f7",
+   "title": "The Miseducation of Lauryn Hill",
+   "artist": "Lauryn Hill",
+   "year": 1998
+  },
+  {
+   "rank": 20,
+   "id": "ad444843-7160-33d7-b0c9-fc99f2c14a99",
+   "title": "The Chronic",
+   "artist": "Dr. Dre",
+   "year": 1992
+  },
+  {
+   "rank": 21,
+   "id": "88f69eab-8f07-343b-847c-b944ad33dfcf",
+   "title": "Different Class",
+   "artist": "Pulp",
+   "year": 1995
+  },
+  {
+   "rank": 22,
+   "id": "13cf2244-c850-304d-bc46-b30e3f10e0cc",
+   "title": "Fear of a Black Planet",
+   "artist": "Public Enemy",
+   "year": 1990
+  },
+  {
+   "rank": 23,
+   "id": "a159e102-18bb-42ca-a59e-5f96a7eff241",
+   "title": "Siamese Dream",
+   "artist": "Smashing Pumpkins",
+   "year": 1993
+  },
+  {
+   "rank": 24,
+   "id": "cea5d18a-1924-3cda-bebc-38933834b25d",
+   "title": "Ten",
+   "artist": "Pearl Jam",
+   "year": 1991
+  },
+  {
+   "rank": 25,
+   "id": "b0bf2b77-b8cf-32f6-8893-9741d757b400",
+   "title": "Moon Safari",
+   "artist": "Air",
+   "year": 1998
+  },
+  {
+   "rank": 26,
+   "id": "6891a28c-5865-36e2-9e5f-c9fac1d3595f",
+   "title": "Debut",
+   "artist": "Björk",
+   "year": 1993
+  },
+  {
+   "rank": 27,
+   "id": "7c4cab8d-dead-3870-b501-93c90fd0a580",
+   "title": "The Downward Spiral",
+   "artist": "Nine Inch Nails",
+   "year": 1994
+  },
+  {
+   "rank": 28,
+   "id": "67461c8e-d864-3910-9bf4-39e44357aac9",
+   "title": "Parklife",
+   "artist": "Blur",
+   "year": 1994
+  },
+  {
+   "rank": 29,
+   "id": "00054665-89fa-33d5-a8f0-1728ea8c32c3",
+   "title": "Homework",
+   "artist": "Daft Punk",
+   "year": 1997
+  },
+  {
+   "rank": 30,
+   "id": "28298e2c-4d70-3eed-a0f5-a3280c662b3d",
+   "title": "Illmatic",
+   "artist": "Nas",
+   "year": 1994
+  },
+  {
+   "rank": 31,
+   "id": "9fd2415f-182f-39c1-aa02-5acb36f99bef",
+   "title": "Maxinquaye",
+   "artist": "Tricky",
+   "year": 1995
+  },
+  {
+   "rank": 32,
+   "id": "2a976d93-1131-3821-9bcb-6c79542d93aa",
+   "title": "To Bring You My Love",
+   "artist": "PJ Harvey",
+   "year": 1995
+  },
+  {
+   "rank": 33,
+   "id": "4f348977-6f44-39f9-b243-071927ecc6a4",
+   "title": "Crooked Rain, Crooked Rain",
+   "artist": "Pavement",
+   "year": 1994
+  },
+  {
+   "rank": 34,
+   "id": "810272e0-aef1-3d85-b2d3-e512e87fc38c",
+   "title": "Homogenic",
+   "artist": "Björk",
+   "year": 1997
+  },
+  {
+   "rank": 35,
+   "id": "c3733436-fcba-3c08-b082-d548df5c5139",
+   "title": "The Low End Theory",
+   "artist": "A Tribe Called Quest",
+   "year": 1991
+  },
+  {
+   "rank": 36,
+   "id": "b2a6e057-087d-3ae5-a6e5-7f5fa39808ff",
+   "title": "Post",
+   "artist": "Björk",
+   "year": 1995
+  },
+  {
+   "rank": 37,
+   "id": "c186db82-9988-367e-8486-2e38e9b6c8db",
+   "title": "Exile in Guyville",
+   "artist": "Liz Phair",
+   "year": 1993
+  },
+  {
+   "rank": 38,
+   "id": "66be5deb-75d5-3737-9037-1c745891d3ec",
+   "title": "If You’re Feeling Sinister",
+   "artist": "Belle and Sebastian",
+   "year": 1996
+  },
+  {
+   "rank": 39,
+   "id": "1305859b-8937-397f-9c33-39f62eb672fb",
+   "title": "Rage Against the Machine",
+   "artist": "Rage Against the Machine",
+   "year": 1992
+  },
+  {
+   "rank": 40,
+   "id": "68bee70d-b425-3813-aca7-dd7b912c3d11",
+   "title": "Blood Sugar Sex Magik",
+   "artist": "Red Hot Chili Peppers",
+   "year": 1991
+  },
+  {
+   "rank": 41,
+   "id": "e8f70201-8899-3f0c-9e07-5d6495bc8046",
+   "title": "Metallica",
+   "artist": "Metallica",
+   "year": 1991
+  },
+  {
+   "rank": 42,
+   "id": "5afcfeac-118a-35e6-af0d-35ec9003354d",
+   "title": "Ready to Die",
+   "artist": "The Notorious B.I.G.",
+   "year": 1994
+  },
+  {
+   "rank": 43,
+   "id": "62b427b8-1c52-34e7-b250-da2aa3e44860",
+   "title": "Ágætis byrjun",
+   "artist": "Sigur Rós",
+   "year": 1999
+  },
+  {
+   "rank": 44,
+   "id": "69f4aa7f-d760-3890-bd2a-902fb9abe40b",
+   "title": "Dig Your Own Hole",
+   "artist": "The Chemical Brothers",
+   "year": 1997
+  },
+  {
+   "rank": 45,
+   "id": "fe676d05-f97c-303a-890b-da53c69e5d42",
+   "title": "Live Through This",
+   "artist": "Hole",
+   "year": 1994
+  },
+  {
+   "rank": 46,
+   "id": "5dfac852-1aed-35b2-93b6-e8f9c93fe521",
+   "title": "69 Love Songs",
+   "artist": "The Magnetic Fields",
+   "year": 1999
+  },
+  {
+   "rank": 47,
+   "id": "c88c77da-b9f9-34b9-abdf-ad3cec875aca",
+   "title": "Ladies and Gentlemen We Are Floating in Space",
+   "artist": "Spiritualized",
+   "year": 1997
+  },
+  {
+   "rank": 48,
+   "id": "8f310800-045b-3e12-8268-50b3d33a2267",
+   "title": "In the Aeroplane Over the Sea",
+   "artist": "Neutral Milk Hotel",
+   "year": 1998
+  },
+  {
+   "rank": 49,
+   "id": "dfb85157-313b-3f5f-8739-a5162bcb6345",
+   "title": "Either/Or",
+   "artist": "Elliott Smith",
+   "year": 1997
+  },
+  {
+   "rank": 50,
+   "id": "493de006-33bf-3404-9bb7-1f3b0c22ce05",
+   "title": "Car Wheels on a Gravel Road",
+   "artist": "Lucinda Williams",
+   "year": 1998
+  },
+  {
+   "rank": 51,
+   "id": "8300fe9c-0022-3c55-8a3e-8dc61f282e8c",
+   "title": "Superunknown",
+   "artist": "Soundgarden",
+   "year": 1994
+  },
+  {
+   "rank": 52,
+   "id": "1af599c9-0b44-3a5a-a06b-39e8db6b2b4e",
+   "title": "Mellon Collie and the Infinite Sadness",
+   "artist": "The Smashing Pumpkins",
+   "year": 1995
+  },
+  {
+   "rank": 53,
+   "id": "dad1dada-1fda-3186-beb7-3bc80e90f9e0",
+   "title": "Time Out of Mind",
+   "artist": "Bob Dylan",
+   "year": 1997
+  },
+  {
+   "rank": 55,
+   "id": "dd2203dd-a149-316b-ad7f-a303dc4fc459",
+   "title": "The Score",
+   "artist": "Fugees (Refugee Camp)",
+   "year": 1996
+  },
+  {
+   "rank": 56,
+   "id": "3dd0c8e4-af53-3605-9c20-f27c7635fb60",
+   "title": "Urban Hymns",
+   "artist": "The Verve",
+   "year": 1997
+  },
+  {
+   "rank": 57,
+   "id": "c7b245c9-8099-32ea-af95-893acedde2cf",
+   "title": "Weezer",
+   "artist": "Weezer",
+   "year": 1994
+  },
+  {
+   "rank": 58,
+   "id": "6f9f6899-c0d3-311d-ae87-a10ae6bc53a9",
+   "title": "Mezzanine",
+   "artist": "Massive Attack",
+   "year": 1998
+  },
+  {
+   "rank": 59,
+   "id": "e9f4b96a-94df-36be-9659-c9a811caead6",
+   "title": "Spiderland",
+   "artist": "Slint",
+   "year": 1991
+  },
+  {
+   "rank": 60,
+   "id": "1134696c-1078-3c38-bcaa-4ee7c320670a",
+   "title": "Ill Communication",
+   "artist": "Beastie Boys",
+   "year": 1994
+  },
+  {
+   "rank": 61,
+   "id": "314cffd4-daa5-3337-85e5-e54165a96113",
+   "title": "Dookie",
+   "artist": "Green Day",
+   "year": 1994
+  },
+  {
+   "rank": 62,
+   "id": "c1bb54cc-751d-300c-ba29-d7502d571c2d",
+   "title": "Rid of Me",
+   "artist": "PJ Harvey",
+   "year": 1993
+  },
+  {
+   "rank": 63,
+   "id": "ed247591-9a60-3d95-906c-2d1eae52639b",
+   "title": "I See a Darkness",
+   "artist": "Bonnie 'Prince' Billy",
+   "year": 1999
+  },
+  {
+   "rank": 64,
+   "id": "7f6a4e72-9fee-39db-8817-63425f97a0f5",
+   "title": "Play",
+   "artist": "Moby",
+   "year": 1999
+  },
+  {
+   "rank": 65,
+   "id": "ee3d18ed-d6a8-37c7-a964-41bbdb6d59f1",
+   "title": "Jagged Little Pill",
+   "artist": "Alanis Morissette",
+   "year": 1995
+  },
+  {
+   "rank": 66,
+   "id": "400a5fdd-e616-3598-a9bf-cd8275cb53d0",
+   "title": "Out of Time",
+   "artist": "R.E.M.",
+   "year": 1991
+  },
+  {
+   "rank": 67,
+   "id": "4f8bb33f-9e2d-34dc-8852-5d591cc104d8",
+   "title": "Mellow Gold",
+   "artist": "Beck",
+   "year": 1994
+  },
+  {
+   "rank": 68,
+   "id": "be725de4-4633-3c8a-9a03-f2c4392b6e0d",
+   "title": "The Slim Shady LP",
+   "artist": "Eminem",
+   "year": 1999
+  },
+  {
+   "rank": 69,
+   "id": "09c61550-5780-3fb4-b5ec-8b873fe4e8a9",
+   "title": "Deserter’s Songs",
+   "artist": "Mercury Rev",
+   "year": 1998
+  },
+  {
+   "rank": 70,
+   "id": "a4e748bc-d200-3a3d-bd51-d366a0785a40",
+   "title": "American Recordings",
+   "artist": "Johnny Cash",
+   "year": 1994
+  },
+  {
+   "rank": 71,
+   "id": "eb655897-6cc5-3fc1-b9ed-5008eb80c682",
+   "title": "Aquemini",
+   "artist": "OutKast",
+   "year": 1998
+  },
+  {
+   "rank": 72,
+   "id": "f63a7c53-571f-3d4a-a942-053f56590605",
+   "title": "Pills ’n’ Thrills and Bellyaches",
+   "artist": "Happy Mondays",
+   "year": 1990
+  },
+  {
+   "rank": 73,
+   "id": "6842c81d-ea77-3dfd-abf7-4323add3f4d4",
+   "title": "Selected Ambient Works 85–92",
+   "artist": "Aphex Twin",
+   "year": 1992
+  },
+  {
+   "rank": 74,
+   "id": "71f1482e-e63f-3b2c-811b-939f62708f2a",
+   "title": "Violator",
+   "artist": "Depeche Mode",
+   "year": 1990
+  },
+  {
+   "rank": 75,
+   "id": "b0935b00-1380-3777-b79d-bd49ef5fb9c0",
+   "title": "Check Your Head",
+   "artist": "Beastie Boys",
+   "year": 1992
+  },
+  {
+   "rank": 76,
+   "id": "17d74d52-c92b-3b8d-9f87-218ab2d1c4a0",
+   "title": "Music Has the Right to Children",
+   "artist": "Boards of Canada",
+   "year": 1998
+  },
+  {
+   "rank": 77,
+   "id": "32bbab8e-02c0-30d2-9e23-a19739864b84",
+   "title": "Buena Vista Social Club",
+   "artist": "Buena Vista Social Club",
+   "year": 1997
+  },
+  {
+   "rank": 78,
+   "id": "7bb7debb-bdcf-3991-aa19-2937a1ad4fa9",
+   "title": "Millions Now Living Will Never Die",
+   "artist": "Tortoise",
+   "year": 1996
+  },
+  {
+   "rank": 79,
+   "id": "901ddfef-b428-3022-a7b9-429f56513831",
+   "title": "I Can Hear the Heart Beating as One",
+   "artist": "Yo La Tengo",
+   "year": 1997
+  },
+  {
+   "rank": 80,
+   "id": "cb93e87f-5d21-3447-a6e8-22d44f9b0d7a",
+   "title": "Ray of Light",
+   "artist": "Madonna",
+   "year": 1998
+  },
+  {
+   "rank": 81,
+   "id": "9747bcfe-7c42-35ac-8c3e-7ecac9f1227b",
+   "title": "I Do Not Want What I Haven’t Got",
+   "artist": "Sinéad O’Connor",
+   "year": 1990
+  },
+  {
+   "rank": 82,
+   "id": "8114542a-d659-3b5f-a11f-cf86ed7fa84d",
+   "title": "Goo",
+   "artist": "Sonic Youth",
+   "year": 1990
+  },
+  {
+   "rank": 83,
+   "id": "209b45b7-8b2f-3e07-b194-efff9cde80dd",
+   "title": "Dig Me Out",
+   "artist": "Sleater‐Kinney",
+   "year": 1997
+  },
+  {
+   "rank": 84,
+   "id": "45a68d94-6923-38c1-a6dd-4cfc1cdc193a",
+   "title": "Supa Dupa Fly",
+   "artist": "Missy Misdemeanor Elliott",
+   "year": 1997
+  },
+  {
+   "rank": 85,
+   "id": "5672afcd-18af-4c38-a62a-6a7d76f7e529",
+   "title": "XO",
+   "artist": "Elliott Smith",
+   "year": 1998
+  },
+  {
+   "rank": 86,
+   "id": "9345480c-e2d2-3cb9-9205-88c8a70e911d",
+   "title": "Leftism",
+   "artist": "Leftfield",
+   "year": 1995
+  },
+  {
+   "rank": 87,
+   "id": "f9fa083f-db00-3048-99e7-5b186672bb09",
+   "title": "Music for the Jilted Generation",
+   "artist": "The Prodigy",
+   "year": 1994
+  },
+  {
+   "rank": 88,
+   "id": "cb10018e-e795-3b62-b9d6-f143d188e496",
+   "title": "Little Earthquakes",
+   "artist": "Tori Amos",
+   "year": 1991
+  },
+  {
+   "rank": 89,
+   "id": "435fe38e-404c-3887-8300-cc94420a121c",
+   "title": "You’ve Come a Long Way, Baby",
+   "artist": "Fatboy Slim",
+   "year": 1998
+  },
+  {
+   "rank": 90,
+   "id": "7aaf0618-292c-3474-bfbc-d831baf710cf",
+   "title": "Last Splash",
+   "artist": "The Breeders",
+   "year": 1993
+  },
+  {
+   "rank": 91,
+   "id": "45536412-c62c-34fc-9524-0bac1d2542c1",
+   "title": "Baduizm",
+   "artist": "Erykah Badu",
+   "year": 1997
+  },
+  {
+   "rank": 92,
+   "id": "3d886c06-a4c7-3431-be87-2b2940f07acd",
+   "title": "CrazySexyCool",
+   "artist": "TLC",
+   "year": 1994
+  },
+  {
+   "rank": 93,
+   "id": "78e2be48-6a07-31bf-b85f-3a1093177263",
+   "title": "Dry",
+   "artist": "PJ Harvey",
+   "year": 1992
+  },
+  {
+   "rank": 94,
+   "id": "24a451c9-a8f3-33f9-a4fc-5e2d00cb7816",
+   "title": "Clandestino",
+   "artist": "Manu Chao",
+   "year": 1998
+  },
+  {
+   "rank": 95,
+   "id": "3e0de863-6232-3f43-b2a2-7cfbf71b99e9",
+   "title": "Laughing Stock",
+   "artist": "Talk Talk",
+   "year": 1991
+  },
+  {
+   "rank": 96,
+   "id": "baeba3f5-a5aa-3e6e-944f-cca5374192e4",
+   "title": "Ritual de lo habitual",
+   "artist": "Jane’s Addiction",
+   "year": 1990
+  },
+  {
+   "rank": 97,
+   "id": "ac9138ce-6331-3f8d-86d7-69f13e4ab4f4",
+   "title": "The Fat of the Land",
+   "artist": "Prodigy",
+   "year": 1997
+  },
+  {
+   "rank": 98,
+   "id": "385f30e2-0483-355d-aded-23e66aa20f87",
+   "title": "Pinkerton",
+   "artist": "Weezer",
+   "year": 1996
+  },
+  {
+   "rank": 99,
+   "id": "649762c9-8785-3d9c-803d-2f0496f168e5",
+   "title": "Doggystyle",
+   "artist": "Snoop Doggy Dogg",
+   "year": 1993
+  },
+  {
+   "rank": 100,
+   "id": "85913ff9-f07e-34a9-85f4-eee5140a5881",
+   "title": "Suede",
+   "artist": "Suede",
+   "year": 1993
+  },
+  {
+   "rank": 101,
+   "id": "af11e225-96a0-3b42-8645-54d9e8906054",
+   "title": "The Boatman’s Call",
+   "artist": "Nick Cave & the Bad Seeds",
+   "year": 1997
+  },
+  {
+   "rank": 102,
+   "id": "bb7b90b8-bdb5-455c-9c8e-f87aeaf5d156",
+   "title": "Summerteeth",
+   "artist": "Wilco",
+   "year": 1999
+  },
+  {
+   "rank": 103,
+   "id": "b30f876f-1fe6-34ef-b334-9c68af820daa",
+   "title": "Bee Thousand",
+   "artist": "Guided by Voices",
+   "year": 1994
+  },
+  {
+   "rank": 104,
+   "id": "751d3b2b-9b6d-3182-8ab5-9b231ab9a7fc",
+   "title": "Behaviour",
+   "artist": "Pet Shop Boys",
+   "year": 1990
+  },
+  {
+   "rank": 105,
+   "id": "b65ca7b8-4069-3782-9c4c-b2353cc4bc04",
+   "title": "Bone Machine",
+   "artist": "Tom Waits",
+   "year": 1992
+  },
+  {
+   "rank": 106,
+   "id": "f57d03ff-b0a5-3b73-a14c-a5ed5f8cd956",
+   "title": "The La’s",
+   "artist": "The La’s",
+   "year": 1990
+  },
+  {
+   "rank": 107,
+   "id": "5aed5f2c-4b8a-35a7-9655-906e3ea72fa1",
+   "title": "Being There",
+   "artist": "Wilco",
+   "year": 1996
+  }
+ ]
+}

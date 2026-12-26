@@ -1,0 +1,738 @@
+{
+ "name": "Acclaimed Music Top Albums of the 2000s",
+ "group": "Acclaimed Music",
+ "source": "acclaimedmusic.net, 2000s albums list, typed in from screenshots",
+ "year": 2026,
+ "size": 1000,
+ "span": 10,
+ "albums": [
+  {
+   "rank": 1,
+   "id": "05affa96-5959-32da-8d75-1c9eb985ca59",
+   "title": "Funeral",
+   "artist": "Arcade Fire",
+   "year": 2004
+  },
+  {
+   "rank": 2,
+   "id": "efea26d1-a016-30f6-b8e2-bc8c02336b0a",
+   "title": "Is This It",
+   "artist": "The Strokes",
+   "year": 2001
+  },
+  {
+   "rank": 3,
+   "id": "e75c0549-ad55-39e3-8025-c72c5d4a3c5d",
+   "title": "Kid A",
+   "artist": "Radiohead",
+   "year": 2000
+  },
+  {
+   "rank": 4,
+   "id": "95f2ba4b-2dd9-38d1-8158-a416a391489c",
+   "title": "Yankee Hotel Foxtrot",
+   "artist": "Wilco",
+   "year": 2002
+  },
+  {
+   "rank": 5,
+   "id": "d85b9684-4277-3565-b89b-115c8b4b7fd3",
+   "title": "Elephant",
+   "artist": "The White Stripes",
+   "year": 2003
+  },
+  {
+   "rank": 6,
+   "id": "6e335887-60ba-38f0-95af-fae7774336bf",
+   "title": "In Rainbows",
+   "artist": "Radiohead",
+   "year": 2007
+  },
+  {
+   "rank": 7,
+   "id": "1fb75447-c513-38c4-ad8f-1bfc441aa74c",
+   "title": "Illinois",
+   "artist": "Sufjan Stevens",
+   "year": 2005
+  },
+  {
+   "rank": 8,
+   "id": "00d2cd53-21c9-3738-b683-56847b7b0040",
+   "title": "Stankonia",
+   "artist": "OutKast",
+   "year": 2000
+  },
+  {
+   "rank": 9,
+   "id": "5cbcdd9f-4b7d-3b3c-b9f2-6b0e75971157",
+   "title": "Sound of Silver",
+   "artist": "LCD Soundsystem",
+   "year": 2007
+  },
+  {
+   "rank": 10,
+   "id": "11ae8c9c-27c1-3308-9761-edb87c8f54ea",
+   "title": "The Blueprint",
+   "artist": "Jay‐Z",
+   "year": 2001
+  },
+  {
+   "rank": 11,
+   "id": "6eac2e57-ee50-36f8-b0c4-c4c847a2c098",
+   "title": "Back to Black",
+   "artist": "Amy Winehouse",
+   "year": 2006
+  },
+  {
+   "rank": 12,
+   "id": "6c9c4985-3628-3070-b956-b538f30c9bea",
+   "title": "Whatever People Say I Am, That’s What I’m Not",
+   "artist": "Arctic Monkeys",
+   "year": 2005
+  },
+  {
+   "rank": 13,
+   "id": "c5a0411f-374e-360d-9364-3ddec3007162",
+   "title": "White Blood Cells",
+   "artist": "The White Stripes",
+   "year": 2001
+  },
+  {
+   "rank": 14,
+   "id": "fddedc4f-7a2e-3d7d-9ec5-1705c416f3f4",
+   "title": "Untrue",
+   "artist": "Burial",
+   "year": 2007
+  },
+  {
+   "rank": 15,
+   "id": "b0fa91c8-0996-38f1-ab84-797f58d7c4eb",
+   "title": "The Marshall Mathers LP",
+   "artist": "Eminem",
+   "year": 2000
+  },
+  {
+   "rank": 16,
+   "id": "b059890c-d415-3e65-aaed-52c810565922",
+   "title": "Merriweather Post Pavilion",
+   "artist": "Animal Collective",
+   "year": 2009
+  },
+  {
+   "rank": 17,
+   "id": "48117b90-a16e-34ca-a514-19c702df1158",
+   "title": "Discovery",
+   "artist": "Daft Punk",
+   "year": 2001
+  },
+  {
+   "rank": 18,
+   "id": "8a01217e-6947-3927-a39b-6691104694f1",
+   "title": "The College Dropout",
+   "artist": "Kanye West",
+   "year": 2004
+  },
+  {
+   "rank": 19,
+   "id": "163339ab-813b-3d29-bba8-e1d5acf63cab",
+   "title": "Third",
+   "artist": "Portishead",
+   "year": 2008
+  },
+  {
+   "rank": 20,
+   "id": "187935b5-a0a4-3e6f-9684-48b67a5190a1",
+   "title": "For Emma, Forever Ago",
+   "artist": "Bon Iver",
+   "year": 2007
+  },
+  {
+   "rank": 21,
+   "id": "e7227840-5ef2-3813-af26-15dab34e1a51",
+   "title": "Turn On the Bright Lights",
+   "artist": "Interpol",
+   "year": 2002
+  },
+  {
+   "rank": 22,
+   "id": "23355caf-a543-4b5f-80fe-449101868fc1",
+   "title": "xx",
+   "artist": "The xx",
+   "year": 2009
+  },
+  {
+   "rank": 23,
+   "id": "c145ca26-2556-3780-828f-82729de51f7b",
+   "title": "Franz Ferdinand",
+   "artist": "Franz Ferdinand",
+   "year": 2004
+  },
+  {
+   "rank": 24,
+   "id": "44261ea6-06cf-3fd3-a05c-42dee49c295a",
+   "title": "Kala",
+   "artist": "M.I.A.",
+   "year": 2007
+  },
+  {
+   "rank": 25,
+   "id": "af9a5099-04c5-3aaf-b0d1-fa160bd92e02",
+   "title": "Fleet Foxes",
+   "artist": "Fleet Foxes",
+   "year": 2008
+  },
+  {
+   "rank": 26,
+   "id": "54b1ad4e-7e86-308d-b053-a0843f6abbdb",
+   "title": "Yoshimi Battles the Pink Robots",
+   "artist": "The Flaming Lips",
+   "year": 2002
+  },
+  {
+   "rank": 27,
+   "id": "e701a954-0fd7-3789-83cb-03b5a28783b7",
+   "title": "Original Pirate Material",
+   "artist": "The Streets",
+   "year": 2002
+  },
+  {
+   "rank": 28,
+   "id": "71641af7-d122-326a-b0bb-f76a8d09810c",
+   "title": "Stories From the City, Stories From the Sea",
+   "artist": "PJ Harvey",
+   "year": 2000
+  },
+  {
+   "rank": 29,
+   "id": "cbffb669-c390-3a4d-b46f-1be8ea934b03",
+   "title": "Songs for the Deaf",
+   "artist": "Queens of the Stone Age",
+   "year": 2002
+  },
+  {
+   "rank": 30,
+   "id": "63373d83-a96e-355c-aa44-837db92c2193",
+   "title": "I Am a Bird Now",
+   "artist": "Antony and the Johnsons",
+   "year": 2005
+  },
+  {
+   "rank": 31,
+   "id": "fa64febd-61e0-346e-aaa2-04564ed4f0a3",
+   "title": "Speakerboxxx / The Love Below",
+   "artist": "OutKast",
+   "year": 2003
+  },
+  {
+   "rank": 32,
+   "id": "6719eb4c-42fb-3118-84a2-98c2fdbca79f",
+   "title": "Vampire Weekend",
+   "artist": "Vampire Weekend",
+   "year": 2007
+  },
+  {
+   "rank": 33,
+   "id": "02c05025-e031-30a0-afee-d92cea9d79dd",
+   "title": "Silent Shout",
+   "artist": "The Knife",
+   "year": 2006
+  },
+  {
+   "rank": 34,
+   "id": "34315f68-08a5-3637-8da7-deaad8f45514",
+   "title": "Ys",
+   "artist": "Joanna Newsom",
+   "year": 2006
+  },
+  {
+   "rank": 35,
+   "id": "32d38e25-27e8-45bc-b79b-931f5a609546",
+   "title": "Arular",
+   "artist": "M.I.A.",
+   "year": 2005
+  },
+  {
+   "rank": 36,
+   "id": "21c7323a-88c3-3800-92c4-b09715d79811",
+   "title": "Up the Bracket",
+   "artist": "The Libertines",
+   "year": 2002
+  },
+  {
+   "rank": 37,
+   "id": "5f84e8b9-b8e5-3fbf-b514-0192a62d88b6",
+   "title": "Sea Change",
+   "artist": "Beck",
+   "year": 2002
+  },
+  {
+   "rank": 38,
+   "id": "120c786d-a3b2-3c19-b4ff-2b7b3b4435bf",
+   "title": "A Rush of Blood to the Head",
+   "artist": "Coldplay",
+   "year": 2002
+  },
+  {
+   "rank": 39,
+   "id": "9facb475-4c5f-369b-9b93-1280e6669090",
+   "title": "Boxer",
+   "artist": "The National",
+   "year": 2007
+  },
+  {
+   "rank": 40,
+   "id": "3fc31d4b-442a-3cbc-872a-b2418e2b9145",
+   "title": "Return to Cookie Mountain",
+   "artist": "TV on the Radio",
+   "year": 2006
+  },
+  {
+   "rank": 41,
+   "id": "01ac6115-0ea4-346d-b022-5bcde31c6264",
+   "title": "Boy in da Corner",
+   "artist": "Dizzee Rascal",
+   "year": 2003
+  },
+  {
+   "rank": 42,
+   "id": "c563d738-3841-31ce-b29d-ec6b40fd1e7b",
+   "title": "Late Registration",
+   "artist": "Kanye West",
+   "year": 2005
+  },
+  {
+   "rank": 43,
+   "id": "28438e4f-3710-459f-a332-a1eba9dd1f26",
+   "title": "Since I Left You",
+   "artist": "The Avalanches",
+   "year": 2000
+  },
+  {
+   "rank": 44,
+   "id": "9980ffe5-c5b5-3a83-8c1e-1ec6618f97ca",
+   "title": "“Love and Theft”",
+   "artist": "Bob Dylan",
+   "year": 2001
+  },
+  {
+   "rank": 45,
+   "id": "ab570ccb-b06b-3746-8147-4903163ba895",
+   "title": "Madvillainy",
+   "artist": "Madvillain",
+   "year": 2004
+  },
+  {
+   "rank": 46,
+   "id": "572aeb84-6e76-3dc6-aea0-bf37ae6584c6",
+   "title": "Dear Science",
+   "artist": "TV on the Radio",
+   "year": 2008
+  },
+  {
+   "rank": 47,
+   "id": "de9bf827-a9b0-348b-a7c9-556c03c3fb07",
+   "title": "American Idiot",
+   "artist": "Green Day",
+   "year": 2004
+  },
+  {
+   "rank": 48,
+   "id": "2dd67771-d6af-3bb3-9f71-5ee241c095cd",
+   "title": "Person Pitch",
+   "artist": "Panda Bear",
+   "year": 2007
+  },
+  {
+   "rank": 49,
+   "id": "9605c075-c64c-366b-ad7f-ec98523fc162",
+   "title": "Voodoo",
+   "artist": "D’Angelo",
+   "year": 2000
+  },
+  {
+   "rank": 50,
+   "id": "271faeb3-fdd1-3ebb-80aa-97b3116e9341",
+   "title": "Vespertine",
+   "artist": "Björk",
+   "year": 2001
+  },
+  {
+   "rank": 51,
+   "id": "a8e26959-b3b2-3440-a74a-0dc06cd6310d",
+   "title": "The Moon & Antarctica",
+   "artist": "Modest Mouse",
+   "year": 2000
+  },
+  {
+   "rank": 52,
+   "id": "0276770a-5f4b-3b0a-936c-69e295f3c5b9",
+   "title": "LCD Soundsystem",
+   "artist": "LCD Soundsystem",
+   "year": 2005
+  },
+  {
+   "rank": 53,
+   "id": "d4194792-dc49-3065-acae-22c809379262",
+   "title": "Chutes Too Narrow",
+   "artist": "The Shins",
+   "year": 2003
+  },
+  {
+   "rank": 54,
+   "id": "e8e2d824-dd32-3b24-9c7c-24619fbe86a9",
+   "title": "Fever to Tell",
+   "artist": "Yeah Yeah Yeahs",
+   "year": 2003
+  },
+  {
+   "rank": 55,
+   "id": "94d5731b-1240-38f2-b232-2ad9ffa5442d",
+   "title": "Veckatimest",
+   "artist": "Grizzly Bear",
+   "year": 2009
+  },
+  {
+   "rank": 56,
+   "id": "65731979-ad24-3497-8c8b-541be4aa2fae",
+   "title": "You Forgot It in People",
+   "artist": "Broken Social Scene",
+   "year": 2002
+  },
+  {
+   "rank": 57,
+   "id": "66571bda-46b6-3384-8ebb-7d09a1b1f169",
+   "title": "Heartbreaker",
+   "artist": "Ryan Adams",
+   "year": 2000
+  },
+  {
+   "rank": 58,
+   "id": "c091b282-aa91-3bc0-9c95-938db1f1f930",
+   "title": "Neon Bible",
+   "artist": "Arcade Fire",
+   "year": 2007
+  },
+  {
+   "rank": 59,
+   "id": "bca9280e-28b4-327f-8fe0-fd918579e486",
+   "title": "Amnesiac",
+   "artist": "Radiohead",
+   "year": 2001
+  },
+  {
+   "rank": 60,
+   "id": "3822abb6-ca53-3ae1-a4ec-7718cb321e9b",
+   "title": "Lift Yr. Skinny Fists Like Antennas to Heaven!",
+   "artist": "Godspeed You Black Emperor!",
+   "year": 2000
+  },
+  {
+   "rank": 61,
+   "id": "f7da2770-bf72-3dea-8904-ff6135822724",
+   "title": "Oracular Spectacular",
+   "artist": "MGMT",
+   "year": 2007
+  },
+  {
+   "rank": 62,
+   "id": "950a650b-1e8d-3097-92af-9f7686bba4f1",
+   "title": "( )",
+   "artist": "Sigur Rós",
+   "year": 2002
+  },
+  {
+   "rank": 63,
+   "id": "b7f5ed97-bb72-31fb-acd8-4bad86d95a58",
+   "title": "Relationship of Command",
+   "artist": "At the Drive‐In",
+   "year": 2000
+  },
+  {
+   "rank": 64,
+   "id": "d18d4a89-8da6-3b5d-b1c7-3910e4c0f12c",
+   "title": "I’m Wide Awake, It’s Morning",
+   "artist": "Bright Eyes",
+   "year": 2005
+  },
+  {
+   "rank": 65,
+   "id": "ee51d41d-d337-3ce1-b72c-3f40e1973e2b",
+   "title": "Give Up",
+   "artist": "The Postal Service",
+   "year": 2003
+  },
+  {
+   "rank": 66,
+   "id": "5c14fd50-a2f1-3672-9537-b0dad91bea2f",
+   "title": "Hail to the Thief",
+   "artist": "Radiohead",
+   "year": 2003
+  },
+  {
+   "rank": 67,
+   "id": "f3f82b80-b2c5-3151-be53-5cb5803860e0",
+   "title": "Silent Alarm",
+   "artist": "Bloc Party",
+   "year": 2004
+  },
+  {
+   "rank": 68,
+   "id": "7eea3a40-7c24-34f9-aa48-958edb5145c5",
+   "title": "SMiLE",
+   "artist": "Brian Wilson",
+   "year": 2004
+  },
+  {
+   "rank": 69,
+   "id": "3e7bd1f6-f27d-3514-bb34-955d00eb6533",
+   "title": "Bitte Orca",
+   "artist": "Dirty Projectors",
+   "year": 2009
+  },
+  {
+   "rank": 70,
+   "id": "1dc4c347-a1db-32aa-b14f-bc9cc507b843",
+   "title": "Parachutes",
+   "artist": "Coldplay",
+   "year": 2000
+  },
+  {
+   "rank": 71,
+   "id": "bf5fc64a-ad07-38de-884c-95a4df0d32ab",
+   "title": "XTRMNTR",
+   "artist": "Primal Scream",
+   "year": 2000
+  },
+  {
+   "rank": 72,
+   "id": "32304f6e-5b80-3818-a66b-47f09efff0d9",
+   "title": "Wolfgang Amadeus Phoenix",
+   "artist": "Phoenix",
+   "year": 2009
+  },
+  {
+   "rank": 73,
+   "id": "6b78c33a-64c4-3472-99e9-be45a392acb4",
+   "title": "Donuts",
+   "artist": "J Dilla",
+   "year": 2006
+  },
+  {
+   "rank": 74,
+   "id": "77befaa0-662e-3d84-ba45-c862e16dc109",
+   "title": "The Black Album",
+   "artist": "Jay‐Z",
+   "year": 2003
+  },
+  {
+   "rank": 75,
+   "id": "606032a2-ec19-32ca-a7c9-17a32dea72ae",
+   "title": "A Grand Don’t Come for Free",
+   "artist": "The Streets",
+   "year": 2004
+  },
+  {
+   "rank": 76,
+   "id": "f50fbcb4-bfcd-3784-b4c9-44f4793e66b2",
+   "title": "Toxicity",
+   "artist": "System of a Down",
+   "year": 2001
+  },
+  {
+   "rank": 77,
+   "id": "4eacd95b-675a-3c6b-9d83-5d9360719f37",
+   "title": "Hissing Fauna, Are You the Destroyer?",
+   "artist": "of Montreal",
+   "year": 2007
+  },
+  {
+   "rank": 78,
+   "id": "d300b74b-02b4-33e3-998e-e4405e8e6580",
+   "title": "Modern Times",
+   "artist": "Bob Dylan",
+   "year": 2006
+  },
+  {
+   "rank": 79,
+   "id": "f40ad871-3f38-38e7-a78a-3dcf01d8ded7",
+   "title": "Kill the Moonlight",
+   "artist": "Spoon",
+   "year": 2002
+  },
+  {
+   "rank": 80,
+   "id": "00de8e96-b902-3d80-b980-1298937b0b2a",
+   "title": "FutureSex/LoveSounds",
+   "artist": "Justin Timberlake",
+   "year": 2006
+  },
+  {
+   "rank": 81,
+   "id": "5ed697c6-32fe-3ef1-a4ba-adc295304a13",
+   "title": "Fever Ray",
+   "artist": "Fever Ray",
+   "year": 2009
+  },
+  {
+   "rank": 82,
+   "id": "8bebb379-ac9e-3283-b230-a2d3deae7346",
+   "title": "Alligator",
+   "artist": "The National",
+   "year": 2005
+  },
+  {
+   "rank": 83,
+   "id": "b7d0d3f5-8980-32c6-995d-db6f8226f1ca",
+   "title": "The Woods",
+   "artist": "Sleater‐Kinney",
+   "year": 2005
+  },
+  {
+   "rank": 84,
+   "id": "3e3d75c0-48a4-3def-8dc3-b417b2d6e5e7",
+   "title": "Z",
+   "artist": "My Morning Jacket",
+   "year": 2005
+  },
+  {
+   "rank": 85,
+   "id": "e54744e2-7646-304d-abb8-2952671da3bb",
+   "title": "Supreme Clientele",
+   "artist": "Ghostface Killah",
+   "year": 2000
+  },
+  {
+   "rank": 86,
+   "id": "1d09530d-2a86-3495-9de1-6636e5f8a0f1",
+   "title": "The Greatest",
+   "artist": "Cat Power",
+   "year": 2006
+  },
+  {
+   "rank": 87,
+   "id": "8183834a-6c8a-39ef-a7bc-a82f79b929e9",
+   "title": "Geogaddi",
+   "artist": "Boards of Canada",
+   "year": 2002
+  },
+  {
+   "rank": 88,
+   "id": "7e0c1da0-f2b6-3d5a-93b1-c96c1da15fca",
+   "title": "Neon Golden",
+   "artist": "The Notwist",
+   "year": 2002
+  },
+  {
+   "rank": 89,
+   "id": "4fb19c93-dc39-3f09-9859-a4a4de2cfa85",
+   "title": "Mirrored",
+   "artist": "Battles",
+   "year": 2007
+  },
+  {
+   "rank": 90,
+   "id": "509d3727-ba34-3490-9921-21f4ab3b52cc",
+   "title": "And Then Nothing Turned Itself Inside‐Out",
+   "artist": "Yo La Tengo",
+   "year": 2000
+  },
+  {
+   "rank": 91,
+   "id": "867d4882-4e8e-3acd-8134-66f19bcca915",
+   "title": "✝",
+   "artist": "Justice",
+   "year": 2007
+  },
+  {
+   "rank": 92,
+   "id": "e7750214-a944-370f-a68e-99e63cda4758",
+   "title": "The Seldom Seen Kid",
+   "artist": "Elbow",
+   "year": 2008
+  },
+  {
+   "rank": 93,
+   "id": "3c47e22a-82a6-3e49-baf8-70519b6097b7",
+   "title": "St. Elsewhere",
+   "artist": "Gnarls Barkley",
+   "year": 2006
+  },
+  {
+   "rank": 94,
+   "id": "f959a46a-a136-3134-9412-6572b23fad95",
+   "title": "Demon Days",
+   "artist": "Gorillaz",
+   "year": 2005
+  },
+  {
+   "rank": 95,
+   "id": "4f9a9d35-b16d-3b7b-80d0-32b29683633f",
+   "title": "Time (The Revelator)",
+   "artist": "Gillian Welch",
+   "year": 2001
+  },
+  {
+   "rank": 96,
+   "id": "f48c46e8-8178-3e74-b60f-72b677ebcb96",
+   "title": "Transatlanticism",
+   "artist": "Death Cab for Cutie",
+   "year": 2003
+  },
+  {
+   "rank": 97,
+   "id": "18a6ec4a-8ea4-3af6-ad6a-fb0d8f5ede94",
+   "title": "Endless Summer",
+   "artist": "Fennesz",
+   "year": 2001
+  },
+  {
+   "rank": 98,
+   "id": "9fe3ccc2-9649-3ac3-bc7f-a82d9b6ee815",
+   "title": "Ga Ga Ga Ga Ga",
+   "artist": "Spoon",
+   "year": 2007
+  },
+  {
+   "rank": 99,
+   "id": "f0ffb9ec-fcb5-3e03-9a1b-3f018472d831",
+   "title": "Abattoir Blues / The Lyre of Orpheus",
+   "artist": "Nick Cave & the Bad Seeds",
+   "year": 2004
+  },
+  {
+   "rank": 100,
+   "id": "cb688885-74b2-4e9b-a18c-6102866151f2",
+   "title": "Tha Carter III",
+   "artist": "Lil Wayne",
+   "year": 2008
+  },
+  {
+   "rank": 101,
+   "id": "9e4f5c7a-0bec-3c68-bd21-d368145f34e3",
+   "title": "Miss E …So Addictive",
+   "artist": "Missy Elliott",
+   "year": 2001
+  },
+  {
+   "rank": 102,
+   "id": "4c616513-9b14-3dfd-b023-a7e77e69a029",
+   "title": "The Warning",
+   "artist": "Hot Chip",
+   "year": 2006
+  },
+  {
+   "rank": 103,
+   "id": "f478fad9-a746-3625-9f14-bc4a74918c0e",
+   "title": "the Glow, pt. 2",
+   "artist": "the Microphones",
+   "year": 2001
+  },
+  {
+   "rank": 104,
+   "id": "89e4f726-2b6f-3f15-992e-b52105f53899",
+   "title": "Strawberry Jam",
+   "artist": "Animal Collective",
+   "year": 2007
+  }
+ ]
+}
