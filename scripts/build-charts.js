@@ -337,11 +337,16 @@ async function addWikidata(ids) {
 
 // Critic reviews from all sources, one per publication.
 const reviewerKey = by => by.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, "");
+// Sites that average other reviews (Metacritic, AnyDecentMusic?, Album of the
+// Year…) are not critics: counting them would count the same reviews twice.
+const AGGREGATOR = /^(?:the\s+)?(?:metacritic|any ?decent ?music\??|album of the year|aoty|rate ?your ?music|rym|best ?ever ?albums|acclaimed music)$/i;
+const isAggregator = by => AGGREGATOR.test(String(by || "").replace(/\{\{[^|}]*\|([^}]*)\}\}/g, "$1").replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/['"]/g, "").trim());
+
 function addReviews(a, list) {
-  a.reviews = a.reviews || [];
+  a.reviews = (a.reviews || []).filter(x => !isAggregator(x.by));
   for (const r of list) {
     const key = reviewerKey(r.by);
-    if (r.score == null || (key && a.reviews.some(x => reviewerKey(x.by) === key))) continue;
+    if (r.score == null || isAggregator(r.by) || (key && a.reviews.some(x => reviewerKey(x.by) === key))) continue;
     a.reviews.push({ by: r.by, score: Math.round(r.score * 100) / 100 });
   }
   a.criticCount = a.reviews.length;
@@ -1399,4 +1404,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(err => { console.error(err.stack || err.message); process.exit(1); });
-module.exports = { addWikipediaAcclaim, fixWikipedia, WIKIPEDIA_FIXES, proseSentences, editionRanksIn, withListRanks, wikiTableRows, listsFromWikitext, listEntryPoints, listLongevity, listSpan, sections, templates, templateParams, cleanWiki, reviewsFromWikitext, certUnitsFromWikitext, chartsFromWikitext, yearEndFromWikitext, marketOf, scoreYear, listPoints };
+module.exports = { isAggregator, addWikipediaAcclaim, fixWikipedia, WIKIPEDIA_FIXES, proseSentences, editionRanksIn, withListRanks, wikiTableRows, listsFromWikitext, listEntryPoints, listLongevity, listSpan, sections, templates, templateParams, cleanWiki, reviewsFromWikitext, certUnitsFromWikitext, chartsFromWikitext, yearEndFromWikitext, marketOf, scoreYear, listPoints };

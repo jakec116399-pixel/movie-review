@@ -149,14 +149,20 @@ function shortHonor(honor) {
   if (honor.kind === "registry") return "National Recording Registry";
   let m = label.match(/^Grammy Award for (.+)$/i);
   if (m) return `Grammy: ${m[1]}`;
-  const best = honor.ranks?.length ? ` · #${Math.min(...honor.ranks.map(r => r.rank))}` : "";
+  const best = honor.ranks?.length ? ` · #${avgRank(honor)}` : "";
   m = label.match(/^(.+?)['’]s?\s+(\d+)\s+(Greatest|Best)\b/i);
   if (m) return `${m[1]} ${m[2]}${best}`;
   return label + best;
 }
 
-// "#6 (2020) · #17 (2012) · #17 (2003)": where it placed in each edition.
-const listPlaces = honor => (honor.ranks || []).map(r => `#${r.rank} (${r.year})`).join(" · ");
+// One list, one place: several editions (Rolling Stone 2003/2012/2020) show as
+// their average, "#57 · 3 editions"; a single edition as "#44 (2020)".
+const avgRank = honor => Math.round(honor.ranks.reduce((t, r) => t + r.rank, 0) / honor.ranks.length);
+const listPlaces = honor => {
+  const ranks = honor.ranks || [];
+  if (ranks.length < 2) return ranks.map(r => `#${r.rank} (${r.year})`).join("");
+  return `#${avgRank(honor)} · ${ranks.length} editions`;
+};
 
 function honorBadge(honor) {
   return h("span", { class: `badge honor ${honor.kind}`, title: honor.label }, shortHonor(honor));

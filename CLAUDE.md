@@ -24,7 +24,7 @@ It's a place where people come to:
   markets weighted by music-market size), longevity 0–20 by album age (none under 10 years old; 10% at 10 years
   rising evenly to 20% for 1950; ListenBrainz listeners + certified sales + best-of lists, a third each) and
   I ♥ Music the rest of 40 (hearts from the site's own listeners, `sources/community/hearts.json`; albums with no hearts count as 50/100; every album counts as if it had 5 extra 2.5-heart ratings, HEART_PRIOR).
-  Listener counts count but are never shown. Re-recordings (Taylor's Version) are left out.
+  Listener counts count but are never shown. Re-recordings (Taylor's Version) are left out. Aggregators (Metacritic, AnyDecentMusic?, Album of the Year…) never count as critic reviews.
   Awards (all of them, Grammys included) only break near-ties (within 2%); no award adds points.
   Only best-of lists (from articles' text and Accolades tables) are the third part of longevity, in full, alongside certified sales and ListenBrainz listeners (Hall of Fame and Registry are shown, not scored; there's no Awards & recognition bar),
   counted gradually by hindsight (nothing at 2 years after release, full at 10), each list counted once (editions averaged) (a list named only in a sentence's footnote counts if the sentence names the publication and a place; Pitchfork decade lists use their real editions; an undated Rolling Stone placing goes under the first edition after release). Articles that point at a reissue (Thriller 25, Bad 25) are redirected in build-charts.js `WIKIPEDIA_FIXES` (main lists only by default: LIST_SCOPE=major|all in build-charts.js). Year-end chart
