@@ -85,9 +85,12 @@ year charts, their genre lists and the all-time chart, so two albums are in the 
   about 57/100, not 90. An album nobody has rated counts as average (50/100), and its page says
   "No hearts yet (counted as average)"; pages show the real average hearts.
 - **Critics:** review scores from Wikipedia's "Professional ratings" box, averaged, on a fixed
-  7–10 scale (7 = 0, 10 = 1). Few reviews are pulled toward 7.5: half of (15 − reviews) extra average
-  reviews (6 at 3 reviews, 5 at 5, 3 at 9, none from 15); albums with none count as 7.5 ("unknown,
-  not bad").
+  7–10 scale (7 = 0, 10 = 1), the album's own average with no pull toward a typical score.
+  **Fewer reviews, less weight** (Wikipedia's box is filled unevenly, so a short table mustn't punish
+  an album): critics carry their full share from 8 reviews (CRITIC_FULL_AT) and 1/8 less per missing
+  review (4 reviews = half). Albums 10+ years old give the rest to best-of lists, chart peaks and sales
+  in proportion; younger ones count the rest as a typical critic score (the middle score of albums with
+  8+ reviews, TYPICAL_CRITICS), so recent hits aren't handed the difference.
 - **Chart peaks** (how the album did at the time): its peak chart position in eight big markets
   (US, Japan, UK, Germany, France, Canada, Australia, Netherlands). Each market counts by the
   square root of its share of world music sales, so the US counts most. A higher peak counts more

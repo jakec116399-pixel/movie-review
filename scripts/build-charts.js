@@ -990,26 +990,38 @@ const iLoveMusic = a => { const xs = heartsOf(a); return xs.length ? (xs.reduce(
 // sales 15, I ♥ Music 10. No certifications found: chart peaks take sales' share.
 const ALL_TIME = { n: 100, minAge: 10, minReviews: 5, weights: { lists: 0.40, critics: 0.30, charts: 0.15, sales: 0.05, iLoveMusic: 0.10 } };
 const YOUNG_WEIGHTS = { lists: 0, critics: 0.45, charts: 0.30, sales: 0.15, iLoveMusic: 0.10 };
-// Critics on a 7–10 scale (7 = 0, 10 = 1), pulled toward 7.5 by half of
-// (15 − reviews) extra average reviews: 6 at 3 reviews, 5 at 5, 3 at 9, none
-// from 15. An album with no reviews counts as 7.5.
-const criticPrior = n => Math.max(0, (15 - n) / 2);
-const criticPart = a => {
-  const n = a.criticCount || 0, k = criticPrior(n);
-  return Math.max(0, Math.min(1, (((n ? a.critics * n : 0) + 7.5 * k) / (n + k) - 7) / 3));
-};
-let pChart = () => 0, pSales = () => 0;
+// Critics on a 7–10 scale (7 = 0, 10 = 1): the album's own average, no pull.
+// Few reviews make critics count for less instead (CRITIC_FULL_AT): see scoreAlbum.
+const CRITIC_FULL_AT = 8;
+const criticPart = a => (a.criticCount ? Math.max(0, Math.min(1, (a.critics - 7) / 3)) : 0);
+const criticTrust = a => Math.min(1, (a.criticCount || 0) / CRITIC_FULL_AT);
+let pChart = () => 0, pSales = () => 0, TYPICAL_CRITICS = 0.5;
 function setScorePool(albums) {
   const pool = albums.filter(a => LAST_YEAR - a.year >= ALL_TIME.minAge && (a.criticCount || 0) >= ALL_TIME.minReviews);
   pChart = percentile(pool.map(popularity));
   pSales = percentile(pool.map(salesUnits));
+  // The middle critic score of albums with a full set of reviews.
+  const full = albums.filter(a => (a.criticCount || 0) >= CRITIC_FULL_AT).map(criticPart).sort((x, y) => x - y);
+  if (full.length) TYPICAL_CRITICS = full[full.length >> 1];
   return pool.length;
 }
 function scoreAlbum(a, year) {
   const young = LAST_YEAR - year < ALL_TIME.minAge;
   const w = { ...(young ? YOUNG_WEIGHTS : ALL_TIME.weights) };
   if (!salesUnits(a)) { w.charts += w.sales; w.sales = 0; }
-  const vals = { lists: young ? 0 : listLongevity(a), critics: criticPart(a), charts: pChart(popularity(a)), sales: pSales(salesUnits(a)), iLoveMusic: iLoveMusic(a) ?? 0.5 };
+  // Fewer than CRITIC_FULL_AT reviews: critics count for less (4 reviews = half),
+  // and the rest of their share goes to lists, chart peaks and sales in proportion.
+  // Albums 10+ years old: the rest goes to best-of lists, chart peaks and sales in
+  // proportion. Younger ones have no lists yet, so the rest counts as a typical
+  // critic score (TYPICAL_CRITICS) rather than handing hits the difference.
+  const trust = criticTrust(a), spare = w.critics * (1 - trust);
+  let critics = criticPart(a);
+  if (spare && !young) {
+    w.critics -= spare;
+    const others = ["lists", "charts", "sales"].filter(k => w[k] > 0), total = others.reduce((t, k) => t + w[k], 0);
+    for (const k of others) w[k] += spare * w[k] / total;
+  } else if (spare) critics = trust * critics + (1 - trust) * TYPICAL_CRITICS;
+  const vals = { lists: young ? 0 : listLongevity(a), critics, charts: pChart(popularity(a)), sales: pSales(salesUnits(a)), iLoveMusic: iLoveMusic(a) ?? 0.5 };
   // Shown on the album page: only what's known (no lists bar under 10 years, no
   // sales bar without certifications, no hearts bar until someone gives hearts).
   a.parts = {

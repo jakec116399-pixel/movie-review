@@ -654,6 +654,15 @@ function albumRankLink(year, rank, topN, allTime) {
   return allTime ? [yearLink, " · ", h("a", { href: "#/alltime", class: "rank-link" }, `#${allTime} of all time`)] : yearLink;
 }
 
+// Critics: the album's own average. Under 8 reviews it counts for less (the
+// builder's CRITIC_FULL_AT); with none, albums 10+ years old leave critics out
+// and younger ones count as a typical score.
+function criticsBar(parts, m, year) {
+  const n = m.critics?.count || 0, young = new Date().getFullYear() - Number(year) < 10;
+  if (!n) return ["Critics", young ? parts.critics : null, young ? "No reviews found (counted as average)" : "No reviews found (not counted)"];
+  return ["Critics", parts.critics, `${m.critics.value.toFixed(1)}/10 from ${plural(n, "review")}${n < 8 ? " (fewer than 8, so critics count for less)" : ""}`];
+}
+
 // Popularity: chart peaks and certified sales as one bar, weighted as the score
 // weighs them (15 to 5 for albums 10+ years old, 30 to 15 for younger ones;
 // chart peaks alone when no certifications were found).
@@ -672,7 +681,7 @@ function albumChartSection(album, year, rank, topN, lists) {
   const dims = [
     // Longevity: best-of lists, from 10 years after release (no bar before that).
     "lists" in parts ? ["Longevity", parts.lists, null] : null,
-    ["Critics", parts.critics, m.critics?.count ? `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}` : "No reviews found (counted as average)"],
+    criticsBar(parts, m, year),
     ["Popularity", popularityBar(parts, year), [
       peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets",
       m.sales ? `About ${compact(m.sales.value)} units certified` : null,

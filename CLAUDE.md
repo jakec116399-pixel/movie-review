@@ -22,7 +22,7 @@ It's a place where people come to:
   favourite tracks, and a few words on what it meant to you.
 - **Charts are a way in**, a guided crate-dig rather than a league table. **One score orders every chart** (year charts,
   their genre lists and all time; build-charts.js `scoreAlbum`), so two albums are in the same order on every page:
-  best-of lists 40, critics 30 (7–10/10 scale, pulled toward 7.5 by half of (15 − reviews) extra average reviews), chart peaks 15
+  best-of lists 40, critics 30 (7–10/10 scale, own average; fewer than 8 reviews = less weight, 1/8 per missing review, the rest going to lists/peaks/sales, or for albums under 10 to a typical critic score), chart peaks 15
   (markets weighted by music-market size), certified sales 5 (none found = unknown, chart peaks take its share), I ♥ Music 10
   (hearts from the site's own listeners, `sources/community/hearts.json`; no hearts = 50/100; every album counts as if it had 5 extra 2.5-heart ratings, HEART_PRIOR).
   Under 10 years old (no lists yet): critics 45, chart peaks 30, sales 15, I ♥ Music 10. Chart peaks and sales are percentiles across
