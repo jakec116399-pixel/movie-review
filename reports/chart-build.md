@@ -4,11 +4,11 @@ Re-ranked from saved metrics (sources/metrics).
 
 Charted albums: 5,900 in the main lists, 74,469 including genre lists.
 
-One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10% (up to 5 years old: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; moving evenly to the full weights at 15). Longevity, critics, chart peaks and sales are percentiles across every album 10+ years old with 5+ reviews; unrated albums count as average hearts (50/100). Awards only order albums within 2% of each other.
+One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10% (up to 5 years old: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; moving evenly to the full weights at 15). Longevity, critics, chart peaks and sales are percentiles across every album 10+ years old with 5+ reviews; unrated albums count as average hearts (50/100). Awards only order albums within 0.3 points of each other.
 
 ## 1950
 
-79 candidates. Of the top 40: chart peaks 0%, critic scores 10%, best-of lists 0%, certifications/sales 0%, awards 0%, English Wikipedia article 18%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+79 candidates. Of the top 40: chart peaks 0%, critic scores 10%, best-of lists 0%, certifications/sales 0%, awards 0%, English Wikipedia article 18%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1951
 
-63 candidates. Of the top 40: chart peaks 0%, critic scores 8%, best-of lists 0%, certifications/sales 0%, awards 0%, English Wikipedia article 10%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+63 candidates. Of the top 40: chart peaks 0%, critic scores 8%, best-of lists 0%, certifications/sales 0%, awards 0%, English Wikipedia article 10%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -72,7 +72,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1952
 
-107 candidates. Of the top 40: chart peaks 3%, critic scores 15%, best-of lists 0%, certifications/sales 0%, awards 0%, English Wikipedia article 33%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+107 candidates. Of the top 40: chart peaks 3%, critic scores 15%, best-of lists 0%, certifications/sales 0%, awards 0%, English Wikipedia article 33%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -104,7 +104,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1953
 
-152 candidates. Of the top 40: chart peaks 3%, critic scores 33%, best-of lists 5%, certifications/sales 0%, awards 0%, English Wikipedia article 43%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+152 candidates. Of the top 40: chart peaks 3%, critic scores 33%, best-of lists 5%, certifications/sales 0%, awards 0%, English Wikipedia article 43%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -136,7 +136,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1954
 
-232 candidates. Of the top 40: chart peaks 5%, critic scores 55%, best-of lists 8%, certifications/sales 5%, awards 0%, English Wikipedia article 65%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+232 candidates. Of the top 40: chart peaks 5%, critic scores 55%, best-of lists 8%, certifications/sales 5%, awards 0%, English Wikipedia article 65%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -168,7 +168,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1955
 
-406 candidates. Of the top 40: chart peaks 10%, critic scores 95%, best-of lists 8%, certifications/sales 3%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+406 candidates. Of the top 40: chart peaks 10%, critic scores 95%, best-of lists 8%, certifications/sales 3%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -200,7 +200,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1956
 
-587 candidates. Of the top 40: chart peaks 28%, critic scores 93%, best-of lists 20%, certifications/sales 10%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+587 candidates. Of the top 40: chart peaks 28%, critic scores 93%, best-of lists 20%, certifications/sales 10%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -232,7 +232,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1957
 
-627 candidates. Of the top 40: chart peaks 18%, critic scores 98%, best-of lists 18%, certifications/sales 3%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+627 candidates. Of the top 40: chart peaks 18%, critic scores 98%, best-of lists 18%, certifications/sales 3%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -264,7 +264,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1958
 
-606 candidates. Of the top 40: chart peaks 30%, critic scores 83%, best-of lists 28%, certifications/sales 8%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+606 candidates. Of the top 40: chart peaks 30%, critic scores 83%, best-of lists 28%, certifications/sales 8%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -296,7 +296,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1959
 
-620 candidates. Of the top 40: chart peaks 33%, critic scores 95%, best-of lists 20%, certifications/sales 10%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+620 candidates. Of the top 40: chart peaks 33%, critic scores 95%, best-of lists 20%, certifications/sales 10%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -328,7 +328,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1960
 
-645 candidates. Of the top 40: chart peaks 38%, critic scores 93%, best-of lists 23%, certifications/sales 13%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+645 candidates. Of the top 40: chart peaks 38%, critic scores 93%, best-of lists 23%, certifications/sales 13%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -360,7 +360,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1961
 
-626 candidates. Of the top 40: chart peaks 50%, critic scores 98%, best-of lists 15%, certifications/sales 5%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+626 candidates. Of the top 40: chart peaks 50%, critic scores 98%, best-of lists 15%, certifications/sales 5%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -392,7 +392,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1962
 
-647 candidates. Of the top 40: chart peaks 53%, critic scores 93%, best-of lists 20%, certifications/sales 3%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+647 candidates. Of the top 40: chart peaks 53%, critic scores 93%, best-of lists 20%, certifications/sales 3%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -424,7 +424,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1963
 
-633 candidates. Of the top 40: chart peaks 83%, critic scores 93%, best-of lists 20%, certifications/sales 15%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+633 candidates. Of the top 40: chart peaks 83%, critic scores 93%, best-of lists 20%, certifications/sales 15%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -441,8 +441,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 11 | John Coltrane — Impressions | 29.4 |  | 8.8 (6) |  |  |  | 7 / 95 / 0 / – |
 | 12 | Barbra Streisand — The Second Barbra Streisand Album | 29 | US 1 | 6 (1) |  | 500k |  | 0 / 7 / 86 / 74 |
 | 13 | Sam “Mr. Soul” Cooke — Night Beat | 29 | US 62 | 8.5 (4) |  |  |  | 0 / 90 / 42 / – |
-| 14 | Barbra Streisand — The Barbra Streisand Album | 28.3 | US 8, Australia 6 | 10 (1) | 7 | 500k | 5 | 0 / 100 / 66 / 74 |
-| 15 | Roy Orbison — In Dreams | 28.8 | UK 6, US 35 | 7.8 (4) |  |  |  | 0 / 58 / 61 / – |
+| 14 | Roy Orbison — In Dreams | 28.8 | UK 6, US 35 | 7.8 (4) |  |  |  | 0 / 58 / 61 / – |
+| 15 | Barbra Streisand — The Barbra Streisand Album | 28.3 | US 8, Australia 6 | 10 (1) | 7 | 500k | 5 | 0 / 100 / 66 / 74 |
 | 16 | Duke Ellington & Coleman Hawkins — Duke Ellington Meets Coleman Hawkins | 28.5 | Germany 67 | 8.3 (5) |  |  |  | 0 / 83 / 33 / – |
 | 17 | Johnny Tillotson — You Can Never Stop Me Loving You | 28.3 | Canada 12, Germany 1, US 18 |  |  |  |  | 0 / – / 78 / – |
 | 18 | Del Shannon — Little Town Flirt | 27.8 | US 12, UK 15 | 7.5 (4) |  |  |  | 0 / 45 / 64 / – |
@@ -456,7 +456,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1964
 
-629 candidates. Of the top 40: chart peaks 88%, critic scores 95%, best-of lists 18%, certifications/sales 20%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+629 candidates. Of the top 40: chart peaks 88%, critic scores 95%, best-of lists 18%, certifications/sales 20%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -488,7 +488,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1965
 
-644 candidates. Of the top 40: chart peaks 78%, critic scores 90%, best-of lists 45%, certifications/sales 30%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+644 candidates. Of the top 40: chart peaks 78%, critic scores 90%, best-of lists 45%, certifications/sales 30%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -500,8 +500,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 6 | The Rolling Stones — Out of Our Heads | 70 | Germany 2, UK 2, US 1, Australia 2 | 8.2 (8) | 4 | 1M |  | 58 / 78 / 95 / 82 |
 | 7 | The Who — My Generation | 69 | Germany 14, UK 5 | 8.3 (11) | 14 | 150k |  | 68 / 83 / 58 / 67 |
 | 8 | The Beach Boys — The Beach Boys Today! | 65 | UK 6, US 4 | 8 (6) | 8 |  |  | 60 / 71 / 77 / – |
-| 9 | Frank Sinatra — September of My Years | 58.3 | US 5 | 9.3 (3) |  | 500k | 5 | 46 / 99 / 66 / 74 |
-| 10 | Nina Simone — I Put a Spell on You | 58.8 | US 99, UK 18 | 7.8 (4) | 4 |  |  | 65 / 59 / 50 / – |
+| 9 | Nina Simone — I Put a Spell on You | 58.8 | US 99, UK 18 | 7.8 (4) | 4 |  |  | 65 / 59 / 50 / – |
+| 10 | Frank Sinatra — September of My Years | 58.3 | US 5 | 9.3 (3) |  | 500k | 5 | 46 / 99 / 66 / 74 |
 | 11 | Nina Simone — Pastel Blues | 53.4 | US 139 | 8 (4) | 4 |  |  | 57 / 71 / 37 / – |
 | 12 | The Byrds — Mr. Tambourine Man | 52.1 |  | 7 (2) | 8 |  |  | 82 / 27 / 0 / – |
 | 13 | Albert Ayler Trio — Spiritual Unity | 45.5 |  | 9.8 (4) | 4 |  |  | 51 / 100 / 0 / – |
@@ -510,8 +510,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 16 | The Rolling Stones — The Rolling Stones No. 2 | 34.5 | Germany 1, UK 1 | 8.7 (2) |  |  |  | 0 / 93 / 82 / – |
 | 17 | Herb Alpert’s Tijuana Brass — Whipped Cream & Other Delights | 33.8 | US 1 | 8 (2) | 7 |  |  | 0 / 71 / 86 / – |
 | 18 | The Paul Butterfield Blues Band — The Paul Butterfield Blues Band | 33.5 |  | 9.3 (3) | 4 |  |  | 33 / 99 / 0 / – |
-| 19 | Frank Sinatra — A Man and His Music | 32.6 | US 9 | 8.7 (3) |  | 1M | 5 | 0 / 93 / 60 / 82 |
-| 20 | Donovan — What’s Bin Did and What’s Bin Hid | 33.1 | UK 3, US 23, Germany 33 | 8.3 (3) |  |  |  | 0 / 85 / 71 / – |
+| 19 | Donovan — What’s Bin Did and What’s Bin Hid | 33.1 | UK 3, US 23, Germany 33 | 8.3 (3) |  |  |  | 0 / 85 / 71 / – |
+| 20 | Frank Sinatra — A Man and His Music | 32.6 | US 9 | 8.7 (3) |  | 1M | 5 | 0 / 93 / 60 / 82 |
 | 21 | Lou Christie — Lightnin' Strikes | 32.8 | Australia 9, Canada 1, UK 9, US 1 |  |  |  |  | 0 / – / 93 / – |
 | 22 | Buck Owens and His Buckaroos — I’ve Got a Tiger by the Tail | 32.7 | US 43 | 10 (1) | 4 |  |  | 19 / 100 / 44 / – |
 | 23 | John Fahey — The Transfiguration of Blind Joe Death | 32.4 |  | 8.6 (9) |  |  |  | 0 / 91 / 0 / – |
@@ -520,7 +520,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1966
 
-660 candidates. Of the top 40: chart peaks 88%, critic scores 98%, best-of lists 50%, certifications/sales 43%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+660 candidates. Of the top 40: chart peaks 88%, critic scores 98%, best-of lists 50%, certifications/sales 43%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -552,7 +552,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1967
 
-671 candidates. Of the top 40: chart peaks 88%, critic scores 98%, best-of lists 65%, certifications/sales 53%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+671 candidates. Of the top 40: chart peaks 88%, critic scores 98%, best-of lists 65%, certifications/sales 53%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -584,7 +584,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1968
 
-675 candidates. Of the top 40: chart peaks 78%, critic scores 98%, best-of lists 65%, certifications/sales 38%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+675 candidates. Of the top 40: chart peaks 78%, critic scores 98%, best-of lists 65%, certifications/sales 38%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -616,7 +616,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1969
 
-709 candidates. Of the top 40: chart peaks 78%, critic scores 98%, best-of lists 75%, certifications/sales 53%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+709 candidates. Of the top 40: chart peaks 78%, critic scores 98%, best-of lists 75%, certifications/sales 53%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -624,8 +624,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 2 | The Rolling Stones — Let It Bleed | 91.4 | Canada 4, Netherlands 1, Germany 3, UK 1, France 138, Australia 2, Japan 11, US 3 | 9.7 (10) | 11 | 2.5M |  | 94 / 100 / 96 / 92 |
 | 3 | Led Zeppelin — Led Zeppelin II | 88.3 | Canada 1, Netherlands 1, Germany 1, UK 1, US 1, Australia 1, France 15, Japan 8 | 8.9 (12) | 8 | 14.6M |  | 86 / 96 / 99 / 100 |
 | 4 | Led Zeppelin — Led Zeppelin | 86.5 | Canada 11, Germany 11, UK 6, US 7, Australia 1, Netherlands 7, France 8 | 8.8 (11) | 15 | 9.8M |  | 87 / 95 / 88 / 99 |
-| 5 | The Who — Tommy | 80.9 | Canada 6, Netherlands 5, UK 2, US 4, Australia 8 | 8 (9) | 15 | 2.2M | 3 | 91 / 73 / 87 / 91 |
-| 6 | King Crimson — In the Court of the Crimson King | 81.3 | Canada 27, UK 5, US 28, Germany 73, Australia 7, Japan 96 | 9.2 (9) | 4 | 980k |  | 79 / 98 / 74 / 81 |
+| 5 | King Crimson — In the Court of the Crimson King | 81.3 | Canada 27, UK 5, US 28, Germany 73, Australia 7, Japan 96 | 9.2 (9) | 4 | 980k |  | 79 / 98 / 74 / 81 |
+| 6 | The Who — Tommy | 80.9 | Canada 6, Netherlands 5, UK 2, US 4, Australia 8 | 8 (9) | 15 | 2.2M | 3 | 91 / 73 / 87 / 91 |
 | 7 | Neil Young with Crazy Horse — Everybody Knows This Is Nowhere | 80.6 | US 62, Canada 32 | 9.1 (8) | 12 | 1.1M |  | 88 / 98 / 46 / 84 |
 | 8 | Nick Drake — Five Leaves Left | 79.6 | UK 85 | 9.2 (8) | 12 | 300k |  | 91 / 98 / 33 / 71 |
 | 9 | Dusty Springfield — Dusty in Memphis | 78.8 | US 99 | 9 (9) | 21 | 158k |  | 89 / 97 / 39 / 68 |
@@ -648,15 +648,15 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1970
 
-777 candidates. Of the top 60: chart peaks 90%, critic scores 97%, best-of lists 62%, certifications/sales 70%, awards 2%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+777 candidates. Of the top 60: chart peaks 90%, critic scores 97%, best-of lists 62%, certifications/sales 70%, awards 2%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Neil Young — After the Gold Rush | 90 | Australia 13, US 7, UK 7, Canada 5, Netherlands 1, Japan 82 | 10 (5) | 23 | 2.6M |  | 96 / 100 / 84 / 93 |
 | 2 | John Lennon / Plastic Ono Band — John Lennon/Plastic Ono Band | 89.2 | Australia 3, Canada 2, Japan 5, Netherlands 1, UK 8, US 6, Germany 7 | 9.5 (10) | 8 | 560k |  | 92 / 99 / 92 / 77 |
 | 3 | Simon and Garfunkel — Bridge Over Troubled Water | 88.7 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, Japan 1, UK 1, US 1 | 8.6 (10) | 8 | 12M |  | 90 / 92 / 100 / 99 |
-| 4 | George Harrison — All Things Must Pass | 85.7 | Canada 1, Germany 2, UK 1, Australia 1, Netherlands 1, Japan 4, US 1, France 68 | 9.6 (9) | 19 | 7.2M | 1 | 78 / 99 / 99 / 98 |
-| 5 | Crosby, Stills, Nash & Young — Déjà vu | 86.9 | Canada 1, Netherlands 1, UK 5, Germany 12, Australia 1, France 3, Japan 36, US 1 | 8.9 (4) | 21 | 7.4M |  | 86 / 96 / 98 / 98 |
+| 4 | Crosby, Stills, Nash & Young — Déjà vu | 86.9 | Canada 1, Netherlands 1, UK 5, Germany 12, Australia 1, France 3, Japan 36, US 1 | 8.9 (4) | 21 | 7.4M |  | 86 / 96 / 98 / 98 |
+| 5 | George Harrison — All Things Must Pass | 85.7 | Canada 1, Germany 2, UK 1, Australia 1, Netherlands 1, Japan 4, US 1, France 68 | 9.6 (9) | 19 | 7.2M | 1 | 78 / 99 / 99 / 98 |
 | 6 | Santana — Abraxas | 84.2 | Canada 3, Netherlands 7, Germany 4, UK 7, Japan 1 | 9.2 (4) | 25 | 5.5M |  | 84 / 98 / 87 / 97 |
 | 7 | Van Morrison — Moondance | 83.8 | Australia 20, Netherlands 9, Germany 56 | 9.6 (10) | 19 | 3.3M |  | 94 / 99 / 45 / 94 |
 | 8 | Black Sabbath — Paranoid | 82.9 | Canada 20, Netherlands 1, Germany 2, UK 1, US 12, Australia 4 | 8.9 (10) | 4 | 4.6M |  | 76 / 96 / 91 / 96 |
@@ -680,7 +680,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1971
 
-773 candidates. Of the top 60: chart peaks 90%, critic scores 100%, best-of lists 58%, certifications/sales 70%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+773 candidates. Of the top 60: chart peaks 90%, critic scores 100%, best-of lists 58%, certifications/sales 70%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -712,7 +712,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1972
 
-756 candidates. Of the top 60: chart peaks 83%, critic scores 100%, best-of lists 53%, certifications/sales 60%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+756 candidates. Of the top 60: chart peaks 83%, critic scores 100%, best-of lists 53%, certifications/sales 60%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -744,7 +744,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1973
 
-794 candidates. Of the top 60: chart peaks 85%, critic scores 98%, best-of lists 60%, certifications/sales 63%, awards 2%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+794 candidates. Of the top 60: chart peaks 85%, critic scores 98%, best-of lists 60%, certifications/sales 63%, awards 2%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -776,7 +776,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1974
 
-821 candidates. Of the top 60: chart peaks 73%, critic scores 100%, best-of lists 57%, certifications/sales 55%, awards 2%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+821 candidates. Of the top 60: chart peaks 73%, critic scores 100%, best-of lists 57%, certifications/sales 55%, awards 2%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -808,7 +808,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1975
 
-825 candidates. Of the top 60: chart peaks 88%, critic scores 100%, best-of lists 33%, certifications/sales 77%, awards 2%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+825 candidates. Of the top 60: chart peaks 88%, critic scores 100%, best-of lists 33%, certifications/sales 77%, awards 2%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -823,8 +823,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 9 | Fleetwood Mac — Fleetwood Mac | 71.8 | Canada 2, UK 23, US 1, Netherlands 86, Germany 47, Australia 3 | 8.7 (10) | 11 | 9.6M |  | 50 / 94 / 93 / 99 |
 | 10 | Eno — Another Green World | 68.7 |  | 9.7 (10) | 4 |  |  | 85 / 99 / 0 / – |
 | 11 | David Bowie — Young Americans | 68.4 | Australia 9, Canada 17, France 12, Japan 82, UK 2, US 9 | 7.8 (14) | 12 | 690k |  | 72 / 60 / 84 / 79 |
-| 12 | Elton John — Captain Fantastic and the Brown Dirt Cowboy | 65.2 | Canada 1, Germany 22, UK 2, US 1, Australia 1, Japan 20 | 7.9 (3) | 4 | 3.4M | 2 | 53 / 65 / 96 / 94 |
-| 13 | Parliament — Mothership Connection | 66.4 |  | 9.6 (7) | 18 | 1M |  | 73 / 99 / 0 / 82 |
+| 12 | Parliament — Mothership Connection | 66.4 |  | 9.6 (7) | 18 | 1M |  | 73 / 99 / 0 / 82 |
+| 13 | Elton John — Captain Fantastic and the Brown Dirt Cowboy | 65.2 | Canada 1, Germany 22, UK 2, US 1, Australia 1, Japan 20 | 7.9 (3) | 4 | 3.4M | 2 | 53 / 65 / 96 / 94 |
 | 14 | Aerosmith — Toys in the Attic | 65.5 | Canada 7, US 11, Australia 79, France 7 | 8.9 (7) | 4 | 9.1M |  | 44 / 96 / 71 / 99 |
 | 15 | Willie Nelson — Red Headed Stranger | 59.9 | US 28 | 9.3 (6) | 21 |  |  | 49 / 98 / 48 / – |
 | 16 | Roxy Music — Siren | 59.4 | Canada 53, Netherlands 9, UK 4, US 50, Australia 12 | 9.2 (6) | 4 | 150k |  | 37 / 98 / 70 / 67 |
@@ -840,7 +840,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1976
 
-852 candidates. Of the top 60: chart peaks 93%, critic scores 98%, best-of lists 35%, certifications/sales 80%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+852 candidates. Of the top 60: chart peaks 93%, critic scores 98%, best-of lists 35%, certifications/sales 80%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -872,7 +872,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1977
 
-857 candidates. Of the top 60: chart peaks 83%, critic scores 100%, best-of lists 47%, certifications/sales 68%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+857 candidates. Of the top 60: chart peaks 83%, critic scores 100%, best-of lists 47%, certifications/sales 68%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -904,7 +904,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1978
 
-885 candidates. Of the top 60: chart peaks 82%, critic scores 100%, best-of lists 38%, certifications/sales 63%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+885 candidates. Of the top 60: chart peaks 82%, critic scores 100%, best-of lists 38%, certifications/sales 63%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -936,7 +936,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1979
 
-911 candidates. Of the top 60: chart peaks 82%, critic scores 100%, best-of lists 48%, certifications/sales 68%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+911 candidates. Of the top 60: chart peaks 82%, critic scores 100%, best-of lists 48%, certifications/sales 68%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -955,8 +955,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 13 | The B‐52’s — The B‐52’s | 72.4 | Canada 14, UK 22, US 59, Australia 7 | 8.6 (11) | 8 | 1.2M |  | 65 / 93 / 62 / 86 |
 | 14 | AC/DC — Highway to Hell | 72.2 | Canada 40, Netherlands 14, Germany 2, UK 8, US 17, Australia 13, France 135 | 8.1 (10) | 4 | 9.9M |  | 68 / 75 / 82 / 99 |
 | 15 | Marianne Faithfull — Broken English | 71.6 | Germany 4, Australia 27, Canada 28, Netherlands 37, France 3, UK 57, US 82 | 8.5 (10) | 12 | 375k |  | 61 / 91 / 76 / 72 |
-| 16 | Donna Summer — Bad Girls | 66.4 | Canada 1, Netherlands 24, UK 23, US 1, Australia 6, France 9, Japan 9 | 8.7 (5) | 4 | 2.2M | 3 | 45 / 94 / 95 / 91 |
-| 17 | Chic — Risqué | 67.6 | Canada 15, UK 29, US 5, Australia 75 | 7.8 (10) | 12 | 1.1M |  | 72 / 61 / 74 / 84 |
+| 16 | Chic — Risqué | 67.6 | Canada 15, UK 29, US 5, Australia 75 | 7.8 (10) | 12 | 1.1M |  | 72 / 61 / 74 / 84 |
+| 17 | Donna Summer — Bad Girls | 66.4 | Canada 1, Netherlands 24, UK 23, US 1, Australia 6, France 9, Japan 9 | 8.7 (5) | 4 | 2.2M | 3 | 45 / 94 / 95 / 91 |
 | 18 | The Slits — Cut | 63.6 |  | 9.1 (10) | 8 |  |  | 74 / 97 / 0 / – |
 | 19 | XTC — Drums and Wires | 61.8 | Australia 40, Canada 15, UK 34, US 176 | 8.6 (9) | 4 |  |  | 46 / 92 / 54 / – |
 | 20 | Graham Parker & The Rumour — Squeezing Out Sparks | 60.6 | Canada 79, UK 18, US 40, Australia 22 | 8.6 (8) | 4 |  |  | 39 / 93 / 60 / – |
@@ -968,7 +968,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1980
 
-1124 candidates. Of the top 80: chart peaks 89%, critic scores 100%, best-of lists 34%, certifications/sales 74%, awards 1%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1124 candidates. Of the top 80: chart peaks 89%, critic scores 100%, best-of lists 34%, certifications/sales 74%, awards 1%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1000,7 +1000,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1981
 
-1155 candidates. Of the top 80: chart peaks 88%, critic scores 99%, best-of lists 28%, certifications/sales 74%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1155 candidates. Of the top 80: chart peaks 88%, critic scores 99%, best-of lists 28%, certifications/sales 74%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1032,7 +1032,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1982
 
-1261 candidates. Of the top 80: chart peaks 90%, critic scores 100%, best-of lists 25%, certifications/sales 69%, awards 1%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1261 candidates. Of the top 80: chart peaks 90%, critic scores 100%, best-of lists 25%, certifications/sales 69%, awards 1%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1064,7 +1064,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1983
 
-1249 candidates. Of the top 80: chart peaks 93%, critic scores 100%, best-of lists 26%, certifications/sales 81%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1249 candidates. Of the top 80: chart peaks 93%, critic scores 100%, best-of lists 26%, certifications/sales 81%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1096,7 +1096,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1984
 
-1267 candidates. Of the top 80: chart peaks 93%, critic scores 99%, best-of lists 20%, certifications/sales 76%, awards 1%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1267 candidates. Of the top 80: chart peaks 93%, critic scores 99%, best-of lists 20%, certifications/sales 76%, awards 1%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1128,7 +1128,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1985
 
-1261 candidates. Of the top 80: chart peaks 93%, critic scores 100%, best-of lists 24%, certifications/sales 74%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1261 candidates. Of the top 80: chart peaks 93%, critic scores 100%, best-of lists 24%, certifications/sales 74%, awards 0%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1160,7 +1160,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1986
 
-1254 candidates. Of the top 80: chart peaks 85%, critic scores 99%, best-of lists 28%, certifications/sales 73%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1254 candidates. Of the top 80: chart peaks 85%, critic scores 99%, best-of lists 28%, certifications/sales 73%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1192,7 +1192,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1987
 
-1231 candidates. Of the top 80: chart peaks 85%, critic scores 100%, best-of lists 31%, certifications/sales 71%, awards 4%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1231 candidates. Of the top 80: chart peaks 85%, critic scores 100%, best-of lists 31%, certifications/sales 71%, awards 4%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1224,7 +1224,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1988
 
-1277 candidates. Of the top 80: chart peaks 89%, critic scores 100%, best-of lists 35%, certifications/sales 70%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1277 candidates. Of the top 80: chart peaks 89%, critic scores 100%, best-of lists 35%, certifications/sales 70%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1256,7 +1256,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1989
 
-1305 candidates. Of the top 80: chart peaks 93%, critic scores 99%, best-of lists 26%, certifications/sales 78%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1305 candidates. Of the top 80: chart peaks 93%, critic scores 99%, best-of lists 26%, certifications/sales 78%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1288,7 +1288,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1990
 
-1574 candidates. Of the top 100: chart peaks 95%, critic scores 99%, best-of lists 23%, certifications/sales 74%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1574 candidates. Of the top 100: chart peaks 95%, critic scores 99%, best-of lists 23%, certifications/sales 74%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1320,7 +1320,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1991
 
-1568 candidates. Of the top 100: chart peaks 92%, critic scores 100%, best-of lists 25%, certifications/sales 74%, awards 8%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1568 candidates. Of the top 100: chart peaks 92%, critic scores 100%, best-of lists 25%, certifications/sales 74%, awards 8%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1331,10 +1331,10 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 5 | Massive Attack — Blue Lines | 82.8 | Netherlands 39, France 31, Germany 31, UK 13, Australia 69 | 9.5 (10) | 12 | 1M |  | 88 / 99 / 57 / 82 |
 | 6 | R.E.M. — Out of Time | 82.4 | Australia 4, Canada 1, Netherlands 1, Germany 2, UK 1, US 1, France 1 | 8 (16) | 4 | 7.4M |  | 89 / 73 / 99 / 98 |
 | 7 | Metallica — Metallica | 80.5 | Australia 1, Canada 1, Netherlands 4, France 53, UK 1, US 1, Japan 3 | 8.1 (10) | 4 | 24.8M |  | 84 / 74 / 98 / 100 |
-| 8 | Primal Scream — Screamadelica | 77.3 | UK 8 | 8.6 (11) | 4 | 600k | 5 | 84 / 92 / 45 / 78 |
-| 9 | Pearl Jam — Ten | 78.8 | Australia 11, Netherlands 14, Germany 15, UK 18, US 1, Canada 2 | 8.1 (10) | 15 | 15.3M |  | 79 / 76 / 93 / 100 |
-| 10 | Red Hot Chili Peppers — Blood Sugar Sex Magik | 78.5 | Australia 1, Canada 1, Netherlands 2, France 76, Germany 12, US 3, UK 25 | 8.3 (10) | 8 | 9.3M |  | 74 / 83 / 92 / 99 |
-| 11 | Tori Amos — Little Earthquakes | 78 | Australia 14, Canada 49, Netherlands 71, UK 14, US 45 | 8.3 (10) | 8 | 2.3M |  | 85 / 83 / 63 / 91 |
+| 8 | Pearl Jam — Ten | 78.8 | Australia 11, Netherlands 14, Germany 15, UK 18, US 1, Canada 2 | 8.1 (10) | 15 | 15.3M |  | 79 / 76 / 93 / 100 |
+| 9 | Red Hot Chili Peppers — Blood Sugar Sex Magik | 78.5 | Australia 1, Canada 1, Netherlands 2, France 76, Germany 12, US 3, UK 25 | 8.3 (10) | 8 | 9.3M |  | 74 / 83 / 92 / 99 |
+| 10 | Tori Amos — Little Earthquakes | 78 | Australia 14, Canada 49, Netherlands 71, UK 14, US 45 | 8.3 (10) | 8 | 2.3M |  | 85 / 83 / 63 / 91 |
+| 11 | Primal Scream — Screamadelica | 77.3 | UK 8 | 8.6 (11) | 4 | 600k | 5 | 84 / 92 / 45 / 78 |
 | 12 | Teenage Fanclub — Bandwagonesque | 69.6 | Canada 67, Netherlands 84, UK 22 | 8.5 (10) | 8 | 60k |  | 69 / 91 / 43 / 63 |
 | 13 | The Orb — The Orb’s Adventures Beyond the Ultraworld | 68.1 | UK 29 | 8.3 (7) |  | 60k |  | 76 / 83 / 36 / 63 |
 | 14 | Talk Talk — Laughing Stock | 66.7 | Netherlands 60, UK 26 | 7.9 (10) | 4 |  |  | 85 / 66 / 40 / – |
@@ -1352,14 +1352,14 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1992
 
-1569 candidates. Of the top 100: chart peaks 95%, critic scores 99%, best-of lists 24%, certifications/sales 66%, awards 4%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1569 candidates. Of the top 100: chart peaks 95%, critic scores 99%, best-of lists 24%, certifications/sales 66%, awards 4%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | R.E.M. — Automatic for the People | 92 | Australia 2, Canada 4, Netherlands 2, Germany 2, UK 1, US 2, France 135, Japan 27 | 9.4 (10) | 8 | 8.3M |  | 95 / 99 / 96 / 98 |
 | 2 | Dr. Dre — The Chronic | 83.8 | Germany 35, UK 43, US 3, Australia 91 | 8.3 (18) | 22 | 3.4M |  | 94 / 83 / 79 / 94 |
-| 3 | Beastie Boys — Check Your Head | 76.2 | US 10, Australia 74, Canada 32 | 8.8 (10) | 4 | 2.2M | 1 | 72 / 95 / 63 / 91 |
-| 4 | Pavement — Slanted and Enchanted | 77.3 | UK 72, Australia 178 | 9.2 (10) | 4 |  |  | 90 / 98 / 34 / – |
+| 3 | Pavement — Slanted and Enchanted | 77.3 | UK 72, Australia 178 | 9.2 (10) | 4 |  |  | 90 / 98 / 34 / – |
+| 4 | Beastie Boys — Check Your Head | 76.2 | US 10, Australia 74, Canada 32 | 8.8 (10) | 4 | 2.2M | 1 | 72 / 95 / 63 / 91 |
 | 5 | PJ Harvey — Dry | 76.4 | UK 11, France 149 | 8.6 (10) | 12 | 60k |  | 84 / 93 / 45 / 63 |
 | 6 | Rage Against the Machine — Rage Against the Machine | 76.2 | Australia 12, Netherlands 5, France 8, UK 17, US 45, Canada 49 | 8.4 (16) | 8 | 4.9M |  | 74 / 87 / 71 / 96 |
 | 7 | Aphex Twin — Selected Ambient Works 85–92 | 74 | UK 19 | 9 (10) | 12 | 60k |  | 77 / 97 / 39 / 63 |
@@ -1384,7 +1384,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1993
 
-1589 candidates. Of the top 100: chart peaks 89%, critic scores 100%, best-of lists 25%, certifications/sales 66%, awards 8%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1589 candidates. Of the top 100: chart peaks 89%, critic scores 100%, best-of lists 25%, certifications/sales 66%, awards 8%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1393,8 +1393,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 3 | Wu‐Tang Clan — Enter the Wu‐Tang (36 Chambers) | 86.1 | UK 83, Japan 24, US 41 | 9.1 (14) | 18 | 4.7M |  | 96 / 98 / 58 / 96 |
 | 4 | Suede — Suede | 82.9 | Australia 23, Canada 73, France 34, Germany 50, Japan 31, Netherlands 77, UK 1 | 8.6 (11) | 12 | 160k | 5 | 88 / 92 / 78 / 69 |
 | 5 | The Breeders — Last Splash | 77.8 | Australia 22, Canada 44, Netherlands 41, Germany 68, UK 5, US 33 | 8.3 (21) | 8 | 1.2M |  | 82 / 84 / 71 / 86 |
-| 6 | Snoop Doggy Dogg — Doggystyle | 75.9 | Australia 24, Netherlands 34, Germany 21, UK 38, US 1, Canada 10 | 7.8 (11) | 8 | 4.4M | 3 | 85 / 61 / 91 / 96 |
-| 7 | Björk — Debut | 76.3 | Australia 10, Canada 40, Netherlands 5, Germany 24, UK 3, US 57, Japan 65 | 7.8 (12) | 8 | 1.8M |  | 92 / 61 / 78 / 89 |
+| 6 | Björk — Debut | 76.3 | Australia 10, Canada 40, Netherlands 5, Germany 24, UK 3, US 57, Japan 65 | 7.8 (12) | 8 | 1.8M |  | 92 / 61 / 78 / 89 |
+| 7 | Snoop Doggy Dogg — Doggystyle | 75.9 | Australia 24, Netherlands 34, Germany 21, UK 38, US 1, Canada 10 | 7.8 (11) | 8 | 4.4M | 3 | 85 / 61 / 91 / 96 |
 | 8 | Liz Phair — Exile in Guyville | 76.2 | US 63, UK 87 | 9.2 (10) | 4 | 500k |  | 78 / 98 / 47 / 74 |
 | 9 | A Tribe Called Quest — Midnight Marauders | 70.8 | Canada 48, UK 70, US 8, Australia 181 | 8.3 (17) | 4 | 1.1M |  | 66 / 84 / 67 / 84 |
 | 10 | PJ Harvey — Rid of Me | 70.6 | UK 3, Germany 58 | 8.7 (10) | 4 | 60k |  | 64 / 94 / 58 / 63 |
@@ -1416,7 +1416,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1994
 
-1554 candidates. Of the top 100: chart peaks 92%, critic scores 100%, best-of lists 31%, certifications/sales 69%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1554 candidates. Of the top 100: chart peaks 92%, critic scores 100%, best-of lists 31%, certifications/sales 69%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1448,7 +1448,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1995
 
-1573 candidates. Of the top 100: chart peaks 88%, critic scores 100%, best-of lists 27%, certifications/sales 65%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1573 candidates. Of the top 100: chart peaks 88%, critic scores 100%, best-of lists 27%, certifications/sales 65%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1474,13 +1474,13 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 20 | No Doubt — Tragic Kingdom | 54.1 | Australia 3, Canada 1, Netherlands 2, France 14, Germany 2, UK 3, US 1, Japan 71 | 7.1 (10) | 4 | 12.1M |  | 53 / 29 / 97 / 99 |
 | 21 | Supergrass — I Should Coco | 52.5 | Netherlands 73, Germany 70, UK 1, Australia 57 | 8.3 (12) | 4 |  |  | 19 / 85 / 71 / – |
 | 22 | Goldie — Timeless | 47.9 | UK 7 | 8.4 (9) | 4 |  |  | 19 / 87 / 46 / – |
-| 23 | Foo Fighters — Foo Fighters | 44.2 | Australia 3, Canada 5, Netherlands 22, Germany 33, UK 3, US 23 | 8.1 (10) |  | 1.5M | 1 | 0 / 76 / 81 / 88 |
-| 24 | Everclear — Sparkle and Fade | 44.7 | Australia 9, Canada 39, US 25 | 8.5 (8) |  | 1.2M |  | 0 / 89 / 58 / 85 |
+| 23 | Everclear — Sparkle and Fade | 44.7 | Australia 9, Canada 39, US 25 | 8.5 (8) |  | 1.2M |  | 0 / 89 / 58 / 85 |
+| 24 | Foo Fighters — Foo Fighters | 44.2 | Australia 3, Canada 5, Netherlands 22, Germany 33, UK 3, US 23 | 8.1 (10) |  | 1.5M | 1 | 0 / 76 / 81 / 88 |
 | 25 | Prince — The Gold Experience | 44.4 | Australia 13, Netherlands 3, Germany 24, UK 4, US 6, Japan 33 | 8.1 (10) |  | 660k |  | 0 / 76 / 84 / 79 |
 
 ## 1996
 
-1550 candidates. Of the top 100: chart peaks 91%, critic scores 100%, best-of lists 27%, certifications/sales 66%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1550 candidates. Of the top 100: chart peaks 91%, critic scores 100%, best-of lists 27%, certifications/sales 66%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1512,15 +1512,15 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1997
 
-1610 candidates. Of the top 100: chart peaks 88%, critic scores 99%, best-of lists 35%, certifications/sales 76%, awards 7%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1610 candidates. Of the top 100: chart peaks 88%, critic scores 99%, best-of lists 35%, certifications/sales 77%, awards 6%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Radiohead — OK Computer | 91.8 | Australia 7, Canada 2, Netherlands 2, France 3, Germany 13, UK 1, US 21, Japan 16 | 9.2 (21) | 25 | 4.6M |  | 97 / 98 / 92 / 96 |
 | 2 | Björk — Homogenic | 86.3 | Australia 6, Canada 20, Netherlands 12, France 2, Germany 10, UK 4, US 28, Japan 16 | 8.5 (18) | 4 | 835k |  | 93 / 90 / 87 / 81 |
 | 3 | The Verve — Urban Hymns | 80.9 | Australia 9, Canada 15, Netherlands 16, France 9, Germany 11, UK 1, US 23 | 8.2 (18) | 12 | 5.5M |  | 85 / 80 / 86 / 97 |
-| 4 | Prodigy — The Fat of the Land | 78.7 | Australia 1, Canada 1, Netherlands 1, France 2, Germany 1, UK 1, US 1 | 8.6 (10) | 4 | 4.5M | 1 | 67 / 91 / 99 / 96 |
-| 5 | Bob Dylan — Time Out of Mind | 79.9 | Australia 24, France 15, Germany 6, Netherlands 28, UK 10, US 10 | 8.8 (10) | 8 | 1.2M |  | 75 / 95 / 80 / 87 |
+| 4 | Bob Dylan — Time Out of Mind | 79.9 | Australia 24, France 15, Germany 6, Netherlands 28, UK 10, US 10 | 8.8 (10) | 8 | 1.2M |  | 75 / 95 / 80 / 87 |
+| 5 | Prodigy — The Fat of the Land | 78.7 | Australia 1, Canada 1, Netherlands 1, France 2, Germany 1, UK 1, US 1 | 8.6 (10) | 4 | 4.5M | 1 | 67 / 91 / 99 / 96 |
 | 6 | Spiritualized — Ladies and Gentlemen We Are Floating in Space | 78.8 | UK 4 | 8.6 (9) | 16 |  |  | 90 / 92 / 51 / – |
 | 7 | Missy Misdemeanor Elliott — Supa Dupa Fly | 77 | Canada 43, Netherlands 69, UK 124, US 3 | 8.6 (9) | 4 | 1.1M |  | 72 / 92 / 76 / 84 |
 | 8 | Buena Vista Social Club — Buena Vista Social Club | 76.6 | Australia 6, Netherlands 7, France 8, Germany 1, UK 44, US 80 | 9 (6) | 18 | 2.3M |  | 68 / 97 / 82 / 92 |
@@ -1544,7 +1544,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 1998
 
-1632 candidates. Of the top 100: chart peaks 88%, critic scores 97%, best-of lists 29%, certifications/sales 76%, awards 10%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1632 candidates. Of the top 100: chart peaks 88%, critic scores 97%, best-of lists 29%, certifications/sales 76%, awards 10%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1565,23 +1565,23 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 15 | Elliott Smith — XO | 58.6 | Australia 46, US 104 | 8.1 (10) | 4 | 60k |  | 55 / 73 / 42 / 63 |
 | 16 | Beth Orton — Central Reservation | 54.9 | Australia 37, UK 17, US 110 | 8 (10) | 4 | 150k |  | 43 / 71 / 53 / 67 |
 | 17 | Cat Power — Moon Pix | 52.4 |  | 8.2 (9) | 4 |  |  | 58 / 81 / 0 / – |
-| 18 | Beastie Boys — Hello Nasty | 51.2 | Australia 1, Canada 2, Netherlands 2, France 5, Germany 1, UK 1, US 1 | 8.5 (10) |  | 3.9M | 5 | 0 / 89 / 99 / 95 |
-| 19 | Built to Spill — Keep It Like a Secret | 51.7 | US 120 | 8 (10) |  |  |  | 45 / 71 / 38 / – |
+| 18 | Built to Spill — Keep It Like a Secret | 51.7 | US 120 | 8 (10) |  |  |  | 45 / 71 / 38 / – |
+| 19 | Beastie Boys — Hello Nasty | 51.2 | Australia 1, Canada 2, Netherlands 2, France 5, Germany 1, UK 1, US 1 | 8.5 (10) |  | 3.9M | 5 | 0 / 89 / 99 / 95 |
 | 20 | Juvenile — 400 Degreez | 50.4 | US 9 | 7.9 (5) | 4 | 4M |  | 36 / 64 / 60 / 95 |
 | 21 | System of a Down — System of a Down | 49.5 | Australia 48, Netherlands 68, UK 103, US 113 | 8.5 (7) | 4 | 2.4M |  | 19 / 90 / 48 / 92 |
 | 22 | Shakira — Dónde están los ladrones? | 47.6 | Germany 79, Netherlands 78, US 131 | 8.3 (3) | 4 | 3.3M |  | 35 / 85 / 44 / 94 |
 | 23 | Alanis Morissette — Supposed Former Infatuation Junkie | 46.9 | Australia 2, Canada 1, Netherlands 2, France 5, Germany 1, UK 3, US 1, Japan 9 | 8.1 (10) |  | 5M |  | 0 / 74 / 99 / 96 |
-| 24 | Beck — Mutations | 45.7 | Australia 24, Canada 6, France 36, Germany 49, UK 24, US 13 | 8.3 (10) |  | 855k | 3 | 0 / 85 / 75 / 81 |
-| 25 | Queens of the Stone Age — Queens of the Stone Age | 46.6 | Australia 22, Netherlands 27, France 138, US 122, UK 42, Germany 18 | 7.7 (14) | 4 | 150k |  | 30 / 57 / 61 / 67 |
+| 24 | Queens of the Stone Age — Queens of the Stone Age | 46.6 | Australia 22, Netherlands 27, France 138, US 122, UK 42, Germany 18 | 7.7 (14) | 4 | 150k |  | 30 / 57 / 61 / 67 |
+| 25 | Beck — Mutations | 45.7 | Australia 24, Canada 6, France 36, Germany 49, UK 24, US 13 | 8.3 (10) |  | 855k | 3 | 0 / 85 / 75 / 81 |
 
 ## 1999
 
-1653 candidates. Of the top 100: chart peaks 90%, critic scores 99%, best-of lists 30%, certifications/sales 67%, awards 9%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1653 candidates. Of the top 100: chart peaks 90%, critic scores 99%, best-of lists 30%, certifications/sales 67%, awards 9%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Moby — Play | 77.2 | Australia 1, Canada 11, Netherlands 5, France 1, Germany 21, UK 1, US 38 | 8.4 (10) | 8 | 5.4M | 2 | 69 / 86 / 92 / 97 |
-| 2 | The Chemical Brothers — Surrender | 78 | Australia 5, Canada 8, Netherlands 14, France 8, UK 1, US 32, Japan 14 | 8.2 (10) |  | 1.1M |  | 80 / 79 / 87 / 84 |
+| 1 | The Chemical Brothers — Surrender | 78 | Australia 5, Canada 8, Netherlands 14, France 8, UK 1, US 32, Japan 14 | 8.2 (10) |  | 1.1M |  | 80 / 79 / 87 / 84 |
+| 2 | Moby — Play | 77.2 | Australia 1, Canada 11, Netherlands 5, France 1, Germany 21, UK 1, US 38 | 8.4 (10) | 8 | 5.4M | 2 | 69 / 86 / 92 / 97 |
 | 3 | The Flaming Lips — The Soft Bulletin | 75.9 | UK 39 | 8.7 (10) | 8 |  |  | 90 / 94 / 35 / – |
 | 4 | Sigur Rós — Ágætis byrjun | 74.1 | Germany 59, France 114 | 8.3 (10) | 4 | 180k |  | 88 / 83 / 37 / 69 |
 | 5 | The Magnetic Fields — 69 Love Songs | 73.2 | UK 170 | 8.9 (10) | 8 |  |  | 82 / 96 / 32 / – |
@@ -1608,7 +1608,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2000
 
-1623 candidates. Of the top 100: chart peaks 93%, critic scores 99%, best-of lists 29%, certifications/sales 76%, awards 9%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1623 candidates. Of the top 100: chart peaks 93%, critic scores 99%, best-of lists 29%, certifications/sales 76%, awards 8%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1640,12 +1640,12 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2001
 
-1591 candidates. Of the top 100: chart peaks 87%, critic scores 99%, best-of lists 26%, certifications/sales 68%, awards 6%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1591 candidates. Of the top 100: chart peaks 87%, critic scores 99%, best-of lists 26%, certifications/sales 68%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Jay‐Z — The Blueprint | 89.4 | Canada 3, Netherlands 51, France 73, Germany 55, UK 30, US 1 | 8.5 (10) | 22 | 3.2M | 4 | 97 / 90 / 91 / 94 |
-| 2 | The Strokes — Is This It | 89.9 | Australia 5, Netherlands 54, France 19, Germany 28, US 33, Canada 50, UK 2 | 9.1 (10) | 4 | 2.3M |  | 98 / 97 / 80 / 92 |
+| 1 | The Strokes — Is This It | 89.9 | Australia 5, Netherlands 54, France 19, Germany 28, US 33, Canada 50, UK 2 | 9.1 (10) | 4 | 2.3M |  | 98 / 97 / 80 / 92 |
+| 2 | Jay‐Z — The Blueprint | 89.4 | Canada 3, Netherlands 51, France 73, Germany 55, UK 30, US 1 | 8.5 (10) | 22 | 3.2M | 4 | 97 / 90 / 91 / 94 |
 | 3 | The White Stripes — White Blood Cells | 80.7 | Australia 36, France 114, UK 55, US 61, Germany 57, Canada 98 | 8.7 (10) | 8 | 1.4M |  | 86 / 93 / 59 / 88 |
 | 4 | Daft Punk — Discovery | 80.5 | Australia 7, Canada 2, Netherlands 11, France 2, Germany 5, UK 2, US 23 | 8 (11) | 4 | 1.9M |  | 93 / 68 / 89 / 90 |
 | 5 | Radiohead — Amnesiac | 80.4 | Australia 2, Canada 1, Netherlands 3, France 2, Germany 2, UK 1, US 2, Japan 6 | 8 (10) | 8 | 1.1M |  | 86 / 73 / 98 / 85 |
@@ -1672,7 +1672,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2002
 
-1577 candidates. Of the top 100: chart peaks 93%, critic scores 100%, best-of lists 24%, certifications/sales 69%, awards 8%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1577 candidates. Of the top 100: chart peaks 93%, critic scores 100%, best-of lists 24%, certifications/sales 69%, awards 8%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1698,13 +1698,13 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 20 | Red Hot Chili Peppers — By the Way | 42.8 | Australia 1, Canada 1, Netherlands 1, France 2, Germany 1, UK 1, US 2, Japan 4 | 7.8 (10) | 4 | 6M |  | 0 / 60 / 99 / 97 |
 | 21 | Norah Jones — Come Away With Me | 42.1 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 2, UK 1, US 1, Japan 10 | 7.7 (10) |  | 18.7M |  | 0 / 57 / 99 / 100 |
 | 22 | Tom Waits — Alice | 42 | Australia 26, Netherlands 16, France 27, UK 20, US 33 | 8.2 (10) |  | 20k |  | 0 / 81 / 65 / 61 |
-| 23 | Justin Timberlake — Justified | 41 | Australia 1, Canada 3, Netherlands 4, France 30, UK 1, US 2 | 7.1 (11) | 4 | 6M | 14 | 19 / 31 / 94 / 97 |
-| 24 | The Wrens — The Meadowlands | 41.6 |  | 8.3 (8) | 4 |  |  | 29 / 84 / 0 / – |
-| 25 | Tom Waits — Blood Money | 41.4 | Australia 25, Netherlands 21, France 36, Germany 9, UK 21, US 32 | 8.1 (10) |  | 20k |  | 0 / 75 / 71 / 61 |
+| 23 | The Wrens — The Meadowlands | 41.6 |  | 8.3 (8) | 4 |  |  | 29 / 84 / 0 / – |
+| 24 | Tom Waits — Blood Money | 41.4 | Australia 25, Netherlands 21, France 36, Germany 9, UK 21, US 32 | 8.1 (10) |  | 20k |  | 0 / 75 / 71 / 61 |
+| 25 | Justin Timberlake — Justified | 41 | Australia 1, Canada 3, Netherlands 4, France 30, UK 1, US 2 | 7.1 (11) | 4 | 6M | 14 | 19 / 31 / 94 / 97 |
 
 ## 2003
 
-1591 candidates. Of the top 100: chart peaks 91%, critic scores 100%, best-of lists 21%, certifications/sales 60%, awards 2%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1591 candidates. Of the top 100: chart peaks 91%, critic scores 100%, best-of lists 21%, certifications/sales 60%, awards 2%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1736,7 +1736,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2004
 
-1592 candidates. Of the top 100: chart peaks 95%, critic scores 99%, best-of lists 31%, certifications/sales 68%, awards 7%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1592 candidates. Of the top 100: chart peaks 95%, critic scores 99%, best-of lists 31%, certifications/sales 68%, awards 7%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1759,8 +1759,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 17 | Daddy Yankee — Barrio fino | 50.6 | France 67, US 26, Japan 22 | 8.1 (4) | 4 | 1.1M |  | 36 / 74 / 60 / 85 |
 | 18 | ASIAN KUNG-FU GENERATION — ソルファ | 50.5 | Japan 3 |  | 4 |  |  | 48 / – / 57 / – |
 | 19 | Scissor Sisters — Scissor Sisters | 47.9 | Australia 7, Netherlands 67, France 100, UK 1, US 102 | 7.9 (10) | 4 | 2.9M |  | 19 / 63 / 76 / 93 |
-| 20 | U2 — How to Dismantle an Atomic Bomb | 46.9 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, UK 1, US 1, Japan 4 | 8.1 (10) |  | 6.4M | 8 | 0 / 74 / 100 / 97 |
-| 21 | James Blunt — Back to Bedlam | 47.2 | Australia 1, Canada 1, Netherlands 2, France 2, Germany 1, UK 1, US 2, Japan 7 | 8.2 (7) |  | 10.1M |  | 0 / 81 / 99 / 99 |
+| 20 | James Blunt — Back to Bedlam | 47.2 | Australia 1, Canada 1, Netherlands 2, France 2, Germany 1, UK 1, US 2, Japan 7 | 8.2 (7) |  | 10.1M |  | 0 / 81 / 99 / 99 |
+| 21 | U2 — How to Dismantle an Atomic Bomb | 46.9 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, UK 1, US 1, Japan 4 | 8.1 (10) |  | 6.4M | 8 | 0 / 74 / 100 / 97 |
 | 22 | Jill Scott — Beautifully Human: Words and Sounds Vol. 2 | 47.1 | Netherlands 31, France 56, UK 27, US 3, Canada 36 | 8.4 (10) |  | 560k |  | 0 / 88 / 80 / 77 |
 | 23 | Cee‐Lo Green — Cee‐Lo Green… Is the Soul Machine | 46.7 | US 13 | 8.1 (10) | 4 |  |  | 19 / 76 / 56 / – |
 | 24 | Devendra Banhart — Rejoicing in the Hands | 45.7 | Netherlands 30, France 157 | 7.7 (10) | 8 |  |  | 43 / 56 / 34 / – |
@@ -1768,7 +1768,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2005
 
-1588 candidates. Of the top 100: chart peaks 92%, critic scores 100%, best-of lists 20%, certifications/sales 67%, awards 6%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1588 candidates. Of the top 100: chart peaks 92%, critic scores 100%, best-of lists 20%, certifications/sales 67%, awards 6%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1800,7 +1800,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2006
 
-1625 candidates. Of the top 100: chart peaks 92%, critic scores 99%, best-of lists 15%, certifications/sales 57%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1625 candidates. Of the top 100: chart peaks 92%, critic scores 99%, best-of lists 15%, certifications/sales 57%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1823,16 +1823,16 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 17 | Belle and Sebastian — The Life Pursuit | 47.8 | Australia 45, Canada 47, Netherlands 32, France 72, Germany 35, UK 8, US 65 | 7.8 (10) |  |  |  | 29 / 58 / 68 / – |
 | 18 | Burial — Burial | 47.8 |  | 8.6 (9) | 8 |  |  | 38 / 92 / 0 / – |
 | 19 | Killswitch Engage — As Daylight Dies | 47 | Australia 29, Germany 62, UK 64, US 32, Japan 43 | 8.7 (9) |  | 1.2M |  | 0 / 94 / 64 / 86 |
-| 20 | John Mayer — Continuum | 44.5 | Australia 12, Canada 2, Netherlands 12, Germany 39, UK 46, US 2 | 7 (10) | 4 | 4.6M | 5 | 35 / 25 / 88 / 96 |
-| 21 | Lupe Fiasco — Lupe Fiasco’s Food & Liquor | 45.3 | Netherlands 74, France 172, UK 31, US 8 | 8.4 (10) | 4 | 560k |  | 0 / 88 / 68 / 77 |
+| 20 | Lupe Fiasco — Lupe Fiasco’s Food & Liquor | 45.3 | Netherlands 74, France 172, UK 31, US 8 | 8.4 (10) | 4 | 560k |  | 0 / 88 / 68 / 77 |
+| 21 | John Mayer — Continuum | 44.5 | Australia 12, Canada 2, Netherlands 12, Germany 39, UK 46, US 2 | 7 (10) | 4 | 4.6M | 5 | 35 / 25 / 88 / 96 |
 | 22 | Iron Maiden — A Matter of Life and Death | 44.7 | Australia 12, Canada 2, Netherlands 7, France 5, Germany 1, Japan 11, UK 4, US 9 | 8.1 (10) |  | 383k |  | 0 / 74 / 93 / 72 |
-| 23 | Nas — Hip Hop Is Dead | 43.6 | Australia 8, Netherlands 95, France 89, UK 68, US 1, Canada 16, Japan 30 | 8 (8) |  | 560k | 1 | 0 / 70 / 91 / 77 |
-| 24 | Bruce Springsteen — We Shall Overcome: The Seeger Sessions | 44.4 | Australia 21, Canada 3, Netherlands 2, France 9, Germany 5, UK 3, US 3 | 8 (10) |  | 870k |  | 0 / 72 / 92 / 81 |
-| 25 | Lily Allen — Alright, Still | 44.4 | Australia 1, Netherlands 27, France 47, UK 2, US 20, Canada 21, Japan 37 | 8.1 (10) |  | 1.9M |  | 0 / 74 / 85 / 90 |
+| 23 | Bruce Springsteen — We Shall Overcome: The Seeger Sessions | 44.4 | Australia 21, Canada 3, Netherlands 2, France 9, Germany 5, UK 3, US 3 | 8 (10) |  | 870k |  | 0 / 72 / 92 / 81 |
+| 24 | Lily Allen — Alright, Still | 44.4 | Australia 1, Netherlands 27, France 47, UK 2, US 20, Canada 21, Japan 37 | 8.1 (10) |  | 1.9M |  | 0 / 74 / 85 / 90 |
+| 25 | John Legend — Once Again | 44 | Netherlands 2, France 58, Germany 33, UK 10, US 3, Australia 56 | 8.1 (9) |  | 1.2M |  | 0 / 73 / 85 / 87 |
 
 ## 2007
 
-1577 candidates. Of the top 100: chart peaks 95%, critic scores 99%, best-of lists 12%, certifications/sales 60%, awards 9%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1577 candidates. Of the top 100: chart peaks 95%, critic scores 99%, best-of lists 12%, certifications/sales 60%, awards 9%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1854,17 +1854,17 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 16 | Porcupine Tree — Fear of a Blank Planet | 50.3 | Netherlands 13, France 70, Germany 21, UK 31, Australia 66, US 3 | 8.9 (10) |  |  |  | 0 / 96 / 82 / – |
 | 17 | Dream Theater — Systematic Chaos | 49.1 | Australia 23, Canada 15, Netherlands 2, France 14, Germany 7, Japan 12, UK 25, US 19 | 8.6 (9) |  |  |  | 0 / 91 / 84 / – |
 | 18 | Battles — Mirrored | 48.7 |  | 8.2 (10) | 4 |  |  | 49 / 80 / 0 / – |
-| 19 | Robert Plant / Alison Krauss — Raising Sand | 46.8 | Australia 45, Canada 5, Netherlands 26, France 49, UK 2, US 2 | 8.2 (10) |  | 1.7M | 3 | 0 / 80 / 90 / 89 |
-| 20 | Arctic Monkeys — Favourite Worst Nightmare | 47.4 | Australia 2, Canada 4, Netherlands 1, France 6, Germany 2, UK 1, US 7, Japan 4 | 8.2 (10) |  | 1.8M |  | 0 / 78 / 96 / 89 |
+| 19 | Arctic Monkeys — Favourite Worst Nightmare | 47.4 | Australia 2, Canada 4, Netherlands 1, France 6, Germany 2, UK 1, US 7, Japan 4 | 8.2 (10) |  | 1.8M |  | 0 / 78 / 96 / 89 |
+| 20 | Robert Plant / Alison Krauss — Raising Sand | 46.8 | Australia 45, Canada 5, Netherlands 26, France 49, UK 2, US 2 | 8.2 (10) |  | 1.7M | 3 | 0 / 80 / 90 / 89 |
 | 21 | Miranda Lambert — Crazy Ex‐Girlfriend | 46.8 | US 6 | 8.6 (10) |  | 2M |  | 0 / 92 / 64 / 90 |
 | 22 | UGK — UGK (Underground Kingz) | 46.6 | US 1 | 8.3 (9) |  |  |  | 0 / 82 / 86 / – |
 | 23 | The White Stripes — Icky Thump | 44.6 | Australia 3, Canada 2, Netherlands 8, France 9, Germany 4, UK 1, US 2 | 8 (9) |  | 773k |  | 0 / 71 / 95 / 80 |
-| 24 | Bright Eyes — Cassadaga | 43 | Australia 40, Netherlands 36, Germany 19, UK 13, US 4, Canada 19 | 8 (10) |  |  | 4 | 0 / 72 / 82 / – |
-| 25 | Toby Keith — Big Dog Daddy | 43.6 | US 1 | 8.2 (7) |  | 500k |  | 0 / 80 / 86 / 74 |
+| 24 | Toby Keith — Big Dog Daddy | 43.6 | US 1 | 8.2 (7) |  | 500k |  | 0 / 80 / 86 / 74 |
+| 25 | Bright Eyes — Cassadaga | 43 | Australia 40, Netherlands 36, Germany 19, UK 13, US 4, Canada 19 | 8 (10) |  |  | 4 | 0 / 72 / 82 / – |
 
 ## 2008
 
-1651 candidates. Of the top 100: chart peaks 96%, critic scores 100%, best-of lists 11%, certifications/sales 52%, awards 6%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1651 candidates. Of the top 100: chart peaks 96%, critic scores 100%, best-of lists 11%, certifications/sales 52%, awards 6%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1891,12 +1891,12 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 21 | Meshuggah — obZen | 43.7 | France 123, US 59, Japan 88, UK 151 | 8.7 (9) |  |  |  | 0 / 93 / 53 / – |
 | 22 | Coldplay — Viva la Vida or Death and All His Friends | 43.6 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, UK 1, US 1, Japan 3 | 7.8 (10) |  | 7.5M |  | 0 / 62 / 100 / 98 |
 | 23 | Metallica — Death Magnetic | 42.3 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, UK 1, US 1, Japan 3 | 7.8 (10) |  | 4.1M |  | 0 / 59 / 100 / 95 |
-| 24 | Nas — [untitled] | 41.1 | Japan 35, Canada 5, UK 23, US 1 | 7.9 (8) |  | 500k | 1 | 0 / 63 / 90 / 74 |
-| 25 | Sugarland — Love on the Inside | 41.6 | Canada 4, US 1, Australia 74 | 7.9 (9) |  | 2M |  | 0 / 63 / 88 / 90 |
+| 24 | Sugarland — Love on the Inside | 41.6 | Canada 4, US 1, Australia 74 | 7.9 (9) |  | 2M |  | 0 / 63 / 88 / 90 |
+| 25 | Nas — [untitled] | 41.1 | Japan 35, Canada 5, UK 23, US 1 | 7.9 (8) |  | 500k | 1 | 0 / 63 / 90 / 74 |
 
 ## 2009
 
-1692 candidates. Of the top 100: chart peaks 97%, critic scores 100%, best-of lists 8%, certifications/sales 51%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1692 candidates. Of the top 100: chart peaks 97%, critic scores 100%, best-of lists 8%, certifications/sales 51%, awards 3%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1915,10 +1915,10 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 13 | Mastodon — Crack the Skye | 46.7 | Germany 36, Australia 19, Canada 13, Netherlands 56, France 106, UK 34, US 11 | 8.6 (9) |  | 60k |  | 0 / 91 / 74 / 63 |
 | 14 | Kid Cudi — Man on the Moon: The End of Day | 45.7 | Canada 11, France 56, Germany 90, US 4, Australia 85 | 7.2 (10) | 4 | 4.2M |  | 37 / 32 / 77 / 95 |
 | 15 | Megadeth — Endgame | 45.3 | Australia 11, Canada 4, Netherlands 22, France 28, Germany 21, Japan 16, UK 24, US 8 | 8.2 (9) |  |  |  | 0 / 78 / 84 / – |
-| 16 | Mos Def — The Ecstatic | 44.2 | Germany 50, Australia 86, Canada 24, France 172, US 9 | 8.3 (10) |  |  | 1 | 0 / 85 / 68 / – |
-| 17 | Paramore — Brand New Eyes | 44.9 | Australia 1, Canada 3, Netherlands 23, France 36, Japan 19, UK 1, US 2 | 8 (10) |  | 1.8M |  | 0 / 71 / 95 / 89 |
-| 18 | Yeah Yeah Yeahs — It’s Blitz! | 44.8 | Australia 8, Canada 18, France 160, Germany 71, UK 9, US 22, Japan 62 | 8.3 (11) | 4 | 693k |  | 0 / 82 / 75 / 79 |
-| 19 | Wild Beasts — Two Dancers | 44.6 | France 193, UK 68 | 7.9 (10) | 4 |  |  | 30 / 68 / 35 / – |
+| 16 | Paramore — Brand New Eyes | 44.9 | Australia 1, Canada 3, Netherlands 23, France 36, Japan 19, UK 1, US 2 | 8 (10) |  | 1.8M |  | 0 / 71 / 95 / 89 |
+| 17 | Yeah Yeah Yeahs — It’s Blitz! | 44.8 | Australia 8, Canada 18, France 160, Germany 71, UK 9, US 22, Japan 62 | 8.3 (11) | 4 | 693k |  | 0 / 82 / 75 / 79 |
+| 18 | Wild Beasts — Two Dancers | 44.6 | France 193, UK 68 | 7.9 (10) | 4 |  |  | 30 / 68 / 35 / – |
+| 19 | Mos Def — The Ecstatic | 44.2 | Germany 50, Australia 86, Canada 24, France 172, US 9 | 8.3 (10) |  |  | 1 | 0 / 85 / 68 / – |
 | 20 | Raekwon — Only Built 4 Cuban Linx… Pt II | 43.9 | US 4 | 8.3 (10) |  |  |  | 0 / 83 / 69 / – |
 | 21 | Pearl Jam — Backspacer | 43.4 | Australia 1, Canada 1, Netherlands 3, France 20, Germany 3, UK 9, US 1, Japan 34 | 7.9 (8) |  | 778k |  | 0 / 66 / 97 / 80 |
 | 22 | Rammstein — Liebe ist für alle da | 43.3 | Australia 9, Netherlands 1, France 2, Germany 1, UK 16, US 13, Canada 29, Japan 165 | 8 (10) |  | 1.1M |  | 0 / 68 / 91 / 84 |
@@ -1928,7 +1928,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2010
 
-1721 candidates. Of the top 100: chart peaks 96%, critic scores 100%, best-of lists 12%, certifications/sales 41%, awards 2%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1721 candidates. Of the top 100: chart peaks 96%, critic scores 100%, best-of lists 12%, certifications/sales 41%, awards 2%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1950,8 +1950,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 16 | Vampire Weekend — Contra | 49.2 | Australia 2, Canada 1, Netherlands 31, France 15, Germany 15, UK 3, US 1, Japan 29 | 8.4 (10) |  | 725k |  | 0 / 86 / 96 / 80 |
 | 17 | Gil Scott‐Heron — I’m New Here | 49.2 | Netherlands 88, France 100, UK 39 | 7.9 (10) | 4 |  |  | 43 / 63 / 41 / – |
 | 18 | Jamey Johnson — The Guitar Song | 48 | US 4 | 9 (8) |  |  |  | 0 / 97 / 69 / – |
-| 19 | Neil Young — Le Noise | 46.1 | Australia 41, Netherlands 18, France 23, Germany 22, Canada 2, UK 18, US 14 | 8.3 (11) |  |  | 5 | 0 / 84 / 79 / – |
-| 20 | The Roots — How I Got Over | 46.5 | Canada 14, Netherlands 33, France 117, Germany 70, US 6, Australia 71 | 8.5 (11) |  |  |  | 0 / 89 / 74 / – |
+| 19 | The Roots — How I Got Over | 46.5 | Canada 14, Netherlands 33, France 117, Germany 70, US 6, Australia 71 | 8.5 (11) |  |  |  | 0 / 89 / 74 / – |
+| 20 | Neil Young — Le Noise | 46.1 | Australia 41, Netherlands 18, France 23, Germany 22, Canada 2, UK 18, US 14 | 8.3 (11) |  |  | 5 | 0 / 84 / 79 / – |
 | 21 | Tom Jones — Praise & Blame | 46.4 | Australia 32, Netherlands 16, Germany 37, UK 2, US 79 | 8.5 (8) |  | 150k |  | 0 / 91 / 72 / 67 |
 | 22 | Actress — Splazsh | 45.5 |  | 7.9 (10) |  |  |  | 51 / 67 / 0 / – |
 | 23 | Elton John / Leon Russell — The Union | 45.2 | Australia 28, Canada 7, Netherlands 60, France 51, Germany 23, UK 12, US 3 | 8.2 (11) |  | 100k |  | 0 / 81 / 85 / 65 |
@@ -1960,7 +1960,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2011
 
-1740 candidates. Of the top 100: chart peaks 92%, critic scores 100%, best-of lists 14%, certifications/sales 45%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 2%.
+1740 candidates. Of the top 100: chart peaks 92%, critic scores 100%, best-of lists 14%, certifications/sales 45%, awards 5%, English Wikipedia article 100%. Weights: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -1968,8 +1968,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 2 | PJ Harvey — Let England Shake | 75.6 | Australia 6, Canada 23, Netherlands 14, France 6, Germany 20, Japan 151, UK 8, US 32 | 9.1 (11) | 4 | 160k |  | 65 / 97 / 80 / 69 |
 | 3 | Drake — Take Care | 72.6 | Australia 15, Canada 1, Netherlands 38, France 32, Germany 42, UK 5, US 1, Japan 62 | 7.9 (11) | 4 | 11.5M |  | 73 / 64 / 95 / 99 |
 | 4 | Adele — 21 | 68.6 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, UK 1, US 1, Japan 4 | 7.7 (11) | 8 | 35M | 18 | 69 / 54 / 100 / 100 |
-| 5 | Bon Iver — Bon Iver, Bon Iver | 67.3 | Australia 2, Canada 6, Netherlands 15, France 54, Germany 14, UK 4, US 2 | 8.1 (11) |  | 1.3M | 3 | 53 / 77 / 92 / 87 |
-| 6 | tUnE-yArDs — w h o k i l l | 68 | US 148 | 8.2 (11) |  |  |  | 80 / 79 / 37 / – |
+| 5 | tUnE-yArDs — w h o k i l l | 68 | US 148 | 8.2 (11) |  |  |  | 80 / 79 / 37 / – |
+| 6 | Bon Iver — Bon Iver, Bon Iver | 67.3 | Australia 2, Canada 6, Netherlands 15, France 54, Germany 14, UK 4, US 2 | 8.1 (11) |  | 1.3M | 3 | 53 / 77 / 92 / 87 |
 | 7 | Fleet Foxes — Helplessness Blues | 66.1 | Australia 6, Canada 8, Netherlands 5, France 54, Germany 11, UK 2, US 4 | 8.2 (11) |  | 660k |  | 48 / 79 / 89 / 79 |
 | 8 | James Blake — James Blake | 62.1 | Australia 32, Netherlands 6, France 152, Germany 27, UK 9, US 123 | 7.8 (11) |  | 70k |  | 65 / 59 / 66 / 64 |
 | 9 | Destroyer — Kaputt | 60.9 |  | 8.4 (11) |  |  |  | 73 / 89 / 0 / – |
@@ -1992,7 +1992,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2012
 
-1685 candidates. Of the top 100: chart peaks 99%, critic scores 100%, best-of lists 9%, certifications/sales 47%, awards 2%, English Wikipedia article 100%. Weights: lists 36%, critics 32%, charts 17%, sales 6%, iLoveMusic 10%; awards break ties within 2%.
+1685 candidates. Of the top 100: chart peaks 99%, critic scores 100%, best-of lists 9%, certifications/sales 47%, awards 2%, English Wikipedia article 100%. Weights: lists 36%, critics 32%, charts 17%, sales 6%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -2019,12 +2019,12 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 21 | Gojira — L’Enfant sauvage | 46.5 | UK 53, Australia 47, Canada 34, France 11, Germany 44, US 34 | 8.3 (10) |  | 50k |  | 0 / 85 / 67 / 62 |
 | 22 | Swans — The Seer | 46.5 | UK 167, US 114 | 8.4 (11) |  |  |  | 12 / 88 / 42 / – |
 | 23 | Donald Fagen — Sunken Condos | 46.4 | Netherlands 13, France 85, Germany 29, Japan 11, UK 23, US 12 | 8.1 (10) |  |  |  | 0 / 76 / 77 / – |
-| 24 | Dr. John — Locked Down | 45.2 | Netherlands 16, France 126, UK 51, US 33 | 8.4 (11) |  |  | 3 | 0 / 87 / 58 / – |
-| 25 | Grizzly Bear — Shields | 46 | Australia 17, Canada 16, Netherlands 35, France 37, Germany 40, Japan 84, UK 17, US 7 | 8 (11) |  |  |  | 0 / 73 / 80 / – |
+| 24 | Grizzly Bear — Shields | 46 | Australia 17, Canada 16, Netherlands 35, France 37, Germany 40, Japan 84, UK 17, US 7 | 8 (11) |  |  |  | 0 / 73 / 80 / – |
+| 25 | Death Grips — The Money Store | 45.8 | US 130 | 7.9 (11) |  |  |  | 34 / 64 / 37 / – |
 
 ## 2013
 
-1730 candidates. Of the top 100: chart peaks 99%, critic scores 99%, best-of lists 11%, certifications/sales 41%, awards 5%, English Wikipedia article 100%. Weights: lists 32%, critics 33%, charts 18%, sales 7%, iLoveMusic 10%; awards break ties within 2%.
+1730 candidates. Of the top 100: chart peaks 99%, critic scores 99%, best-of lists 11%, certifications/sales 41%, awards 5%, English Wikipedia article 100%. Weights: lists 32%, critics 33%, charts 18%, sales 7%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -2038,8 +2038,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 8 | David Bowie — The Next Day | 62.2 | Australia 2, Canada 2, Netherlands 1, France 2, Germany 1, UK 1, US 2, Japan 5 | 8 (11) | 4 | 785k |  | 32 / 71 / 99 / 80 |
 | 9 | Drake — Nothing Was the Same | 61.5 | Australia 2, Canada 1, Netherlands 8, France 11, Germany 14, UK 2, US 1, Japan 83 | 7.7 (11) |  | 8M |  | 45 / 54 / 97 / 98 |
 | 10 | Disclosure — Settle | 61.3 | Australia 5, Netherlands 24, France 89, UK 1, US 36, Japan 122 | 8.2 (11) |  | 745k |  | 29 / 81 / 81 / 80 |
-| 11 | Jason Isbell — Southeastern | 58.7 | US 23 | 8.3 (10) | 4 | 500k | 3 | 37 / 84 / 50 / 74 |
-| 12 | Nick Cave & the Bad Seeds — Push the Sky Away | 59.6 | Australia 1, Canada 20, Netherlands 1, France 7, Germany 2, UK 3, US 29 | 7.9 (11) |  | 215k |  | 35 / 67 / 90 / 70 |
+| 11 | Nick Cave & the Bad Seeds — Push the Sky Away | 59.6 | Australia 1, Canada 20, Netherlands 1, France 7, Germany 2, UK 3, US 29 | 7.9 (11) |  | 215k |  | 35 / 67 / 90 / 70 |
+| 12 | Jason Isbell — Southeastern | 58.7 | US 23 | 8.3 (10) | 4 | 500k | 3 | 37 / 84 / 50 / 74 |
 | 13 | The National — Trouble Will Find Me | 55.5 | Australia 2, Canada 3, Netherlands 7, France 52, Germany 11, UK 3, US 3 | 8 (11) |  | 235k | 1 | 19 / 69 / 91 / 70 |
 | 14 | Kacey Musgraves — Same Trailer Different Park | 55.5 | Canada 13, UK 39, US 2, Australia 77 | 8.5 (9) |  | 1.1M |  | 0 / 90 / 83 / 84 |
 | 15 | Paramore — Paramore | 53.2 | Australia 1, Canada 3, Netherlands 18, Germany 8, Japan 21, UK 1, US 1 | 8.1 (10) |  | 1.4M |  | 0 / 74 / 97 / 88 |
@@ -2056,7 +2056,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2014
 
-1722 candidates. Of the top 100: chart peaks 100%, critic scores 100%, best-of lists 3%, certifications/sales 42%, awards 6%, English Wikipedia article 100%. Weights: lists 28%, critics 35%, charts 20%, sales 8%, iLoveMusic 10%; awards break ties within 2%.
+1722 candidates. Of the top 100: chart peaks 100%, critic scores 100%, best-of lists 3%, certifications/sales 42%, awards 6%, English Wikipedia article 100%. Weights: lists 28%, critics 35%, charts 20%, sales 8%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -2072,11 +2072,11 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 10 | Sharon Van Etten — Are We There | 60 | UK 27, US 25 | 8.2 (11) | 4 |  |  | 43 / 80 / 56 / – |
 | 11 | Leonard Cohen — Popular Problems | 59 | Australia 6, Canada 1, Netherlands 1, France 2, UK 5, US 15 | 8.5 (10) |  | 265k |  | 0 / 90 / 89 / 70 |
 | 12 | Sun Kil Moon — Benji | 57.9 | UK 69, US 75 | 8.2 (11) |  |  |  | 44 / 80 / 46 / – |
-| 13 | Miranda Lambert — Platinum | 56.5 | Australia 8, Canada 1, US 1 | 8.2 (10) |  | 1M | 3 | 0 / 79 / 91 / 82 |
-| 14 | Hozier — Hozier | 57.6 | Australia 3, Canada 2, Netherlands 7, France 18, Germany 14, UK 3, US 2 | 8.1 (10) |  | 6.2M |  | 0 / 77 / 93 / 97 |
-| 15 | Rosanne Cash — The River & the Thread | 55.7 | UK 18, US 11, Netherlands 64 | 8.8 (10) |  |  | 3 | 0 / 95 / 65 / – |
-| 16 | Machine Head — Bloodstone & Diamonds | 56.3 | Australia 10, Canada 25, Netherlands 38, France 35, Japan 67, UK 18, US 21, Germany 9 | 8.4 (8) |  |  |  | 0 / 86 / 78 / – |
-| 17 | Eric Church — The Outsiders | 56.2 | Australia 23, Canada 1, US 1 | 8.1 (10) |  | 2.1M |  | 0 / 76 / 91 / 91 |
+| 13 | Hozier — Hozier | 57.6 | Australia 3, Canada 2, Netherlands 7, France 18, Germany 14, UK 3, US 2 | 8.1 (10) |  | 6.2M |  | 0 / 77 / 93 / 97 |
+| 14 | Miranda Lambert — Platinum | 56.5 | Australia 8, Canada 1, US 1 | 8.2 (10) |  | 1M | 3 | 0 / 79 / 91 / 82 |
+| 15 | Machine Head — Bloodstone & Diamonds | 56.3 | Australia 10, Canada 25, Netherlands 38, France 35, Japan 67, UK 18, US 21, Germany 9 | 8.4 (8) |  |  |  | 0 / 86 / 78 / – |
+| 16 | Eric Church — The Outsiders | 56.2 | Australia 23, Canada 1, US 1 | 8.1 (10) |  | 2.1M |  | 0 / 76 / 91 / 91 |
+| 17 | Rosanne Cash — The River & the Thread | 55.7 | UK 18, US 11, Netherlands 64 | 8.8 (10) |  |  | 3 | 0 / 95 / 65 / – |
 | 18 | Ella Henderson — Chapter One | 56 | Australia 11, Netherlands 44, UK 1, US 11 | 8.6 (7) |  | 318k |  | 0 / 90 / 82 / 71 |
 | 19 | Flying Lotus — You’re Dead! | 55.4 | Australia 48, Netherlands 55, France 157, Germany 77, UK 24, US 19 | 8.7 (11) |  |  |  | 0 / 93 / 66 / – |
 | 20 | Behemoth — The Satanist | 54.7 | Netherlands 70, France 52, Germany 11, UK 57, Australia 78, Canada 46, Japan 86 | 8.7 (11) |  |  |  | 2 / 94 / 61 / – |
@@ -2088,7 +2088,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2015
 
-1697 candidates. Of the top 100: chart peaks 99%, critic scores 97%, best-of lists 3%, certifications/sales 53%, awards 1%, English Wikipedia article 100%. Weights: lists 24%, critics 36%, charts 21%, sales 9%, iLoveMusic 10%; awards break ties within 2%.
+1697 candidates. Of the top 100: chart peaks 99%, critic scores 97%, best-of lists 3%, certifications/sales 53%, awards 1%, English Wikipedia article 100%. Weights: lists 24%, critics 36%, charts 21%, sales 9%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -2120,7 +2120,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2016
 
-1685 candidates. Of the top 100: chart peaks 99%, critic scores 96%, best-of lists 6%, certifications/sales 45%, awards 2%, English Wikipedia article 100%. Weights: lists 20%, critics 38%, charts 22%, sales 10%, iLoveMusic 10%; awards break ties within 2%.
+1685 candidates. Of the top 100: chart peaks 99%, critic scores 96%, best-of lists 6%, certifications/sales 44%, awards 1%, English Wikipedia article 100%. Weights: lists 20%, critics 38%, charts 22%, sales 10%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -2140,8 +2140,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 14 | Angel Olsen — MY WOMAN | 63.8 | Australia 29, Netherlands 122, France 185, UK 40, US 47 | 8.4 (11) |  |  |  | 37 / 88 / 57 / – |
 | 15 | Michael Kiwanuka — Love & Hate | 63.2 | Australia 35, Netherlands 8, Germany 6, UK 1, US 170, France 5 | 8.5 (10) |  | 20k |  | 0 / 89 / 84 / 61 |
 | 16 | Paul Simon — Stranger to Stranger | 62.9 | Australia 24, Canada 4, Netherlands 8, France 51, Germany 14, UK 1, US 3, Japan 67 | 8.3 (10) |  | 60k |  | 0 / 82 / 93 / 63 |
-| 17 | Sturgill Simpson — A Sailor’s Guide to Earth | 61.3 | Canada 31, Netherlands 66, UK 43, US 3 | 8.3 (11) |  |  | 3 | 0 / 83 / 78 / – |
-| 18 | ANOHNI — HOPELESSNESS | 61.6 | Australia 35, Netherlands 21, France 48, Germany 29, UK 26, US 121 | 8.1 (11) |  |  |  | 42 / 75 / 62 / – |
+| 17 | ANOHNI — HOPELESSNESS | 61.6 | Australia 35, Netherlands 21, France 48, Germany 29, UK 26, US 121 | 8.1 (11) |  |  |  | 42 / 75 / 62 / – |
+| 18 | Sturgill Simpson — A Sailor’s Guide to Earth | 61.3 | Canada 31, Netherlands 66, UK 43, US 3 | 8.3 (11) |  |  | 3 | 0 / 83 / 78 / – |
 | 19 | Meshuggah — The Violent Sleep of Reason | 61.2 | Australia 9, Canada 9, Netherlands 60, Germany 18, US 17, France 75, Japan 79, UK 32 | 8.4 (7) |  |  |  | 0 / 85 / 77 / – |
 | 20 | Run the Jewels — Run the Jewels 3 | 61.2 | Australia 36, Canada 34, Netherlands 49, France 126, Germany 59, UK 38, US 13 | 8.4 (11) |  |  |  | 0 / 88 / 71 / – |
 | 21 | Gojira — Magma | 60.8 | Australia 11, Canada 17, Netherlands 43, France 10, Germany 14, UK 24, US 24 | 8.4 (10) |  | 50k |  | 0 / 87 / 76 / 62 |
@@ -2152,7 +2152,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2017
 
-1706 candidates. Of the top 100: chart peaks 99%, critic scores 95%, best-of lists 3%, certifications/sales 46%, awards 3%, English Wikipedia article 100%. Weights: lists 16%, critics 39%, charts 24%, sales 11%, iLoveMusic 10%; awards break ties within 2%.
+1706 candidates. Of the top 100: chart peaks 99%, critic scores 95%, best-of lists 3%, certifications/sales 46%, awards 3%, English Wikipedia article 100%. Weights: lists 16%, critics 39%, charts 24%, sales 11%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -2160,10 +2160,10 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 2 | Lorde — Melodrama | 86.3 | Australia 1, Canada 1, Netherlands 6, France 29, Germany 11, UK 5, US 1, Japan 87 | 8.9 (11) | 4 | 1.6M |  | 68 / 96 / 96 / 89 |
 | 3 | SZA — Ctrl | 81.8 | Australia 13, Canada 10, Netherlands 58, France 166, UK 45, US 3 | 8.6 (11) | 4 | 6.7M |  | 67 / 92 / 81 / 97 |
 | 4 | LCD Soundsystem — American Dream | 74.8 | Australia 10, Canada 1, Netherlands 14, France 19, Germany 32, UK 3, US 1, Japan 86 | 8.7 (11) |  |  |  | 0 / 93 / 95 / – |
-| 5 | The National — Sleep Well Beast | 68.5 | Australia 2, Canada 1, Netherlands 3, France 11, Germany 4, UK 1, US 2 | 8.4 (11) |  | 60k | 3 | 0 / 86 / 96 / 63 |
-| 6 | Tyler, The Creator — Flower Boy | 69.7 | Australia 8, Canada 2, Netherlands 14, France 65, Germany 66, UK 9, US 2 | 8.3 (11) |  | 2.4M |  | 0 / 85 / 90 / 92 |
-| 7 | Father John Misty — Pure Comedy | 69.6 | Australia 14, Canada 21, Netherlands 16, France 121, Germany 60, UK 8, US 10 | 8.6 (11) |  |  |  | 8 / 93 / 78 / – |
-| 8 | JAY‐Z — 4:44 | 69.1 | Australia 3, Canada 1, Netherlands 11, France 43, Germany 15, UK 3, US 1, Japan 88 | 8.2 (11) |  | 2.1M |  | 0 / 80 / 96 / 90 |
+| 5 | Tyler, The Creator — Flower Boy | 69.7 | Australia 8, Canada 2, Netherlands 14, France 65, Germany 66, UK 9, US 2 | 8.3 (11) |  | 2.4M |  | 0 / 85 / 90 / 92 |
+| 6 | Father John Misty — Pure Comedy | 69.6 | Australia 14, Canada 21, Netherlands 16, France 121, Germany 60, UK 8, US 10 | 8.6 (11) |  |  |  | 8 / 93 / 78 / – |
+| 7 | JAY‐Z — 4:44 | 69.1 | Australia 3, Canada 1, Netherlands 11, France 43, Germany 15, UK 3, US 1, Japan 88 | 8.2 (11) |  | 2.1M |  | 0 / 80 / 96 / 90 |
+| 8 | The National — Sleep Well Beast | 68.5 | Australia 2, Canada 1, Netherlands 3, France 11, Germany 4, UK 1, US 2 | 8.4 (11) |  | 60k | 3 | 0 / 86 / 96 / 63 |
 | 9 | Paramore — After Laughter | 67.1 | Australia 3, Canada 9, Netherlands 17, France 75, Germany 18, UK 4, US 6 | 8.3 (11) |  | 665k |  | 5 / 82 / 86 / 79 |
 | 10 | Brand New — Science Fiction | 65.7 | Canada 59, UK 72, US 1, Australia 6 | 8.1 (11) |  |  |  | 0 / 76 / 89 / – |
 | 11 | St. Vincent — MASSEDUCTION | 65.2 | Australia 19, Canada 31, Netherlands 42, France 119, Germany 82, UK 6, US 10 | 8.2 (15) |  |  |  | 9 / 82 / 77 / – |
@@ -2175,16 +2175,16 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 17 | Robert Plant — Carry Fire | 64 | Australia 16, Canada 12, Netherlands 29, France 33, Germany 10, UK 3, US 14 | 8.2 (12) |  |  |  | 0 / 78 / 82 / – |
 | 18 | Trivium — The Sin and the Sentence | 63.2 | Australia 4, Canada 11, France 71, Germany 12, UK 18, US 23 | 8.4 (7) |  |  |  | 0 / 83 / 76 / – |
 | 19 | Kreator — Gods of Violence | 62.8 | Canada 90, Netherlands 58, France 59, Germany 1, Japan 55, UK 72, US 118, Australia 30 | 8.4 (6) |  |  |  | 0 / 80 / 79 / – |
-| 20 | Jason Isbell and the 400 Unit — The Nashville Sound | 61.4 | Canada 24, Netherlands 39, UK 26, US 4, Australia 30 | 8.1 (10) |  |  | 3 | 0 / 75 / 77 / – |
-| 21 | Kesha — Rainbow | 62.4 | Australia 3, Canada 1, Netherlands 10, France 62, Germany 33, UK 4, US 1, Japan 7 | 7.9 (11) |  | 1M |  | 0 / 65 / 96 / 83 |
-| 22 | Vince Staples — Big Fish Theory | 62 | Australia 17, Canada 19, Netherlands 60, UK 58, US 16 | 8.4 (11) |  |  |  | 0 / 87 / 66 / – |
+| 20 | Kesha — Rainbow | 62.4 | Australia 3, Canada 1, Netherlands 10, France 62, Germany 33, UK 4, US 1, Japan 7 | 7.9 (11) |  | 1M |  | 0 / 65 / 96 / 83 |
+| 21 | Vince Staples — Big Fish Theory | 62 | Australia 17, Canada 19, Netherlands 60, UK 58, US 16 | 8.4 (11) |  |  |  | 0 / 87 / 66 / – |
+| 22 | Jason Isbell and the 400 Unit — The Nashville Sound | 61.4 | Canada 24, Netherlands 39, UK 26, US 4, Australia 30 | 8.1 (10) |  |  | 3 | 0 / 75 / 77 / – |
 | 23 | Sampha — Process | 61.3 | Australia 28, Canada 35, Netherlands 38, France 117, Germany 46, UK 7, US 51, Japan 155 | 8.3 (11) |  | 60k |  | 0 / 83 / 71 / 63 |
 | 24 | Kelly Clarkson — Meaning of Life | 61 | Australia 6, Canada 4, Netherlands 35, France 138, Germany 32, Japan 23, UK 11, US 2 | 7.9 (10) |  | 500k |  | 0 / 67 / 90 / 74 |
 | 25 | Converge — The Dusk in Us | 61 | Germany 79, UK 100, US 60, Australia 79 | 8.9 (11) |  |  |  | 0 / 96 / 53 / – |
 
 ## 2018
 
-1745 candidates. Of the top 100: chart peaks 100%, critic scores 90%, best-of lists 5%, certifications/sales 54%, awards 4%, English Wikipedia article 100%. Weights: lists 12%, critics 41%, charts 26%, sales 12%, iLoveMusic 10%; awards break ties within 2%.
+1745 candidates. Of the top 100: chart peaks 100%, critic scores 90%, best-of lists 5%, certifications/sales 54%, awards 4%, English Wikipedia article 100%. Weights: lists 12%, critics 41%, charts 26%, sales 12%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -2208,21 +2208,21 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 18 | IDLES — Joy as an Act of Resistance. | 69.5 | France 74, Germany 49, UK 5, Australia 11 | 8.4 (11) |  | 150k |  | 48 / 87 / 61 / 67 |
 | 19 | Ghost — Prequelle | 68.9 | Australia 7, Canada 6, Netherlands 14, Germany 2, UK 10, US 3 | 8.3 (11) |  | 90k |  | 0 / 82 / 90 / 65 |
 | 20 | Robyn — Honey | 67.6 | Australia 20, Canada 33, Netherlands 55, Germany 65, UK 21, US 40 | 8.8 (10) |  |  |  | 0 / 94 / 65 / – |
-| 21 | ROSALÍA — EL MAL QUERER | 65.8 | Netherlands 95 | 8.4 (10) | 4 | 180k | 8 | 75 / 88 / 31 / 69 |
-| 22 | for KING & COUNTRY — Burn the Ships | 66.7 | Canada 41, Netherlands 69, US 7, Australia 77 | 9.1 (6) |  | 1M |  | 0 / 88 / 67 / 82 |
-| 23 | Powerwolf — The Sacrament of Sin | 66.4 | Netherlands 94, Germany 1 | 8.6 (10) |  |  |  | 0 / 92 / 65 / – |
-| 24 | Kali Uchis — Isolation | 66.4 | Canada 70, Netherlands 96, UK 62, US 32 | 8.6 (11) |  | 1.2M |  | 0 / 91 / 56 / 86 |
+| 21 | for KING & COUNTRY — Burn the Ships | 66.7 | Canada 41, Netherlands 69, US 7, Australia 77 | 9.1 (6) |  | 1M |  | 0 / 88 / 67 / 82 |
+| 22 | Powerwolf — The Sacrament of Sin | 66.4 | Netherlands 94, Germany 1 | 8.6 (10) |  |  |  | 0 / 92 / 65 / – |
+| 23 | Kali Uchis — Isolation | 66.4 | Canada 70, Netherlands 96, UK 62, US 32 | 8.6 (11) |  | 1.2M |  | 0 / 91 / 56 / 86 |
+| 24 | ROSALÍA — EL MAL QUERER | 65.8 | Netherlands 95 | 8.4 (10) | 4 | 180k | 8 | 75 / 88 / 31 / 69 |
 | 25 | Mariah Carey — Caution | 65.6 | Australia 2, Canada 15, Netherlands 38, Germany 67, Japan 24, UK 40, France 71, US 5 | 8 (10) |  |  |  | 0 / 71 / 84 / – |
 
 ## 2019
 
-1700 candidates. Of the top 100: chart peaks 100%, critic scores 94%, best-of lists 3%, certifications/sales 42%, awards 7%, English Wikipedia article 100%. Weights: lists 8%, critics 42%, charts 27%, sales 13%, iLoveMusic 10%; awards break ties within 2%.
+1700 candidates. Of the top 100: chart peaks 100%, critic scores 94%, best-of lists 3%, certifications/sales 41%, awards 5%, English Wikipedia article 100%. Weights: lists 8%, critics 42%, charts 27%, sales 13%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Lana Del Rey — Norman Fucking Rockwell! | 87.8 | Australia 4, Canada 3, Netherlands 4, France 4, Germany 5, Japan 101, UK 1, US 3 | 8.6 (11) | 4 | 1.8M |  | 84 / 93 / 95 / 89 |
-| 2 | Billie Eilish — WHEN WE ALL FALL ASLEEP, WHERE DO WE GO? | 82.7 | Australia 1, Canada 1, Netherlands 1, France 7, Germany 3, Japan 4, UK 1, US 1 | 8.2 (11) | 4 | 8.3M | 21 | 65 / 79 / 99 / 98 |
-| 3 | Tyler, The Creator — IGOR | 83.1 | Australia 3, Canada 2, Netherlands 3, France 43, Germany 29, UK 4, US 1 | 8.4 (11) |  | 2.8M |  | 46 / 87 / 95 / 93 |
+| 2 | Tyler, The Creator — IGOR | 83.1 | Australia 3, Canada 2, Netherlands 3, France 43, Germany 29, UK 4, US 1 | 8.4 (11) |  | 2.8M |  | 46 / 87 / 95 / 93 |
+| 3 | Billie Eilish — WHEN WE ALL FALL ASLEEP, WHERE DO WE GO? | 82.7 | Australia 1, Canada 1, Netherlands 1, France 7, Germany 3, Japan 4, UK 1, US 1 | 8.2 (11) | 4 | 8.3M | 21 | 65 / 79 / 99 / 98 |
 | 4 | Ariana Grande — thank u, next | 81.5 | Australia 1, Canada 1, Netherlands 2, France 3, Germany 3, UK 1, US 1, Japan 5 | 8.5 (11) |  | 4.1M |  | 0 / 89 / 99 / 95 |
 | 5 | Nick Cave and the Bad Seeds — Ghosteen | 80.5 | Australia 2, Canada 93, Netherlands 12, Germany 6, UK 4, US 108, France 22 | 9.5 (11) |  | 70k |  | 49 / 99 / 80 / 64 |
 | 6 | Dream Theater — Distance Over Time | 79.9 | Australia 10, Canada 12, Netherlands 3, France 16, Germany 1, Japan 10, UK 12, US 24 | 8.7 (9) |  |  |  | 0 / 94 / 89 / – |
@@ -2237,18 +2237,18 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 15 | Vampire Weekend — Father of the Bride | 70.7 | Australia 8, Canada 6, Netherlands 11, France 38, Germany 21, Japan 30, UK 2, US 1 | 8 (11) |  | 560k |  | 0 / 72 / 95 / 77 |
 | 16 | James Blake — Assume Form | 70.7 | Australia 22, Canada 8, Netherlands 17, France 60, Germany 27, UK 6, US 21 | 8.3 (11) |  |  |  | 0 / 83 / 77 / – |
 | 17 | Solange — When I Get Home | 70.7 | Australia 17, Canada 16, Netherlands 19, France 84, UK 18, US 7 | 8.2 (11) |  |  |  | 31 / 78 / 76 / – |
-| 18 | Luke Combs — What You See Is What You Get | 68.7 | Australia 1, Canada 1, UK 27, US 1 | 8 (3) |  | 5.8M | 3 | 0 / 59 / 94 / 97 |
-| 19 | Brittany Howard — Jaime | 68.8 | Netherlands 76, Japan 114, UK 36, US 13, Canada 34, France 182 | 8.4 (11) |  |  | 1 | 0 / 87 / 68 / – |
-| 20 | Bruce Springsteen — Western Stars | 70.1 | Australia 1, Canada 4, Netherlands 1, France 3, Germany 1, Japan 16, UK 1, US 2 | 8 (10) |  | 370k |  | 0 / 70 / 98 / 72 |
-| 21 | Freddie Gibbs & Madlib — Bandana | 69.8 | Canada 47, Netherlands 63, Germany 82, UK 88, US 21, Australia 61 | 8.7 (11) |  |  |  | 0 / 94 / 64 / – |
-| 22 | Taylor Swift — Lover | 69.7 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 2, Japan 3, UK 1, US 1 | 7.8 (11) |  | 9.6M |  | 0 / 59 / 100 / 99 |
-| 23 | Baroness — Gold & Grey | 69.6 | Canada 72, Germany 14, UK 64, US 39, Australia 52, France 177 | 8.6 (11) |  |  |  | 0 / 93 / 64 / – |
-| 24 | Rammstein — [Rammstein] | 69.4 | Australia 5, Canada 5, Netherlands 1, France 1, Germany 1, Japan 39, UK 3, US 9 | 7.9 (11) |  | 1.4M |  | 0 / 65 / 95 / 88 |
+| 18 | Bruce Springsteen — Western Stars | 70.1 | Australia 1, Canada 4, Netherlands 1, France 3, Germany 1, Japan 16, UK 1, US 2 | 8 (10) |  | 370k |  | 0 / 70 / 98 / 72 |
+| 19 | Freddie Gibbs & Madlib — Bandana | 69.8 | Canada 47, Netherlands 63, Germany 82, UK 88, US 21, Australia 61 | 8.7 (11) |  |  |  | 0 / 94 / 64 / – |
+| 20 | Taylor Swift — Lover | 69.7 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 2, Japan 3, UK 1, US 1 | 7.8 (11) |  | 9.6M |  | 0 / 59 / 100 / 99 |
+| 21 | Baroness — Gold & Grey | 69.6 | Canada 72, Germany 14, UK 64, US 39, Australia 52, France 177 | 8.6 (11) |  |  |  | 0 / 93 / 64 / – |
+| 22 | Rammstein — [Rammstein] | 69.4 | Australia 5, Canada 5, Netherlands 1, France 1, Germany 1, Japan 39, UK 3, US 9 | 7.9 (11) |  | 1.4M |  | 0 / 65 / 95 / 88 |
+| 23 | Luke Combs — What You See Is What You Get | 68.7 | Australia 1, Canada 1, UK 27, US 1 | 8 (3) |  | 5.8M | 3 | 0 / 59 / 94 / 97 |
+| 24 | Brittany Howard — Jaime | 68.8 | Netherlands 76, Japan 114, UK 36, US 13, Canada 34, France 182 | 8.4 (11) |  |  | 1 | 0 / 87 / 68 / – |
 | 25 | Devin Townsend — Empath | 68.9 | Netherlands 21, Germany 12, UK 23, US 169, Australia 10, France 60 | 8.8 (7) |  |  |  | 0 / 91 / 65 / – |
 
 ## 2020
 
-1736 candidates. Of the top 100: chart peaks 100%, critic scores 94%, best-of lists 1%, certifications/sales 54%, awards 1%, English Wikipedia article 100%. Weights: lists 4%, critics 44%, charts 29%, sales 14%, iLoveMusic 10%; awards break ties within 2%.
+1736 candidates. Of the top 100: chart peaks 100%, critic scores 94%, best-of lists 1%, certifications/sales 54%, awards 1%, English Wikipedia article 100%. Weights: lists 4%, critics 44%, charts 29%, sales 14%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -2280,7 +2280,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2021
 
-1694 candidates. Of the top 100: chart peaks 100%, critic scores 97%, best-of lists 1%, certifications/sales 35%, awards 2%, English Wikipedia article 100%. Weights: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; awards break ties within 2%.
+1694 candidates. Of the top 100: chart peaks 100%, critic scores 97%, best-of lists 1%, certifications/sales 35%, awards 2%, English Wikipedia article 100%. Weights: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -2293,15 +2293,15 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 7 | Dave — We’re All Alone in This Together | 81.8 | Australia 5, Canada 18, Netherlands 6, France 151, UK 1 | 8.8 (11) |  | 328k |  | – / 95 / 77 / 71 |
 | 8 | St. Vincent — Daddy’s Home | 81.3 | Australia 15, Canada 48, Netherlands 13, France 188, Germany 21, Japan 71, UK 4, US 16 | 8.5 (11) |  |  |  | – / 90 / 80 / – |
 | 9 | Silk Sonic — An Evening With Silk Sonic | 81 | Australia 4, Canada 3, Netherlands 3, France 12, Germany 14, Japan 5, UK 9, US 2 | 8.1 (11) |  | 2.4M |  | – / 76 / 94 / 92 |
-| 10 | Olivia Rodrigo — SOUR | 79.2 | Australia 1, Canada 1, Netherlands 1, France 4, Germany 5, Japan 15, UK 1, US 1 | 7.9 (11) | 4 | 9.7M | 8 | – / 66 / 99 / 99 |
-| 11 | Mastodon — Hushed and Grim | 80.8 | Australia 16, Canada 18, Netherlands 16, France 32, Germany 10, UK 14, US 20 | 8.6 (11) |  |  |  | – / 92 / 77 / – |
-| 12 | Lana Del Rey — Chemtrails Over the Country Club | 80.4 | Australia 2, Canada 5, Netherlands 2, France 3, Germany 3, Japan 101, UK 1, US 2 | 8.2 (11) |  | 278k |  | – / 80 / 97 / 70 |
-| 13 | Nas — King’s Disease II | 80.4 | Canada 9, Netherlands 18, Germany 52, UK 20, US 3, Australia 28 | 8.3 (8) |  |  |  | – / 84 / 83 / – |
-| 14 | Iron Maiden — Senjutsu | 80.3 | Australia 3, Canada 5, Netherlands 2, France 2, Germany 1, Japan 2, UK 2, US 1 | 8.1 (10) |  | 445k |  | – / 77 / 99 / 72 |
-| 15 | Trivium — In the Court of the Dragon | 80.1 | Australia 9, France 94, Germany 7, Japan 41, UK 20, US 71 | 8.8 (10) |  |  |  | – / 95 / 72 / – |
-| 16 | Spiritbox — Eternal Blue | 80 | Australia 8, Canada 17, Germany 17, UK 19, US 13 | 8.6 (10) |  |  |  | – / 92 / 74 / – |
-| 17 | Architects — For Those That Wish to Exist | 79.9 | Canada 57, Netherlands 39, Germany 3, UK 1, US 80, Australia 1 | 8.2 (10) |  |  |  | – / 80 / 87 / – |
-| 18 | Ice Nine Kills — Welcome to Horrorwood: The Silver Scream 2 | 79.6 | Australia 35, Germany 58, US 5, Canada 92, UK 54 | 8.6 (10) |  |  |  | – / 91 / 75 / – |
+| 10 | Mastodon — Hushed and Grim | 80.8 | Australia 16, Canada 18, Netherlands 16, France 32, Germany 10, UK 14, US 20 | 8.6 (11) |  |  |  | – / 92 / 77 / – |
+| 11 | Lana Del Rey — Chemtrails Over the Country Club | 80.4 | Australia 2, Canada 5, Netherlands 2, France 3, Germany 3, Japan 101, UK 1, US 2 | 8.2 (11) |  | 278k |  | – / 80 / 97 / 70 |
+| 12 | Nas — King’s Disease II | 80.4 | Canada 9, Netherlands 18, Germany 52, UK 20, US 3, Australia 28 | 8.3 (8) |  |  |  | – / 84 / 83 / – |
+| 13 | Iron Maiden — Senjutsu | 80.3 | Australia 3, Canada 5, Netherlands 2, France 2, Germany 1, Japan 2, UK 2, US 1 | 8.1 (10) |  | 445k |  | – / 77 / 99 / 72 |
+| 14 | Trivium — In the Court of the Dragon | 80.1 | Australia 9, France 94, Germany 7, Japan 41, UK 20, US 71 | 8.8 (10) |  |  |  | – / 95 / 72 / – |
+| 15 | Spiritbox — Eternal Blue | 80 | Australia 8, Canada 17, Germany 17, UK 19, US 13 | 8.6 (10) |  |  |  | – / 92 / 74 / – |
+| 16 | Architects — For Those That Wish to Exist | 79.9 | Canada 57, Netherlands 39, Germany 3, UK 1, US 80, Australia 1 | 8.2 (10) |  |  |  | – / 80 / 87 / – |
+| 17 | Ice Nine Kills — Welcome to Horrorwood: The Silver Scream 2 | 79.6 | Australia 35, Germany 58, US 5, Canada 92, UK 54 | 8.6 (10) |  |  |  | – / 91 / 75 / – |
+| 18 | Olivia Rodrigo — SOUR | 79.2 | Australia 1, Canada 1, Netherlands 1, France 4, Germany 5, Japan 15, UK 1, US 1 | 7.9 (11) | 4 | 9.7M | 8 | – / 66 / 99 / 99 |
 | 19 | Wolf Alice — Blue Weekend | 79.1 | Australia 9, Netherlands 96, UK 1 | 8.8 (11) |  | 150k |  | – / 95 / 71 / 67 |
 | 20 | Turnstile — Glow On | 77.7 | Germany 9, UK 62, Australia 82, US 30 | 9.1 (11) |  |  |  | – / 98 / 64 / – |
 | 21 | Helloween — Helloween | 77.2 | Netherlands 12, Germany 1, Japan 6, UK 24, US 35 | 8.7 (5) |  |  |  | – / 77 / 84 / – |
@@ -2312,7 +2312,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2022
 
-1686 candidates. Of the top 100: chart peaks 100%, critic scores 99%, best-of lists 4%, certifications/sales 41%, awards 3%, English Wikipedia article 100%. Weights: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; awards break ties within 2%.
+1686 candidates. Of the top 100: chart peaks 100%, critic scores 99%, best-of lists 4%, certifications/sales 41%, awards 3%, English Wikipedia article 100%. Weights: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -2321,9 +2321,9 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 3 | Taylor Swift — Midnights | 90.1 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, Japan 7, UK 1, US 1 | 8.5 (11) |  | 9.6M |  | – / 90 / 100 / 99 |
 | 4 | The Weeknd — Dawn FM | 88.1 | Australia 1, Canada 1, Netherlands 1, France 3, Germany 5, UK 1, US 2, Japan 41 | 8.5 (11) |  | 1.8M |  | – / 90 / 98 / 89 |
 | 5 | Kendrick Lamar — Mr. Morale & the Big Steppers | 86.3 | Australia 1, Canada 1, Netherlands 1, Germany 3, UK 2, US 1, France 3, Japan 21 | 8.6 (11) |  | 365k |  | – / 91 / 99 / 72 |
-| 6 | ROSALÍA — MOTOMAMI | 82.8 | Canada 50, Netherlands 12, France 15, Germany 28, UK 42, US 33, Australia 2 | 8.9 (11) | 4 | 940k | 8 | – / 96 / 75 / 81 |
-| 7 | The 1975 — Being Funny in a Foreign Language | 84.3 | Australia 1, Canada 10, Netherlands 9, France 170, Germany 53, Japan 10, UK 1, US 7 | 8.6 (10) |  | 158k |  | – / 92 / 92 / 68 |
-| 8 | Pusha T — It’s Almost Dry | 83.3 | Australia 11, Canada 1, Netherlands 19, France 86, Germany 37, UK 7, US 1 | 8.2 (9) |  |  |  | – / 80 / 94 / – |
+| 6 | The 1975 — Being Funny in a Foreign Language | 84.3 | Australia 1, Canada 10, Netherlands 9, France 170, Germany 53, Japan 10, UK 1, US 7 | 8.6 (10) |  | 158k |  | – / 92 / 92 / 68 |
+| 7 | Pusha T — It’s Almost Dry | 83.3 | Australia 11, Canada 1, Netherlands 19, France 86, Germany 37, UK 7, US 1 | 8.2 (9) |  |  |  | – / 80 / 94 / – |
+| 8 | ROSALÍA — MOTOMAMI | 82.8 | Canada 50, Netherlands 12, France 15, Germany 28, UK 42, US 33, Australia 2 | 8.9 (11) | 4 | 940k | 8 | – / 96 / 75 / 81 |
 | 9 | Black Country, New Road — Ants From Up There | 83 | Netherlands 9, France 144, Germany 10, UK 3, Australia 6, US 12 | 9.1 (11) |  | 60k |  | – / 98 / 82 / 63 |
 | 10 | Harry Styles — Harry’s House | 82.5 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, Japan 35, UK 1, US 1 | 8.1 (11) | 4 | 4.2M |  | – / 74 / 100 / 95 |
 | 11 | The Smile — A Light for Attracting Attention | 81.9 | Australia 15, Netherlands 3, France 13, Germany 6, Japan 13, UK 5, Canada 95, US 19 | 8.4 (11) |  |  |  | – / 86 / 85 / – |
@@ -2331,8 +2331,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 13 | Fontaines D.C. — Skinty Fia | 80.1 | Australia 24, Netherlands 2, France 7, Germany 5, UK 1 | 8.5 (10) |  | 150k |  | – / 89 / 83 / 67 |
 | 14 | Tears for Fears — The Tipping Point | 79 | Australia 7, Canada 20, Netherlands 5, France 10, Germany 3, Japan 51, UK 2, US 1 | 8 (11) |  |  |  | – / 68 / 96 / – |
 | 15 | Halestorm — Back From the Dead | 79 | Canada 94, Germany 13, Japan 34, UK 9, US 36, Australia 90 | 8.6 (8) |  |  |  | – / 92 / 72 / – |
-| 16 | Big Thief — Dragon New Warm Mountain I Believe in You | 77.4 | Australia 19, Canada 91, Netherlands 6, France 108, Germany 24, UK 15, US 31 | 8.5 (11) |  |  | 1 | – / 89 / 72 / – |
-| 17 | Mitski — Laurel Hell | 78.8 | Australia 7, Canada 36, Netherlands 51, France 173, Germany 28, UK 6, US 5 | 8.2 (11) |  |  |  | – / 81 / 83 / – |
+| 16 | Mitski — Laurel Hell | 78.8 | Australia 7, Canada 36, Netherlands 51, France 173, Germany 28, UK 6, US 5 | 8.2 (11) |  |  |  | – / 81 / 83 / – |
+| 17 | Big Thief — Dragon New Warm Mountain I Believe in You | 77.4 | Australia 19, Canada 91, Netherlands 6, France 108, Germany 24, UK 15, US 31 | 8.5 (11) |  |  | 1 | – / 89 / 72 / – |
 | 18 | Alter Bridge — Pawns & Kings | 77.7 | Canada 84, Netherlands 15, France 115, Germany 7, UK 6, US 35, Australia 9, Japan 79 | 8.4 (7) |  |  |  | – / 83 / 78 / – |
 | 19 | Ethel Cain — Preacher’s Daughter | 77.3 | Netherlands 10, Germany 15, UK 10, Australia 5, Canada 64, US 10 | 8.4 (10) |  | 60k |  | – / 87 / 79 / 63 |
 | 20 | Weyes Blood — And in the Darkness, Hearts Aglow | 76.5 | Netherlands 76, France 145, Germany 68, UK 27, US 111, Australia 2 | 8.7 (11) |  |  |  | – / 93 / 66 / – |
@@ -2344,7 +2344,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2023
 
-1678 candidates. Of the top 100: chart peaks 100%, critic scores 96%, best-of lists 0%, certifications/sales 44%, awards 0%, English Wikipedia article 100%. Weights: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; awards break ties within 2%.
+1678 candidates. Of the top 100: chart peaks 100%, critic scores 96%, best-of lists 0%, certifications/sales 44%, awards 0%, English Wikipedia article 100%. Weights: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
@@ -2376,14 +2376,14 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2024
 
-1682 candidates. Of the top 100: chart peaks 100%, critic scores 97%, best-of lists 1%, certifications/sales 40%, awards 2%, English Wikipedia article 100%. Weights: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; awards break ties within 2%.
+1682 candidates. Of the top 100: chart peaks 100%, critic scores 97%, best-of lists 1%, certifications/sales 40%, awards 2%, English Wikipedia article 100%. Weights: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Beyoncé — COWBOY CARTER | 92.4 | Canada 1, Netherlands 1, France 1, Germany 1, UK 1, US 1, Australia 1, Japan 45 | 9.3 (11) | 7 | 1.5M |  | – / 98 / 100 / 88 |
 | 2 | Billie Eilish — HIT ME HARD AND SOFT | 89.8 | Australia 1, Canada 1, Netherlands 1, France 1, Germany 1, Japan 12, UK 1, US 2 | 8.5 (11) |  | 4.4M |  | – / 90 / 99 / 96 |
-| 3 | Kendrick Lamar — GNX | 87.8 | Canada 1, Netherlands 1, France 5, Germany 4, Japan 22, UK 1, US 1, Australia 1 | 8.7 (11) |  | 470k | 3 | – / 94 / 99 / 72 |
-| 4 | Charli xcx — BRAT | 88.7 | Australia 1, Canada 2, Netherlands 4, France 15, Germany 5, UK 1, US 3, Japan 42 | 8.7 (11) |  | 1.1M |  | – / 94 / 96 / 85 |
+| 3 | Charli xcx — BRAT | 88.7 | Australia 1, Canada 2, Netherlands 4, France 15, Germany 5, UK 1, US 3, Japan 42 | 8.7 (11) |  | 1.1M |  | – / 94 / 96 / 85 |
+| 4 | Kendrick Lamar — GNX | 87.8 | Canada 1, Netherlands 1, France 5, Germany 4, Japan 22, UK 1, US 1, Australia 1 | 8.7 (11) |  | 470k | 3 | – / 94 / 99 / 72 |
 | 5 | The Cure — Songs of a Lost World | 87.3 | Canada 12, Netherlands 1, France 1, Germany 1, UK 1, US 4, Australia 5 | 8.8 (11) |  | 235k |  | – / 95 / 96 / 70 |
 | 6 | Nick Cave & the Bad Seeds — Wild God | 86.4 | Australia 2, Netherlands 1, France 2, Germany 2, UK 5, US 66 | 8.6 (11) |  |  |  | – / 93 / 88 / – |
 | 7 | The Smile — Wall of Eyes | 85.4 | Australia 7, Netherlands 1, France 6, Germany 4, Japan 21, UK 3, Canada 42, US 42 | 8.5 (11) |  |  |  | – / 91 / 88 / – |
@@ -2408,13 +2408,13 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2025
 
-1609 candidates. Of the top 100: chart peaks 100%, critic scores 96%, best-of lists 0%, certifications/sales 32%, awards 3%, English Wikipedia article 100%. Weights: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; awards break ties within 2%.
+1609 candidates. Of the top 100: chart peaks 100%, critic scores 96%, best-of lists 0%, certifications/sales 32%, awards 3%, English Wikipedia article 100%. Weights: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Bad Bunny — DeBÍ TiRAR MáS FOToS | 89.1 | Australia 4, Canada 1, Netherlands 1, France 1, Germany 1, UK 2, US 1, Japan 24 | 9 (7) |  | 1.5M | 8 | – / 91 / 99 / 88 |
-| 2 | ROSALÍA — LUX | 89.3 | Canada 8, Netherlands 2, France 2, Germany 1, UK 4, US 4, Australia 15, Japan 14 | 9.3 (11) |  | 545k | 3 | – / 99 / 95 / 76 |
-| 3 | Deftones — private music | 89.9 | Canada 6, Netherlands 4, France 5, Germany 5, UK 2, US 5, Australia 3, Japan 19 | 8.9 (11) |  |  |  | – / 96 / 93 / – |
+| 1 | Deftones — private music | 89.9 | Canada 6, Netherlands 4, France 5, Germany 5, UK 2, US 5, Australia 3, Japan 19 | 8.9 (11) |  |  |  | – / 96 / 93 / – |
+| 2 | Bad Bunny — DeBÍ TiRAR MáS FOToS | 89.1 | Australia 4, Canada 1, Netherlands 1, France 1, Germany 1, UK 2, US 1, Japan 24 | 9 (7) |  | 1.5M | 8 | – / 91 / 99 / 88 |
+| 3 | ROSALÍA — LUX | 89.3 | Canada 8, Netherlands 2, France 2, Germany 1, UK 4, US 4, Australia 15, Japan 14 | 9.3 (11) |  | 545k | 3 | – / 99 / 95 / 76 |
 | 4 | The Last Dinner Party — From the Pyre | 84.2 | Netherlands 6, France 61, Germany 9, UK 2, Australia 7, Japan 25, US 16 | 8.5 (11) |  |  |  | – / 91 / 85 / – |
 | 5 | Lady Gaga — MAYHEM | 83.7 | Australia 1, Canada 1, Netherlands 2, France 2, Germany 1, Japan 7, UK 1, US 1 | 8.2 (11) |  | 1.7M |  | – / 79 / 99 / 89 |
 | 6 | Turnstile — NEVER ENOUGH | 83.1 | Netherlands 26, Germany 7, UK 11, Australia 5, Canada 43, France 60, US 9 | 8.6 (11) |  |  |  | – / 92 / 81 / – |
@@ -2440,7 +2440,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 ## 2026
 
-1578 candidates. Of the top 100: chart peaks 100%, critic scores 90%, best-of lists 1%, certifications/sales 21%, awards 1%, English Wikipedia article 100%. Weights: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; awards break ties within 2%.
+1578 candidates. Of the top 100: chart peaks 100%, critic scores 90%, best-of lists 1%, certifications/sales 21%, awards 1%, English Wikipedia article 100%. Weights: critics 45%, charts 30%, sales 15%, iLoveMusic 10%; awards break ties within 0.3 points.
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|

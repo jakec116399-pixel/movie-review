@@ -138,7 +138,7 @@ year charts, their genre lists and the all-time chart, so two albums are in the 
     three low ones;
   - an album on no list scores 0 for that part.
 - **Awards only break near-ties.** Grammys, Mercury and every other award add no points. They only
-  move an album above others scoring **within 2%** of it that have fewer award points.
+  move an album above others scoring **within 0.3 points** (out of 100) of it that have fewer award points.
 - **Year-end chart positions are collected but not scored** (only about 40% of articles have them).
 - One artist can take at most 2–3 places per list (README). Compilations, live albums, soundtracks,
   Christmas albums and re-recordings ("Red (Taylor’s Version)") are left out. An album appears in every genre it belongs to, judged by the same top 3 genres its page shows

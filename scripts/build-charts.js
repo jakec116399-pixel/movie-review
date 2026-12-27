@@ -47,7 +47,11 @@ const artistCapFor = n => (n <= 40 ? 2 : 3);
 
 // Awards don't count in the score: albums within this share of each other's
 // score are ordered by their award points instead.
-const TIEBREAK = 0.02;
+// Awards only settle genuine ties: an album with more award points moves above
+// albums scoring within TIEBREAK points of it (0–100 scale). It was 2%, but with
+// every part a percentile the top albums sit within 2% of each other, so awards
+// were deciding the very top.
+const TIEBREAK = 0.3;
 const SAMPLE_YEARS = process.env.YEARS ? new Set(process.env.YEARS.split(",").map(s => Number(s.trim()))) : null;
 const UA = "listenography-charts/0.3 (personal music site; GitHub Actions)";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1082,7 +1086,7 @@ function byScore(list) {
   const out = [];
   for (const a of sorted) {
     let k = out.length;
-    while (k > 0 && out[k - 1].score * (1 - TIEBREAK) <= a.score && awardPoints(out[k - 1]) < awardPoints(a)) k--;
+    while (k > 0 && out[k - 1].score - TIEBREAK <= a.score && awardPoints(out[k - 1]) < awardPoints(a)) k--;
     out.splice(k, 0, a);
   }
   return out;
@@ -1200,7 +1204,7 @@ function yearReport(year, candidates, top) {
       `critic scores ${pctOf(count(a => a.criticCount), top.length)}, best-of lists ${pctOf(count(a => listPoints(a) > 0), top.length)}, ` +
       `certifications/sales ${pctOf(count(a => salesUnits(a) > 0), top.length)}, awards ${pctOf(count(a => awardPoints(a) > 0), top.length)}, ` +
       `English Wikipedia article ${pctOf(count(a => a.wikipedia), top.length)}. ` +
-      `Weights: ${Object.entries(weightsFor(year)).filter(([, w]) => w).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; awards break ties within ${TIEBREAK * 100}%.`,
+      `Weights: ${Object.entries(weightsFor(year)).filter(([, w]) => w).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; awards break ties within ${TIEBREAK} points.`,
     "",
     "| # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |",
     "|---|---|---|---|---|---|---|---|---|",
@@ -1373,7 +1377,7 @@ async function main() {
     `Charted albums: ${inMain.size.toLocaleString()} in the main lists, ${unique.size.toLocaleString()} including genre lists.`,
     "",
     `One score for every chart: ${Object.entries(ALL_TIME.weights).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")} (up to ${RAMP_START} years old: ${Object.entries(YOUNG_WEIGHTS).filter(([, w]) => w).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; moving evenly to the full weights at ${RAMP_END}). ` +
-      `Longevity, critics, chart peaks and sales are percentiles across every album 10+ years old with 5+ reviews; unrated albums count as average hearts (50/100). Awards only order albums within ${TIEBREAK * 100}% of each other.`,
+      `Longevity, critics, chart peaks and sales are percentiles across every album 10+ years old with 5+ reviews; unrated albums count as average hearts (50/100). Awards only order albums within ${TIEBREAK} points of each other.`,
     "",
   ];
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
