@@ -1327,7 +1327,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 1 | Nirvana — Nevermind | 92.3 | Australia 2, Canada 1, Netherlands 3, Germany 3, UK 5, US 1, France 1, Japan 24 | 9.3 (19) | 25 | 19.9M | 1 | 94 / 98 / 98 / 100 |
 | 2 | U2 — Achtung Baby | 88.6 | Australia 1, Canada 1, Netherlands 2, Germany 4, UK 2, US 1, France 37, Japan 4 | 9 (17) | 12 | 11.2M | 4 | 87 / 97 / 98 / 99 |
 | 3 | my bloody valentine — Loveless | 83.8 | UK 7, Australia 6, Netherlands 13, Germany 23, Japan 18 | 9.2 (10) | 16 | 150k |  | 89 / 98 / 69 / 67 |
-| 4 | A Tribe Called Quest — The Low End Theory | 79.5 | UK 21, US 45 | 8.9 (14) | 22 | 1.2M |  | 83 / 96 / 53 / 85 |
+| 4 | A Tribe Called Quest — The Low End Theory | 82.4 | UK 21, US 45 | 8.9 (14) | 22 | 1.2M |  | 91 / 96 / 53 / 85 |
 | 5 | Massive Attack — Blue Lines | 75.9 | Netherlands 39, France 31, Germany 31, UK 13, Australia 69 | 9.5 (10) | 12 | 1M |  | 71 / 99 / 57 / 82 |
 | 6 | R.E.M. — Out of Time | 73.8 | Australia 4, Canada 1, Netherlands 1, Germany 2, UK 1, US 1, France 1 | 8 (16) | 4 | 7.4M |  | 68 / 73 / 99 / 98 |
 | 7 | Metallica — Metallica | 71.5 | Australia 1, Canada 1, Netherlands 4, France 53, UK 1, US 1, Japan 3 | 8.1 (10) | 4 | 24.8M |  | 61 / 74 / 98 / 100 |
@@ -1389,8 +1389,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Nirvana — In Utero | 85.5 | Australia 2, Canada 2, Netherlands 4, Germany 14, UK 1, US 1, France 2, Japan 13 | 9.3 (12) | 12 | 8.3M |  | 78 / 98 / 98 / 98 |
-| 2 | Smashing Pumpkins — Siamese Dream | 79.4 | Australia 7, Netherlands 22, Germany 28, UK 4, US 10, Canada 3 | 8.9 (18) | 8 | 7.7M |  | 71 / 96 / 82 / 98 |
-| 3 | Wu‐Tang Clan — Enter the Wu‐Tang (36 Chambers) | 79.3 | UK 83, Japan 24, US 41 | 9.1 (13) | 18 | 4.7M |  | 79 / 98 / 58 / 96 |
+| 2 | Wu‐Tang Clan — Enter the Wu‐Tang (36 Chambers) | 82.8 | UK 83, Japan 24, US 41 | 9.1 (13) | 18 | 4.7M |  | 88 / 98 / 58 / 96 |
+| 3 | Smashing Pumpkins — Siamese Dream | 79.4 | Australia 7, Netherlands 22, Germany 28, UK 4, US 10, Canada 3 | 8.9 (18) | 8 | 7.7M |  | 71 / 96 / 82 / 98 |
 | 4 | Suede — Suede | 73.2 | Australia 23, Canada 73, France 34, Germany 50, Japan 31, Netherlands 77, UK 1 | 8.6 (11) | 12 | 160k | 5 | 64 / 91 / 78 / 68 |
 | 5 | The Breeders — Last Splash | 71.2 | Australia 22, Canada 44, Netherlands 41, Germany 68, UK 5, US 33 | 8.3 (21) | 8 | 1.2M |  | 66 / 83 / 71 / 86 |
 | 6 | Snoop Doggy Dogg — Doggystyle | 69.1 | Australia 24, Netherlands 34, Germany 21, UK 38, US 1, Canada 10 | 7.8 (11) | 8 | 4.4M | 3 | 68 / 61 / 91 / 96 |
@@ -1423,8 +1423,8 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 1 | Nas — Illmatic | 85.2 | US 12, France 151, UK 57, Netherlands 35, Japan 48 | 9.1 (19) | 26 | 2.4M |  | 91 / 97 / 68 / 92 |
 | 2 | Portishead — Dummy | 84.5 | Australia 23, Canada 16, Netherlands 15, Germany 45, UK 2, US 79, France 52 | 8.9 (10) | 20 | 1.6M |  | 87 / 96 / 76 / 89 |
 | 3 | Hole — Live Through This | 82.7 | Australia 13, Canada 29, Netherlands 29, Germany 39, UK 13, US 52 | 8.9 (11) | 16 | 1.3M |  | 87 / 95 / 67 / 87 |
-| 4 | Oasis — Definitely Maybe | 79.7 | Australia 10, Netherlands 12, Germany 5, UK 1, US 58, France 20, Japan 34 | 9 (17) | 8 | 4.7M |  | 70 / 97 / 86 / 96 |
-| 5 | The Notorious B.I.G. — Ready to Die | 78.2 | France 118, US 15, Germany 24 | 8.9 (13) | 22 | 6.6M |  | 76 / 96 / 62 / 97 |
+| 4 | The Notorious B.I.G. — Ready to Die | 82.4 | France 118, US 15, Germany 24 | 8.9 (13) | 22 | 6.6M |  | 86 / 96 / 62 / 97 |
+| 5 | Oasis — Definitely Maybe | 79.7 | Australia 10, Netherlands 12, Germany 5, UK 1, US 58, France 20, Japan 34 | 9 (17) | 8 | 4.7M |  | 70 / 97 / 86 / 96 |
 | 6 | Blur — Parklife | 77.7 | Australia 45, Canada 41, UK 1, Japan 36 | 9 (11) | 12 | 1.2M |  | 71 / 97 / 73 / 87 |
 | 7 | Green Day — Dookie | 76.9 | Australia 1, Canada 1, Netherlands 5, Germany 4, UK 13, US 2, Japan 32 | 8.9 (10) | 18 | 23.1M |  | 60 / 96 / 94 / 100 |
 | 8 | Jeff Buckley — Grace | 75.8 | Australia 9, Netherlands 84, France 47, US 82, UK 31 | 8.5 (10) | 18 | 2.7M |  | 76 / 90 / 59 / 93 |
@@ -1487,11 +1487,11 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 | 1 | Beck — Odelay | 79.6 | Australia 20, Netherlands 27, France 39, Germany 30, UK 17, US 16 | 9.1 (10) | 8 | 2.8M | 5 | 75 / 98 / 72 / 93 |
 | 2 | Fugees (Refugee Camp) — The Score | 73 | Australia 5, Canada 1, Netherlands 1, France 1, Germany 1, UK 2, US 1 | 8.7 (10) | 8 | 10.2M |  | 50 / 94 / 99 / 99 |
 | 3 | DJ Shadow — Endtroducing..... | 71.6 | Netherlands 75, UK 17 | 9.4 (10) | 12 | 340k |  | 68 / 99 / 41 / 71 |
-| 4 | Belle and Sebastian — If You’re Feeling Sinister | 66.5 | UK 191 | 8.9 (10) | 12 |  |  | 66 / 96 / 32 / – |
-| 5 | Weezer — Pinkerton | 65.1 | Australia 38, Canada 15, Netherlands 94, Germany 65, Japan 47, UK 43, US 19 | 8.2 (17) | 4 | 1.2M |  | 54 / 79 / 71 / 86 |
-| 6 | Manic Street Preachers — Everything Must Go | 63.4 | Netherlands 63, UK 2, Australia 55 | 8.9 (10) | 8 | 900k |  | 41 / 96 / 61 / 81 |
-| 7 | Jaÿ‐Z — Reasonable Doubt | 58.2 | US 23 | 8.8 (10) | 11 | 1.2M |  | 32 / 95 / 50 / 85 |
-| 8 | 2Pac — All Eyez on Me | 57.2 | Australia 19, Canada 11, Netherlands 11, Germany 16, UK 32, US 1, France 99 | 8.3 (14) | 4 | 10.6M |  | 22 / 82 / 92 / 99 |
+| 4 | 2Pac — All Eyez on Me | 69.4 | Australia 19, Canada 11, Netherlands 11, Germany 16, UK 32, US 1, France 99 | 8.3 (14) | 4 | 10.6M |  | 52 / 82 / 92 / 99 |
+| 5 | Belle and Sebastian — If You’re Feeling Sinister | 66.5 | UK 191 | 8.9 (10) | 12 |  |  | 66 / 96 / 32 / – |
+| 6 | Weezer — Pinkerton | 65.1 | Australia 38, Canada 15, Netherlands 94, Germany 65, Japan 47, UK 43, US 19 | 8.2 (17) | 4 | 1.2M |  | 54 / 79 / 71 / 86 |
+| 7 | Manic Street Preachers — Everything Must Go | 63.4 | Netherlands 63, UK 2, Australia 55 | 8.9 (10) | 8 | 900k |  | 41 / 96 / 61 / 81 |
+| 8 | Jaÿ‐Z — Reasonable Doubt | 58.2 | US 23 | 8.8 (10) | 11 | 1.2M |  | 32 / 95 / 50 / 85 |
 | 9 | Stereolab — Emperor Tomato Ketchup | 56.3 | UK 27 | 8.8 (10) | 4 |  |  | 38 / 95 / 37 / – |
 | 10 | The Charlatans — Tellin’ Stories | 56.1 | UK 1, Australia 106 | 8.1 (9) | 4 | 300k |  | 38 / 74 / 67 / 71 |
 | 11 | R.E.M. — New Adventures in Hi‐Fi | 53.7 | Australia 1, Canada 1, Netherlands 1, France 6, Germany 1, UK 1, US 2, Japan 26 | 8.5 (10) |  | 1.6M |  | 7 / 88 / 98 / 89 |
@@ -1548,7 +1548,7 @@ One score for every chart: lists 40%, critics 30%, charts 15%, sales 5%, iLoveMu
 
 | # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Lauryn Hill — The Miseducation of Lauryn Hill | 88.4 | Australia 2, Canada 1, Netherlands 11, France 3, Germany 9, US 1, Japan 6, UK 2 | 9 (17) | 25 | 12.6M |  | 87 / 97 / 98 / 99 |
+| 1 | Lauryn Hill — The Miseducation of Lauryn Hill | 90.9 | Australia 2, Canada 1, Netherlands 11, France 3, Germany 9, US 1, Japan 6, UK 2 | 9 (17) | 25 | 12.6M |  | 93 / 97 / 98 / 99 |
 | 2 | OutKast — Aquemini | 80.5 | Canada 17, Germany 66, US 2 | 9.1 (10) | 8 | 3.1M |  | 74 / 97 / 81 / 94 |
 | 3 | Massive Attack — Mezzanine | 72.9 | Australia 1, Canada 51, Netherlands 17, France 3, Germany 6, UK 1, US 60, Japan 72 | 8.9 (10) | 8 | 1.1M | 1 | 54 / 95 / 90 / 85 |
 | 4 | Madonna — Ray of Light | 66.6 | Australia 1, Canada 1, Netherlands 1, France 2, Germany 1, UK 1, US 2, Japan 7 | 8 (16) | 12 | 9.1M | 6 | 53 / 69 / 99 / 99 |

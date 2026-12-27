@@ -427,7 +427,7 @@ const ARTICLE_HONORS = [
   [/All-TIME 100 Albums|Time'?s? (list of the )?100 (best|greatest) albums/i, "Time's All-Time 100 Albums", "list"],
   [/Pitchfork[^.\n]{0,120}(best|greatest|top \d+) albums of the (19|20)\d0s/i, "Pitchfork's best albums of the decade", "list"],
   [/NME[^.\n]{0,80}(500 )?greatest albums of all time/i, "NME's greatest albums of all time", "list"],
-  [/Apple Music 100 Best Albums/i, "Apple Music 100 Best Albums", "list"],
+  [/Apple Music(?:'?s|:)? (?:The )?100 Best Albums/i, "Apple Music 100 Best Albums", "list"],
 ];
 
 function honorsFromWikitext(text) {
@@ -509,7 +509,7 @@ const KNOWN_LISTS = [
   { name: "Rolling Stone's 500 Greatest Albums of All Time", re: /500 Greatest Albums of All Time/i, not: /NME|Rock Hard|Metal|Spin/i, size: 500, editions: [2003, 2012, 2020] },
   { name: "1001 Albums You Must Hear Before You Die", re: /1001 Albums You Must Hear/i, size: 1001, year: 2005, unranked: true },
   { name: "Time's All-TIME 100 Albums", re: /All-?TIME 100 Albums|Time'?s? (list of the )?100 (best|greatest) albums/i, size: 100, year: 2006, unranked: true },
-  { name: "Apple Music 100 Best Albums", re: /Apple Music'?s? 100 Best Albums/i, size: 100, year: 2024 },
+  { name: "Apple Music 100 Best Albums", re: /Apple Music(?:'?s|:)? (?:The )?100 Best Albums/i, size: 100, year: 2024 },
   { name: "Pitchfork's best albums of the decade", re: /Pitchfork[^.]{0,150}(albums of the (?:19|20)?\d0s|of the decade)|albums of the (?:19|20)?\d0s[^.]{0,30}\bby (?:the music (?:website|publication) )?Pitchfork/i, size: 200, decade: true },
 ];
 
