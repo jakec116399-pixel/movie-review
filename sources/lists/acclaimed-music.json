@@ -1,6 +1,6 @@
 {
  "name": "Acclaimed Music Top 3000 Albums",
- "source": "acclaimedmusic.net, all-time albums list (Henrik Franzon), typed in from screenshots",
+ "source": "acclaimedmusic.net, all-time albums list (Henrik Franzon), typed in from screenshots (#1–375; #307–310 not captured)",
  "year": 2026,
  "size": 3000,
  "albums": [
@@ -1109,6 +1109,1399 @@
    "title": "Hounds of Love",
    "artist": "Kate Bush",
    "year": 1985
+  },
+  {
+   "rank": 164,
+   "id": "67461c8e-d864-3910-9bf4-39e44357aac9",
+   "title": "Parklife",
+   "artist": "Blur",
+   "year": 1994
+  },
+  {
+   "rank": 165,
+   "id": "00054665-89fa-33d5-a8f0-1728ea8c32c3",
+   "title": "Homework",
+   "artist": "Daft Punk",
+   "year": 1997
+  },
+  {
+   "rank": 166,
+   "id": "f2026101-945b-3d05-9ef4-aa718fc3feef",
+   "title": "The Wall",
+   "artist": "Pink Floyd",
+   "year": 1979
+  },
+  {
+   "rank": 167,
+   "id": "331a7ba1-fae2-4881-b434-554f46c13746",
+   "title": "A Seat at the Table",
+   "artist": "Solange",
+   "year": 2016
+  },
+  {
+   "rank": 168,
+   "id": "6c9c4985-3628-3070-b956-b538f30c9bea",
+   "title": "Whatever People Say I Am, That’s What I’m Not",
+   "artist": "Arctic Monkeys",
+   "year": 2005
+  },
+  {
+   "rank": 169,
+   "id": "28298e2c-4d70-3eed-a0f5-a3280c662b3d",
+   "title": "Illmatic",
+   "artist": "Nas",
+   "year": 1994
+  },
+  {
+   "rank": 170,
+   "id": "e53310bf-8ccc-3d7f-a0b7-5ca4dbababcb",
+   "title": "Electric Warrior",
+   "artist": "T. Rex",
+   "year": 1971
+  },
+  {
+   "rank": 171,
+   "id": "d0493944-992b-3534-9174-8320c1879837",
+   "title": "Entertainment!",
+   "artist": "Gang of Four",
+   "year": 1979
+  },
+  {
+   "rank": 172,
+   "id": "9fd2415f-182f-39c1-aa02-5acb36f99bef",
+   "title": "Maxinquaye",
+   "artist": "Tricky",
+   "year": 1995
+  },
+  {
+   "rank": 173,
+   "id": "c5a0411f-374e-360d-9364-3ddec3007162",
+   "title": "White Blood Cells",
+   "artist": "The White Stripes",
+   "year": 2001
+  },
+  {
+   "rank": 175,
+   "id": "3d00fb45-f8ab-3436-a8e1-b4bfc4d66913",
+   "title": "Master of Puppets",
+   "artist": "Metallica",
+   "year": 1986
+  },
+  {
+   "rank": 176,
+   "id": "2a976d93-1131-3821-9bcb-6c79542d93aa",
+   "title": "To Bring You My Love",
+   "artist": "PJ Harvey",
+   "year": 1995
+  },
+  {
+   "rank": 177,
+   "id": "169b62aa-c3a5-3ed9-bed1-cc47c4bc51ad",
+   "title": "The Freewheelin’ Bob Dylan",
+   "artist": "Bob Dylan",
+   "year": 1963
+  },
+  {
+   "rank": 178,
+   "id": "b9c4fc17-0dc5-3aa5-b1b9-08e1446e5bea",
+   "title": "Five Leaves Left",
+   "artist": "Nick Drake",
+   "year": 1969
+  },
+  {
+   "rank": 179,
+   "id": "fddedc4f-7a2e-3d7d-9ec5-1705c416f3f4",
+   "title": "Untrue",
+   "artist": "Burial",
+   "year": 2007
+  },
+  {
+   "rank": 180,
+   "id": "4cdd4c59-e38f-382b-b01c-e69829faa69c",
+   "title": "New York Dolls",
+   "artist": "New York Dolls",
+   "year": 1973
+  },
+  {
+   "rank": 181,
+   "id": "b88655ba-7469-48b8-a296-b9011ab73ef3",
+   "title": "DAMN.",
+   "artist": "Kendrick Lamar",
+   "year": 2017
+  },
+  {
+   "rank": 182,
+   "id": "e6440cd2-5e8e-367d-bc49-cc042b5ef524",
+   "title": "Surrealistic Pillow",
+   "artist": "Jefferson Airplane",
+   "year": 1967
+  },
+  {
+   "rank": 183,
+   "id": "4f348977-6f44-39f9-b243-071927ecc6a4",
+   "title": "Crooked Rain, Crooked Rain",
+   "artist": "Pavement",
+   "year": 1994
+  },
+  {
+   "rank": 184,
+   "id": "91811b68-aa6e-35b3-a5e1-6a2733eb6ae9",
+   "title": "The Smiths",
+   "artist": "The Smiths",
+   "year": 1984
+  },
+  {
+   "rank": 185,
+   "id": "4516a30e-939c-3b2b-a8ea-f94ae418d3a6",
+   "title": "The Kinks Are the Village Green Preservation Society",
+   "artist": "The Kinks",
+   "year": 1968
+  },
+  {
+   "rank": 186,
+   "id": "57f5e7c8-2a6e-34a0-b4cd-0e77695bc36f",
+   "title": "Licensed to Ill",
+   "artist": "Beastie Boys",
+   "year": 1986
+  },
+  {
+   "rank": 187,
+   "id": "5d4d0f2d-9be7-4922-bc9a-cbd2880b12c2",
+   "title": "Yeezus",
+   "artist": "Kanye West",
+   "year": 2013
+  },
+  {
+   "rank": 188,
+   "id": "a616dcf5-7a1f-3afe-a53b-27281c2bf75e",
+   "title": "The Velvet Underground",
+   "artist": "The Velvet Underground",
+   "year": 1969
+  },
+  {
+   "rank": 189,
+   "id": "810272e0-aef1-3d85-b2d3-e512e87fc38c",
+   "title": "Homogenic",
+   "artist": "Björk",
+   "year": 1997
+  },
+  {
+   "rank": 190,
+   "id": "2a02ea31-7a7f-3a46-8a46-aebfac434a81",
+   "title": "Sweetheart of the Rodeo",
+   "artist": "The Byrds",
+   "year": 1968
+  },
+  {
+   "rank": 191,
+   "id": "e776533c-4132-3b63-bfaa-94fe901951b5",
+   "title": "Natty Dread",
+   "artist": "Bob Marley & The Wailers",
+   "year": 1974
+  },
+  {
+   "rank": 192,
+   "id": "b0fa91c8-0996-38f1-ab84-797f58d7c4eb",
+   "title": "The Marshall Mathers LP",
+   "artist": "Eminem",
+   "year": 2000
+  },
+  {
+   "rank": 193,
+   "id": "86871123-60e4-30a5-aae3-36e810e0964b",
+   "title": "Stand!",
+   "artist": "Sly and the Family Stone",
+   "year": 1969
+  },
+  {
+   "rank": 194,
+   "id": "c3733436-fcba-3c08-b082-d548df5c5139",
+   "title": "The Low End Theory",
+   "artist": "A Tribe Called Quest",
+   "year": 1991
+  },
+  {
+   "rank": 195,
+   "id": "3bd19e28-698e-3b7e-a8ec-f872bf001651",
+   "title": "Court and Spark",
+   "artist": "Joni Mitchell",
+   "year": 1974
+  },
+  {
+   "rank": 196,
+   "id": "18037a41-2695-3a8f-a732-f6653a7f125b",
+   "title": "The Stooges",
+   "artist": "The Stooges",
+   "year": 1969
+  },
+  {
+   "rank": 197,
+   "id": "b2a6e057-087d-3ae5-a6e5-7f5fa39808ff",
+   "title": "Post",
+   "artist": "Björk",
+   "year": 1995
+  },
+  {
+   "rank": 198,
+   "id": "9c02ca99-df9a-3e48-8b7a-fabb599d19a3",
+   "title": "Specials",
+   "artist": "The Specials",
+   "year": 1979
+  },
+  {
+   "rank": 199,
+   "id": "fc0885e0-0284-3f9d-81ee-17c5e7196346",
+   "title": "White Light/White Heat",
+   "artist": "The Velvet Underground",
+   "year": 1968
+  },
+  {
+   "rank": 200,
+   "id": "c186db82-9988-367e-8486-2e38e9b6c8db",
+   "title": "Exile in Guyville",
+   "artist": "Liz Phair",
+   "year": 1993
+  },
+  {
+   "rank": 201,
+   "id": "66be5deb-75d5-3737-9037-1c745891d3ec",
+   "title": "If You’re Feeling Sinister",
+   "artist": "Belle and Sebastian",
+   "year": 1996
+  },
+  {
+   "rank": 202,
+   "id": "99878359-e736-3cdc-a225-548ad17d1c76",
+   "title": "Pearl",
+   "artist": "Janis Joplin",
+   "year": 1971
+  },
+  {
+   "rank": 203,
+   "id": "1305859b-8937-397f-9c33-39f62eb672fb",
+   "title": "Rage Against the Machine",
+   "artist": "Rage Against the Machine",
+   "year": 1992
+  },
+  {
+   "rank": 204,
+   "id": "e0207e33-af06-3862-baba-f42ca722de0d",
+   "title": "Tonight’s the Night",
+   "artist": "Neil Young",
+   "year": 1975
+  },
+  {
+   "rank": 205,
+   "id": "2c644807-3b5d-39d4-8c65-dec603bf3f3a",
+   "title": "Let It Be",
+   "artist": "The Replacements",
+   "year": 1984
+  },
+  {
+   "rank": 206,
+   "id": "d4e7be0c-6db3-372e-aee6-e048dbb9ac51",
+   "title": "Every Picture Tells a Story",
+   "artist": "Rod Stewart",
+   "year": 1971
+  },
+  {
+   "rank": 207,
+   "id": "561be5b7-a39c-3866-859d-d86f30816ae7",
+   "title": "1999",
+   "artist": "Prince",
+   "year": 1982
+  },
+  {
+   "rank": 208,
+   "id": "91e1f88a-f081-3639-9972-0d46b3d3b616",
+   "title": "The Modern Lovers",
+   "artist": "The Modern Lovers",
+   "year": 1976
+  },
+  {
+   "rank": 209,
+   "id": "3a31800f-1916-3f4c-a7ae-26b783d00670",
+   "title": "Cosmo’s Factory",
+   "artist": "Creedence Clearwater Revival",
+   "year": 1970
+  },
+  {
+   "rank": 210,
+   "id": "c5650313-60f3-34d3-92e4-300545133792",
+   "title": "Exodus",
+   "artist": "Bob Marley & The Wailers",
+   "year": 1977
+  },
+  {
+   "rank": 211,
+   "id": "b059890c-d415-3e65-aaed-52c810565922",
+   "title": "Merriweather Post Pavilion",
+   "artist": "Animal Collective",
+   "year": 2009
+  },
+  {
+   "rank": 212,
+   "id": "1a272023-10d3-38ee-bab3-317b55fcc21d",
+   "title": "Wish You Were Here",
+   "artist": "Pink Floyd",
+   "year": 1975
+  },
+  {
+   "rank": 213,
+   "id": "702d4a53-9f00-3f57-a723-e5e267518454",
+   "title": "Suicide",
+   "artist": "Suicide",
+   "year": 1977
+  },
+  {
+   "rank": 214,
+   "id": "9d504fde-1b02-4c14-b484-bcf94570153a",
+   "title": "Let England Shake",
+   "artist": "PJ Harvey",
+   "year": 2011
+  },
+  {
+   "rank": 215,
+   "id": "120c822e-3cd2-3652-975c-d687256a7931",
+   "title": "Let’s Get It On",
+   "artist": "Marvin Gaye",
+   "year": 1973
+  },
+  {
+   "rank": 216,
+   "id": "43424c73-fc58-36b0-b9cf-f8b057ac0603",
+   "title": "Abraxas",
+   "artist": "Santana",
+   "year": 1970
+  },
+  {
+   "rank": 217,
+   "id": "68bee70d-b425-3813-aca7-dd7b912c3d11",
+   "title": "Blood Sugar Sex Magik",
+   "artist": "Red Hot Chili Peppers",
+   "year": 1991
+  },
+  {
+   "rank": 218,
+   "id": "48117b90-a16e-34ca-a514-19c702df1158",
+   "title": "Discovery",
+   "artist": "Daft Punk",
+   "year": 2001
+  },
+  {
+   "rank": 219,
+   "id": "8a01217e-6947-3927-a39b-6691104694f1",
+   "title": "The College Dropout",
+   "artist": "Kanye West",
+   "year": 2004
+  },
+  {
+   "rank": 220,
+   "id": "e8f70201-8899-3f0c-9e07-5d6495bc8046",
+   "title": "Metallica",
+   "artist": "Metallica",
+   "year": 1991
+  },
+  {
+   "rank": 221,
+   "id": "bbd66e31-ac27-3432-81a7-0d4b4b4c5de5",
+   "title": "Disraeli Gears",
+   "artist": "Cream",
+   "year": 1967
+  },
+  {
+   "rank": 223,
+   "id": "ce6f4b2d-a51a-35ac-992f-3657e7c531d5",
+   "title": "Zen Arcade",
+   "artist": "Hüsker Dü",
+   "year": 1984
+  },
+  {
+   "rank": 224,
+   "id": "eeb6a226-8323-327e-9116-1dc51e2fcb23",
+   "title": "Grievous Angel",
+   "artist": "Gram Parsons",
+   "year": 1974
+  },
+  {
+   "rank": 225,
+   "id": "a209c0a5-e9b2-37ff-a76d-df5bc405a0e8",
+   "title": "Raising Hell",
+   "artist": "Run‐D.M.C.",
+   "year": 1986
+  },
+  {
+   "rank": 226,
+   "id": "163339ab-813b-3d29-bba8-e1d5acf63cab",
+   "title": "Third",
+   "artist": "Portishead",
+   "year": 2008
+  },
+  {
+   "rank": 227,
+   "id": "5afcfeac-118a-35e6-af0d-35ec9003354d",
+   "title": "Ready to Die",
+   "artist": "The Notorious B.I.G.",
+   "year": 1994
+  },
+  {
+   "rank": 229,
+   "id": "ddc45051-45c3-3cdf-b213-c30c35df8639",
+   "title": "The Gilded Palace of Sin",
+   "artist": "The Flying Burrito Bros.",
+   "year": 1969
+  },
+  {
+   "rank": 230,
+   "id": "943b191f-616f-4091-8516-0979987b5eef",
+   "title": "Lost in the Dream",
+   "artist": "The War on Drugs",
+   "year": 2014
+  },
+  {
+   "rank": 231,
+   "id": "62b427b8-1c52-34e7-b250-da2aa3e44860",
+   "title": "Ágætis byrjun",
+   "artist": "Sigur Rós",
+   "year": 1999
+  },
+  {
+   "rank": 232,
+   "id": "69f4aa7f-d760-3890-bd2a-902fb9abe40b",
+   "title": "Dig Your Own Hole",
+   "artist": "The Chemical Brothers",
+   "year": 1997
+  },
+  {
+   "rank": 233,
+   "id": "d0b1e21e-cef6-4575-8d92-1afea1894ca3",
+   "title": "Axis: Bold as Love",
+   "artist": "The Jimi Hendrix Experience",
+   "year": 1967
+  },
+  {
+   "rank": 234,
+   "id": "be3cc3e7-bdb0-3c13-a60b-a985b30eb603",
+   "title": "So",
+   "artist": "Peter Gabriel",
+   "year": 1986
+  },
+  {
+   "rank": 235,
+   "id": "02de8887-e93b-3ea6-8b6d-de072a159bba",
+   "title": "Cheap Thrills",
+   "artist": "Big Brother & the Holding Company",
+   "year": 1968
+  },
+  {
+   "rank": 236,
+   "id": "fe676d05-f97c-303a-890b-da53c69e5d42",
+   "title": "Live Through This",
+   "artist": "Hole",
+   "year": 1994
+  },
+  {
+   "rank": 237,
+   "id": "187935b5-a0a4-3e6f-9684-48b67a5190a1",
+   "title": "For Emma, Forever Ago",
+   "artist": "Bon Iver",
+   "year": 2007
+  },
+  {
+   "rank": 238,
+   "id": "5dfac852-1aed-35b2-93b6-e8f9c93fe521",
+   "title": "69 Love Songs",
+   "artist": "The Magnetic Fields",
+   "year": 1999
+  },
+  {
+   "rank": 239,
+   "id": "f61603ab-ef6b-386b-a5e0-aaefc00543f1",
+   "title": "Everybody Knows This Is Nowhere",
+   "artist": "Neil Young with Crazy Horse",
+   "year": 1969
+  },
+  {
+   "rank": 240,
+   "id": "668e80e0-b35e-4471-9788-0a3d797fe42c",
+   "title": "Melodrama",
+   "artist": "Lorde",
+   "year": 2017
+  },
+  {
+   "rank": 241,
+   "id": "c88c77da-b9f9-34b9-abdf-ad3cec875aca",
+   "title": "Ladies and Gentlemen We Are Floating in Space",
+   "artist": "Spiritualized",
+   "year": 1997
+  },
+  {
+   "rank": 242,
+   "id": "8f310800-045b-3e12-8268-50b3d33a2267",
+   "title": "In the Aeroplane Over the Sea",
+   "artist": "Neutral Milk Hotel",
+   "year": 1998
+  },
+  {
+   "rank": 243,
+   "id": "e7227840-5ef2-3813-af26-15dab34e1a51",
+   "title": "Turn On the Bright Lights",
+   "artist": "Interpol",
+   "year": 2002
+  },
+  {
+   "rank": 244,
+   "id": "57209d3f-f3ef-34db-82a7-ad633497b784",
+   "title": "Metal Box",
+   "artist": "Public Image Ltd.",
+   "year": 1979
+  },
+  {
+   "rank": 245,
+   "id": "8898e5eb-48aa-4eea-8569-d3a2e9adaf02",
+   "title": "This Is Happening",
+   "artist": "LCD Soundsystem",
+   "year": 2010
+  },
+  {
+   "rank": 246,
+   "id": "23355caf-a543-4b5f-80fe-449101868fc1",
+   "title": "xx",
+   "artist": "The xx",
+   "year": 2009
+  },
+  {
+   "rank": 247,
+   "id": "c145ca26-2556-3780-828f-82729de51f7b",
+   "title": "Franz Ferdinand",
+   "artist": "Franz Ferdinand",
+   "year": 2004
+  },
+  {
+   "rank": 248,
+   "id": "44261ea6-06cf-3fd3-a05c-42dee49c295a",
+   "title": "Kala",
+   "artist": "M.I.A.",
+   "year": 2007
+  },
+  {
+   "rank": 249,
+   "id": "af9a5099-04c5-3aaf-b0d1-fa160bd92e02",
+   "title": "Fleet Foxes",
+   "artist": "Fleet Foxes",
+   "year": 2008
+  },
+  {
+   "rank": 250,
+   "id": "43a0e8b5-6059-397f-81e6-b8df5a648496",
+   "title": "Van Halen",
+   "artist": "Van Halen",
+   "year": 1978
+  },
+  {
+   "rank": 251,
+   "id": "54b1ad4e-7e86-308d-b053-a0843f6abbdb",
+   "title": "Yoshimi Battles the Pink Robots",
+   "artist": "The Flaming Lips",
+   "year": 2002
+  },
+  {
+   "rank": 252,
+   "id": "d147e89b-90ca-35b6-9f7b-3e34b8edf63f",
+   "title": "Die Mensch·Maschine",
+   "artist": "Kraftwerk",
+   "year": 1978
+  },
+  {
+   "rank": 253,
+   "id": "dfb85157-313b-3f5f-8739-a5162bcb6345",
+   "title": "Either/Or",
+   "artist": "Elliott Smith",
+   "year": 1997
+  },
+  {
+   "rank": 254,
+   "id": "94a36264-ab82-34b7-ae9d-2320803c4516",
+   "title": "Rock Bottom",
+   "artist": "Robert Wyatt",
+   "year": 1974
+  },
+  {
+   "rank": 255,
+   "id": "c6190069-644f-3b41-92aa-1e771e451036",
+   "title": "Berlin",
+   "artist": "Lou Reed",
+   "year": 1973
+  },
+  {
+   "rank": 256,
+   "id": "4114f899-a9d2-48a8-b597-8a5ca8bb6847",
+   "title": "Teen Dream",
+   "artist": "Beach House",
+   "year": 2010
+  },
+  {
+   "rank": 257,
+   "id": "493de006-33bf-3404-9bb7-1f3b0c22ce05",
+   "title": "Car Wheels on a Gravel Road",
+   "artist": "Lucinda Williams",
+   "year": 1998
+  },
+  {
+   "rank": 258,
+   "id": "00c3da9f-309b-3f78-ba23-6a753fd6313d",
+   "title": "My Generation",
+   "artist": "The Who",
+   "year": 1965
+  },
+  {
+   "rank": 259,
+   "id": "9d084107-b712-3599-ab62-ac76fe3756b5",
+   "title": "One Nation Under a Groove",
+   "artist": "Funkadelic",
+   "year": 1978
+  },
+  {
+   "rank": 260,
+   "id": "8300fe9c-0022-3c55-8a3e-8dc61f282e8c",
+   "title": "Superunknown",
+   "artist": "Soundgarden",
+   "year": 1994
+  },
+  {
+   "rank": 261,
+   "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+   "title": "Tago Mago",
+   "artist": "Can",
+   "year": 1971
+  },
+  {
+   "rank": 262,
+   "id": "494bf606-d2f7-36d0-8340-eadad8601d2b",
+   "title": "Disintegration",
+   "artist": "The Cure",
+   "year": 1989
+  },
+  {
+   "rank": 263,
+   "id": "44895ae9-5c04-3e65-8ead-672d1b24ac84",
+   "title": "Freak Out!",
+   "artist": "The Mothers of Invention",
+   "year": 1966
+  },
+  {
+   "rank": 264,
+   "id": "b3d96626-4d46-4012-b6cb-e8d8b192a4f1",
+   "title": "Black Messiah",
+   "artist": "D’Angelo and The Vanguard",
+   "year": 2014
+  },
+  {
+   "rank": 265,
+   "id": "e701a954-0fd7-3789-83cb-03b5a28783b7",
+   "title": "Original Pirate Material",
+   "artist": "The Streets",
+   "year": 2002
+  },
+  {
+   "rank": 266,
+   "id": "1af599c9-0b44-3a5a-a06b-39e8db6b2b4e",
+   "title": "Mellon Collie and the Infinite Sadness",
+   "artist": "The Smashing Pumpkins",
+   "year": 1995
+  },
+  {
+   "rank": 267,
+   "id": "dad1dada-1fda-3186-beb7-3bc80e90f9e0",
+   "title": "Time Out of Mind",
+   "artist": "Bob Dylan",
+   "year": 1997
+  },
+  {
+   "rank": 268,
+   "id": "4be9d91f-6ed7-34b8-aa5e-45be79819273",
+   "title": "Loaded",
+   "artist": "The Velvet Underground",
+   "year": 1970
+  },
+  {
+   "rank": 269,
+   "id": "1f5ef8d3-10ca-30eb-b41e-85b16987d412",
+   "title": "“Heroes”",
+   "artist": "David Bowie",
+   "year": 1977
+  },
+  {
+   "rank": 270,
+   "id": "e8e7999e-0b87-3298-947d-2ad22717fc27",
+   "title": "Dare",
+   "artist": "The Human League",
+   "year": 1981
+  },
+  {
+   "rank": 272,
+   "id": "dd2203dd-a149-316b-ad7f-a303dc4fc459",
+   "title": "The Score",
+   "artist": "Fugees (Refugee Camp)",
+   "year": 1996
+  },
+  {
+   "rank": 273,
+   "id": "7be633bd-d1f6-3d89-8939-803ae0ed0de8",
+   "title": "L.A. Woman",
+   "artist": "The Doors",
+   "year": 1971
+  },
+  {
+   "rank": 274,
+   "id": "71641af7-d122-326a-b0bb-f76a8d09810c",
+   "title": "Stories From the City, Stories From the Sea",
+   "artist": "PJ Harvey",
+   "year": 2000
+  },
+  {
+   "rank": 275,
+   "id": "3dd0c8e4-af53-3605-9c20-f27c7635fb60",
+   "title": "Urban Hymns",
+   "artist": "The Verve",
+   "year": 1997
+  },
+  {
+   "rank": 276,
+   "id": "d742fded-00e7-3746-a63d-aa2def3fdbcc",
+   "title": "Bryter Layter",
+   "artist": "Nick Drake",
+   "year": 1971
+  },
+  {
+   "rank": 277,
+   "id": "3ff6284f-88b0-3285-895a-61c733e6d4ca",
+   "title": "Roxy Music",
+   "artist": "Roxy Music",
+   "year": 1972
+  },
+  {
+   "rank": 278,
+   "id": "c7b245c9-8099-32ea-af95-893acedde2cf",
+   "title": "Weezer",
+   "artist": "Weezer",
+   "year": 1994
+  },
+  {
+   "rank": 279,
+   "id": "f6df6292-fd40-37c3-bd61-22c53abfe773",
+   "title": "Synchronicity",
+   "artist": "The Police",
+   "year": 1983
+  },
+  {
+   "rank": 280,
+   "id": "24fd0887-9e83-42e3-b27e-e7f89ead4c03",
+   "title": "Norman Fucking Rockwell!",
+   "artist": "Lana Del Rey",
+   "year": 2019
+  },
+  {
+   "rank": 281,
+   "id": "2cb36662-3560-4b90-a0a5-7924ac039490",
+   "title": "Bon Iver, Bon Iver",
+   "artist": "Bon Iver",
+   "year": 2011
+  },
+  {
+   "rank": 282,
+   "id": "cb69bfc6-a15c-34cd-b1af-76b6481bf09a",
+   "title": "Mothership Connection",
+   "artist": "Parliament",
+   "year": 1975
+  },
+  {
+   "rank": 283,
+   "id": "f378dcb1-841b-3be1-9d96-779036562de1",
+   "title": "Fear of Music",
+   "artist": "Talking Heads",
+   "year": 1979
+  },
+  {
+   "rank": 284,
+   "id": "2a753764-89d5-3b72-8dff-8c599f1ea925",
+   "title": "From Elvis in Memphis",
+   "artist": "Elvis Presley",
+   "year": 1969
+  },
+  {
+   "rank": 285,
+   "id": "bbce0087-d386-4246-a51d-dbcdfdbe8fb2",
+   "title": "A Moon Shaped Pool",
+   "artist": "Radiohead",
+   "year": 2016
+  },
+  {
+   "rank": 286,
+   "id": "f85647ec-a69b-3b0a-ad04-bb6076c4dcf1",
+   "title": "Highway to Hell",
+   "artist": "AC/DC",
+   "year": 1979
+  },
+  {
+   "rank": 287,
+   "id": "cbffb669-c390-3a4d-b46f-1be8ea934b03",
+   "title": "Songs for the Deaf",
+   "artist": "Queens of the Stone Age",
+   "year": 2002
+  },
+  {
+   "rank": 288,
+   "id": "9a4a9ebf-f4f7-3dba-9b80-0b274cbc80f9",
+   "title": "Odessey and Oracle",
+   "artist": "The Zombies",
+   "year": 1968
+  },
+  {
+   "rank": 289,
+   "id": "63373d83-a96e-355c-aa44-837db92c2193",
+   "title": "I Am a Bird Now",
+   "artist": "Antony and the Johnsons",
+   "year": 2005
+  },
+  {
+   "rank": 290,
+   "id": "7d5a684e-73a3-325c-a59c-34c9a941d8d6",
+   "title": "Another Green World",
+   "artist": "Eno",
+   "year": 1975
+  },
+  {
+   "rank": 291,
+   "id": "12421e82-3ca1-39c5-bbcf-bba54ba251e5",
+   "title": "Songs for Swingin’ Lovers!",
+   "artist": "Frank Sinatra",
+   "year": 1956
+  },
+  {
+   "rank": 292,
+   "id": "9facb8b5-4b02-3f28-9f4a-61cb9b8fd7aa",
+   "title": "Pink Flag",
+   "artist": "Wire",
+   "year": 1977
+  },
+  {
+   "rank": 293,
+   "id": "5a5d9938-38a9-3f32-b03b-8f14f62b880a",
+   "title": "In the Wee Small Hours",
+   "artist": "Frank Sinatra",
+   "year": 1955
+  },
+  {
+   "rank": 294,
+   "id": "6bf4d078-7bc6-32a1-8edf-0ef1bcb7a5df",
+   "title": "We’re Only in It for the Money",
+   "artist": "The Mothers of Invention",
+   "year": 1968
+  },
+  {
+   "rank": 295,
+   "id": "08aa7a6c-3e43-4459-87b2-e47faf3a088a",
+   "title": "Currents",
+   "artist": "Tame Impala",
+   "year": 2015
+  },
+  {
+   "rank": 296,
+   "id": "1e151a63-e906-4903-b108-b3ecf21218b4",
+   "title": "Body Talk",
+   "artist": "Robyn",
+   "year": 2010
+  },
+  {
+   "rank": 297,
+   "id": "38671d62-32bd-399d-abbd-0f685c2fd4a3",
+   "title": "Modern Sounds in Country and Western Music",
+   "artist": "Ray Charles",
+   "year": 1962
+  },
+  {
+   "rank": 298,
+   "id": "fa64febd-61e0-346e-aaa2-04564ed4f0a3",
+   "title": "Speakerboxxx / The Love Below",
+   "artist": "OutKast",
+   "year": 2003
+  },
+  {
+   "rank": 299,
+   "id": "2b83d3e4-d461-31d6-9e2a-c99b69421e28",
+   "title": "Mr. Tambourine Man",
+   "artist": "The Byrds",
+   "year": 1965
+  },
+  {
+   "rank": 300,
+   "id": "6719eb4c-42fb-3118-84a2-98c2fdbca79f",
+   "title": "Vampire Weekend",
+   "artist": "Vampire Weekend",
+   "year": 2007
+  },
+  {
+   "rank": 301,
+   "id": "740ec10a-e887-38a6-a04d-fe2069c9e2a7",
+   "title": "Pink Moon",
+   "artist": "Nick Drake",
+   "year": 1972
+  },
+  {
+   "rank": 302,
+   "id": "4e4c1014-7c7b-397a-9c80-35b115a034fe",
+   "title": "Younger Than Yesterday",
+   "artist": "The Byrds",
+   "year": 1967
+  },
+  {
+   "rank": 303,
+   "id": "5879cfca-e1d0-3ef4-8014-3b284832ed18",
+   "title": "The Shape of Jazz to Come",
+   "artist": "Ornette Coleman",
+   "year": 1959
+  },
+  {
+   "rank": 304,
+   "id": "6f9f6899-c0d3-311d-ae87-a10ae6bc53a9",
+   "title": "Mezzanine",
+   "artist": "Massive Attack",
+   "year": 1998
+  },
+  {
+   "rank": 305,
+   "id": "0bcb9f3e-e341-3ed5-ac5b-8ed5e17f9a7e",
+   "title": "Double Nickels on the Dime",
+   "artist": "Minutemen",
+   "year": 1984
+  },
+  {
+   "rank": 306,
+   "id": "8a6f6ede-b60a-3cad-b3b9-cfb57e9e1dbd",
+   "title": "The River",
+   "artist": "Bruce Springsteen",
+   "year": 1980
+  },
+  {
+   "rank": 312,
+   "id": "d4b0f3e2-e3eb-3531-b305-ed8105cb5be4",
+   "title": "All Things Must Pass",
+   "artist": "George Harrison",
+   "year": 1970
+  },
+  {
+   "rank": 313,
+   "id": "8c7bf795-c1b7-3d84-8034-45fa568e1916",
+   "title": "Imperial Bedroom",
+   "artist": "Elvis Costello & The Attractions",
+   "year": 1982
+  },
+  {
+   "rank": 314,
+   "id": "60a754f9-50e1-346a-97db-925a1e2ad7e0",
+   "title": "Q: Are We Not Men? A: We Are Devo!",
+   "artist": "DEVO",
+   "year": 1978
+  },
+  {
+   "rank": 315,
+   "id": "02c05025-e031-30a0-afee-d92cea9d79dd",
+   "title": "Silent Shout",
+   "artist": "The Knife",
+   "year": 2006
+  },
+  {
+   "rank": 316,
+   "id": "565f5d6b-f487-39ef-a29e-23638b523c6f",
+   "title": "The Modern Dance",
+   "artist": "Pere Ubu",
+   "year": 1978
+  },
+  {
+   "rank": 317,
+   "id": "ba1f6641-9085-36a0-8962-65ad6e48afd1",
+   "title": "Rum Sodomy & the Lash",
+   "artist": "The Pogues",
+   "year": 1985
+  },
+  {
+   "rank": 318,
+   "id": "8588c5a5-b491-37a4-8d51-2227346a072e",
+   "title": "Aja",
+   "artist": "Steely Dan",
+   "year": 1977
+  },
+  {
+   "rank": 319,
+   "id": "5f8c3b00-bdfe-38ea-8a5d-61dc7e50882e",
+   "title": "The Notorious Byrd Brothers",
+   "artist": "The Byrds",
+   "year": 1968
+  },
+  {
+   "rank": 320,
+   "id": "314cffd4-daa5-3337-85e5-e54165a96113",
+   "title": "Dookie",
+   "artist": "Green Day",
+   "year": 1994
+  },
+  {
+   "rank": 321,
+   "id": "431ae137-315a-3faa-8005-c959fc0d57e9",
+   "title": "Histoire de Melody Nelson",
+   "artist": "Serge Gainsbourg",
+   "year": 1971
+  },
+  {
+   "rank": 322,
+   "id": "7cd79fc6-5c15-3aa7-85af-87ea206712ca",
+   "title": "Steve McQueen",
+   "artist": "Prefab Sprout",
+   "year": 1985
+  },
+  {
+   "rank": 323,
+   "id": "dbf1b3c0-1efb-4e5f-9fe1-4c42b144aa24",
+   "title": "Reign in Blood",
+   "artist": "Slayer",
+   "year": 1986
+  },
+  {
+   "rank": 324,
+   "id": "99fc75a4-3ff2-4248-9ae2-65d7026c7296",
+   "title": "Ghosteen",
+   "artist": "Nick Cave and the Bad Seeds",
+   "year": 2019
+  },
+  {
+   "rank": 325,
+   "id": "aa997ea0-2936-40bd-884d-3af8a0e064dc",
+   "title": "Random Access Memories",
+   "artist": "Daft Punk",
+   "year": 2013
+  },
+  {
+   "rank": 326,
+   "id": "035a7881-3e2c-39d2-b110-fe26a4de94e5",
+   "title": "Time Out",
+   "artist": "The Dave Brubeck Quartet",
+   "year": 1959
+  },
+  {
+   "rank": 327,
+   "id": "c390b47b-71c0-461d-b563-e5344b4f84e5",
+   "title": "LP1",
+   "artist": "FKA twigs",
+   "year": 2014
+  },
+  {
+   "rank": 328,
+   "id": "f73729e8-4501-3088-aa20-44945296036e",
+   "title": "Autobahn",
+   "artist": "Kraftwerk",
+   "year": 1974
+  },
+  {
+   "rank": 329,
+   "id": "34315f68-08a5-3637-8da7-deaad8f45514",
+   "title": "Ys",
+   "artist": "Joanna Newsom",
+   "year": 2006
+  },
+  {
+   "rank": 330,
+   "id": "c1bb54cc-751d-300c-ba29-d7502d571c2d",
+   "title": "Rid of Me",
+   "artist": "PJ Harvey",
+   "year": 1993
+  },
+  {
+   "rank": 331,
+   "id": "2cdca11d-3e45-3152-93e5-4d2a4ddb1bc6",
+   "title": "Giant Steps",
+   "artist": "John Coltrane",
+   "year": 1960
+  },
+  {
+   "rank": 332,
+   "id": "1f75a8df-176c-3d23-8f1f-b0c8935682ec",
+   "title": "Like a Prayer",
+   "artist": "Madonna",
+   "year": 1989
+  },
+  {
+   "rank": 333,
+   "id": "aa02a102-f7b5-3584-8d21-bd9c560effb6",
+   "title": "The Who Sell Out",
+   "artist": "The Who",
+   "year": 1967
+  },
+  {
+   "rank": 334,
+   "id": "ed247591-9a60-3d95-906c-2d1eae52639b",
+   "title": "I See a Darkness",
+   "artist": "Bonnie 'Prince' Billy",
+   "year": 1999
+  },
+  {
+   "rank": 335,
+   "id": "686cdbd1-b400-32d8-8cb8-9317a2e41a58",
+   "title": "Station to Station",
+   "artist": "David Bowie",
+   "year": 1976
+  },
+  {
+   "rank": 336,
+   "id": "32d38e25-27e8-45bc-b79b-931f5a609546",
+   "title": "Arular",
+   "artist": "M.I.A.",
+   "year": 2005
+  },
+  {
+   "rank": 337,
+   "id": "d00243c5-adcf-3018-9aa7-1957d7a5a774",
+   "title": "Machine Head",
+   "artist": "Deep Purple",
+   "year": 1972
+  },
+  {
+   "rank": 338,
+   "id": "edafb37c-f392-3765-9dbd-80616dcb2ad7",
+   "title": "Call Me",
+   "artist": "Al Green",
+   "year": 1973
+  },
+  {
+   "rank": 339,
+   "id": "6086062c-f943-4b85-b1cb-43558425ec1c",
+   "title": "The Idler Wheel Is Wiser Than the Driver of the Screw and Whipping Cords Will Serve You More Than Ropes Will Ever Do",
+   "artist": "Fiona Apple",
+   "year": 2012
+  },
+  {
+   "rank": 340,
+   "id": "7f6a4e72-9fee-39db-8817-63425f97a0f5",
+   "title": "Play",
+   "artist": "Moby",
+   "year": 1999
+  },
+  {
+   "rank": 341,
+   "id": "68a97464-1449-331a-b32c-89e0b4658aa9",
+   "title": "All Mod Cons",
+   "artist": "The Jam",
+   "year": 1978
+  },
+  {
+   "rank": 342,
+   "id": "c6b36664-7e60-3b3e-a24d-d096c67a11e9",
+   "title": "War",
+   "artist": "U2",
+   "year": 1983
+  },
+  {
+   "rank": 343,
+   "id": "bc6c2573-bc7d-346a-8880-0e34b8fb7e50",
+   "title": "Out to Lunch!",
+   "artist": "Eric Dolphy",
+   "year": 1964
+  },
+  {
+   "rank": 344,
+   "id": "e76d4f75-f09b-3f5b-aca9-44ac4489e58d",
+   "title": "Hot Buttered Soul",
+   "artist": "Isaac Hayes",
+   "year": 1969
+  },
+  {
+   "rank": 345,
+   "id": "a63dc65f-09f2-359b-a10e-648f00ecd96c",
+   "title": "With The Beatles",
+   "artist": "The Beatles",
+   "year": 1963
+  },
+  {
+   "rank": 346,
+   "id": "0dd5a352-6ae0-3e0d-bf18-bec30e27807d",
+   "title": "My Life in the Bush of Ghosts",
+   "artist": "Brian Eno—David Byrne",
+   "year": 1981
+  },
+  {
+   "rank": 347,
+   "id": "3f974fbd-9db8-3dff-9466-b9ae6fd9146c",
+   "title": "Hot Rats",
+   "artist": "Frank Zappa",
+   "year": 1969
+  },
+  {
+   "rank": 348,
+   "id": "ee3d18ed-d6a8-37c7-a964-41bbdb6d59f1",
+   "title": "Jagged Little Pill",
+   "artist": "Alanis Morissette",
+   "year": 1995
+  },
+  {
+   "rank": 349,
+   "id": "21c7323a-88c3-3800-92c4-b09715d79811",
+   "title": "Up the Bracket",
+   "artist": "The Libertines",
+   "year": 2002
+  },
+  {
+   "rank": 350,
+   "id": "400a5fdd-e616-3598-a9bf-cd8275cb53d0",
+   "title": "Out of Time",
+   "artist": "R.E.M.",
+   "year": 1991
+  },
+  {
+   "rank": 352,
+   "id": "4f8bb33f-9e2d-34dc-8852-5d591cc104d8",
+   "title": "Mellow Gold",
+   "artist": "Beck",
+   "year": 1994
+  },
+  {
+   "rank": 353,
+   "id": "5f84e8b9-b8e5-3fbf-b514-0192a62d88b6",
+   "title": "Sea Change",
+   "artist": "Beck",
+   "year": 2002
+  },
+  {
+   "rank": 355,
+   "id": "d03a3ae3-4a33-4c50-8501-00710070549c",
+   "title": "Halcyon Digest",
+   "artist": "Deerhunter",
+   "year": 2010
+  },
+  {
+   "rank": 356,
+   "id": "120c786d-a3b2-3c19-b4ff-2b7b3b4435bf",
+   "title": "A Rush of Blood to the Head",
+   "artist": "Coldplay",
+   "year": 2002
+  },
+  {
+   "rank": 357,
+   "id": "136815ec-7b75-4477-9f35-8e6adb926700",
+   "title": "Sometimes I Sit and Think, and Sometimes I Just Sit",
+   "artist": "Courtney Barnett",
+   "year": 2015
+  },
+  {
+   "rank": 358,
+   "id": "16cc9dfc-594d-3fb9-b789-3e1bfcb6f9f8",
+   "title": "Power, Corruption & Lies",
+   "artist": "New Order",
+   "year": 1983
+  },
+  {
+   "rank": 359,
+   "id": "49339024-c6b4-4345-b521-6349463513cb",
+   "title": "Skeleton Tree",
+   "artist": "Nick Cave & the Bad Seeds",
+   "year": 2016
+  },
+  {
+   "rank": 360,
+   "id": "9facb475-4c5f-369b-9b93-1280e6669090",
+   "title": "Boxer",
+   "artist": "The National",
+   "year": 2007
+  },
+  {
+   "rank": 361,
+   "id": "be725de4-4633-3c8a-9a03-f2c4392b6e0d",
+   "title": "The Slim Shady LP",
+   "artist": "Eminem",
+   "year": 1999
+  },
+  {
+   "rank": 363,
+   "id": "09c61550-5780-3fb4-b5ec-8b873fe4e8a9",
+   "title": "Deserter’s Songs",
+   "artist": "Mercury Rev",
+   "year": 1998
+  },
+  {
+   "rank": 364,
+   "id": "a4e748bc-d200-3a3d-bd51-d366a0785a40",
+   "title": "American Recordings",
+   "artist": "Johnny Cash",
+   "year": 1994
+  },
+  {
+   "rank": 366,
+   "id": "ab0ea2d3-a273-3d7f-855b-f9930a1395cf",
+   "title": "Something Else by The Kinks",
+   "artist": "The Kinks",
+   "year": 1967
+  },
+  {
+   "rank": 367,
+   "id": "eb655897-6cc5-3fc1-b9ed-5008eb80c682",
+   "title": "Aquemini",
+   "artist": "OutKast",
+   "year": 1998
+  },
+  {
+   "rank": 368,
+   "id": "3fc31d4b-442a-3cbc-872a-b2418e2b9145",
+   "title": "Return to Cookie Mountain",
+   "artist": "TV on the Radio",
+   "year": 2006
+  },
+  {
+   "rank": 369,
+   "id": "01ac6115-0ea4-346d-b022-5bcde31c6264",
+   "title": "Boy in da Corner",
+   "artist": "Dizzee Rascal",
+   "year": 2003
+  },
+  {
+   "rank": 370,
+   "id": "7d0a9612-7636-34fe-84d9-445c8df9c0f3",
+   "title": "In a Silent Way",
+   "artist": "Miles Davis",
+   "year": 1969
+  },
+  {
+   "rank": 371,
+   "id": "c563d738-3841-31ce-b29d-ec6b40fd1e7b",
+   "title": "Late Registration",
+   "artist": "Kanye West",
+   "year": 2005
+  },
+  {
+   "rank": 372,
+   "id": "f4a26672-dcd8-342d-ad09-2b612d91c9fb",
+   "title": "Bookends",
+   "artist": "Simon & Garfunkel",
+   "year": 1968
+  },
+  {
+   "rank": 373,
+   "id": "d99084ee-de04-3ba1-8203-5f1a7e5355ee",
+   "title": "Talking Heads: 77",
+   "artist": "Talking Heads",
+   "year": 1977
+  },
+  {
+   "rank": 374,
+   "id": "28438e4f-3710-459f-a332-a1eba9dd1f26",
+   "title": "Since I Left You",
+   "artist": "The Avalanches",
+   "year": 2000
+  },
+  {
+   "rank": 375,
+   "id": "15dc9ccf-e33b-3f4d-8c81-8346388d0b29",
+   "title": "Lust for Life",
+   "artist": "Iggy Pop",
+   "year": 1977
   }
  ],
  "group": "Acclaimed Music"

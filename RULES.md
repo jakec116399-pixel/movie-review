@@ -103,7 +103,7 @@ year charts, their genre lists and the all-time chart, so two albums are in the 
   - only the **main lists** by default (Rolling Stone 500; NME's all-time lists of 1985, 2003 and 2013,
     counted as one; Colin Larkin's All Time Top 1000 Albums, editions 1994/1998/2000, counted but never shown
     (album pages show only Rolling Stone, Pitchfork and NME lists, NME's three as one entry: charts.js SHOWN_LIST; a list with several editions shows one line, the average place and the number of editions, "#57 · 3 editions"); The Guardian's 100 Best
-    Albums Ever, 1997; Acclaimed Music's all-time top 163 and its 1980s, 1990s, 2000s and 2010s decade lists (2026, typed in
+    Albums Ever, 1997; Acclaimed Music's all-time top 375 (#307–310 not captured) and its 1980s, 1990s, 2000s and 2010s decade lists (2026, typed in
     by hand: `sources/lists/acclaimed-music*.json`, counted as one list "Acclaimed Music", an album on both
     averaged; any `sources/lists/*.json` is added the same way); 1001 Albums You Must Hear, Time's All-TIME 100, Apple Music 100, Pitchfork's
     decade lists); a setting
