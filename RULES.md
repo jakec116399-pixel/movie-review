@@ -105,7 +105,8 @@ year charts, their genre lists and the all-time chart, so two albums are in the 
     (album pages show only Rolling Stone, Pitchfork and NME lists, NME's three as one entry: charts.js SHOWN_LIST; a list with several editions shows one line, the average place and the number of editions, "#57 · 3 editions"); The Guardian's 100 Best
     Albums Ever, 1997; Acclaimed Music's all-time top 375 (#307–310 not captured) and its 1980s, 1990s, 2000s and 2010s decade lists (2026, typed in
     by hand: `sources/lists/acclaimed-music*.json`, counted as one list "Acclaimed Music", an album on both
-    averaged; any `sources/lists/*.json` is added the same way); 1001 Albums You Must Hear, Time's All-TIME 100, Apple Music 100, Pitchfork's
+    averaged; any `sources/lists/*.json` is added the same way; a file's `weight` makes it count for less: Anthony Fantano's
+    top albums of the 2010s, one critic's list, counts 0.25); 1001 Albums You Must Hear, Time's All-TIME 100, Apple Music 100, Pitchfork's
     decade lists); a setting
     (`LIST_SCOPE=all`) can include every list an article names;
   - **every list counts in full, whenever it was published:** hindsight comes from the album's age instead
@@ -149,6 +150,10 @@ year charts, their genre lists and the all-time chart, so two albums are in the 
 - **Reviews are critics, not averages:** sites that average other reviews (Metacritic, AnyDecentMusic?, Album of the
   Year, Rate Your Music, Best Ever Albums, Acclaimed Music) are never counted as a review (build-charts.js `AGGREGATOR`).
   Reviews mix ones from the year of release and later (reissue and guide reviews): the data doesn't date them.
+- **Extra critics kept by hand** (`sources/critics/*.json`, build-charts.js `addFixedReviews`): The Needle Drop
+  (Anthony Fantano's 0–10 scores, from melondy.com; words such as "CLASSIC" left out) counts as one review per album,
+  **rescaled to the other critics** first (he averages 6.3 where they give the same albums 7.7, with twice the spread,
+  so his 7 counts as about 8.0). It counts in the average and the review count but is never named on the site.
 
 ## 6. Social, accounts and placeholders
 

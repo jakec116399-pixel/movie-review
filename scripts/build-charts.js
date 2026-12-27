@@ -720,7 +720,8 @@ const LIST_SCOPE = process.env.LIST_SCOPE || "major";
 function listEntryPoints(e, albumYear) {
   if (!e.year || e.year < albumYear) return 0;
   const size = listSize(e), rank = e.rank && e.rank <= Math.max(size, 1001) ? e.rank : size / 2;
-  return Math.pow(1 + rank / listSpan(e), -LIST_STEEPNESS);
+  // weight: a hand-typed list can count for less (one critic's list: 0.25).
+  return (e.weight ?? 1) * Math.pow(1 + rank / listSpan(e), -LIST_STEEPNESS);
 }
 // All best-of lists together on a 0–1 curve that flattens out. Only best-of
 // lists count: Halls of Fame and the Recording Registry are shown, not scored.
@@ -1126,7 +1127,30 @@ function withListRanks(a) {
   return [...kept, ...[...groups.values()].map(g => g.ranks.length ? g : { label: g.label, kind: "list" })];
 }
 
-// Lists typed in by hand (sources/lists/*.json: { name, year, size, group?, span?, albums:
+// Critics' scores kept by hand (sources/critics/*.json: { by, shown, scores: [{ id, score }] }),
+// added as one review each. A critic who scores on a different scale (The Needle
+// Drop averages 6.3/10 where the other critics give the same albums 7.7) is
+// rescaled first: mean and spread matched to the other critics on the albums they
+// share with 3+ other reviews, so a harsh critic doesn't drag down only the albums
+// they happened to review. Reviewers' names never reach the site (only averages).
+function addFixedReviews(byYear) {
+  const dir = path.join(root, "sources", "critics");
+  if (!fs.existsSync(dir)) return;
+  const byId = new Map([...byYear.values()].flat().map(a => [a.id, a]));
+  const mean = v => v.reduce((t, x) => t + x, 0) / v.length;
+  const sd = v => { const m = mean(v); return Math.sqrt(mean(v.map(x => (x - m) ** 2))); };
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith(".json"))) {
+    const C = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    const key = reviewerKey(C.by);
+    const pairs = C.scores.map(s => [s, byId.get(s.id)]).filter(([, a]) => a && !(a.reviews || []).some(x => reviewerKey(x.by) === key));
+    const shared = pairs.filter(([, a]) => (a.criticCount || 0) >= 3);
+    const mine = shared.map(([s]) => s.score), theirs = shared.map(([, a]) => a.critics);
+    const fit = shared.length >= 30 && sd(mine) > 0 ? { a: mean(theirs), b: sd(theirs) / sd(mine), m: mean(mine) } : { a: 0, b: 1, m: 0 };
+    for (const [s, a] of pairs) addReviews(a, [{ by: C.by, score: Math.max(0, Math.min(10, fit.a + (s.score - fit.m) * fit.b)) }]);
+  }
+}
+
+// Lists typed in by hand (sources/lists/*.json: { name, year, size, group?, span?, weight?, albums:
 // [{ rank, id }] }), added to each album's best-of lists like any other.
 function addFixedLists(byYear) {
   const dir = path.join(root, "sources", "lists");
@@ -1138,7 +1162,7 @@ function addFixedLists(byYear) {
       const a = byId.get(id);
       if (!a) continue;
       a.listEntries = (a.listEntries || []).filter(e => e.name !== L.name);
-      a.listEntries.push({ name: L.name, year: L.year, rank, size: L.size, major: true, ...(L.group ? { group: L.group } : {}), ...(L.span ? { span: L.span } : {}) });
+      a.listEntries.push({ name: L.name, year: L.year, rank, size: L.size, major: true, ...(L.group ? { group: L.group } : {}), ...(L.span ? { span: L.span } : {}), ...(L.weight ? { weight: L.weight } : {}) });
     }
   }
 }
@@ -1296,6 +1320,7 @@ async function main() {
     ({ byYear, summary } = await collect(started));
   }
   addFixedLists(byYear);
+  addFixedReviews(byYear);
   const years = [...byYear.keys()].sort((a, b) => a - b);
   setScorePool(years.flatMap(y => byYear.get(y).filter(a => !/^various artists$/i.test(a.artist) && !/\btribute\b/i.test(a.title))));
 

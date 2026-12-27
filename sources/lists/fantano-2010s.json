@@ -1,0 +1,682 @@
+{
+ "name": "Anthony Fantano's Top Albums of the 2010s",
+ "source": "The Needle Drop (Anthony Fantano), via arendlists.com, typed in from screenshots; one critic, so weight 0.25",
+ "year": 2019,
+ "size": 100,
+ "span": 10,
+ "weight": 0.25,
+ "albums": [
+  {
+   "rank": 1,
+   "id": "d9103c72-3807-4378-9ce7-b6f3e8fdd547",
+   "title": "To Pimp a Butterfly",
+   "artist": "Kendrick Lamar",
+   "year": 2015
+  },
+  {
+   "rank": 2,
+   "id": "d2df1a2d-4da1-40a3-a825-5674ce117579",
+   "title": "To Be Kind",
+   "artist": "Swans",
+   "year": 2014
+  },
+  {
+   "rank": 3,
+   "id": "aa0b4e86-358e-4c92-aecd-94f5f59233f7",
+   "title": "The Money Store",
+   "artist": "Death Grips",
+   "year": 2012
+  },
+  {
+   "rank": 4,
+   "id": "f276a738-90bc-4602-b14d-69754994bbc6",
+   "title": "You Won’t Get What You Want",
+   "artist": "Daughters",
+   "year": 2018
+  },
+  {
+   "rank": 5,
+   "id": "8898e5eb-48aa-4eea-8569-d3a2e9adaf02",
+   "title": "This Is Happening",
+   "artist": "LCD Soundsystem",
+   "year": 2010
+  },
+  {
+   "rank": 6,
+   "id": "dc396430-1e1c-4f0b-8b05-d69603d7fb12",
+   "title": "Charli",
+   "artist": "Charli XCX",
+   "year": 2019
+  },
+  {
+   "rank": 7,
+   "id": "3346a9d9-031e-49e2-84b0-3734d790d7e5",
+   "title": "KIDS SEE GHOSTS",
+   "artist": "KIDS SEE GHOSTS",
+   "year": 2018
+  },
+  {
+   "rank": 8,
+   "id": "d569deba-8c6b-4d08-8c43-d0e5a1b8c7f3",
+   "title": "Helplessness Blues",
+   "artist": "Fleet Foxes",
+   "year": 2011
+  },
+  {
+   "rank": 9,
+   "id": "8121eda6-f17d-4eaa-bd44-598828df0bc9",
+   "title": "Virgins",
+   "artist": "Tim Hecker",
+   "year": 2013
+  },
+  {
+   "rank": 10,
+   "id": "88f4f8e5-ee88-4050-84ad-cf73f7c2b19a",
+   "title": "Atrocity Exhibition",
+   "artist": "Danny Brown",
+   "year": 2016
+  },
+  {
+   "rank": 11,
+   "id": "a74acf07-a198-400f-b54b-9f41dbaa4b1d",
+   "title": "Pure Comedy",
+   "artist": "Father John Misty",
+   "year": 2017
+  },
+  {
+   "rank": 12,
+   "id": "1fd18f5b-9a92-41fd-a590-da6b5cc60d85",
+   "title": "★",
+   "artist": "David Bowie",
+   "year": 2016
+  },
+  {
+   "rank": 13,
+   "id": "5a676824-18cd-4f7f-89f0-df21623e2042",
+   "title": "Plastic Beach",
+   "artist": "Gorillaz",
+   "year": 2010
+  },
+  {
+   "rank": 14,
+   "id": "fffaa737-94cb-42b9-b1f1-44698110ea8a",
+   "title": "The Epic",
+   "artist": "Kamasi Washington",
+   "year": 2015
+  },
+  {
+   "rank": 15,
+   "id": "16200795-03c7-4d93-a183-1a8bc580ca47",
+   "title": "Ondatrópica",
+   "artist": "Ondatrópica",
+   "year": 2012
+  },
+  {
+   "rank": 16,
+   "id": "09425c87-54fa-4438-b13e-3e35b70a7953",
+   "title": "Have One on Me",
+   "artist": "Joanna Newsom",
+   "year": 2010
+  },
+  {
+   "rank": 17,
+   "id": "9e14617c-3842-4d5f-bef4-16b38f2c9f4e",
+   "title": "Benji",
+   "artist": "Sun Kil Moon",
+   "year": 2014
+  },
+  {
+   "rank": 18,
+   "id": "ef53005d-918f-49c1-9e65-4c595d5939ae",
+   "title": "A Crow Looked at Me",
+   "artist": "Mount Eerie",
+   "year": 2017
+  },
+  {
+   "rank": 19,
+   "id": "9d504fde-1b02-4c14-b484-bcf94570153a",
+   "title": "Let England Shake",
+   "artist": "PJ Harvey",
+   "year": 2011
+  },
+  {
+   "rank": 20,
+   "id": "0f1b9e07-b38b-4bba-9794-55e0924d7177",
+   "title": "IGOR",
+   "artist": "Tyler, The Creator",
+   "year": 2019
+  },
+  {
+   "rank": 21,
+   "id": "dbce2564-724f-412b-8503-2cfb06729f9d",
+   "title": "SATURATION",
+   "artist": "BROCKHAMPTON",
+   "year": 2017
+  },
+  {
+   "rank": 21,
+   "id": "5417e003-d352-4a69-b4dc-6cc85e9edac2",
+   "title": "SATURATION II",
+   "artist": "BROCKHAMPTON",
+   "year": 2017
+  },
+  {
+   "rank": 21,
+   "id": "90f67573-cb0b-4208-b714-2f21454a363a",
+   "title": "SATURATION III",
+   "artist": "BROCKHAMPTON",
+   "year": 2017
+  },
+  {
+   "rank": 22,
+   "id": "feb16471-6a08-4ded-9b46-c9b76e8d90a2",
+   "title": "2020",
+   "artist": "Richard Dawson",
+   "year": 2019
+  },
+  {
+   "rank": 23,
+   "id": "60bdccd3-1b8a-49bd-a8ca-e7ee262fe22f",
+   "title": "The Way Out",
+   "artist": "The Books",
+   "year": 2010
+  },
+  {
+   "rank": 25,
+   "id": "dc63b507-8401-45d9-bd87-b4d127cd0f20",
+   "title": "CALIGULA",
+   "artist": "Lingua Ignota",
+   "year": 2019
+  },
+  {
+   "rank": 26,
+   "id": "8f8b3024-66da-45ca-893b-799ed31471e2",
+   "title": "Public Strain",
+   "artist": "Women",
+   "year": 2010
+  },
+  {
+   "rank": 27,
+   "id": "32614cbf-4dcd-4f78-8b69-13d82c4a9887",
+   "title": "The Satanist",
+   "artist": "Behemoth",
+   "year": 2014
+  },
+  {
+   "rank": 28,
+   "id": "70fd887f-0b0c-432a-a238-18cf25f12bed",
+   "title": "pom pom",
+   "artist": "Ariel Pink",
+   "year": 2014
+  },
+  {
+   "rank": 29,
+   "id": "3bb8b196-2a37-43ac-a33a-d78de25bb7d8",
+   "title": "4eva Is a Mighty Long Time",
+   "artist": "Big K.R.I.T.",
+   "year": 2017
+  },
+  {
+   "rank": 30,
+   "id": "4dca0a1a-c7a4-453a-8ae1-543cae89c5df",
+   "title": "Veteran",
+   "artist": "JPEGMAFIA",
+   "year": 2018
+  },
+  {
+   "rank": 31,
+   "id": "add1dfee-64e9-4e0b-8389-1bafe169d903",
+   "title": "Black Up",
+   "artist": "Shabazz Palaces",
+   "year": 2011
+  },
+  {
+   "rank": 32,
+   "id": "56b3b007-8332-4a42-b074-2d8b04cdadf1",
+   "title": "Wildlife",
+   "artist": "La Dispute",
+   "year": 2011
+  },
+  {
+   "rank": 33,
+   "id": "2c389dc5-e446-47bf-8cc0-8199bfb36229",
+   "title": "Girl With Basket of Fruit",
+   "artist": "Xiu Xiu",
+   "year": 2019
+  },
+  {
+   "rank": 34,
+   "id": "3cdb557c-f143-4db9-a49a-a8781a26a247",
+   "title": "Have You in My Wilderness",
+   "artist": "Julia Holter",
+   "year": 2015
+  },
+  {
+   "rank": 35,
+   "id": "6d2da807-879c-4ce4-b9dc-797162c56456",
+   "title": "Unsilent Death",
+   "artist": "Nails",
+   "year": 2010
+  },
+  {
+   "rank": 36,
+   "id": "ddae2c76-1433-4a9a-be05-3447bda75eee",
+   "title": "Cosmogramma",
+   "artist": "Flying Lotus",
+   "year": 2010
+  },
+  {
+   "rank": 37,
+   "id": "0e803f31-45d1-47c2-a3b4-f64616f12e06",
+   "title": "H.A.Q.Q.",
+   "artist": "Liturgy",
+   "year": 2019
+  },
+  {
+   "rank": 38,
+   "id": "9c515bcd-7587-45a5-a7ec-f6120ba006c9",
+   "title": "Marrow of the Spirit",
+   "artist": "Agalloch",
+   "year": 2010
+  },
+  {
+   "rank": 39,
+   "id": "36e5c63b-be92-4717-acfe-a70e58e448c8",
+   "title": "There Is Love in You",
+   "artist": "Four Tet",
+   "year": 2010
+  },
+  {
+   "rank": 41,
+   "id": "5792bd69-7664-4a23-87aa-5f43c9b48338",
+   "title": "Plowing Into the Field of Love",
+   "artist": "Iceage",
+   "year": 2014
+  },
+  {
+   "rank": 42,
+   "id": "ebde320c-2869-423b-beed-47e1df6b459e",
+   "title": "Fetch",
+   "artist": "Melt‐Banana",
+   "year": 2013
+  },
+  {
+   "rank": 43,
+   "id": "6a1f1391-463f-48ad-a4f1-783f1b8f0fd7",
+   "title": "No Now",
+   "artist": "Clarence Clarity",
+   "year": 2015
+  },
+  {
+   "rank": 45,
+   "id": "4114f899-a9d2-48a8-b597-8a5ca8bb6847",
+   "title": "Teen Dream",
+   "artist": "Beach House",
+   "year": 2010
+  },
+  {
+   "rank": 46,
+   "id": "6b9a9e04-abd7-4666-86ba-bb220ef4c3b2",
+   "title": "Piñata",
+   "artist": "Freddie Gibbs & Madlib",
+   "year": 2014
+  },
+  {
+   "rank": 47,
+   "id": "24c6ca0a-fa99-455e-be85-b1e948c68fa9",
+   "title": "Bonito Generation",
+   "artist": "Kero Kero Bonito",
+   "year": 2016
+  },
+  {
+   "rank": 48,
+   "id": "0da340a0-6ad7-4fc2-a272-6f94393a7831",
+   "title": "Blonde",
+   "artist": "Frank Ocean",
+   "year": 2016
+  },
+  {
+   "rank": 49,
+   "id": "02be3272-739c-46a4-9668-1d7dab9cc17e",
+   "title": "Meliora",
+   "artist": "Ghost",
+   "year": 2015
+  },
+  {
+   "rank": 50,
+   "id": "6a1c9684-18c6-4b43-bd15-6badbbdc0600",
+   "title": "The Powers That B",
+   "artist": "Death Grips",
+   "year": 2015
+  },
+  {
+   "rank": 51,
+   "id": "7413db7e-163c-4e48-bd8e-c41fd466b2c1",
+   "title": "Teens of Denial",
+   "artist": "Car Seat Headrest",
+   "year": 2016
+  },
+  {
+   "rank": 52,
+   "id": "13339a16-754a-464b-ae86-592314d80561",
+   "title": "CLPPNG",
+   "artist": "clipping.",
+   "year": 2014
+  },
+  {
+   "rank": 53,
+   "id": "c92f73ee-527f-42ed-a556-fd615941e214",
+   "title": "…Like Clockwork",
+   "artist": "Queens of the Stone Age",
+   "year": 2013
+  },
+  {
+   "rank": 54,
+   "id": "8c18657a-6338-490d-a952-897663596b96",
+   "title": "The Life of Pablo",
+   "artist": "Kanye West",
+   "year": 2016
+  },
+  {
+   "rank": 55,
+   "id": "d14a09a6-ad29-4cad-96a7-c9d249edab39",
+   "title": "Knife Man",
+   "artist": "Andrew Jackson Jihad",
+   "year": 2011
+  },
+  {
+   "rank": 56,
+   "id": "6d809bf6-4d98-4509-aa3b-587dcd82d081",
+   "title": "Teethed Glory & Injury",
+   "artist": "Altar of Plagues",
+   "year": 2013
+  },
+  {
+   "rank": 57,
+   "id": "9b51094b-7397-4c52-ab39-1ee16973ee81",
+   "title": "Common as Light and Love Are Red Valleys of Blood",
+   "artist": "Sun Kil Moon",
+   "year": 2017
+  },
+  {
+   "rank": 59,
+   "id": "e084177d-10ad-4b06-af26-c0586272150a",
+   "title": "Boarding House Reach",
+   "artist": "Jack White",
+   "year": 2018
+  },
+  {
+   "rank": 60,
+   "id": "bffb7c26-614a-4e17-a2ee-2fbe93bef402",
+   "title": "Bravado",
+   "artist": "Kirin J. Callinan",
+   "year": 2017
+  },
+  {
+   "rank": 61,
+   "id": "4df4d199-19c9-450d-bf32-35115788a9f1",
+   "title": "The Underside of Power",
+   "artist": "Algiers",
+   "year": 2017
+  },
+  {
+   "rank": 62,
+   "id": "2d7c4c68-1e99-41b2-b200-5a6ae41a5a51",
+   "title": "Replica",
+   "artist": "Oneohtrix Point Never",
+   "year": 2011
+  },
+  {
+   "rank": 63,
+   "id": "6016a44b-2b1b-483f-bd3f-e67d2ac534c2",
+   "title": "Gloss Drop",
+   "artist": "Battles",
+   "year": 2011
+  },
+  {
+   "rank": 64,
+   "id": "c7b17271-780a-4da0-8879-ac4cd53c5138",
+   "title": "A I A : Dream Loss",
+   "artist": "Grouper",
+   "year": 2011
+  },
+  {
+   "rank": 64,
+   "id": "fff905e0-ed3a-42e3-93c4-a36cecb06457",
+   "title": "A I A : Alien Observer",
+   "artist": "Grouper",
+   "year": 2011
+  },
+  {
+   "rank": 65,
+   "id": "b3d96626-4d46-4012-b6cb-e8d8b192a4f1",
+   "title": "Black Messiah",
+   "artist": "D’Angelo and The Vanguard",
+   "year": 2014
+  },
+  {
+   "rank": 66,
+   "id": "7c365e51-de7b-4c72-80dd-4e0536258c6e",
+   "title": "Nonagon Infinity",
+   "artist": "King Gizzard & the Lizard Wizard",
+   "year": 2016
+  },
+  {
+   "rank": 67,
+   "id": "858deba8-5923-4561-b04b-a52e4e9770c1",
+   "title": "R.A.P. Music",
+   "artist": "Killer Mike",
+   "year": 2012
+  },
+  {
+   "rank": 68,
+   "id": "a4c2a53c-c14b-453b-a7d5-f60790d3f0a4",
+   "title": "Bish Bosch",
+   "artist": "Scott Walker",
+   "year": 2012
+  },
+  {
+   "rank": 69,
+   "id": "61c53044-883e-47de-b01e-e366c21d1ea4",
+   "title": "Mess",
+   "artist": "Liars",
+   "year": 2014
+  },
+  {
+   "rank": 71,
+   "id": "7c5bb286-ac24-443c-81cc-4f5f6261c343",
+   "title": "The ArchAndroid",
+   "artist": "Janelle Monáe",
+   "year": 2010
+  },
+  {
+   "rank": 72,
+   "id": "b445860f-edd9-4160-841c-fccf5533ecbd",
+   "title": "We got it from Here… Thank You 4 Your service",
+   "artist": "A Tribe Called Quest",
+   "year": 2016
+  },
+  {
+   "rank": 73,
+   "id": "ab3023f3-41c8-4b14-8ef9-18a1b62b564d",
+   "title": "Plays the Music of Twin Peaks",
+   "artist": "Xiu Xiu",
+   "year": 2016
+  },
+  {
+   "rank": 75,
+   "id": "06e1f743-b02e-4162-a9bb-d7cdb478a308",
+   "title": "No Shape",
+   "artist": "Perfume Genius",
+   "year": 2017
+  },
+  {
+   "rank": 76,
+   "id": "c41347b7-c93c-42d8-825b-529c7de0bed2",
+   "title": "GREY Area",
+   "artist": "Little Simz",
+   "year": 2019
+  },
+  {
+   "rank": 78,
+   "id": "6b620afe-09ed-4723-a511-4c3b18a55b21",
+   "title": "Los Ángeles",
+   "artist": "ROSALÍA",
+   "year": 2017
+  },
+  {
+   "rank": 79,
+   "id": "8964ae5f-ecb7-4d9c-ba0b-94b5a5d48b5d",
+   "title": "Flamboyant",
+   "artist": "Dorian Electra",
+   "year": 2019
+  },
+  {
+   "rank": 80,
+   "id": "5784b5dd-847c-4f16-9b8b-15d6e545a68d",
+   "title": "ITEKOMA HITS",
+   "artist": "Otoboke Beaver",
+   "year": 2019
+  },
+  {
+   "rank": 81,
+   "id": "b30447b9-8e32-4e98-a128-9c18d9378e8d",
+   "title": "Titanic Rising",
+   "artist": "Weyes Blood",
+   "year": 2019
+  },
+  {
+   "rank": 82,
+   "id": "72375978-a9a1-4254-b957-85565c716b7e",
+   "title": "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?",
+   "artist": "Billie Eilish",
+   "year": 2019
+  },
+  {
+   "rank": 83,
+   "id": "d5f67e27-8871-4219-8c6a-2e2884c450a8",
+   "title": "Your Queen Is a Reptile",
+   "artist": "Sons of Kemet",
+   "year": 2018
+  },
+  {
+   "rank": 84,
+   "id": "0c3e5354-36d0-4b34-b70d-4aa02ac37f35",
+   "title": "History Will Absolve Me",
+   "artist": "billy woods",
+   "year": 2012
+  },
+  {
+   "rank": 85,
+   "id": "145e5f9c-7be0-4728-80ed-c5e020b362f1",
+   "title": "Kaputt",
+   "artist": "Destroyer",
+   "year": 2011
+  },
+  {
+   "rank": 86,
+   "id": "ff9b0645-2327-46f4-b2b4-a7f41946d39e",
+   "title": "Little Dark Age",
+   "artist": "MGMT",
+   "year": 2018
+  },
+  {
+   "rank": 88,
+   "id": "e6c9fd37-0211-48a2-8927-d7ef284218c4",
+   "title": "Rodeo",
+   "artist": "Travis Scott",
+   "year": 2015
+  },
+  {
+   "rank": 89,
+   "id": "0fa5e3d1-22b1-4232-adca-0ec05c4c69e7",
+   "title": "Space Is Only Noise",
+   "artist": "Nicolas Jaar",
+   "year": 2011
+  },
+  {
+   "rank": 90,
+   "id": "2c6ee5bd-e580-478b-b790-70acac023bcd",
+   "title": "Frozen Niagara Falls",
+   "artist": "Prurient",
+   "year": 2015
+  },
+  {
+   "rank": 91,
+   "id": "9af65e2a-4c10-42a5-b9cf-d9d6cc96b5d6",
+   "title": "Put Your Back N 2 It",
+   "artist": "Perfume Genius",
+   "year": 2012
+  },
+  {
+   "rank": 92,
+   "id": "8fe41574-c578-4b86-bd88-b73661a5b93a",
+   "title": "Still Brazy",
+   "artist": "YG",
+   "year": 2016
+  },
+  {
+   "rank": 94,
+   "id": "bbce0087-d386-4246-a51d-dbcdfdbe8fb2",
+   "title": "A Moon Shaped Pool",
+   "artist": "Radiohead",
+   "year": 2016
+  },
+  {
+   "rank": 96,
+   "id": "c390b47b-71c0-461d-b563-e5344b4f84e5",
+   "title": "LP1",
+   "artist": "FKA twigs",
+   "year": 2014
+  },
+  {
+   "rank": 97,
+   "id": "191344ef-1ac1-4da9-883e-21cfb8927988",
+   "title": "Remember Us to Life",
+   "artist": "Regina Spektor",
+   "year": 2016
+  },
+  {
+   "rank": 98,
+   "id": "581d7ac8-8f1d-4d4a-a224-de9c9cd76b39",
+   "title": "Run the Jewels 2",
+   "artist": "Run the Jewels",
+   "year": 2014
+  },
+  {
+   "rank": 99,
+   "id": "73efadfc-07db-42bd-81ab-7a35a2601990",
+   "title": "Vulnicura",
+   "artist": "Björk",
+   "year": 2015
+  },
+  {
+   "rank": 100,
+   "id": "aa997ea0-2936-40bd-884d-3af8a0e064dc",
+   "title": "Random Access Memories",
+   "artist": "Daft Punk",
+   "year": 2013
+  },
+  {
+   "rank": 101,
+   "id": "8ef7f453-bf44-4bcc-bdb8-ac86eadf90fe",
+   "title": "Infest the Rats’ Nest",
+   "artist": "King Gizzard & the Lizard Wizard",
+   "year": 2019
+  },
+  {
+   "rank": 102,
+   "id": "a1d4a471-bae9-4d0c-82d5-751ce37a5793",
+   "title": "You’re Dead!",
+   "artist": "Flying Lotus",
+   "year": 2014
+  },
+  {
+   "rank": 103,
+   "id": "5d5b7b6f-8f41-4a6e-9854-e5ed2b6378a3",
+   "title": "Brick Body Kids Still Daydream",
+   "artist": "Open Mike Eagle",
+   "year": 2017
+  }
+ ]
+}
