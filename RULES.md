@@ -74,9 +74,11 @@ year charts, their genre lists and the all-time chart, so two albums are in the 
 
 - **Weights:** best-of lists 40%, critics 30%, chart peaks 15%, certified sales 5%, I ♥ Music 10%.
   - albums **under 10 years old** have no lists yet: critics 45%, chart peaks 30%, sales 15%,
-    I ♥ Music 10% (no Best-of lists bar on their pages);
+    I ♥ Music 10% (no Longevity bar on their pages);
   - **no certifications found** means unknown, not zero: chart peaks take sales' share.
-- **Recognition** on album pages (honours and best-of lists) is a section to read, not a score.
+- **Album page bars:** Longevity (best-of lists), Critics, Popularity (chart peaks and sales as one bar, weighted 15:5, or 30:15
+  under 10 years old; chart peaks alone without certifications) and I ♥ Music. **Recognition** (honours and best-of
+  lists) is a section to read below them, not a score.
 - **I ♥ Music** is the average hearts this site's listeners give an album (`sources/community/hearts.json`,
   filled by hand until accounts exist). Hearts are softened: every album counts as if it
   already had 5 ratings of 2.5 hearts besides the real ones (HEART_PRIOR), so one listener's 4.5 gives

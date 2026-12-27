@@ -353,7 +353,7 @@ function genrePicker(tl, filter, apply) {
 function chartNote(tl) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
   return h("p", { class: "muted chart-note" },
-    "Ranked the same way as the all-time chart: best-of lists, critic reviews, chart peaks, sales and hearts from listeners here. Awards settle near-ties. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 20 seconds of its best-known track, or Spotify to open it there. ",
+    "Ranked the same way as the all-time chart: longevity, critics, popularity and hearts from listeners here. Awards settle near-ties. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 20 seconds of its best-known track, or Spotify to open it there. ",
     `Updated ${updated}.`);
 }
 
@@ -654,17 +654,29 @@ function albumRankLink(year, rank, topN, allTime) {
   return allTime ? [yearLink, " · ", h("a", { href: "#/alltime", class: "rank-link" }, `#${allTime} of all time`)] : yearLink;
 }
 
+// Popularity: chart peaks and certified sales as one bar, weighted as the score
+// weighs them (15 to 5 for albums 10+ years old, 30 to 15 for younger ones;
+// chart peaks alone when no certifications were found).
+function popularityBar(parts, year) {
+  if (parts.charts == null) return null;
+  if (parts.sales == null) return parts.charts;
+  const [c, s] = new Date().getFullYear() - Number(year) < 10 ? [30, 15] : [15, 5];
+  return Math.round((c * parts.charts + s * parts.sales) / (c + s));
+}
+
 function albumChartSection(album, year, rank, topN, lists) {
   const m = album.metrics || {}, parts = m.parts || {};
   const peaks = m.charts?.peaks ? Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).map(([k, v]) => `#${v} ${k}`).join(", ") : null;
   // One score for every chart (build-charts.js scoreAlbum): the same bars as the
   // all-time chart. Only what's known has a bar.
   const dims = [
-    // Best-of lists count from 10 years after release: no bar before that.
-    "lists" in parts ? ["Best-of lists", parts.lists, null] : null,
+    // Longevity: best-of lists, from 10 years after release (no bar before that).
+    "lists" in parts ? ["Longevity", parts.lists, null] : null,
     ["Critics", parts.critics, m.critics?.count ? `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}` : "No reviews found (counted as average)"],
-    ["Chart peaks", parts.charts, peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets"],
-    "sales" in parts ? ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : null] : ["Sales", null, "No certifications found (not counted)"],
+    ["Popularity", popularityBar(parts, year), [
+      peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets",
+      m.sales ? `About ${compact(m.sales.value)} units certified` : null,
+    ].filter(Boolean).join(" · ")],
     // I ♥ Music: hearts from the site's own listeners.
     [h("span", { class: "ilm-label" }, "I", heart(1), "Music"), parts.iLoveMusic,
       m.iLoveMusic ? `${m.iLoveMusic.hearts} ${m.iLoveMusic.hearts === 1 ? "heart" : "hearts"} from ${plural(m.iLoveMusic.count, "listener")}` : "No hearts yet (counted as average)"],
