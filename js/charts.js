@@ -680,7 +680,7 @@ function albumChartSection(album, year, rank, topN, lists) {
       m.iLoveMusic ? `${m.iLoveMusic.hearts} ${m.iLoveMusic.hearts === 1 ? "heart" : "hearts"} from ${plural(m.iLoveMusic.count, "listener")}` : "No hearts yet (counted as average)"],
   ];
   const bar = (label, pct, note) => h("div", { class: "dim" },
-    h("div", { class: "dim-top" }, h("span", null, label), h("strong", null, pct != null ? pct : "–")),
+    h("div", { class: "dim-top" }, h("span", null, label), h("strong", null, pct != null ? Number(pct).toFixed(1) : "–")),
     h("div", { class: "dim-bar", "aria-hidden": "true" }, h("span", { style: `width:${Math.max(0, Math.min(100, pct || 0))}%` })),
     note ? h("p", { class: "muted dim-note" }, note) : null);
   return h("section", { class: "album-chart" },

@@ -1092,7 +1092,7 @@ function publicAlbum(a) {
   if (heartsOf(a).length) m.iLoveMusic = { hearts: round1(heartsAvg(a)), count: heartsOf(a).length };
   if (listenbrainz(a)) m.listenbrainz = { listeners: listenbrainz(a), rank: a._rank.listenbrainz };
   if (a.yearEnd) m.charts = { ...(m.charts || {}), yearEnd: a.yearEnd };
-  m.parts = Object.fromEntries(Object.entries(a.parts).map(([k, v]) => [k, Math.round(v * 100)]));
+  m.parts = Object.fromEntries(Object.entries(a.parts).map(([k, v]) => [k, Math.round(v * 1000) / 10]));  // 0–100, 1 dp
   const order = { registry: 0, "hall-of-fame": 1, award: 2, list: 3, nomination: 4, certification: 5 };
   return {
     id: a.id, title: a.title, artist: a.artist, artistId: a.artistId, date: a.date,
@@ -1331,7 +1331,7 @@ async function main() {
   const allTimeFile = { generatedAt: timeline.generatedAt, pool: allTime.pool, weights: ALL_TIME.weights, albums: allTime.top.map(({ a, score, parts }, i) => {
     const pub = yearFiles[a.year].albums[a.id];
     pub.allTime = i + 1; // shown on the album page
-    return { ...pub, year: a.year, rank: i + 1, score, parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, Math.round(100 * v)])) };
+    return { ...pub, year: a.year, rank: i + 1, score, parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, Math.round(1000 * v) / 10])) };
   }) };
 
   const unique = new Set(Object.values(yearFiles).flatMap(f => Object.keys(f.albums)));
