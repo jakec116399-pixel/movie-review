@@ -130,7 +130,11 @@ year charts, their genre lists and the all-time chart, so two albums are in the 
     counts as its own edition only for albums released after 2020 (SOS, Renaissance), and for older albums repeats 2020;
     a number that belongs to another list in the same sentence ("number 1 on its 50 Greatest Pop-Punk
     Albums") doesn't count. Checked against 16 articles with known placings;
-  - higher places count more; lists add up on a curve that flattens out;
+  - higher places count more: a placing is worth (1 + rank ÷ years the list covers) ^ −0.75 (LIST_STEEPNESS), so a
+    Rolling Stone #1 is worth about 4.5 times a #450. 0.75 was chosen by testing how well the other lists predict
+    Acclaimed Music's rankings (0.75–1 fitted best; 0.5–1.25 were within noise);
+  - lists add up on a curve that flattens out (1 − e^(−points ÷ 1.5)), so one very high placing roughly matches
+    three low ones;
   - an album on no list scores 0 for that part.
 - **Awards only break near-ties.** Grammys, Mercury and every other award add no points. They only
   move an album above others scoring **within 2%** of it that have fewer award points.

@@ -706,8 +706,12 @@ function listSpan(e) {
 }
 const listSize = e => e.size || Number((e.name.match(/\b(\d{2,4})\b(?!\s*(?:–|-)\s*\d)/) || [])[1]) || 100;
 
-// Points for one list: 1 / sqrt(1 + rank per year), where rank per year is
-// the rank divided by the years the list covers (unranked = the middle).
+// Points for one list: (1 + rank per year) ^ -LIST_STEEPNESS, where rank per year
+// is the rank divided by the years the list covers (unranked = the middle).
+// 0.75 makes a Rolling Stone #1 worth about 4.5 times a #450. Chosen by testing how
+// well the other lists predict Acclaimed Music's rankings: 0.75–1 fitted best
+// (0.5 to 1.25 all within noise), and 0.75 is the smaller step from the old 0.5.
+const LIST_STEEPNESS = 0.75;
 // Every list counts in full whenever it was published: hindsight comes from the
 // album's age instead (Longevity's weight fades in from RAMP_START to RAMP_END years).
 // "all": every list the article names (accolades tables too); "major": only the
@@ -716,7 +720,7 @@ const LIST_SCOPE = process.env.LIST_SCOPE || "major";
 function listEntryPoints(e, albumYear) {
   if (!e.year || e.year < albumYear) return 0;
   const size = listSize(e), rank = e.rank && e.rank <= Math.max(size, 1001) ? e.rank : size / 2;
-  return 1 / Math.sqrt(1 + rank / listSpan(e));
+  return Math.pow(1 + rank / listSpan(e), -LIST_STEEPNESS);
 }
 // All best-of lists together on a 0–1 curve that flattens out. Only best-of
 // lists count: Halls of Fame and the Recording Registry are shown, not scored.
