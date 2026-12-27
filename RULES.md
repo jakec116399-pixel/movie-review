@@ -85,7 +85,8 @@ year charts, their genre lists and the all-time chart, so two albums are in the 
   about 57/100, not 90. An album nobody has rated counts as average (50/100), and its page says
   "No hearts yet (counted as average)"; pages show the real average hearts.
 - **Critics:** review scores from Wikipedia's "Professional ratings" box, averaged, on a fixed
-  7–10 scale (7 = 0, 10 = 1), the album's own average with no pull toward a typical score.
+  as a **percentile**: the share of albums with 8+ reviews whose average is below this one's (8.2/10 ≈ 78),
+  like chart peaks and sales, with no pull toward a typical score.
   **Fewer reviews, less weight** (Wikipedia's box is filled unevenly, so a short table mustn't punish
   an album): critics carry their full share from 8 reviews (CRITIC_FULL_AT) and 1/8 less per missing
   review (4 reviews = half). Albums 10+ years old give the rest to best-of lists, chart peaks and sales

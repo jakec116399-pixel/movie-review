@@ -654,13 +654,13 @@ function albumRankLink(year, rank, topN, allTime) {
   return allTime ? [yearLink, " · ", h("a", { href: "#/alltime", class: "rank-link" }, `#${allTime} of all time`)] : yearLink;
 }
 
-// Critics: the album's own average. Under 8 reviews it counts for less (the
-// builder's CRITIC_FULL_AT); with none, albums 10+ years old leave critics out
+// Critics: a percentile of the album's average. Under 8 reviews it counts for
+// less in the score (the builder's CRITIC_FULL_AT); with none, albums 10+ years old leave critics out
 // and younger ones count as a typical score.
 function criticsBar(parts, m, year) {
   const n = m.critics?.count || 0, young = new Date().getFullYear() - Number(year) < 10;
   if (!n) return ["Critics", young ? parts.critics : null, young ? "No reviews found (counted as average)" : "No reviews found (not counted)"];
-  return ["Critics", parts.critics, `${m.critics.value.toFixed(1)}/10 from ${plural(n, "review")}${n < 8 ? " (fewer than 8, so critics count for less)" : ""}`];
+  return ["Critics", parts.critics, `${m.critics.value.toFixed(1)}/10 from ${plural(n, "review")}`];
 }
 
 // Popularity: chart peaks and certified sales as one bar, weighted as the score

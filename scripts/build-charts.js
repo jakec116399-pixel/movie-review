@@ -990,10 +990,13 @@ const iLoveMusic = a => { const xs = heartsOf(a); return xs.length ? (xs.reduce(
 // sales 15, I ♥ Music 10. No certifications found: chart peaks take sales' share.
 const ALL_TIME = { n: 100, minAge: 10, minReviews: 5, weights: { lists: 0.40, critics: 0.30, charts: 0.15, sales: 0.05, iLoveMusic: 0.10 } };
 const YOUNG_WEIGHTS = { lists: 0, critics: 0.45, charts: 0.30, sales: 0.15, iLoveMusic: 0.10 };
-// Critics on a 7–10 scale (7 = 0, 10 = 1): the album's own average, no pull.
+// Critics: the album's own average (no pull toward a typical score), as a percentile below.
 // Few reviews make critics count for less instead (CRITIC_FULL_AT): see scoreAlbum.
 const CRITIC_FULL_AT = 8;
-const criticPart = a => (a.criticCount ? Math.max(0, Math.min(1, (a.critics - 7) / 3)) : 0);
+// Critics as a percentile: the share of albums with CRITIC_FULL_AT+ reviews whose
+// average is below this album's (8.2/10 ≈ 78), like chart peaks and sales.
+let pCritics = () => 0;
+const criticPart = a => (a.criticCount ? pCritics(a.critics) : 0);
 const criticTrust = a => Math.min(1, (a.criticCount || 0) / CRITIC_FULL_AT);
 let pChart = () => 0, pSales = () => 0, TYPICAL_CRITICS = 0.5;
 function setScorePool(albums) {
@@ -1001,6 +1004,7 @@ function setScorePool(albums) {
   pChart = percentile(pool.map(popularity));
   pSales = percentile(pool.map(salesUnits));
   // The middle critic score of albums with a full set of reviews.
+  pCritics = percentile(albums.filter(a => (a.criticCount || 0) >= CRITIC_FULL_AT).map(a => a.critics));
   const full = albums.filter(a => (a.criticCount || 0) >= CRITIC_FULL_AT).map(criticPart).sort((x, y) => x - y);
   if (full.length) TYPICAL_CRITICS = full[full.length >> 1];
   return pool.length;
