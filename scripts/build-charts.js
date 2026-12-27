@@ -45,22 +45,9 @@ const TOP_N = { 1950: 40, 1970: 60, 1980: 80, 1990: 100 };
 const topNFor = y => TOP_N[Math.max(...Object.keys(TOP_N).map(Number).filter(k => k <= y))];
 const artistCapFor = n => (n <= 40 ? 2 : 3);
 
-// How much each dimension counts for albums old enough to have built up
-// best-of lists and long-term sales (sums to 1).
-// Four parts: critics, popularity at the time (chart peaks), longevity
-// (ListenBrainz listeners and long-term certified sales, averaged with
-// best-of lists from 10+ years after release as a full third part).
-// Awards don't count in the score: they only settle near-ties (TIEBREAK).
-// I ♥ Music: the hearts people give albums on this site (sources/community/hearts.json).
-const WEIGHTS = { critics: 0.40, popularity: 0.20, longevity: 0.20, iLoveMusic: 0.20,
-  ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) }; // WEIGHTS='{"critics":0.4}' to experiment
-// Albums within this share of each other's score are ordered by their
-// best-of lists, Hall of Fame and Registry entries instead.
+// Awards don't count in the score: albums within this share of each other's
+// score are ordered by their award points instead.
 const TIEBREAK = 0.02;
-// Within longevity, sales fade in with age: none for albums up to 3 years old,
-// full weight (equal to the others) from 18 years.
-const longevityShare = age => Math.max(0, Math.min(1, (age - 3) / 15));
-
 const SAMPLE_YEARS = process.env.YEARS ? new Set(process.env.YEARS.split(",").map(s => Number(s.trim()))) : null;
 const UA = "listenography-charts/0.3 (personal music site; GitHub Actions)";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -956,7 +943,6 @@ const salesUnits = a => Math.max(a.certUnits || 0, a.sales || 0,
 const MIN_REVIEWS = 3;
 // A genre gets its own list for a year only with at least this many albums.
 const MIN_GENRE_LIST = 10;
-const critVal = a => (a.criticCount >= MIN_REVIEWS ? (a.critics * a.criticCount + 7.5 * 2) / (a.criticCount + 2) : 7.5);
 
 // Rank (1 = best) of each album for one signal within the year; ties share a rank.
 function rankBy(list, name, valueOf) {
@@ -981,30 +967,7 @@ function percentile(refValues) {
   };
 }
 
-// Each year's albums are ranked against a reference group: everyone near the
-// top of any one dimension (top 100 for charts, top 100 for critics, every
-// album on a best-of list or with an award), padded to 3× the list size.
 const listenbrainz = a => a.listeners || 0;
-
-function referenceGroup(list, n) {
-  const top = (f, k) => list.filter(a => f(a) > 0).sort((x, y) => f(y) - f(x)).slice(0, k);
-  const ref = new Set([
-    ...top(popularity, 100),
-    ...top(a => (a.criticCount ? critVal(a) : 0), 100),
-    ...list.filter(a => listPoints(a) > 0 || awardPoints(a) > 0),
-  ]);
-  for (const a of [...list].sort((x, y) => (y.listeners || 0) - (x.listeners || 0))) {
-    if (ref.size >= 3 * n) break;
-    ref.add(a);
-  }
-  return [...ref];
-}
-
-// Shares a weight that doesn't apply out over the others, in proportion.
-const without = (w, key) => {
-  const rest = 1 - w[key];
-  return Object.fromEntries(Object.entries(w).map(([k, x]) => [k, k === key ? 0 : x / rest]));
-};
 
 // Hearts from the site's own listeners: { "<album id>": [5, 4.5, …] }. Until
 // accounts exist the file is filled by hand from logs people send in.
@@ -1018,116 +981,82 @@ const HEART_PRIOR = 5;
 const heartsAvg = a => { const xs = heartsOf(a); return xs.length ? xs.reduce((t, x) => t + x, 0) / xs.length : null; };
 const iLoveMusic = a => { const xs = heartsOf(a); return xs.length ? (xs.reduce((t, x) => t + x, 0) / 5 + HEART_PRIOR * 0.5) / (xs.length + HEART_PRIOR) : null; };
 
-// Longevity needs time. Albums 9 years old or younger get none; from 10 years
-// old it rises in equal yearly steps from 10% to 20% for the oldest year
-// (1950). Whatever longevity doesn't take of its 20% goes to I ♥ Music.
-const LONGEVITY_MIN_AGE = 10;
-function weightsFor(year) {
-  const w = { ...WEIGHTS };
-  if (process.env.WEIGHTS) return w;
-  const age = LAST_YEAR - year, oldest = LAST_YEAR - FIRST_YEAR;
-  const lon = age < LONGEVITY_MIN_AGE ? 0
-    : 0.10 + 0.10 * (age - LONGEVITY_MIN_AGE) / Math.max(1, oldest - LONGEVITY_MIN_AGE);
-  w.iLoveMusic += w.longevity - lon;
-  w.longevity = lon;
-  return w;
+// ---------- One score for every chart ----------
+// Year charts and the all-time chart rank albums with the same score, measured
+// against the same pool (every album 10+ years old with 5+ reviews), so two
+// albums are in the same order on every page and a thin year gives no lift.
+// Lists 40, critics 30, chart peaks 15, certified sales 5, I ♥ Music 10.
+// Albums under 10 years old have no lists yet: critics 45, chart peaks 30,
+// sales 15, I ♥ Music 10. No certifications found: chart peaks take sales' share.
+const ALL_TIME = { n: 100, minAge: 10, minReviews: 5, weights: { lists: 0.40, critics: 0.30, charts: 0.15, sales: 0.05, iLoveMusic: 0.10 } };
+const YOUNG_WEIGHTS = { lists: 0, critics: 0.45, charts: 0.30, sales: 0.15, iLoveMusic: 0.10 };
+// Critics on a 7–10 scale (7 = 0, 10 = 1), pulled toward 7.5 by half of
+// (15 − reviews) extra average reviews: 6 at 3 reviews, 5 at 5, 3 at 9, none
+// from 15. An album with no reviews counts as 7.5.
+const criticPrior = n => Math.max(0, (15 - n) / 2);
+const criticPart = a => {
+  const n = a.criticCount || 0, k = criticPrior(n);
+  return Math.max(0, Math.min(1, (((n ? a.critics * n : 0) + 7.5 * k) / (n + k) - 7) / 3));
+};
+let pChart = () => 0, pSales = () => 0;
+function setScorePool(albums) {
+  const pool = albums.filter(a => LAST_YEAR - a.year >= ALL_TIME.minAge && (a.criticCount || 0) >= ALL_TIME.minReviews);
+  pChart = percentile(pool.map(popularity));
+  pSales = percentile(pool.map(salesUnits));
+  return pool.length;
+}
+function scoreAlbum(a, year) {
+  const young = LAST_YEAR - year < ALL_TIME.minAge;
+  const w = { ...(young ? YOUNG_WEIGHTS : ALL_TIME.weights) };
+  if (!salesUnits(a)) { w.charts += w.sales; w.sales = 0; }
+  const vals = { lists: young ? 0 : listLongevity(a), critics: criticPart(a), charts: pChart(popularity(a)), sales: pSales(salesUnits(a)), iLoveMusic: iLoveMusic(a) ?? 0.5 };
+  // Shown on the album page: only what's known (no lists bar under 10 years, no
+  // sales bar without certifications, no hearts bar until someone gives hearts).
+  a.parts = {
+    ...(young ? {} : { lists: vals.lists }),
+    critics: vals.critics,
+    charts: vals.charts,
+    ...(salesUnits(a) ? { sales: vals.sales } : {}),
+    ...(iLoveMusic(a) != null ? { iLoveMusic: vals.iLoveMusic } : {}),
+  };
+  a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * vals[k], 0));
 }
 
-// ---------- All time ----------
-// One list across every year, scored against the whole pool, not within each
-// year, so an album in a thin year gets no lift. Albums 10+ years old with 5+
-// reviews that are in a year's chart. Lists 40, critics 30 (7–10/10 scale; the
-// pull toward 7.5 fades from 2 extra average reviews at 5 reviews to none at 10),
-// chart peaks 15, certified sales 5, I ♥ Music 10.
-const ALL_TIME = { n: 100, minAge: 10, minReviews: 5, weights: { lists: 0.40, critics: 0.30, charts: 0.15, sales: 0.05, iLoveMusic: 0.10 } };
+// The all-time chart: the top 100 of every album 10+ years old with 5+ reviews
+// that's in a year's chart, by the same score.
 function allTimeChart(yearFiles, byYear) {
   const pool = [];
   for (const [year, file] of Object.entries(yearFiles)) {
     if (LAST_YEAR - Number(year) < ALL_TIME.minAge) continue;
     for (const a of byYear.get(Number(year)) || []) if (file.albums[a.id] && (a.criticCount || 0) >= ALL_TIME.minReviews) pool.push(a);
   }
-  const pChart = percentile(pool.map(popularity)), pSales = percentile(pool.map(salesUnits));
-  // The pull toward 7.5 fades as reviews add up: 2 extra average reviews at 5
-  // reviews, none from 10, so a well-reviewed album isn't held back by its count.
-  const prior = n => 2 * Math.max(0, Math.min(1, (10 - n) / 5));
-  const crit = a => Math.max(0, Math.min(1, ((a.critics * a.criticCount + 7.5 * prior(a.criticCount)) / (a.criticCount + prior(a.criticCount)) - 7) / 3));
-  const scored = pool.map(a => {
-    const parts = { lists: listLongevity(a), critics: crit(a), charts: pChart(popularity(a)), sales: pSales(salesUnits(a)), iLoveMusic: iLoveMusic(a) ?? 0.5 };
-    // No certifications found means unknown, not zero: charts take sales' share.
-    const w = { ...ALL_TIME.weights };
-    if (!salesUnits(a)) { w.charts += w.sales; w.sales = 0; }
-    const score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * parts[k], 0));
-    return { a, score, parts };
-  }).sort((x, y) => y.score - x.score).slice(0, ALL_TIME.n);
-  return { pool: pool.length, top: scored };
+  const top = byScore(pool).slice(0, ALL_TIME.n).map(a => ({ a, score: a.score, parts: a.parts }));
+  return { pool: pool.length, top };
 }
 
 function scoreYear(list, year) {
   for (const a of list) a._rank = {};
-  const ref = referenceGroup(list, topNFor(year));
-  const pct = {
-    popularity: percentile(ref.map(popularity)),
-    critics: percentile(ref.map(critVal)),
-    lists: percentile(ref.map(listPoints)),
-    sales: percentile(ref.map(salesUnits)),
-    listenbrainz: percentile(ref.map(listenbrainz)),
-  };
-  const hasListenbrainz = list.some(a => listenbrainz(a) > 0);
-  const salesShare = longevityShare(LAST_YEAR - year);
-  const listsApply = LAST_YEAR - year >= 10;
-  // Longevity: the average of what's known. Missing certifications mean
-  // "unknown", so they're left out, not scored 0.
-  const longevity = a => {
-    const xs = [];
-    if (hasListenbrainz) xs.push([1, pct.listenbrainz(listenbrainz(a))]);
-    if (salesUnits(a) && salesShare) xs.push([salesShare, pct.sales(salesUnits(a))]);
-    // Best-of lists are the third part, in full: an album on none scores 0 here.
-    // Lists only count from 10+ years after release, so younger years leave them out.
-    // With no listening or sales figures, being on no lists stays "unknown", not 0.
-    if (listsApply && (xs.length || listLongevity(a))) xs.push([1, listLongevity(a)]);
-    const w = xs.reduce((t, [x]) => t + x, 0);
-    return w ? xs.reduce((t, [x, v]) => t + x * v, 0) / w : null;
-  };
   rankBy(list, "popularity", a => popularity(a) || null);
-  rankBy(list, "critics", a => (a.criticCount >= MIN_REVIEWS ? critVal(a) : null));
+  rankBy(list, "critics", a => (a.criticCount >= MIN_REVIEWS ? a.critics : null));
   rankBy(list, "lists", a => listPoints(a) || null);
   rankBy(list, "sales", a => salesUnits(a) || null);
   rankBy(list, "listenbrainz", a => listenbrainz(a) || null);
-  const base = weightsFor(year);
-  for (const a of list) {
-    // Too few critic reviews: no critics part. I ♥ Music 50%, popularity 25%,
-    // longevity 25% (albums under 10 years old have no longevity: it goes to I ♥ Music).
-    const thin = (a.criticCount || 0) < MIN_REVIEWS;
-    const own = !thin ? base : base.longevity
-      ? { critics: 0, popularity: 0.25, longevity: 0.25, iLoveMusic: 0.50 }
-      : { critics: 0, popularity: 0.25, longevity: 0, iLoveMusic: 0.75 };
-    // No hearts yet: I ♥ Music counts as average (50/100), so chart peaks
-    // alone can't carry a thin-review album to the top.
-    const lon = own.longevity ? longevity(a) : null, ilm = iLoveMusic(a) ?? 0.5;
-    // Nothing known: its weight goes to the others.
-    let w = own;
-    if (lon == null && w.longevity) w = without(w, "longevity");
-    a.parts = {
-      popularity: pct.popularity(popularity(a)),
-      critics: pct.critics(critVal(a), false),
-      ...(lon != null ? { longevity: lon } : {}),
-      ...(iLoveMusic(a) != null ? { iLoveMusic: iLoveMusic(a) } : {}),
-      lists: listLongevity(a), // 0–1, one third of longevity
-    };
-    // The page shows I ♥ Music only when there are hearts, but the score always counts it (50/100 by default).
-    const vals = { ...a.parts, iLoveMusic: ilm };
-    a.score = round1(100 * Object.entries(w).reduce((t, [k, x]) => t + x * (vals[k] || 0), 0));
-  }
-  list.sort((x, y) => y.score - x.score || popularity(y) - popularity(x) || (y.listeners || 0) - (x.listeners || 0));
-  // Tiebreaker: an album moves above the ones just ahead of it while they
-  // score within TIEBREAK of it and have fewer award points.
+  for (const a of list) scoreAlbum(a, year);
+  list.splice(0, list.length, ...byScore(list));
+}
+
+// Best score first. Tiebreaker (the same in year charts and all time): an album
+// moves above the ones just ahead of it while they score within TIEBREAK of it
+// and have fewer award points.
+function byScore(list) {
+  const sorted = list.slice().sort((x, y) => y.score - x.score || popularity(y) - popularity(x) || (y.listeners || 0) - (x.listeners || 0));
   const out = [];
-  for (const a of list) {
+  for (const a of sorted) {
     let k = out.length;
     while (k > 0 && out[k - 1].score * (1 - TIEBREAK) <= a.score && awardPoints(out[k - 1]) < awardPoints(a)) k--;
     out.splice(k, 0, a);
   }
-  list.splice(0, list.length, ...out);
+  return out;
 }
 
 function publicAlbum(a) {
@@ -1196,6 +1125,12 @@ function pick(list, n) {
     out.push(a);
     if (out.length === n) break;
   }
+  // An album with fewer than MIN_REVIEWS reviews can't be a chart's #1: the best
+  // album with enough reviews goes first.
+  if (out.length && (out[0].criticCount || 0) < MIN_REVIEWS) {
+    const i = out.findIndex(a => (a.criticCount || 0) >= MIN_REVIEWS);
+    if (i > 0) out.unshift(...out.splice(i, 1));
+  }
   return out;
 }
 
@@ -1213,9 +1148,9 @@ function yearReport(year, candidates, top) {
       `critic scores ${pctOf(count(a => a.criticCount), top.length)}, best-of lists ${pctOf(count(a => listPoints(a) > 0), top.length)}, ` +
       `certifications/sales ${pctOf(count(a => salesUnits(a) > 0), top.length)}, awards ${pctOf(count(a => awardPoints(a) > 0), top.length)}, ` +
       `English Wikipedia article ${pctOf(count(a => a.wikipedia), top.length)}. ` +
-      `Weights: ${Object.entries(weightsFor(year)).filter(([, w]) => w).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; awards break ties within ${TIEBREAK * 100}%.`,
+      `Weights: ${Object.entries(LAST_YEAR - year < ALL_TIME.minAge ? YOUNG_WEIGHTS : ALL_TIME.weights).filter(([, w]) => w).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; awards break ties within ${TIEBREAK * 100}%.`,
     "",
-    "| # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Percentiles (pop/crit/longevity) |",
+    "| # | Album | Score | Chart peaks | Critics | Lists | Certified | Awards | Parts (lists/critics/charts/sales) |",
     "|---|---|---|---|---|---|---|---|---|",
   ];
   const fmtUnits = u => (u >= 1e6 ? `${round1(u / 1e6)}M` : u ? `${Math.round(u / 1e3)}k` : "");
@@ -1223,7 +1158,7 @@ function yearReport(year, candidates, top) {
     `| ${i + 1} | ${a.artist.replace(/\|/g, "/")} — ${a.title.replace(/\|/g, "/")} | ${a.score} | ` +
     `${Object.entries(a.charts || {}).map(([m, p]) => `${m} ${p}`).join(", ")} | ` +
     `${a.criticCount ? `${round1(a.critics)} (${a.criticCount})` : ""} | ${listPoints(a) || ""} | ${fmtUnits(salesUnits(a))} | ${awardPoints(a) || ""} | ` +
-    `${["popularity", "critics", "longevity"].map(k => a.parts[k] == null ? "–" : Math.round(a.parts[k] * 100)).join(" / ")} |`));
+    `${["lists", "critics", "charts", "sales"].map(k => a.parts[k] == null ? "–" : Math.round(a.parts[k] * 100)).join(" / ")} |`));
   out.push("");
   return out.join("\n");
 }
@@ -1334,6 +1269,7 @@ async function main() {
   }
   addFixedLists(byYear);
   const years = [...byYear.keys()].sort((a, b) => a - b);
+  setScorePool(years.flatMap(y => byYear.get(y).filter(a => !/^various artists$/i.test(a.artist) && !/\btribute\b/i.test(a.title))));
 
   const timeline = { generatedAt: new Date().toISOString(), dump: dumpName, method: "fusion", topN: TOP_N, genres: [], years: {}, pool: {}, albums: {} };
   const genreYears = Object.fromEntries(GENRES.map(g => [g, 0]));
@@ -1383,9 +1319,8 @@ async function main() {
     "",
     `Charted albums: ${inMain.size.toLocaleString()} in the main lists, ${unique.size.toLocaleString()} including genre lists.`,
     "",
-    `Weights for albums ${18}+ years old: ${Object.entries(WEIGHTS).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}; ` +
-      `longevity is ListenBrainz listeners and certified sales averaged (sales count less for albums under 18 years old). iLoveMusic is the average hearts from this site's listeners (sources/community/hearts.json); unrated albums count as average (50/100). Awards (all of them) only order albums within ${TIEBREAK * 100}% of each other. ` +
-      `Best-of lists are shown but not scored.`,
+    `One score for every chart: ${Object.entries(ALL_TIME.weights).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")} (under 10 years old: ${Object.entries(YOUNG_WEIGHTS).filter(([, w]) => w).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(", ")}). ` +
+      `Chart peaks and sales are percentiles across every album 10+ years old with 5+ reviews; unrated albums count as average hearts (50/100). Awards only order albums within ${TIEBREAK * 100}% of each other.`,
     "",
   ];
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });

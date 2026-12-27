@@ -67,32 +67,31 @@ the code itself. Where the docs and the code disagree, this file follows the cod
 
 ## 5. Chart ranking rules (scripts/build-charts.js)
 
-Each album gets a score from 0 to 100 within its release year, built from three parts. Each part is
-a percentile against the strongest albums of that year.
+**One score for every chart.** Each album gets a score from 0 to 100, and the same score orders the
+year charts, their genre lists and the all-time chart, so two albums are in the same order on every page
+(build-charts.js `scoreAlbum`). Chart peaks and sales are percentiles against one pool, every album
+10+ years old with 5+ reviews (about 9,800), not within the year, so the top of a thin year gets no lift.
 
-- **Weights:** critics 40%, popularity 20%, and longevity + I ♥ Music sharing 40% by album age:
-  - albums **9 years old or younger**: longevity 0% (no Longevity bar on their pages), I ♥ Music 40%;
-  - albums **10 years old or more**: longevity rises in equal yearly steps from 10% (10 years old, now
-    2016) to 20% (the oldest year, 1950); I ♥ Music gets the rest of the 40% (30% down to 20%).
+- **Weights:** best-of lists 40%, critics 30%, chart peaks 15%, certified sales 5%, I ♥ Music 10%.
+  - albums **under 10 years old** have no lists yet: critics 45%, chart peaks 30%, sales 15%,
+    I ♥ Music 10% (no Best-of lists bar on their pages);
+  - **no certifications found** means unknown, not zero: chart peaks take sales' share.
 - **Recognition** on album pages (honours and best-of lists) is a section to read, not a score.
 - **I ♥ Music** is the average hearts this site's listeners give an album (`sources/community/hearts.json`,
   filled by hand until accounts exist). Hearts are softened: every album counts as if it
   already had 5 ratings of 2.5 hearts besides the real ones (HEART_PRIOR), so one listener's 4.5 gives
   about 57/100, not 90. An album nobody has rated counts as average (50/100), and its page says
   "No hearts yet (counted as average)"; pages show the real average hearts.
-- **Critics:** review scores from Wikipedia's "Professional ratings" box, averaged. Albums with few
-  reviews are pulled toward a typical score (7.5 out of 10); albums with none get 7.5 ("unknown,
+- **Critics:** review scores from Wikipedia's "Professional ratings" box, averaged, on a fixed
+  7–10 scale (7 = 0, 10 = 1). Few reviews are pulled toward 7.5: half of (15 − reviews) extra average
+  reviews (6 at 3 reviews, 5 at 5, 3 at 9, none from 15); albums with none count as 7.5 ("unknown,
   not bad").
-- **Popularity** (how the album did at the time): its peak chart position in eight big markets
+- **Chart peaks** (how the album did at the time): its peak chart position in eight big markets
   (US, Japan, UK, Germany, France, Canada, Australia, Netherlands). Each market counts by the
   square root of its share of world music sales, so the US counts most. A higher peak counts more
   (#1 = 1, #4 = half, #25 = a fifth). Genre and other side charts don't count.
-- **Longevity:** ListenBrainz listener numbers and certified sales, averaged.
-  - **Sales fade in with age:** they don't count for albums up to 3 years old, then count a little
-    more each year until they have full, equal weight at 18 years.
-- **Missing data is unknown, not zero.** Missing sales are left out of longevity rather than
-  scored 0. If nothing about longevity is known, its share is spread over the other parts.
-- **Best-of lists** feed longevity (the Grammy Hall of Fame and National Recording Registry are shown
+- **ListenBrainz listener numbers are collected but not scored** (shown nowhere either).
+- **Best-of lists** are 40% of the score (the Grammy Hall of Fame and National Recording Registry are shown
   under Honours but don't count):
   - only the **main lists** by default (Rolling Stone 500; NME's all-time lists of 1985, 2003 and 2013,
     counted as one; Colin Larkin's All Time Top 1000 Albums, editions 1994/1998/2000, counted but never shown
@@ -123,8 +122,7 @@ a percentile against the strongest albums of that year.
     a number that belongs to another list in the same sentence ("number 1 on its 50 Greatest Pop-Punk
     Albums") doesn't count. Checked against 16 articles with known placings;
   - higher places count more; lists add up on a curve that flattens out;
-  - they are a **full third of longevity**, with certified sales and ListenBrainz listeners: an album
-    on no list scores 0 for that part (unless nothing else about its longevity is known).
+  - an album on no list scores 0 for that part (from 10 years after release).
 - **Awards only break near-ties.** Grammys, Mercury and every other award add no points. They only
   move an album above others scoring **within 2%** of it that have fewer award points.
 - **Year-end chart positions are collected but not scored** (only about 40% of articles have them).
@@ -133,14 +131,11 @@ a percentile against the strongest albums of that year.
   (never a weaker 4th–6th tag). A genre gets its own list for a year only with at least 10 albums (MIN_GENRE_LIST).
 - Chart sizes per year: 40 up to 1969, 60 in the 1970s, 80 in the 1980s, 100 from 1990.
 
-- **Albums with fewer than 3 critic reviews** are scored without critics: I ♥ Music 50%, popularity 25%,
-  longevity 25% (under 10 years old: I ♥ Music 75%, popularity 25%). With no hearts yet, their
-  I ♥ Music counts as average (50/100), like every album's.
+- **An album with fewer than 3 critic reviews can't be a chart's #1** (build-charts.js `pick`): the best
+  album with 3+ reviews goes first. It can still be anywhere else in the chart.
 - **Reviews are critics, not averages:** sites that average other reviews (Metacritic, AnyDecentMusic?, Album of the
   Year, Rate Your Music, Best Ever Albums, Acclaimed Music) are never counted as a review (build-charts.js `AGGREGATOR`).
   Reviews mix ones from the year of release and later (reissue and guide reviews): the data doesn't date them.
-- **Critics need at least 3 reviews.** With 1 or 2 reviews an album counts as average (7.5/10), the same as
-  one with none; its page says "Not enough data".
 
 ## 6. Social, accounts and placeholders
 
@@ -180,8 +175,6 @@ a percentile against the strongest albums of that year.
 
 - `#/alltime`, built with the year charts into `data/charts/alltime.json` (build-charts.js `allTimeChart`, `ALL_TIME`).
 - Pool: albums **10+ years old** with **5+ critic reviews** that appear in a year's chart (about 9,800).
-- Scored against the **whole pool**, not within each year, so an album in a thin year gets no lift:
-  best-of lists **40** (the same list points as longevity, each list counted once), critics **30** (on a fixed 7–10/10 scale;
-  the pull toward 7.5 fades from 2 extra average reviews at 5 reviews to none from 10 reviews), chart peaks **15** (percentile across the pool), certified sales **5**
-  (percentile; none found = unknown, chart peaks take its share), I ♥ Music **10** (hearts, softened; none = 50/100).
+- Ordered by the same score as the year charts (section 5), with the same awards tiebreak, so it never
+  disagrees with a year chart about two albums' order.
 - Top **100**. An album in it shows "#N of all time" beside its year rank on its page; Discover links to the list.

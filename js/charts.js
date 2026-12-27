@@ -353,7 +353,7 @@ function genrePicker(tl, filter, apply) {
 function chartNote(tl) {
   const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
   return h("p", { class: "muted chart-note" },
-    "Ranked by critic reviews, chart peaks, longevity and hearts from listeners here. Awards settle near-ties. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 20 seconds of its best-known track, or Spotify to open it there. ",
+    "Ranked the same way as the all-time chart: best-of lists, critic reviews, chart peaks, sales and hearts from listeners here. Awards settle near-ties. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 20 seconds of its best-known track, or Spotify to open it there. ",
     `Updated ${updated}.`);
 }
 
@@ -657,18 +657,14 @@ function albumRankLink(year, rank, topN, allTime) {
 function albumChartSection(album, year, rank, topN, lists) {
   const m = album.metrics || {}, parts = m.parts || {};
   const peaks = m.charts?.peaks ? Object.entries(m.charts.peaks).sort((a, b) => a[1] - b[1]).map(([k, v]) => `#${v} ${k}`).join(", ") : null;
+  // One score for every chart (build-charts.js scoreAlbum): the same bars as the
+  // all-time chart. Only what's known has a bar.
   const dims = [
-    ["Popularity", parts.popularity, peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets"],
-    // Fewer than 3 reviews: "Not enough data" (they count as average, build-charts.js MIN_REVIEWS).
-    (m.critics?.count || 0) < 3 ? ["Critics", null, "Not enough data"]
-      : ["Critics", parts.critics, `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}`],
-    // Longevity: just the bar. What goes into it isn't spelled out. Charts built
-    // before it existed show Sales instead.
-    // Albums under 10 years old have no longevity yet: no bar.
-    new Date().getFullYear() - Number(year) < 10 ? null
-    : "longevity" in parts || !("sales" in parts)
-      ? ["Longevity", parts.longevity, null]
-      : ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : "No certifications found (not counted)"],
+    // Best-of lists count from 10 years after release: no bar before that.
+    "lists" in parts ? ["Best-of lists", parts.lists, null] : null,
+    ["Critics", parts.critics, m.critics?.count ? `${m.critics.value.toFixed(1)}/10 from ${plural(m.critics.count, "review")}` : "No reviews found (counted as average)"],
+    ["Chart peaks", parts.charts, peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets"],
+    "sales" in parts ? ["Sales", parts.sales, m.sales ? `About ${compact(m.sales.value)} units certified` : null] : ["Sales", null, "No certifications found (not counted)"],
     // I ♥ Music: hearts from the site's own listeners.
     [h("span", { class: "ilm-label" }, "I", heart(1), "Music"), parts.iLoveMusic,
       m.iLoveMusic ? `${m.iLoveMusic.hearts} ${m.iLoveMusic.hearts === 1 ? "heart" : "hearts"} from ${plural(m.iLoveMusic.count, "listener")}` : "No hearts yet (counted as average)"],
@@ -687,7 +683,7 @@ function albumChartSection(album, year, rank, topN, lists) {
       return gr.length ? h("p", { class: "genre-ranks" }, gr.map(([g, r], i) => [i ? h("span", { class: "sep", "aria-hidden": "true" }, "·") : null,
         h("a", { href: `#/year/${year}/${encodeURIComponent(g)}` }, `#${r} in ${genreLabel(g)}`)]).flat().filter(Boolean)) : "";
     })(),
-    parts.popularity != null || parts.critics != null
+    parts.critics != null
       ? h("div", { class: "dims" }, dims.filter(Boolean).map(d => bar(...d)))
       : h("p", { class: "muted" }, "Dimension scores appear after the next chart update."),
     // A section, not a score: honours and best-of lists, headed like the bars above.

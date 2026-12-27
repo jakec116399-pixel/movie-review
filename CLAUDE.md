@@ -20,18 +20,20 @@ It's a place where people come to:
 - **Appreciation over judgement.** Copy celebrates albums. No "overrated", no snark.
 - **Logging is remembering.** 0.5 to 5 hearts in half steps (never a score out of 10), a star for favourite albums and
   favourite tracks, and a few words on what it meant to you.
-- **Charts are a way in**, a guided crate-dig rather than a league table. Rankings weigh critics 40, popularity 20 (chart peaks,
-  markets weighted by music-market size), longevity 0–20 by album age (none under 10 years old; 10% at 10 years
-  rising evenly to 20% for 1950; ListenBrainz listeners + certified sales + best-of lists, a third each) and
-  I ♥ Music the rest of 40 (hearts from the site's own listeners, `sources/community/hearts.json`; albums with no hearts count as 50/100; every album counts as if it had 5 extra 2.5-heart ratings, HEART_PRIOR).
-  Listener counts count but are never shown. Re-recordings (Taylor's Version) are left out. Aggregators (Metacritic, AnyDecentMusic?, Album of the Year…) never count as critic reviews.
-  Awards (all of them, Grammys included) only break near-ties (within 2%); no award adds points.
-  Only best-of lists (from articles' text and Accolades tables) are the third part of longevity, in full, alongside certified sales and ListenBrainz listeners (Hall of Fame and Registry are shown, not scored; there's no Awards & recognition bar),
+- **Charts are a way in**, a guided crate-dig rather than a league table. **One score orders every chart** (year charts,
+  their genre lists and all time; build-charts.js `scoreAlbum`), so two albums are in the same order on every page:
+  best-of lists 40, critics 30 (7–10/10 scale, pulled toward 7.5 by half of (15 − reviews) extra average reviews), chart peaks 15
+  (markets weighted by music-market size), certified sales 5 (none found = unknown, chart peaks take its share), I ♥ Music 10
+  (hearts from the site's own listeners, `sources/community/hearts.json`; no hearts = 50/100; every album counts as if it had 5 extra 2.5-heart ratings, HEART_PRIOR).
+  Under 10 years old (no lists yet): critics 45, chart peaks 30, sales 15, I ♥ Music 10. Chart peaks and sales are percentiles across
+  one pool (every album 10+ years old with 5+ reviews), so a thin year's #1 gets no lift. An album with fewer than 3 reviews can't be a chart's #1.
+  ListenBrainz listener counts are collected but neither scored nor shown. Re-recordings (Taylor's Version) are left out. Aggregators (Metacritic, AnyDecentMusic?, Album of the Year…) never count as critic reviews.
+  Awards (all of them, Grammys included) only break near-ties (within 2%), the same way in every chart; no award adds points.
+  Best-of lists come from articles' text and Accolades tables (Hall of Fame and Registry are shown, not scored),
   counted gradually by hindsight (nothing at 2 years after release, full at 10), each list counted once (editions averaged) (a list named only in a sentence's footnote counts if the sentence names the publication and a place; Pitchfork decade lists use their real editions; an undated Rolling Stone placing goes under the first edition after release). Articles that point at a reissue (Thriller 25, Bad 25) are redirected in build-charts.js `WIKIPEDIA_FIXES` (main lists only by default: LIST_SCOPE=major|all in build-charts.js). Year-end chart
   positions are collected (`yearEnd`) but not scored: only ~40% of articles have them.
 - **All time** (`#/alltime`, `data/charts/alltime.json`, build-charts.js `allTimeChart`): top 100 of every album 10+ years old with
-  5+ reviews that's in a year chart, scored against that whole pool, not within its year: lists 40, critics 30 (7–10/10 scale; the 7.5 pull fades to none at 10 reviews),
-  chart peaks 15, certified sales 5 (no certifications = unknown, charts take its share), I ♥ Music 10. Album pages show "#N of all time".
+  5+ reviews that's in a year chart, by the same score. Album pages show "#N of all time" and the same bars (Best-of lists, Critics, Chart peaks, Sales, I ♥ Music).
 - **Learning is part of loving.** About panels and honours spark curiosity, not show off.
 - **Show, don't tell.** No instructions on the page: no "Try it", "How it works", "Step 1", "Click
   here", no explainer lines under charts. A button on a wall doesn't say "push this button". Demos are
