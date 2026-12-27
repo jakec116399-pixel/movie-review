@@ -22,15 +22,16 @@ It's a place where people come to:
   favourite tracks, and a few words on what it meant to you.
 - **Charts are a way in**, a guided crate-dig rather than a league table. **One score orders every chart** (year charts,
   their genre lists and all time; build-charts.js `scoreAlbum`), so two albums are in the same order on every page:
-  best-of lists 40, critics 30 (percentile of the album's average among albums with 8+ reviews; fewer than 8 reviews = less weight, 1/8 per missing review, the rest going to lists/peaks/sales, or for albums under 10 to a typical critic score), chart peaks 15
+  best-of lists 40, critics 30 (percentile of the album's average among albums with 8+ reviews; fewer than 8 reviews = less weight, 1/8 per missing review, the rest going to lists/peaks/sales, in proportion to how far Longevity has faded in, the rest to a typical critic score), chart peaks 15
   (markets weighted by music-market size), certified sales 5 (none found = unknown, chart peaks take its share), I ♥ Music 10
   (hearts from the site's own listeners, `sources/community/hearts.json`; no hearts = 50/100; every album counts as if it had 5 extra 2.5-heart ratings, HEART_PRIOR).
-  Under 10 years old (no lists yet): critics 45, chart peaks 30, sales 15, I ♥ Music 10. Chart peaks and sales are percentiles across
+  Longevity fades in with age: up to 5 years old critics 45, chart peaks 30, sales 15, I ♥ Music 10; full weights from 15; every weight moves evenly in between (RAMP_START/RAMP_END).
+  Longevity (a percentile among albums on at least one list), critics, chart peaks and sales are percentiles across
   one pool (every album 10+ years old with 5+ reviews), so a thin year's #1 gets no lift. An album with fewer than 3 reviews can't be a chart's #1.
   ListenBrainz listener counts are collected but neither scored nor shown. Re-recordings (Taylor's Version) are left out. Aggregators (Metacritic, AnyDecentMusic?, Album of the Year…) never count as critic reviews.
   Awards (all of them, Grammys included) only break near-ties (within 2%), the same way in every chart; no award adds points.
   Best-of lists come from articles' text and Accolades tables (Hall of Fame and Registry are shown, not scored),
-  counted gradually by hindsight (nothing at 2 years after release, full at 10), each list counted once (editions averaged) (a list named only in a sentence's footnote counts if the sentence names the publication and a place; Pitchfork decade lists use their real editions; an undated Rolling Stone placing goes under the first edition after release). Articles that point at a reissue (Thriller 25, Bad 25) are redirected in build-charts.js `WIKIPEDIA_FIXES` (main lists only by default: LIST_SCOPE=major|all in build-charts.js). Year-end chart
+  counted in full whenever published (the age fade-in is the only hindsight), each list counted once (editions averaged) (a list named only in a sentence's footnote counts if the sentence names the publication and a place; Pitchfork decade lists use their real editions; an undated Rolling Stone placing goes under the first edition after release). Articles that point at a reissue (Thriller 25, Bad 25) are redirected in build-charts.js `WIKIPEDIA_FIXES` (main lists only by default: LIST_SCOPE=major|all in build-charts.js). Year-end chart
   positions are collected (`yearEnd`) but not scored: only ~40% of articles have them.
 - **All time** (`#/alltime`, `data/charts/alltime.json`, build-charts.js `allTimeChart`): top 100 of every album 10+ years old with
   5+ reviews that's in a year chart, by the same score. Album pages show "#N of all time" and the same bars: Longevity (best-of lists), Critics, Popularity (chart peaks and sales together, weighted as in the score), I ♥ Music; the honours and lists themselves are under Recognition.

@@ -654,23 +654,12 @@ function albumRankLink(year, rank, topN, allTime) {
   return allTime ? [yearLink, " · ", h("a", { href: "#/alltime", class: "rank-link" }, `#${allTime} of all time`)] : yearLink;
 }
 
-// Critics: a percentile of the album's average. Under 8 reviews it counts for
-// less in the score (the builder's CRITIC_FULL_AT); with none, albums 10+ years old leave critics out
-// and younger ones count as a typical score.
-function criticsBar(parts, m, year) {
-  const n = m.critics?.count || 0, young = new Date().getFullYear() - Number(year) < 10;
-  if (!n) return ["Critics", young ? parts.critics : null, young ? "No reviews found (counted as average)" : "No reviews found (not counted)"];
+// Critics: a percentile of the album's average (no bar value when the builder
+// counted none). Popularity: chart peaks and sales as the score weighs them.
+function criticsBar(parts, m) {
+  const n = m.critics?.count || 0;
+  if (!n) return ["Critics", parts.critics ?? null, parts.critics != null ? "No reviews found (counted as average)" : "No reviews found (not counted)"];
   return ["Critics", parts.critics, `${m.critics.value.toFixed(1)}/10 from ${plural(n, "review")}`];
-}
-
-// Popularity: chart peaks and certified sales as one bar, weighted as the score
-// weighs them (15 to 5 for albums 10+ years old, 30 to 15 for younger ones;
-// chart peaks alone when no certifications were found).
-function popularityBar(parts, year) {
-  if (parts.charts == null) return null;
-  if (parts.sales == null) return parts.charts;
-  const [c, s] = new Date().getFullYear() - Number(year) < 10 ? [30, 15] : [15, 5];
-  return Math.round((c * parts.charts + s * parts.sales) / (c + s));
 }
 
 function albumChartSection(album, year, rank, topN, lists) {
@@ -679,10 +668,10 @@ function albumChartSection(album, year, rank, topN, lists) {
   // One score for every chart (build-charts.js scoreAlbum): the same bars as the
   // all-time chart. Only what's known has a bar.
   const dims = [
-    // Longevity: best-of lists, from 10 years after release (no bar before that).
+    // Longevity: best-of lists, fading in from 5 years after release (no bar before that).
     "lists" in parts ? ["Longevity", parts.lists, null] : null,
-    criticsBar(parts, m, year),
-    ["Popularity", popularityBar(parts, year), [
+    criticsBar(parts, m),
+    ["Popularity", parts.popularity ?? parts.charts ?? null, [
       peaks ? `Peaked ${peaks}` : "No chart peaks found in the big markets",
       m.sales ? `About ${compact(m.sales.value)} units certified` : null,
     ].filter(Boolean).join(" · ")],

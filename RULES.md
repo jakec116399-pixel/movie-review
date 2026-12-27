@@ -69,15 +69,16 @@ the code itself. Where the docs and the code disagree, this file follows the cod
 
 **One score for every chart.** Each album gets a score from 0 to 100, and the same score orders the
 year charts, their genre lists and the all-time chart, so two albums are in the same order on every page
-(build-charts.js `scoreAlbum`). Chart peaks and sales are percentiles against one pool, every album
+(build-charts.js `scoreAlbum`). Longevity, critics, chart peaks and sales are percentiles against one pool, every album
 10+ years old with 5+ reviews (about 9,800), not within the year, so the top of a thin year gets no lift.
 
 - **Weights:** best-of lists 40%, critics 30%, chart peaks 15%, certified sales 5%, I ♥ Music 10%.
-  - albums **under 10 years old** have no lists yet: critics 45%, chart peaks 30%, sales 15%,
-    I ♥ Music 10% (no Longevity bar on their pages);
+  - **Longevity fades in with age** (RAMP_START 5, RAMP_END 15): up to 5 years old an album is scored
+    on critics 45%, chart peaks 30%, sales 15%, I ♥ Music 10% (no Longevity bar on its page); from 15 years
+    on the full weights above; in between every weight moves evenly (10 years old: lists 20%);
   - **no certifications found** means unknown, not zero: chart peaks take sales' share.
-- **Album page bars:** Longevity (best-of lists), Critics, Popularity (chart peaks and sales as one bar, weighted 15:5, or 30:15
-  under 10 years old; chart peaks alone without certifications) and I ♥ Music. **Recognition** (honours and best-of
+- **Album page bars:** Longevity (best-of lists), Critics, Popularity (chart peaks and sales as one bar, weighted as the
+  score weighs them at the album's age; chart peaks alone without certifications) and I ♥ Music. **Recognition** (honours and best-of
   lists) is a section to read below them, not a score.
 - **I ♥ Music** is the average hearts this site's listeners give an album (`sources/community/hearts.json`,
   filled by hand until accounts exist). Hearts are softened: every album counts as if it
@@ -107,8 +108,10 @@ year charts, their genre lists and the all-time chart, so two albums are in the 
     averaged; any `sources/lists/*.json` is added the same way); 1001 Albums You Must Hear, Time's All-TIME 100, Apple Music 100, Pitchfork's
     decade lists); a setting
     (`LIST_SCOPE=all`) can include every list an article names;
-  - **hindsight, not hype:** a list counts nothing in the first 2 years after release, then a little more each
-    year, fully from 10 years on (7 years after: 62.5%);
+  - **every list counts in full, whenever it was published:** hindsight comes from the album's age instead
+    (Longevity's weight fades in from 5 to 15 years old);
+  - Longevity is a **percentile among albums on at least one list** (most albums are on none, so against
+    everyone a single list would already read about 97);
   - decade lists count against that decade only (a #7 of the 1970s is worth about #49 of all time). Pitchfork's
     decade lists use their real editions (1960s 2017, 1970s 2004, 1980s 2002/2018, 1990s 1999/2003/2022,
     2000s 2009, 2010s 2019): each edition the article names counts (averaged as one list), else the latest
@@ -128,7 +131,7 @@ year charts, their genre lists and the all-time chart, so two albums are in the 
     a number that belongs to another list in the same sentence ("number 1 on its 50 Greatest Pop-Punk
     Albums") doesn't count. Checked against 16 articles with known placings;
   - higher places count more; lists add up on a curve that flattens out;
-  - an album on no list scores 0 for that part (from 10 years after release).
+  - an album on no list scores 0 for that part.
 - **Awards only break near-ties.** Grammys, Mercury and every other award add no points. They only
   move an album above others scoring **within 2%** of it that have fewer award points.
 - **Year-end chart positions are collected but not scored** (only about 40% of articles have them).
