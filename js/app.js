@@ -224,6 +224,7 @@ async function render({ keepScroll = false } = {}) {
     else if (page === "alltime") await allTimePage(t);
     else if (page === "me") mePage();
     else if (page === "people") peoplePage();
+    else if (page === "about") aboutPage();
     else if (page === "activity") await activityPage(a, t);
     else if (page === "friends") await friendsPage(t);
     else homePage();
@@ -1053,6 +1054,25 @@ function peoplePage() {
     h("p", { class: "soon-stamp board-soon" }, "Opening soon"));
 }
 
+// ---------- About ----------
+function aboutPage() {
+  const sec = (title, ...body) => h("section", { class: "about-sec" }, h("h2", null, title), ...body);
+  const p = text => h("p", null, text);
+  app.replaceChildren(h("article", { class: "about-page" },
+    h("h1", null, "About I \u2665 Music"),
+    h("p", { class: "lede" }, "A home for the albums that stay with you."),
+    sec("Our message",
+      p("Everyone has an album that changed something for them. The one from a long drive, a hard year, a first gig, or a bedroom with the door shut. I \u2665 Music is a place to celebrate those albums, and to find the next one."),
+      p("Wander through the years and genres, learn the stories behind the records you love, and keep a record of everything you\u2019ve listened to. Give hearts, share what an album means to you, and see what it meant to others. Every taste is welcome here.")),
+    sec("How the charts are made",
+      p("Every album\u2019s score is a mix of sales, chart success, critic reviews and the great best-of lists. Your hearts count too, and they\u2019ll play a bigger part as the site grows.")),
+    sec("Where we\u2019re going",
+      p("We want every album page to tell its story. Experts will write about each album\u2019s influence and impact: what it changed, who it inspired, and how it fits its time."),
+      p("We also want the charts to belong more and more to music lovers. As people share their hearts and thoughts, your love for an album will shape where it ranks.")),
+    sec("Where the data comes from",
+      h("p", { class: "muted" }, "Album details from MusicBrainz and covers from the Cover Art Archive. Reviews, chart peaks, sales and best-of lists from Wikipedia and published best-of lists."))));
+}
+
 // ---------- Activity ----------
 // What you (and, once accounts open, your friends) have been listening to.
 
@@ -1196,6 +1216,7 @@ const WAFFLE_ITEMS = [
   ["#/activity/you", "Activity"],
   ["#/friends", "Friends"],
   ["#/people", "Top contributors"],
+  ["#/about", "About"],
 ];
 (function waffle() {
   const nav = document.querySelector(".site-nav");

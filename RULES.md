@@ -21,7 +21,9 @@ the code itself. Where the docs and the code disagree, this file follows the cod
 
 - Copy celebrates albums. No "overrated", no snark.
 - **Show, don't tell.** No instructions on the page: no "Try it", "How it works", "Step 1",
-  "Click here", and no explainer lines under charts. (A button on a wall doesn't say "push this
+  "Click here", and no explainer lines under charts. (The one exception is the **About page**, `#/about`, linked from the
+  waffle menu and footer: the site's message, a plain-words overview of what a score combines, and where
+  the site is going. No formulas there either.) (A button on a wall doesn't say "push this
   button".) Demos are purely visual, with no captions.
 - Fixed names:
   - **My listenography**: your personal log (header link, page title, waffle menu).

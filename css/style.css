@@ -499,6 +499,13 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 .year-about .about > p { grid-column: 1 / -1; }
 .year-about .about-score:only-of-type { grid-column: 1 / -1; }
 
+/* About page */
+.about-page { max-width: 42rem; margin: 2rem auto 0; }
+.about-page .lede { color: var(--accent); font-size: 1.15rem; margin: .25rem 0 2rem; }
+.about-sec { margin: 0 0 2rem; }
+.about-sec h2 { margin-bottom: .5rem; }
+.about-sec p { margin: 0 0 .75rem; line-height: 1.65; }
+
 /* Footer */
 .site-footer {
   margin-top: 4rem; padding: 1.5rem 0;
