@@ -350,13 +350,6 @@ function genrePicker(tl, filter, apply) {
   return panel;
 }
 
-function chartNote(tl) {
-  const updated = tl.generatedAt ? new Date(tl.generatedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
-  return h("p", { class: "muted chart-note" },
-    "Ranked the same way as the all-time chart: longevity, critics, popularity and hearts from listeners here. Awards settle near-ties. Albums appear in every genre they belong to. Tap an album's art for its page (tracklist, ranking and scores), ▶ to hear 20 seconds of its best-known track, or Spotify to open it there. ",
-    `Updated ${updated}.`);
-}
-
 // ---------- Decade timeline ----------
 
 async function chartsPage(decadeParam, genreParam, t) {
@@ -379,7 +372,6 @@ async function chartsPage(decadeParam, genreParam, t) {
 
   app.replaceChildren(
     h("h1", null, title),
-    chartNote(tl),
     chartFilters(tl, { decade, filter }),
     decade === "all" && isAllGenres(filter) ? h("p", { class: "alltime-link" }, h("a", { href: "#/alltime" }, "Top 100 albums of all time →")) : "",
     years.length ? timelineView(tl, years, filter) : h("p", { class: "empty" }, "No rated albums for this decade yet."),
@@ -532,7 +524,6 @@ async function yearPage(yearParam, genreParam, t) {
         prev ? h("a", { href: `#/year/${prev}/${g}` }, `‹ ${prev}`) : null,
         next ? h("a", { href: `#/year/${next}/${g}` }, `${next} ›`) : null)),
     h("h1", null, `Top ${topN} ${genreText}albums of ${year}`),
-    chartNote(tl),
     chartFilters(tl, { year, filter }),
     ranked.length ? sortToggle() : "",
     ranked.length ? orderNote : "",

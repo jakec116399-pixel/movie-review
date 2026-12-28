@@ -283,7 +283,6 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 .dp-item.on { background: var(--accent); color: #0b0b0f; font-weight: 600; }
 .dp-all { display: block; width: 100%; margin-top: .45rem; padding-top: .55rem; border-top: 1px solid var(--border); border-radius: 0 0 6px 6px; color: var(--muted); font-size: .85rem; }
 .dp-all:hover { color: var(--text); }
-.chart-note { font-size: .85rem; max-width: 760px; }
 /* Timeline: horizontal on desktop, vertical on phones.
    Albums alternate sides of the line (side-a / side-b) and overlap their
    neighbours' space so the timeline stays compact. */
