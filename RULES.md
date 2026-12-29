@@ -15,6 +15,9 @@ the code itself. Where the docs and the code disagree, this file follows the cod
   - **learn** where an album came from, its influence and how it fits its time;
   - **catalogue** what they've listened to, as a personal record.
 - **Charts are a way in**: a guided crate-dig, not a league table.
+- **Genre release order shows the genre's best first**: a year page with a genre picked, in release order, shows its
+  top 30, 20, 15 or 10 (by how many albums with 5+ reviews the genre has in an average year since 1960: 60+, 20+, 10+,
+  fewer; build-charts.js `timeline.releaseTop`), with "Show all" for the rest. Ranking order and all genres show the full list.
 - **Learning is part of loving.** About panels and honours should spark curiosity, not show off.
 
 ## 2. Copy and tone
@@ -173,6 +176,10 @@ year charts, their genre lists and the all-time chart, so two albums are in the 
 ## 7. Practical constraints
 
 - **No money:** no paid APIs, keys or hosting. Hosting is GitHub Pages.
+- **Search and artist pages use the site's own files first** (`data/search`, `data/artists`, built from the catalogue
+  by build-charts.js), so they load instantly and don't depend on MusicBrainz's one-request-a-second limit. MusicBrainz is
+  only asked when they find nothing, when you press "Search all of MusicBrainz", and in the background to add an artist's
+  EPs and details.
 - **Free, keyless sources only:** MusicBrainz, Cover Art Archive, Deezer/iTunes previews (via
   JSONP), Deezer covers when the Cover Art Archive is slow (1.5 s on screen) or has none (same artist and title only), and for the charts ListenBrainz, Wikidata and Wikipedia. Last.fm is out (its API now
   needs a paid subscription).

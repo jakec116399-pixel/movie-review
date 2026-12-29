@@ -516,6 +516,10 @@ async function yearPage(yearParam, genreParam, t) {
   const list = h("div", { class: "year-list" });
   const orderNote = h("p", { class: "muted" });
   let toggleBtns = [];
+  // Release order with a genre picked shows the genre's best few first (how many
+  // depends on the genre's size: tl.releaseTop), with "Show all" for the rest.
+  const shortN = isAllGenres(filter) ? 0 : Math.max(0, ...filter.inc.map(g => tl.releaseTop?.[g] || 0));
+  let showAll = !shortN || ranked.length <= shortN;
 
   app.replaceChildren(
     h("p", { class: "crumbs" },
@@ -548,12 +552,16 @@ async function yearPage(yearParam, genreParam, t) {
     } else {
       // Release order as a timeline, a dot per month.
       list.className = "year-timeline";
-      const months = groupBy(chronological, a => monthOf(a.date));
+      const shown = showAll ? chronological : chronological.filter(a => a.rank <= shortN);
+      const months = groupBy(shown, a => monthOf(a.date));
       months.sort(([x], [y]) => (x === "Date unknown") - (y === "Date unknown")); // undated last
-      list.replaceChildren(timeline(months, as => h("ol", { class: "year-list" }, as.map(album => yearRow(album, year)))));
+      list.replaceChildren(timeline(months, as => h("ol", { class: "year-list" }, as.map(album => yearRow(album, year)))),
+        showAll ? "" : h("p", { class: "show-all" }, h("button", { type: "button", class: "btn secondary",
+          onclick: () => { showAll = true; showOrder("date"); } }, `Show all ${ranked.length}`)));
     }
     for (const b of toggleBtns) b.setAttribute("aria-pressed", String(b.dataset.order === order));
     orderNote.textContent = (order === "rank" ? "Shown by ranking, best first." : "Shown in release order. The # is each album's rank for the year.")
+      + (order === "date" && !showAll ? ` Showing the top ${shortN}.` : "")
       + (ranked.length && ranked.length < topN ? ` Only ${ranked.length} qualified.` : "");
   }
 }

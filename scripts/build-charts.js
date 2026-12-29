@@ -1309,6 +1309,73 @@ async function collect(started) {
   return { byYear: pool, summary };
 }
 
+// ---------- Our own search and discography files ----------
+// So search and artist pages don't depend on MusicBrainz (one request a second
+// per visitor, and 503s when it's busy), every album in the saved metrics is
+// published from GitHub Pages too (js/api.js localSearch / localArtist):
+//   data/search/<key>.json   key = the first 3 letters of a word (2 for a 2-letter word);
+//                            artists filed under the words of their name, albums under the words of their title
+//                            (a search loads the file of every word, so "radiohead ok computer" still finds it);
+//                            { a: [[artistId, name, pop, albums]], r: [[albumId, title, year, artistIndex, pop, credit?]] }
+//   data/artists/<xx>.json   xx = the artist id's first 2 characters;
+//                            { artistId: [name, [[albumId, title, date, credit?]]] }
+// pop is 0–60 (10 × log10 of ListenBrainz listeners), used to order results.
+// lookupNorm and LOOKUP_SKIP must match js/api.js.
+const LOOKUP_FOLD = { "œ": "oe", "æ": "ae", "ø": "o", "ß": "ss", "ı": "i", "ł": "l", "đ": "d", "þ": "th", "&": " and ", "$": "s" };
+const lookupNorm = s => String(s || "").toLowerCase().replace(/[œæøßıłđþ&$]/g, c => LOOKUP_FOLD[c]).normalize("NFKD")
+  .replace(/[\u0300-\u036f]/g, "").replace(/['’`.]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const LOOKUP_SKIP = new Set(["the", "and", "of", "a", "an", "in", "to", "on", "for", "de", "la", "le", "el", "les", "los"]);
+const lookupKeys = text => [...new Set(lookupNorm(text).split(" ").filter(w => w.length >= 2 && !LOOKUP_SKIP.has(w)).map(w => w.slice(0, 3)))];
+
+function writeLookupFiles(byYear) {
+  if (SAMPLE_YEARS) return; // a sample build would publish a partial catalogue
+  const albums = [...byYear.values()].flat().filter(a => a.id && a.title && a.artistId);
+  const pop = a => Math.min(60, Math.round(10 * Math.log10((a.listeners || 0) + 1)));
+  // An artist's name: the credit on most of their albums ("JAY-Z", not "JAY-Z & Kanye West").
+  const names = new Map();
+  for (const a of albums) {
+    const m = names.get(a.artistId) || new Map();
+    m.set(a.artist, (m.get(a.artist) || 0) + 1);
+    names.set(a.artistId, m);
+  }
+  const nameOf = id => [...names.get(id)].sort((x, y) => y[1] - x[1])[0][0];
+  const artistPop = new Map(), artistCount = new Map();
+  for (const a of albums) {
+    artistPop.set(a.artistId, Math.max(artistPop.get(a.artistId) || 0, pop(a)));
+    artistCount.set(a.artistId, (artistCount.get(a.artistId) || 0) + 1);
+  }
+
+  const buckets = new Map();
+  const bucket = k => { if (!buckets.has(k)) buckets.set(k, { idx: new Map(), a: [], r: [] }); return buckets.get(k); };
+  const artistIn = (b, id) => {
+    if (!b.idx.has(id)) { b.idx.set(id, b.a.length); b.a.push([id, nameOf(id), artistPop.get(id), artistCount.get(id)]); }
+    return b.idx.get(id);
+  };
+  for (const id of names.keys()) for (const k of lookupKeys(nameOf(id))) artistIn(bucket(k), id);
+  const shards = new Map();
+  for (const a of albums.sort((x, y) => pop(y) - pop(x))) {
+    const credit = a.artist !== nameOf(a.artistId) ? [a.artist] : [];
+    for (const k of lookupKeys(a.title)) {
+      const b = bucket(k);
+      b.r.push([a.id, a.title, Number(String(a.date || a.year || "").slice(0, 4)) || 0, artistIn(b, a.artistId), pop(a), ...credit]);
+    }
+    const sk = a.artistId.slice(0, 2);
+    if (!shards.has(sk)) shards.set(sk, {});
+    const sh = shards.get(sk);
+    (sh[a.artistId] ||= [nameOf(a.artistId), []])[1].push([a.id, a.title, a.date || String(a.year || ""), ...credit]);
+  }
+
+  // Replace the old files: only .json files in these two folders are removed.
+  const write = (dir, files) => {
+    fs.mkdirSync(dir, { recursive: true });
+    for (const f of fs.readdirSync(dir)) if (f.endsWith(".json") && !files.has(f)) fs.unlinkSync(path.join(dir, f));
+    for (const [f, data] of files) fs.writeFileSync(path.join(dir, f), JSON.stringify(data));
+  };
+  write(path.join(root, "data", "search"), new Map([...buckets].map(([k, b]) => [`${k}.json`, { a: b.a, r: b.r }])));
+  write(path.join(root, "data", "artists"), new Map([...shards].map(([k, sh]) => [`${k}.json`, sh])));
+  console.error(`Lookup files: ${buckets.size} search keys, ${shards.size} artist files, ${albums.length} albums, ${names.size} artists.`);
+}
+
 async function main() {
   const started = Date.now();
   let byYear, summary;
@@ -1360,6 +1427,14 @@ async function main() {
     report.push(yearReport(year, list, lists.all));
   }
   timeline.genres = GENRES.filter(g => genreYears[g] >= 5 || (SAMPLE_YEARS && genreYears[g] > 0));
+  // How many albums a genre's release-order timeline shows before "Show all":
+  // sized by how many well-reviewed (5+ reviews) albums the genre has in an
+  // average year, so rock shows more than reggae (js/charts.js yearPage).
+  // Averaged over 1960 to last year: the thin 1950s and the unfinished current year would drag it down.
+  const perYear = Object.fromEntries(GENRES.map(g => [g, 0]));
+  const fullYears = years.filter(y => y >= 1960 && y < new Date().getFullYear());
+  for (const y of fullYears) for (const a of byYear.get(y)) if ((a.criticCount || 0) >= 5) for (const g of a.broad || []) if (g in perYear) perYear[g]++;
+  timeline.releaseTop = Object.fromEntries(GENRES.map(g => { const n = perYear[g] / Math.max(1, fullYears.length); return [g, n >= 60 ? 30 : n >= 20 ? 20 : n >= 10 ? 15 : 10]; }));
   const allTime = allTimeChart(yearFiles, byYear);
   const allTimeFile = { generatedAt: timeline.generatedAt, pool: allTime.pool, weights: ALL_TIME.weights, albums: allTime.top.map(({ a, score, parts }, i) => {
     const pub = yearFiles[a.year].albums[a.id];
@@ -1392,6 +1467,7 @@ async function main() {
   for (const [year, file] of Object.entries(yearFiles)) fs.writeFileSync(path.join(outDir, "years", `${year}.json`), JSON.stringify(file));
   fs.writeFileSync(path.join(outDir, "timeline.json"), JSON.stringify(timeline));
   fs.writeFileSync(path.join(outDir, "alltime.json"), JSON.stringify(allTimeFile));
+  writeLookupFiles(byYear);
   console.error(`Done: ${years.length} years, genres: ${timeline.genres.join(", ")} (${mins(started)} min)`);
 }
 

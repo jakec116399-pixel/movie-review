@@ -654,47 +654,91 @@ async function searchPage(type, q, t) {
   if (!q) return homePage();
 
   showLoading(`Searching for “${q}”…`);
-  // Artists come first (one request), then albums (the next). Show each as it
-  // arrives instead of waiting for both.
+  // Our own files first (instant, no MusicBrainz); MusicBrainz only when they
+  // find nothing, or when asked for more.
+  const local = await API.localSearch(q).catch(() => null);
+  if (t !== token) return;
+  if (local && (local.artists.length || local.albums.length)) return drawSearch(q, local.artists, local.albums, { canAskMore: true }, t);
+
   const artistsP = API.searchArtists(q).catch(() => []);
   const albumsP = API.searchAlbums(q).catch(() => []);
   const artists = await artistsP;
   if (t !== token) return;
+  drawSearch(q, artists, null, {}, t);
+  const albums = await albumsP;
+  if (t !== token) return;
+  drawSearch(q, artists, albums, {}, t);
+}
+
+// albums null = still loading. canAskMore adds "Search all of MusicBrainz".
+function drawSearch(q, artists, albums, { canAskMore = false } = {}, t) {
   const logged = Store.all();
   const artistList = artists.slice(0, 6);
   // The top artist is the likeliest tap: start on its discography now.
   if (artistList[0]) API.prefetchArtist(artistList[0].id);
-  const albumSlot = h("section", { class: "search-section" }, h("h2", null, "Albums"), h("p", { class: "muted loading-line" }, "Finding albums…"));
-  app.replaceChildren(...[
-    h("h1", null, `Results for “${q}”`),
-    artistList.length
-      ? h("section", { class: "search-section" },
-          h("h2", null, "Artists"),
-          h("ul", { class: "artist-list" }, artistList.map(ar => {
-            const count = logged.filter(e => e.artistId === ar.id).length;
-            const details = [ar.type, ar.country, ar.disambiguation].filter(Boolean).join(" · ");
-            const warm = () => API.prefetchArtist(ar.id);
-            return h("li", null,
-              h("a", { href: `#/artist/${ar.id}`, class: "artist-row", onpointerdown: warm, onmouseenter: warm, onfocus: warm },
-                h("span", { class: "artist-avatar", "aria-hidden": "true" }, initials(ar.name)),
-                h("span", { class: "artist-text" },
-                  h("strong", null, ar.name),
-                  details ? h("span", { class: "muted" }, details) : null),
-                count ? h("span", { class: "badge" }, `${count} logged`) : null));
-          })))
-      : null,
-    albumSlot,
-  ].filter(Boolean));
+  const artistSection = artistList.length
+    ? h("section", { class: "search-section" },
+        h("h2", null, "Artists"),
+        h("ul", { class: "artist-list" }, artistList.map(ar => {
+          const count = logged.filter(e => e.artistId === ar.id).length;
+          const details = ar.local
+            ? (ar.albumCount ? `${ar.albumCount} ${ar.albumCount === 1 ? "album" : "albums"}` : "")
+            : [ar.type, ar.country, ar.disambiguation].filter(Boolean).join(" · ");
+          const warm = () => API.prefetchArtist(ar.id);
+          return h("li", null,
+            h("a", { href: `#/artist/${ar.id}`, class: "artist-row", onpointerdown: warm, onmouseenter: warm, onfocus: warm },
+              h("span", { class: "artist-avatar", "aria-hidden": "true" }, initials(ar.name)),
+              h("span", { class: "artist-text" },
+                h("strong", null, ar.name),
+                details ? h("span", { class: "muted" }, details) : null),
+              count ? h("span", { class: "badge" }, `${count} logged`) : null));
+        })))
+    : null;
+  let albumSection;
+  if (albums == null) albumSection = h("section", { class: "search-section" }, h("h2", null, "Albums"), h("p", { class: "muted loading-line" }, "Finding albums…"));
+  else if (albums.length) albumSection = h("section", { class: "search-section" }, h("h2", null, "Albums"), h("div", { class: "album-grid" }, albums.map(rg => albumCard(toAlbum(rg)))));
+  else if (!artistList.length) albumSection = h("p", { class: "empty" }, "Nothing found. Check the spelling, or try just the artist or album name.");
 
-  const albums = await albumsP;
-  if (t !== token) return;
-  if (albums.length) albumSlot.replaceChildren(h("h2", null, "Albums"), h("div", { class: "album-grid" }, albums.map(rg => albumCard(toAlbum(rg)))));
-  else if (artistList.length) albumSlot.remove();
-  else albumSlot.replaceWith(h("p", { class: "empty" }, "Nothing found. Check the spelling, or try just the artist or album name."));
+  let more = null;
+  if (canAskMore) {
+    const btn = h("button", { type: "button", class: "btn secondary" }, "Search all of MusicBrainz");
+    const note = h("span", { class: "muted" });
+    btn.addEventListener("click", async () => {
+      btn.disabled = true; btn.textContent = "Searching MusicBrainz…"; note.textContent = "";
+      const [mbArtists, mbAlbums] = await Promise.all([API.searchArtists(q).catch(() => null), API.searchAlbums(q).catch(() => null)]);
+      if (t !== token) return;
+      if (!mbArtists && !mbAlbums) {
+        btn.disabled = false; btn.textContent = "Search all of MusicBrainz";
+        note.textContent = " MusicBrainz is busy right now. Try again in a minute.";
+        return;
+      }
+      const ids = new Set(artists.map(a => a.id)), albumIds = new Set(albums.map(a => a.id));
+      drawSearch(q, [...artists, ...(mbArtists || []).filter(a => !ids.has(a.id))], [...albums, ...(mbAlbums || []).filter(a => !albumIds.has(a.id))], {}, t);
+    });
+    more = h("p", { class: "search-more" }, btn, note);
+  }
+  app.replaceChildren(...[h("h1", null, `Results for “${q}”`), artistSection, albumSection, more].filter(Boolean));
 }
 
 async function artistPage(id, t) {
   showLoading("Loading discography…");
+  // Our own file first: the page draws straight away, with no MusicBrainz
+  // request. MusicBrainz then fills in the rest (EPs, other releases, details)
+  // in the background; if it's busy, the page simply stays as it is.
+  const local = await API.localArtist(id).catch(() => null);
+  if (t !== token) return;
+  if (local) {
+    drawArtist(id, local.artist, local.groups, true);
+    try {
+      const [artist, groups] = await Promise.all([API.getArtist(id, { background: true }), API.getDiscography(id, null, { background: true })]);
+      if (t !== token || !groups.length) return;
+      const y = window.scrollY;
+      drawArtist(id, artist, groups, true);
+      if (y) window.scrollTo(0, y);
+    } catch { /* MusicBrainz busy: keep our own list */ }
+    return;
+  }
+
   // Draw as soon as the first page of the discography is in; a big one fills
   // in as the rest arrives.
   const artistP = API.getArtist(id);

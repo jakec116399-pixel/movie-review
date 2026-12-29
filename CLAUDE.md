@@ -83,6 +83,10 @@ It's a place where people come to:
   honours, album "In the charts") · `js/app.js` (router, pages, helpers) · `css/style.css` · `data/charts/` (built by workflows).
 - Hash routes: `#/`, `#/charts/<decade|all>/<genre>`, `#/year/<y>/<filter>`, `#/album/<id>/<year>`,
   `#/artist/<id>`, `#/alltime`, `#/search/all/<q>`, `#/me`, `#/people`, `#/activity/<you|friends>`, `#/friends`.
+- **Our own search and discography files** (build-charts.js `writeLookupFiles`, js/api.js `localSearch`/`localArtist`): every album in
+  sources/metrics is published as `data/search/<first 3 letters of a word>.json` and `data/artists/<artist id's first 2 characters>.json`.
+  Search and artist pages use them first (no MusicBrainz); MusicBrainz is asked only when they find nothing, on "Search all of
+  MusicBrainz", and in the background to fill in an artist's EPs and details (a 503 there leaves the page as it is).
 - Header waffle (app.js `waffle()`) links every section; add new sections to `WAFFLE_ITEMS`.
 - DOM helper `h(tag, props, ...kids)` skips null kids, but `replaceChildren(null)` prints "null":
   pass `""` there.
@@ -91,7 +95,7 @@ It's a place where people come to:
 - Log: localStorage `listenography:v1`, `{ version: 2, albums: { id: entry } }`; entry has rating 1–5
   (or null = just "Listened"), `starred`, `favTracks[]`, `review`, `listenedOn`. `upgrade()` migrates v1 (scores out of 10).
 - Previews: an album's preview song must be on its real MusicBrainz track list (first official release; `realSongs`), so a
-  same-named compilation can't supply it ("Jailhouse Rock" for Elvis's "Elvis Presley"); if the list doesn't come in 6s, any match goes.
+  same-named compilation can't supply it ("Jailhouse Rock" for Elvis's "Elvis Presley"); if the list doesn't come in 2s (REAL_WAIT_MS), any match goes; the Deezer lookup runs alongside it, not after.
 - Back/Forward return to the earlier scroll spot (per history entry, sessionStorage `scrollSpots:v1`); links open pages at the top.
 - Previews: Deezer search via JSONP (iTunes as fallback). Album titles must match exactly or differ only by
   edition words, never a bare prefix (compilations crept in). When the exact searches miss, a fallback finds the album itself

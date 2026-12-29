@@ -115,6 +115,62 @@ const API = (() => {
     throw lastError;
   }
 
+  // ---------- Our own search and discography files ----------
+  // Built from the site's catalogue (build-charts.js writeLookupFiles) and served
+  // by GitHub Pages, so search and artist pages don't need MusicBrainz, which
+  // allows one request a second and answers 503 when busy. lookupNorm and
+  // LOOKUP_SKIP must match build-charts.js.
+  const LOOKUP_FOLD = { "œ": "oe", "æ": "ae", "ø": "o", "ß": "ss", "ı": "i", "ł": "l", "đ": "d", "þ": "th", "&": " and ", "$": "s" };
+  const lookupNorm = s => String(s || "").toLowerCase().replace(/[œæøßıłđþ&$]/g, c => LOOKUP_FOLD[c]).normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/['’`.]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const LOOKUP_SKIP = new Set(["the", "and", "of", "a", "an", "in", "to", "on", "for", "de", "la", "le", "el", "les", "los"]);
+  const lookupFiles = new Map();
+  function lookupFile(path) {
+    if (!lookupFiles.has(path)) {
+      const p = fetch(path, { cache: "no-cache" }).then(res => res.status === 404 ? null : res.ok ? res.json() : Promise.reject(new Error(`couldn't load ${path}`)));
+      p.catch(() => lookupFiles.delete(path));
+      lookupFiles.set(path, p);
+    }
+    return lookupFiles.get(path);
+  }
+  const asGroup = (id, title, date, artistId, credit) => ({
+    id, title, "first-release-date": date ? String(date) : "", "primary-type": "Album", "secondary-types": [],
+    "artist-credit": [{ name: credit, artist: { id: artistId } }], local: true,
+  });
+
+  // Artists and albums from our files whose words start with every word typed.
+  // Null when the query has no word to look up or the files can't be reached
+  // (then MusicBrainz is asked instead).
+  async function localSearch(q) {
+    const words = lookupNorm(q).split(" ").filter(Boolean);
+    const keys = [...new Set(words.filter(w => w.length >= 2 && !LOOKUP_SKIP.has(w)).map(w => w.slice(0, 3)))].slice(0, 4);
+    if (!keys.length) return null;
+    let files;
+    try { files = await Promise.all(keys.map(k => lookupFile(`data/search/${k}.json`))); } catch { return null; }
+    const has = text => { const tw = lookupNorm(text).split(" "); return words.every(w => tw.some(t => t.startsWith(w))); };
+    const whole = lookupNorm(q);
+    const artists = new Map(), albums = new Map();
+    for (const f of files.filter(Boolean)) {
+      for (const [id, name, pop, count] of f.a) if (!artists.has(id) && has(name)) artists.set(id, { id, name, pop, albumCount: count, local: true });
+      for (const [id, title, year, ai, pop, credit] of f.r) {
+        const [artistId, artistName] = f.a[ai];
+        if (!albums.has(id) && has(`${title} ${credit || artistName}`)) albums.set(id, { ...asGroup(id, title, year, artistId, credit || artistName), pop, exact: lookupNorm(title) === whole });
+      }
+    }
+    const order = (x, y) => (y.exact - x.exact) || (y.pop - x.pop);
+    for (const a of artists.values()) a.exact = lookupNorm(a.name) === whole;
+    return { artists: [...artists.values()].sort(order), albums: [...albums.values()].sort(order).slice(0, 30) };
+  }
+
+  // An artist and their studio albums from our files, or null if we don't have them.
+  async function localArtist(id) {
+    const shard = await lookupFile(`data/artists/${String(id).slice(0, 2)}.json`).catch(() => null);
+    const entry = shard?.[id];
+    if (!entry) return null;
+    const [name, list] = entry;
+    return { artist: { id, name, local: true }, groups: list.map(([aid, title, date, credit]) => asGroup(aid, title, date, id, credit || name)) };
+  }
+
   // Artists seen in search results are saved, so opening one (now or after a
   // refresh) doesn't need another request.
   function rememberArtist(artist) {
@@ -139,10 +195,10 @@ const API = (() => {
     return data["release-groups"] || [];
   }
 
-  async function getArtist(id) {
+  async function getArtist(id, opts) {
     const known = readCache("artist:" + id);
     if (known) return known;
-    const artist = await get(`/artist/${id}`);
+    const artist = await get(`/artist/${id}`, {}, opts);
     rememberArtist(artist);
     return artist;
   }
@@ -151,14 +207,14 @@ const API = (() => {
   // onPage(soFar, done) is called after each page, so a big discography can
   // show its first hundred straight away.
   const discoInFlight = new Map();
-  function getDiscography(id, onPage) {
+  function getDiscography(id, onPage, opts) {
     if (!discoInFlight.has(id)) {
       const pages = [];
       const run = (async () => {
         const all = [];
         let offset = 0, total = Infinity;
         while (offset < total && offset < 500) {
-          const data = await get("/release-group", { artist: id, type: "album|ep", limit: 100, offset });
+          const data = await get("/release-group", { artist: id, type: "album|ep", limit: 100, offset }, opts);
           const page = data["release-groups"] || [];
           all.push(...page);
           total = data["release-group-count"] ?? all.length;
@@ -181,8 +237,9 @@ const API = (() => {
   // a finger landing on an artist), so the page is ready or nearly.
   // Only the first page (up to 100 albums), at background priority; opening the
   // artist then finds it cached and fetches any further pages as usual.
-  const prefetchArtist = id => {
+  const prefetchArtist = async id => {
     if (discoInFlight.has(id)) return;
+    if (await localArtist(id)) return; // ours loads instantly; MusicBrainz fills in once the page is open
     get("/release-group", { artist: id, type: "album|ep", limit: 100, offset: 0 }, { background: true }).catch(() => {});
   };
 
@@ -220,5 +277,5 @@ const API = (() => {
     return `${CAA}/release-group/${releaseGroupId}/front-${size}`;
   }
 
-  return { searchArtists, searchAlbums, getArtist, getDiscography, prefetchArtist, getAlbum, getAlbumWithTracks, getRelease, coverUrl };
+  return { localSearch, localArtist, searchArtists, searchAlbums, getArtist, getDiscography, prefetchArtist, getAlbum, getAlbumWithTracks, getRelease, coverUrl };
 })();

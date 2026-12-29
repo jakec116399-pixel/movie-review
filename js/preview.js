@@ -122,13 +122,15 @@ const Preview = (() => {
   // The album's real songs (MusicBrainz, its first official release), so a
   // preview never plays a song from a same-named compilation or deluxe
   // edition ("Jailhouse Rock" on a store's "Elvis Presley" collection).
-  // Null when the track list can't be had in time: then any match goes.
+  // Null when the track list can't be had in time (REAL_WAIT_MS): then any match goes.
+  // Waited for at most this long; the Deezer lookup runs at the same time.
+  const REAL_WAIT_MS = 2000;
   const realCache = new Map(); // album id -> Promise<Set<song key> | null>
   const songKey = s => norm(String(s || "").split(/\s+[-–—]\s+/)[0]);
   function realSongs(album) {
     if (!realCache.has(album.id)) {
       const ask = typeof API !== "undefined" && API.getAlbumWithTracks ? API.getAlbumWithTracks(album.id) : Promise.reject();
-      const p = Promise.race([ask, new Promise((_, no) => setTimeout(no, 6000))]).then(({ release }) => {
+      const p = Promise.race([ask, new Promise((_, no) => setTimeout(no, REAL_WAIT_MS))]).then(({ release }) => {
         const keys = new Set((release?.media || []).flatMap(m => m.tracks || []).map(t => songKey(t.title || t.recording?.title)).filter(Boolean));
         return keys.size ? keys : null;
       }).catch(() => null);
@@ -215,9 +217,11 @@ const Preview = (() => {
       // Deezer's album search first: its exact artist:/album: search has
       // started returning nothing for many albums (even Nevermind).
       // Only songs on the album's real track list count.
+      // The track list and Deezer's album search run side by side, not one after the other.
+      const albumSearch = deezerAlbumSearch(album).catch(() => null);
       const p = realSongs(album).then(real => {
         const pick = tracks => bestOf((tracks || []).filter(t => onAlbum(t.title, real)));
-        return deezerAlbumSearch(album).catch(() => null).then(pick)
+        return albumSearch.then(pick)
           .then(t => t || fromDeezer(album, real).catch(() => null))
           .then(t => t || fromItunes(album, real).catch(() => null))
           .then(t => t || looseTracks(album).then(pick));

@@ -498,6 +498,12 @@ dialog label { display: flex; flex-direction: column; gap: .3rem; margin-bottom:
 .year-about .about > p { grid-column: 1 / -1; }
 .year-about .about-score:only-of-type { grid-column: 1 / -1; }
 
+/* Year page: "Show all" under a genre's release-order timeline */
+.show-all { margin: 1rem 0 0; text-align: center; }
+
+/* Search: ask MusicBrainz for more */
+.search-more { margin: 1.5rem 0 0; }
+
 /* About page */
 .about-page { max-width: 42rem; margin: 2rem auto 0; }
 .about-page .lede { color: var(--accent); font-size: 1.15rem; margin: .25rem 0 2rem; }
